@@ -1,0 +1,44 @@
+{
+  "title":{"en":"Midterm group presentations","ja":"中間グループ発表"},
+  "chapters":[
+    {"id":"midterm","label":{"en":"Midterm","ja":"中間発表"}},
+    {"id":"agenda","label":{"en":"Agenda","ja":"今日の流れ"}},
+    {"id":"group-prep","label":{"en":"Group prep","ja":"グループ準備"}},
+    {"id":"show-the-journey","label":{"en":"Presentation","ja":"発表"}}
+  ],
+  "slides":[
+    {
+      "id":"midterm","kind":"midterm-cover",
+      "title":{"en":"Midterm group presentations","ja":"中間グループ発表"},
+      "date":{"en":"4 December 2026","ja":"2026年12月4日"},
+      "count":16,"unit":{"en":"groups","ja":"班"},
+      "notes":{"en":"The 16 groups present in a single randomly drawn order. Everyone has the first ten minutes, from 10:50 to 11:00, to prepare as a group.","ja":"全16班の発表順を最初に一度だけ抽選する。10:50から11:00までの10分間は、全班がグループで準備する。"}
+    },
+    {
+      "id":"agenda","kind":"midterm-agenda",
+      "title":{"en":"Today’s agenda","ja":"今日の流れ"},
+      "schedule":[
+        {"time":"10:50–11:00","minutes":10,"label":{"en":"Group prep + random draw","ja":"グループ準備と発表順の抽選"}},
+        {"time":"11:00–11:32","minutes":32,"label":{"en":"First 8 groups","ja":"前半8班"}},
+        {"time":"11:32–11:42","minutes":10,"label":{"en":"Intermission","ja":"休憩"}},
+        {"time":"11:42–12:14","minutes":32,"label":{"en":"Last 8 groups","ja":"後半8班"}},
+        {"time":"12:14–12:20","minutes":6,"label":{"en":"Wrap-up","ja":"まとめ"}}
+      ],
+      "notes":{"en":"Each presentation block has eight four-minute slots. Each group speaks for 2–3 minutes; the rest of the slot is for a quick question and handoff.","ja":"前半と後半は、それぞれ8班、1班4分。発表は2〜3分。残り時間は短い質疑と交代に使う。"}
+    },
+    {
+      "id":"group-prep","kind":"midterm-prep",
+      "title":{"en":"Group prep","ja":"グループ準備"},
+      "count":10,"unit":{"en":"minutes","ja":"分"},"time":"10:50–11:00",
+      "steps":{"en":["Open your slides or final graphic.","Decide who speaks and who advances the slides.","Rehearse the reveal and point to the evidence."],"ja":["スライドか最終版の図を開く。","発表者とスライドを操作する人を決める。","最終版を見せ、図の根拠を指し示す練習をする。"]},
+      "notes":{"en":"The order is drawn while all groups prepare. Presentations begin at 11:00. Have a screenshot ready in case a link does not open.","ja":"全班が準備している間に発表順を抽選する。発表は11:00から。リンクが開かないときに備え、スクリーンショットも用意しておく。"}
+    },
+    {
+      "id":"show-the-journey","kind":"midterm-talk",
+      "title":{"en":"Your design journey","ja":"班のデザインができるまで"},
+      "count":"2–3","unit":{"en":"minutes to speak","ja":"分で発表"},
+      "steps":{"en":["State the question.","Show each member’s first draft.","Explain what you combined. Reveal one final graphic.","Point to the evidence that answers the question."],"ja":["班の問いを伝える。","各メンバーの初期案を一つずつ見せる。","どの案を組み合わせたかを説明し、最終版を一つ見せる。","問いの答えが読み取れる箇所を指し示す。"]},
+      "notes":{"en":"The focus is the quality of the question and evidence, how well the visual design communicates it, and what changed from individual ideas to the final work. Four minutes total per group, including questions and handoff.","ja":"問いと根拠、図の伝わりやすさ、各自の案から最終版への変化に注目する。質疑と交代を含め、1班4分。"}
+    }
+  ]
+}

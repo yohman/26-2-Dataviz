@@ -2,6 +2,7 @@
 week: 10
 act: QUESTION
 course_date: 2026-12-04
+opens_at: 2026-12-03T00:00:00+09:00
 submission_opens_at: 2026-11-27T00:00:00+09:00
 submission_closes_at: 2026-12-04T00:00:00+09:00
 date: Fri 4 Dec 2026 · P2 · 10:50–12:20
@@ -12,10 +13,10 @@ look: how individual designs became one group graphic
 look_ja: 各自の案が、班の一つの図になるまで
 learn: show how your design changed and where the final graphic answers the question
 learn_ja: 図がどう変わり、最終版のどこから答えが読み取れるかを伝える
-schedule: 10:50–11:26|Random draw and first 8 groups|Draw the full order at 10:50. Talks start at 10:54;11:26–11:36|Intermission|;11:36–12:20|Last 8 groups and wrap-up|Presentations until 12:08, then feedback
-schedule_ja: 10:50–11:26|発表順の抽選と前半8班|10:50に全班の順番を抽選。発表は10:54から;11:26–11:36|休憩|;11:36–12:20|後半8班の発表とまとめ|12:08まで発表、その後は講評
-in_class: Prepare a 2–3-minute presentation. Each group has four minutes total, including a quick question and handoff. We draw the order for all 16 groups at the start, so have your materials ready at 10:50.
-in_class_ja: 2〜3分の発表を準備する。短い質疑と交代を含めて1班4分。授業の冒頭に全16班の発表順を抽選するので、10:50までに資料をすぐ開けるようにする。
+schedule: 10:50–11:00|Group prep and random draw|Open your materials, choose a speaker, and rehearse;11:00–11:32|First 8 groups|Four minutes per group;11:32–11:42|Intermission|;11:42–12:14|Last 8 groups|Four minutes per group;12:14–12:20|Wrap-up|Class feedback
+schedule_ja: 10:50–11:00|グループ準備と発表順の抽選|資料を開き、発表者を決め、練習する;11:00–11:32|前半8班|1班4分;11:32–11:42|休憩|;11:42–12:14|後半8班|1班4分;12:14–12:20|まとめ|講評
+in_class: Use the first 10 minutes to prepare. We draw the order for all 16 groups while you get ready. Speak for 2–3 minutes, with four minutes total for each group including a quick question and handoff.
+in_class_ja: 最初の10分はグループで準備する。その間に全16班の発表順を抽選する。発表は2〜3分、短い質疑と交代を含めて1班4分。
 homework: One representative submits one final group graphic through the class form.
 homework_ja: 代表者が、班の最終版の図を1枚だけ授業のフォームから提出する。
 requirements: Use your inquiry as the graphic’s title. Include the data link and a short note on what you combined and what the graphic shows.;A Google Slides link is optional. Show each member’s initial design during the talk rather than uploading separate drafts.
@@ -49,7 +50,7 @@ link_label_ja: グループの図を提出する
 
 ## Materials
 
-- [Lecture slides](lectures/w10.pdf) {slides}
+- [Lecture slides](lecture.html?week=10) {slides}
 - [Critique prompt](resources.html#project-help) {reference}
 
 ## Mori's Corner

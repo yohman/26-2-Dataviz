@@ -32,12 +32,14 @@ function renderList(){
   }));
   const finished=state.order.length&&state.position===state.order.length;
   $('graded').textContent=`${Object.values(state.grades).filter(complete).length}/${state.groups.length} scored`;
-  $('slot-status').textContent=finished?'All presentations complete.':active?`On now: Group ${pad(active)} · ${state.position+1} of ${state.order.length}`:`${state.groups.length} groups · draw at 10:50`;
+  $('slot-status').textContent=finished?'All presentations complete.':active?`On now: Group ${pad(active)} · ${state.position+1} of ${state.order.length}`:state.order.length?'Group prep · presentations begin at 11:00':`${state.groups.length} groups · draw during 10:50–11:00 prep`;
   $('draw').disabled=Boolean(state.order.length);
   $('draw').textContent=state.order.length?'Order drawn':'Draw the order';
-  $('back').disabled=!state.order.length||state.position===0;
+  $('lineup-controls').hidden=!state.order.length;
+  $('show-prep').disabled=state.position<0;
+  $('back').disabled=!state.order.length||state.position<=0;
   $('next').disabled=!state.order.length||Boolean(finished);
-  $('next').textContent=state.position===state.order.length-1?'Finish lineup':'Next group';
+  $('next').textContent=state.position<0?'Start presentations':state.position===state.order.length-1?'Finish lineup':'Next group';
 }
 function materialFor(id){
   const chosen=state.grades[id]?.material;
@@ -152,12 +154,16 @@ $('refresh').onclick=refreshMaterials;
 $('export').onclick=async()=>{if(await flush())exportGrades();};
 $('next').onclick=()=>changePosition(state.position+1);
 $('back').onclick=()=>changePosition(state.position-1);
-$('draw').onclick=async()=>{
-  if(!confirm(`Draw the order for all ${state.groups.length} groups? This order is saved for the session.`))return;
+async function draw(redraw){
+  const prompt=redraw?'Replace the current order with a fresh draw? Scores and comments stay with their groups.':`Draw the order for all ${state.groups.length} groups? This order is saved for the session.`;
+  if(!confirm(prompt))return;
   $('draw').disabled=true;
-  try{Object.assign(state,await api('draw',{}));selectGroup(state.order[state.position]);status('message','Order drawn and saved. The projector view updates automatically.');}
+  try{Object.assign(state,await api('draw',{redraw}));selectGroup(state.order[Math.max(0,state.position)]);status('message','Order saved. Leave the projector in prep mode until groups are ready.');}
   catch(error){status('message',error.message,true);renderList();}
-};
+}
+$('draw').onclick=()=>draw(false);
+$('redraw').onclick=()=>draw(true);
+$('show-prep').onclick=()=>changePosition(-1);
 window.addEventListener('pagehide',()=>{
   for(const group of dirty){
     const {scores,comment,url,material}=row(group);
@@ -166,6 +172,6 @@ window.addEventListener('pagehide',()=>{
 });
 try{
   state=await api('state');
-  selectGroup(state.order[state.position]??state.groups[0].id);
+  selectGroup(state.order[Math.max(0,state.position)]??state.groups[0].id);
   $('export').disabled=false;refreshMaterials();
 }catch(error){status('message',error.message,true);}

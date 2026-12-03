@@ -9,7 +9,11 @@ function render(){
   if(!count){
     $('round').textContent=ja()?`中間発表 · ${groups.length}班`:`MIDTERM · ${groups.length} GROUPS`;
     $('now').textContent=ja()?'発表順の抽選':'Presentation draw';
-    $('on-deck').textContent=ja()?'10:50に全班の発表順を抽選します。':'We’ll draw the full order at 10:50.';
+    $('on-deck').textContent=ja()?'10:50〜11:00に準備と抽選。発表は11:00から。':'Prep and draw · 10:50–11:00. Talks start at 11:00.';
+  }else if(position<0){
+    $('round').textContent=ja()?'10:50〜11:00':'10:50–11:00';
+    $('now').textContent=ja()?'グループ準備':'Group prep';
+    $('on-deck').textContent=ja()?`11:00から発表 · 最初は第${order[0]}班`:`Talks start at 11:00 · First up: Group ${pad(order[0])}`;
   }else{
     $('round').textContent=g?`${pad(position+1)} / ${pad(count)}`:(ja()?'中間発表':'MIDTERM');
     $('now').textContent=g?(ja()?`第${g.id}班　${g.ja}`:`Group ${pad(g.id)}: ${g.en}`):(ja()?'発表終了':'Presentations complete');

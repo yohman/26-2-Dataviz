@@ -62,9 +62,12 @@ Keep the terminal running. The grading desk is at http://127.0.0.1:8788/
 and the projector-only page is at http://127.0.0.1:8788/order.
 The desk has no public server and does not accept requests from other devices.
 
-At 10:50, open the projector view and click **Draw the order** on the desk.
+During the 10:50–11:00 prep, open the projector view and click **Draw the order**.
 The saved draw puts all 16 groups in one order; both views survive a reload.
-Use **Next group** to advance the projector. Pause after group eight.
+At 11:00, click **Start presentations**, then **Next group** to advance.
+Pause after group eight (11:32–11:42).
+If an order was drawn in rehearsal, **Lineup options → Draw again** makes a
+fresh draw without changing any scorecards. **Show prep** keeps the current order.
 The grading desk autosaves scores, comments, and manually attached links and
 can export them as CSV. Its database lives in
 `~/Library/Application Support/Seeing Data/midterm-2026.sqlite`, outside this repository.

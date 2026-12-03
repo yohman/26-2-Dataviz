@@ -116,10 +116,10 @@ export function createDesk({filename=':memory:',port=8788,loadMaterials=fetchMat
       if(path==='/api/materials')return send(200,await refresh());
       const state=read();
       if(path==='/api/draw'){
-        if(!state.order.length){state.order=drawOrder([...groupIDs]);state.position=0;write(state);}
+        if(!state.order.length||body?.redraw===true){state.order=drawOrder([...groupIDs]);state.position=-1;write(state);}
         return send(200,{order:state.order,position:state.position});
       }
-      if(path==='/api/position'&&Number.isInteger(body?.position)&&body.position>=0&&body.position<=state.order.length&&state.order.length){
+      if(path==='/api/position'&&Number.isInteger(body?.position)&&body.position>=-1&&body.position<=state.order.length&&state.order.length){
         state.position=body.position;write(state);return send(200,{position:state.position});
       }
       if(path==='/api/grade'&&validGrade(body)){

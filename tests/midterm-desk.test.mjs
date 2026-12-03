@@ -43,7 +43,9 @@ test('the desk saves a single draw, refreshes links, and keeps grades off the pr
     assert.equal((await post('draw',{},'https://example.org')).status,403);
     const first=await post('draw',{}).then(r=>r.json()),again=await post('draw',{}).then(r=>r.json());
     assert.equal(first.order.length,16);
+    assert.equal(first.position,-1);
     assert.deepEqual(again,first);
+    assert.equal((await post('position',{position:0}).then(r=>r.json())).position,0);
     const score={group:first.order[0],scores:[0,4,5],comment:'A private note',url:'https://example.org/deck',material:null};
     assert.equal((await post('grade',score)).status,200);
     assert.equal((await post('position',{position:8})).status,200);
@@ -51,6 +53,11 @@ test('the desk saves a single draw, refreshes links, and keeps grades off the pr
     const order=await get('order');assert.equal(order.position,8);
     assert.deepEqual(Object.keys(order).sort(),['groups','order','position']);
     assert.equal((await post('materials',{}).then(r=>r.json())).materials.length,1);
+    assert.equal((await get('state')).grades[score.group].comment,'A private note');
+    assert.deepEqual(await post('position',{position:-1}).then(r=>r.json()),{position:-1});
+    const redraw=await post('draw',{redraw:true}).then(r=>r.json());
+    assert.equal(redraw.position,-1);
+    assert.equal(new Set(redraw.order).size,16);
     assert.equal((await get('state')).grades[score.group].comment,'A private note');
   }finally{await new Promise(resolve=>server.close(resolve));}
 });

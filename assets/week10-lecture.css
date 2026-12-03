@@ -1,0 +1,30 @@
+.html-slide:is(.slide-midterm-cover,.slide-midterm-agenda,.slide-midterm-prep,.slide-midterm-talk){--w10-paper:#f9f3e6;--w10-ink:#352d26;--w10-maroon:#762f41;--w10-ochre:#dbac5a;--w10-muted:#756452;background:var(--w10-paper);color:var(--w10-ink)}
+.w10-cover,.w10-brief{height:100%;padding:105px 128px;display:grid;align-items:center;gap:110px}
+.w10-cover{grid-template-columns:1fr auto;background:var(--w10-maroon);color:#fff0d6}
+.w10-cover h1{margin:20px 0 0;max-width:870px;font:500 117px/1.04 var(--deck-serif);letter-spacing:-.035em;text-wrap:balance}
+.w10-cover time{font:650 33px/1.3 var(--deck-sans)}
+.w10-cover .w10-count{color:var(--w10-ochre)}
+.w10-count{margin:0}
+.w10-count strong,.w10-count span{display:block}
+.w10-count strong{font:500 210px/.95 var(--deck-serif);letter-spacing:-.075em;white-space:nowrap}
+.w10-cover .w10-count strong{font-size:260px}
+.w10-count span{margin-top:18px;font:650 34px/1.15 var(--deck-sans)}
+.w10-agenda{padding:91px 150px 85px;height:100%}
+.w10-agenda h1,.w10-brief h1{font:500 85px/1.15 var(--deck-serif);letter-spacing:-.025em;margin:0 0 45px}
+.w10-timeline{display:flex;gap:5px;height:17px;margin:0 0 30px}
+.w10-timeline span{flex:var(--minutes) 1 0;background:#ae7850}
+.w10-timeline span:nth-child(even){background:var(--w10-maroon)}
+.w10-timeline span:nth-child(3){background:#cbbc9f}
+.w10-agenda ol,.w10-brief ol{list-style:none;margin:0;padding:0}
+.w10-agenda li{display:grid;grid-template-columns:415px 1fr;align-items:center;column-gap:40px;border-bottom:2px solid #ddd0ba;padding:21px 0;font:650 42px/1.15 var(--deck-sans)}
+.w10-agenda li time,.w10-brief time{font:500 38px/1.15 'DM Mono',monospace;color:var(--w10-maroon);white-space:nowrap}
+.w10-agenda li:first-child{color:var(--w10-maroon)}
+.w10-brief{grid-template-columns:490px 1fr;gap:72px}
+.w10-brief .w10-brief-time{color:var(--w10-maroon)}
+.w10-brief time{display:block;margin-top:35px}
+.w10-brief h1{font-size:69px;margin-bottom:34px}
+.w10-brief li{border-top:2px solid #d9cbb3;padding:24px 0;font:600 37px/1.3 var(--deck-sans)}
+.slide-midterm-talk .w10-brief-time{color:#4f644b}
+.slide-midterm-talk .w10-count strong{font-size:182px}
+:lang(ja) .w10-cover h1{font-size:110px}
+:lang(ja) .w10-brief h1{font-size:61px}
