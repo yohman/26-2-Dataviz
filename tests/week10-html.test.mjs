@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {safeDeckReturn,studioDeckOpening} from '../assets/html-lecture-model.mjs';
-import {renderWeek10} from '../assets/week10-visuals.mjs';
+import {agendaTrace,renderWeek10} from '../assets/week10-visuals.mjs';
 
 const agenda=fs.readFileSync('content/weeks/10-midterm-presentations.md','utf8');
 const deck=JSON.parse(fs.readFileSync('content/slides/week10.json','utf8'));
@@ -34,4 +34,14 @@ test('agenda and deck match: ten full prep minutes and eight four-minute talks p
     last=end;
   }
   assert.equal(last,12*60+20);
+});
+
+test('the inked marks still encode the group and minute counts',()=>{
+  const [cover,agenda,prep]=deck.slides;
+  const faces=renderWeek10(cover);
+  for(const half of [1,2])assert.equal([...faces.matchAll(new RegExp(`data-midterm-block="${half}"`,'g'))].length,8);
+  assert.equal([...renderWeek10(prep).matchAll(/data-prep-minute=/g)].length,10);
+  const segments=agendaTrace(agenda.schedule);
+  assert.deepEqual(segments.map(({a,b})=>Math.hypot(a[0]-b[0],a[1]-b[1])/24),[10,32,10,32,6]);
+  assert.deepEqual(segments.slice(1).map(({a})=>a),segments.slice(0,-1).map(({b})=>b));
 });

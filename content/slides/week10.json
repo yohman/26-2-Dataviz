@@ -12,7 +12,8 @@
       "title":{"en":"Midterm group presentations","ja":"中間グループ発表"},
       "date":{"en":"4 December 2026","ja":"2026年12月4日"},
       "count":16,"unit":{"en":"groups","ja":"班"},
-      "notes":{"en":"The 16 groups present in a single randomly drawn order. Everyone has the first ten minutes, from 10:50 to 11:00, to prepare as a group.","ja":"全16班の発表順を最初に一度だけ抽選する。10:50から11:00までの10分間は、全班がグループで準備する。"}
+      "notes":{"en":"The 16 groups present in a single randomly drawn order. Everyone has the first ten minutes, from 10:50 to 11:00, to prepare as a group. Each wedge represents one group, with eight in each fan.","ja":"全16班の発表順を最初に一度だけ抽選する。10:50から11:00までの10分間は、全班がグループで準備する。扇形一つが1班を表し、前半と後半に8班ずつ。"},
+      "sources":[{"label":{"en":"Du Bois: Georgia occupations plate (Library of Congress)","ja":"Du Bois：ジョージア州の職業構成（米国議会図書館）"},"href":"https://www.loc.gov/resource/ppmsca.33889/"}]
     },
     {
       "id":"agenda","kind":"midterm-agenda",
@@ -24,14 +25,16 @@
         {"time":"11:42–12:14","minutes":32,"label":{"en":"Last 8 groups","ja":"後半8班"}},
         {"time":"12:14–12:20","minutes":6,"label":{"en":"Wrap-up","ja":"まとめ"}}
       ],
-      "notes":{"en":"Each presentation block has eight four-minute slots. Each group speaks for 2–3 minutes; the rest of the slot is for a quick question and handoff.","ja":"前半と後半は、それぞれ8班、1班4分。発表は2〜3分。残り時間は短い質疑と交代に使う。"}
+      "notes":{"en":"Each presentation block has eight four-minute slots. Each group speaks for 2–3 minutes; the rest of the slot is for a quick question and handoff. The ribbon turns corners, but its length still tracks elapsed time.","ja":"前半と後半は、それぞれ8班、1班4分。発表は2〜3分。残り時間は短い質疑と交代に使う。折り曲げた帯の長さは、経過時間に比例する。"},
+      "sources":[{"label":{"en":"Du Bois: City and rural population, 1890 (Library of Congress)","ja":"Du Bois：都市部と農村部の人口、1890年（米国議会図書館）"},"href":"https://www.loc.gov/item/2013650430/"}]
     },
     {
       "id":"group-prep","kind":"midterm-prep",
       "title":{"en":"Group prep","ja":"グループ準備"},
       "count":10,"unit":{"en":"minutes","ja":"分"},"time":"10:50–11:00",
       "steps":{"en":["Open your slides or final graphic.","Decide who speaks and who advances the slides.","Rehearse the reveal and point to the evidence."],"ja":["スライドか最終版の図を開く。","発表者とスライドを操作する人を決める。","最終版を見せ、図の根拠を指し示す練習をする。"]},
-      "notes":{"en":"The order is drawn while all groups prepare. Presentations begin at 11:00. Have a screenshot ready in case a link does not open.","ja":"全班が準備している間に発表順を抽選する。発表は11:00から。リンクが開かないときに備え、スクリーンショットも用意しておく。"}
+      "notes":{"en":"The order is drawn while all groups prepare. Presentations begin at 11:00. Have a screenshot ready in case a link does not open. Each tick on the coil marks one minute.","ja":"全班が準備している間に発表順を抽選する。発表は11:00から。リンクが開かないときに備え、スクリーンショットも用意しておく。渦巻きの目盛り一つが1分を表す。"},
+      "sources":[{"label":{"en":"Du Bois: City and rural population, 1890 (Library of Congress)","ja":"Du Bois：都市部と農村部の人口、1890年（米国議会図書館）"},"href":"https://www.loc.gov/item/2013650430/"}]
     },
     {
       "id":"show-the-journey","kind":"midterm-talk",

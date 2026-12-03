@@ -1,7 +1,7 @@
 import {clampSlide,scatterMarks,lineSegments,safeDeckReturn,studioDeckOpening} from './html-lecture-model.mjs?v=week10-20261203';
 import {renderWeek8,bindWeek8} from './week08-visuals.mjs?v=marker-20261120';
 import {renderWeek9,bindWeek9} from './week09-visuals.mjs?v=w9-seating-en-20261127';
-import {renderWeek10} from './week10-visuals.mjs?v=midterm-20261203';
+import {renderWeek10} from './week10-visuals.mjs?v=midterm-ink-20261203';
 const $=s=>document.querySelector(s),params=new URLSearchParams(location.search),stage=$('[data-stage]'),surface=$('[data-surface]'),slide=$('[data-slide]'),viewer=$('.html-deck');
 const requestedWeek=Number(params.get('week')),week=[8,9,10].includes(requestedWeek)?requestedWeek:7;
 const allowedReturn=safeDeckReturn(params.get('return'),week);
@@ -105,7 +105,7 @@ async function start(){
   }
   const path=`content/slides/week${String(week).padStart(2,'0')}.json`;
   const load=async url=>{const response=await fetch(url,{cache:'no-cache'});if(!response.ok)throw new Error('Unavailable');return response.json();};
-  [deck,data,seating]=await Promise.all([load(week>=9?`${path}?v=midterm-prep-20261203`:path),week<9?load('data/week07-examples.json?v=20261112'):null,week===9?load('data/week09-seating.json?v=group17-20261127').catch(()=>null):null]);
+  [deck,data,seating]=await Promise.all([load(week>=9?`${path}?v=${week===10?'midterm-ink-20261203':'midterm-prep-20261203'}`:path),week<9?load('data/week07-examples.json?v=20261112'):null,week===9?load('data/week09-seating.json?v=group17-20261127').catch(()=>null):null]);
   if(week===9)for(const item of deck.slides.filter((item,i)=>item.image&&((i>0&&i<7)||item.kind==='studio-opening'))){
    const img=new Image();img.referrerPolicy='no-referrer';img.src=item.image;
   }

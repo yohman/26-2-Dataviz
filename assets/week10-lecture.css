@@ -1,30 +1,69 @@
-.html-slide:is(.slide-midterm-cover,.slide-midterm-agenda,.slide-midterm-prep,.slide-midterm-talk){--w10-paper:#f9f3e6;--w10-ink:#352d26;--w10-maroon:#762f41;--w10-ochre:#dbac5a;--w10-muted:#756452;background:var(--w10-paper);color:var(--w10-ink)}
-.w10-cover,.w10-brief{height:100%;padding:105px 128px;display:grid;align-items:center;gap:110px}
-.w10-cover{grid-template-columns:1fr auto;background:var(--w10-maroon);color:#fff0d6}
-.w10-cover h1{margin:20px 0 0;max-width:870px;font:500 117px/1.04 var(--deck-serif);letter-spacing:-.035em;text-wrap:balance}
-.w10-cover time{font:650 33px/1.3 var(--deck-sans)}
-.w10-cover .w10-count{color:var(--w10-ochre)}
-.w10-count{margin:0}
-.w10-count strong,.w10-count span{display:block}
-.w10-count strong{font:500 210px/.95 var(--deck-serif);letter-spacing:-.075em;white-space:nowrap}
-.w10-cover .w10-count strong{font-size:260px}
-.w10-count span{margin-top:18px;font:650 34px/1.15 var(--deck-sans)}
-.w10-agenda{padding:91px 150px 85px;height:100%}
-.w10-agenda h1,.w10-brief h1{font:500 85px/1.15 var(--deck-serif);letter-spacing:-.025em;margin:0 0 45px}
-.w10-timeline{display:flex;gap:5px;height:17px;margin:0 0 30px}
-.w10-timeline span{flex:var(--minutes) 1 0;background:#ae7850}
-.w10-timeline span:nth-child(even){background:var(--w10-maroon)}
-.w10-timeline span:nth-child(3){background:#cbbc9f}
-.w10-agenda ol,.w10-brief ol{list-style:none;margin:0;padding:0}
-.w10-agenda li{display:grid;grid-template-columns:415px 1fr;align-items:center;column-gap:40px;border-bottom:2px solid #ddd0ba;padding:21px 0;font:650 42px/1.15 var(--deck-sans)}
-.w10-agenda li time,.w10-brief time{font:500 38px/1.15 'DM Mono',monospace;color:var(--w10-maroon);white-space:nowrap}
-.w10-agenda li:first-child{color:var(--w10-maroon)}
-.w10-brief{grid-template-columns:490px 1fr;gap:72px}
-.w10-brief .w10-brief-time{color:var(--w10-maroon)}
-.w10-brief time{display:block;margin-top:35px}
-.w10-brief h1{font-size:69px;margin-bottom:34px}
-.w10-brief li{border-top:2px solid #d9cbb3;padding:24px 0;font:600 37px/1.3 var(--deck-sans)}
-.slide-midterm-talk .w10-brief-time{color:#4f644b}
-.slide-midterm-talk .w10-count strong{font-size:182px}
-:lang(ja) .w10-cover h1{font-size:110px}
-:lang(ja) .w10-brief h1{font-size:61px}
+.html-slide:is(.slide-midterm-cover,.slide-midterm-agenda,.slide-midterm-prep,.slide-midterm-talk) {
+  --plate-paper:#eee1ce;
+  --plate-ink:#393629;
+  --plate-red:#c53147;
+  --plate-green:#5c7464;
+  --plate-sans:'DIN Condensed','Arial Narrow','Noto Sans JP',var(--deck-sans);
+  background:var(--plate-paper);
+  color:var(--plate-ink);
+}
+/* A text-free part of the original scan supplies the paper, not a simulated vignette. */
+.html-slide:is(.slide-midterm-cover,.slide-midterm-agenda,.slide-midterm-prep,.slide-midterm-talk)::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:url("images/week06/city-rural.jpg") -4430px -3115px / 6410px auto no-repeat;
+  opacity:.55;
+  pointer-events:none;
+}
+.html-slide :is(.w10-cover,.w10-agenda,.w10-prep,.w10-journey){position:relative;width:100%;height:100%;isolation:isolate}
+.html-slide :is(.w10-cover,.w10-agenda,.w10-prep,.w10-journey) h1{
+  font:700 88px/.99 var(--plate-sans);
+  letter-spacing:.026em;
+  margin:0;
+  text-transform:uppercase;
+  color:var(--plate-ink);
+}
+.w10-clock,.w10-cover time{font:500 32px/1.2 'DM Mono',monospace;color:var(--plate-ink);white-space:nowrap}
+.w10-cover-copy{position:absolute;top:249px;left:124px;width:760px;z-index:1}
+.html-slide .w10-cover h1{font-size:112px;line-height:.92;max-width:760px;margin-top:32px;letter-spacing:.018em}
+.w10-cover-count{margin-top:37px;font:600 34px/1 var(--deck-sans);color:var(--plate-green)}
+.w10-cover-count strong{font:700 64px/.9 var(--plate-sans);margin-right:6px}
+.html-slide svg.w10-fans{position:absolute;right:62px;top:80px;width:690px;height:750px}
+
+.html-slide .w10-agenda h1{position:absolute;left:150px;top:102px}
+.html-slide svg.w10-folded-chart{position:absolute;inset:0;width:100%;height:100%}
+.w10-agenda ol,.w10-prep ol,.w10-journey ol{list-style:none;padding:0;margin:0}
+.w10-agenda li{position:absolute;display:grid;gap:9px;line-height:1.12}
+.w10-agenda li strong{font:700 42px/1.08 var(--plate-sans);letter-spacing:.02em}
+.w10-agenda li:nth-child(1){left:152px;top:211px}
+.w10-agenda li:nth-child(2){left:667px;top:211px}
+.w10-agenda li:nth-child(3){left:1206px;top:409px}
+.w10-agenda li:nth-child(4){left:645px;top:585px}
+.w10-agenda li:nth-child(5){left:443px;top:679px}
+
+.w10-clock-plate{position:absolute;left:104px;top:127px;width:640px;height:640px}
+.html-slide svg.w10-coil{width:640px;height:640px}
+.w10-clock-plate p{position:absolute;left:310px;top:326px;transform:translate(-50%,-50%);margin:0;text-align:center}
+.w10-clock-plate strong{display:block;font:700 150px/.81 var(--plate-sans);letter-spacing:-.035em}
+.w10-clock-plate span{display:block;margin-top:12px;font:600 28px/1.1 var(--deck-sans)}
+.w10-prep-copy{position:absolute;left:804px;width:648px;top:244px}
+.html-slide .w10-prep h1{margin:25px 0 36px}
+.w10-prep li{font:600 36px/1.29 var(--deck-sans);margin:0 0 24px}
+
+.html-slide .w10-journey h1{position:absolute;left:139px;top:113px}
+.w10-journey ol{position:absolute;top:243px;left:139px;right:139px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px}
+.w10-journey li{font:650 32px/1.22 var(--deck-sans)}
+.w10-journey li b{display:block;font:500 28px/1 'DM Mono',monospace;margin-bottom:15px;color:#665747}
+.html-slide svg.w10-journey-stroke{position:absolute;left:139px;top:426px;width:1320px;height:138px}
+.w10-talk-time{position:absolute;left:139px;bottom:87px;margin:0;font:600 38px/1 var(--deck-sans);color:var(--plate-green)}
+.w10-talk-time strong{font:700 133px/.85 var(--plate-sans);letter-spacing:-.03em}
+.w10-talk-time small{display:block;margin-top:13px;font:600 25px/1.2 var(--deck-sans);color:var(--plate-ink)}
+
+:lang(ja) .w10-cover h1,:lang(ja) .w10-agenda h1,:lang(ja) .w10-prep h1,:lang(ja) .w10-journey h1{font-family:'Noto Sans JP',var(--deck-sans);font-size:79px;letter-spacing:.014em}
+:lang(ja) .w10-cover h1{font-size:92px;line-height:1.13}
+:lang(ja) .w10-cover h1 span{display:block}
+:lang(ja) .w10-cover-copy{width:720px}
+:lang(ja) .w10-agenda li strong{font:700 31px/1.2 'Noto Sans JP',var(--deck-sans)}
+:lang(ja) .w10-prep li,:lang(ja) .w10-journey li{font-size:31px}
+:lang(ja) .w10-prep-copy{width:720px}
