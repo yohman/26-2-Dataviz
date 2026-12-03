@@ -1,0 +1,56 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createDesk,drawOrder,groups,matchMaterials,validGrade} from '../scripts/midterm/server.mjs';
+
+test('the draw covers exactly the 16 seating groups with no duplicate',()=>{
+  const ids=[1,2,3,4,5,6,7,8,9,10,11,12,13,15,16,17];
+  assert.deepEqual(groups.map(g=>g.id),ids);
+  assert.deepEqual(drawOrder(ids,n=>n-1),ids);
+  const shuffled=drawOrder(ids,()=>0);
+  assert.notDeepEqual(shuffled,ids);
+  assert.deepEqual(shuffled.sort((a,b)=>a-b),ids);
+});
+
+test('Week 10 materials match names in either language, omit unsafe URLs, and leave ambiguity unassigned',()=>{
+  const roster={2:[{ja:'山田 太郎',en:'Yamada Taro'}],5:[{ja:'例 二',en:'Other Person'}],6:[{ja:'例 三',en:'Other Person'}]};
+  const items=matchMaterials([
+    {week:10,imageIndex:42,studentName:'Taro YAMADA',notebookUrl:'https://docs.google.com/presentation/d/example/edit'},
+    {week:10,imageIndex:43,studentName:'山田　太郎',notebookUrl:'javascript:alert(0)'},
+    {week:10,imageIndex:44,studentName:'Other Person'},
+    {week:9,imageIndex:40,studentName:'Taro Yamada'},
+  ],roster);
+  assert.deepEqual(items.map(x=>x.group),[2,2,null]);
+  assert.match(items[0].slides,/^https:\/\/docs\.google\.com/);
+  assert.equal(items[1].slides,'');
+});
+
+test('grades allow unscored and zero, but reject out-of-range values',()=>{
+  const row={group:17,scores:[0,null,5],comment:'Test comment',url:'',material:null};
+  assert.ok(validGrade(row));
+  assert.ok(!validGrade({...row,scores:[0,1,6]}));
+  assert.ok(!validGrade({...row,group:14}));
+  assert.ok(!validGrade({...row,url:'javascript:alert(1)'}));
+});
+
+test('the desk saves a single draw, refreshes links, and keeps grades off the projector',async()=>{
+  const server=createDesk({port:0,loadMaterials:async()=>[{week:10,imageIndex:245,studentName:'Example'}]});
+  await new Promise((resolve,reject)=>server.listen(0,'127.0.0.1',resolve).once('error',reject));
+  const base=`http://127.0.0.1:${server.address().port}`;
+  const post=(path,body,origin=base)=>fetch(base+'/api/'+path,{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const get=path=>fetch(base+'/api/'+path).then(r=>r.json());
+  try{
+    assert.deepEqual((await get('order')).order,[]);
+    assert.equal((await post('draw',{},'https://example.org')).status,403);
+    const first=await post('draw',{}).then(r=>r.json()),again=await post('draw',{}).then(r=>r.json());
+    assert.equal(first.order.length,16);
+    assert.deepEqual(again,first);
+    const score={group:first.order[0],scores:[0,4,5],comment:'A private note',url:'https://example.org/deck',material:null};
+    assert.equal((await post('grade',score)).status,200);
+    assert.equal((await post('position',{position:8})).status,200);
+    assert.deepEqual((await get('state')).grades[score.group].scores,[0,4,5]);
+    const order=await get('order');assert.equal(order.position,8);
+    assert.deepEqual(Object.keys(order).sort(),['groups','order','position']);
+    assert.equal((await post('materials',{}).then(r=>r.json())).materials.length,1);
+    assert.equal((await get('state')).grades[score.group].comment,'A private note');
+  }finally{await new Promise(resolve=>server.close(resolve));}
+});

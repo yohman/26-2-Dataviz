@@ -217,7 +217,8 @@ test('the final slide and Week 10 guidelines tell the same design journey and li
     assert.match(html,/homework-submit\.html\?week=9/);
     assert.match(html,ja?/各メンバーの初期案[\s\S]*班の最終版[\s\S]*根拠/:/initial design from each member[\s\S]*reveal one final group graphic[\s\S]*the evidence/);
   }
-  assert.match(midterm,/10:50–11:22[^\n]*2-minute[^\n]*11:22–11:32\|Intermission/);
+  assert.match(midterm,/10:50–11:26\|Random draw and first 8 groups[^\n]*11:26–11:36\|Intermission[^\n]*11:36–12:20/);
+  assert.match(midterm,/Prepare a 2–3-minute presentation[^\n]*four minutes total/);
   assert.match(midterm,/one initial design from each member[\s\S]*reveal the single final graphic[\s\S]*explain the answer/);
   assert.match(midterm,/link: homework-submit\.html\?week=10/);
   assert.match(midterm,/submission_opens_at: 2026-11-27T00:00:00\+09:00/);

@@ -54,3 +54,19 @@ failure fallback from Cloudflare. The Pages workflow runs it on pushes and every
 reads private exports from `/tmp/`, verifies original rows against public IDs,
 and creates a private SQL import outside the repo. Never commit private exports,
 migration SQL, database backups, or credentials.
+## Week 10 midterm desk (instructor only)
+
+On the teaching Mac, open `scripts/Start-Midterm.command` in Finder or run
+`node scripts/midterm/server.mjs` from this checkout (Node 22.13+).
+Keep the terminal running. The grading desk is at http://127.0.0.1:8788/
+and the projector-only page is at http://127.0.0.1:8788/order.
+The desk has no public server and does not accept requests from other devices.
+
+At 10:50, open the projector view and click **Draw the order** on the desk.
+The saved draw puts all 16 groups in one order; both views survive a reload.
+Use **Next group** to advance the projector. Pause after group eight.
+The grading desk autosaves scores, comments, and manually attached links and
+can export them as CSV. Its database lives in
+`~/Library/Application Support/Seeing Data/midterm-2026.sqlite`, outside this repository.
+Presentation materials come from the public Week 10 gallery. Use **Refresh links**
+after the submission deadline; match a submission manually or paste a link if needed.

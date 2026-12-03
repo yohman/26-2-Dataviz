@@ -12,10 +12,10 @@ look: how individual designs became one group graphic
 look_ja: 各自の案が、班の一つの図になるまで
 learn: show how your design changed and where the final graphic answers the question
 learn_ja: 図がどう変わり、最終版のどこから答えが読み取れるかを伝える
-schedule: 10:50–11:22|First 8 groups|2-minute talk, 1 minute for a question, 1 minute to switch;11:22–11:32|Intermission|;11:32–12:20|Remaining 8 groups and feedback|Presentations until 12:04, then feedback and wrap-up
-schedule_ja: 10:50–11:22|前半8班|発表2分・質問1分・交代1分;11:22–11:32|休憩|;11:32–12:20|後半8班の発表と講評|12:04まで発表、その後は講評とまとめ
-in_class: Show your group’s design journey in two minutes. Afterward, give another group one useful comment and one question.
-in_class_ja: 班の制作過程を2分で発表する。その後、他の班に役立つ感想と質問を一つずつ伝える。
+schedule: 10:50–11:26|Random draw and first 8 groups|Draw the full order at 10:50. Talks start at 10:54;11:26–11:36|Intermission|;11:36–12:20|Last 8 groups and wrap-up|Presentations until 12:08, then feedback
+schedule_ja: 10:50–11:26|発表順の抽選と前半8班|10:50に全班の順番を抽選。発表は10:54から;11:26–11:36|休憩|;11:36–12:20|後半8班の発表とまとめ|12:08まで発表、その後は講評
+in_class: Prepare a 2–3-minute presentation. Each group has four minutes total, including a quick question and handoff. We draw the order for all 16 groups at the start, so have your materials ready at 10:50.
+in_class_ja: 2〜3分の発表を準備する。短い質疑と交代を含めて1班4分。授業の冒頭に全16班の発表順を抽選するので、10:50までに資料をすぐ開けるようにする。
 homework: One representative submits one final group graphic through the class form.
 homework_ja: 代表者が、班の最終版の図を1枚だけ授業のフォームから提出する。
 requirements: Use your inquiry as the graphic’s title. Include the data link and a short note on what you combined and what the graphic shows.;A Google Slides link is optional. Show each member’s initial design during the talk rather than uploading separate drafts.
@@ -31,8 +31,8 @@ tools_ja: スライドとプロジェクトのツール
 ### Activity 1
 title: Midterm presentation guidelines
 title_ja: 中間発表のガイドライン
-text: You have two minutes. Put each member’s initial design side by side so the audience has time to see the final reveal. Google Slides is optional.
-text_ja: 発表は2分。各メンバーの初期案は並べて見せ、最終版を伝える時間を確保する。Googleスライドの利用は任意。
+text: Speak for 2–3 minutes (3 minutes max). Put the initial designs side by side so there’s time to reveal the final graphic. Google Slides is optional.
+text_ja: 発表は2〜3分（最長3分）。初期案は並べて見せ、最終版を伝える時間を確保する。Googleスライドの利用は任意。
 steps:
 - Start with what the group decided to investigate.
 - Show one initial design from each member.
