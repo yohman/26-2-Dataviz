@@ -43,6 +43,18 @@ export function matchMaterials(items,students=roster){
       slides:httpsURL(x.notebookUrl),graphic:new URL(`gallery-work.html?week=10&id=10-${x.imageIndex}`,site).href};
   });
 }
+function presentationGroups(state){
+  const assigned=new Map();
+  for(const {id} of rosterGroups){
+    const selected=state.grades[id]?.material;
+    if(Number.isSafeInteger(selected)&&!assigned.has(selected))assigned.set(selected,id);
+  }
+  return rosterGroups.map(group=>({
+    ...group,
+    submissions:state.materials.filter(m=>(assigned.get(m.id)??m.group)===group.id)
+      .map(({id,title,submitter,graphic,slides})=>({id,title,submitter,graphic,slides})),
+  }));
+}
 export function validGrade(row){
   return row&&groupIDs.has(row.group)&&Array.isArray(row.scores)&&row.scores.length===3
     &&row.scores.every(n=>n===null||(Number.isInteger(n)&&n>=0&&n<=5))
@@ -110,7 +122,9 @@ export function createDesk({filename=':memory:',port=8788,loadMaterials=fetchMat
       if(req.method==='GET'&&path==='/paper.jpg')return send(200,readFileSync(join(root,'assets/images/week06/city-rural.jpg')),'image/jpeg');
       if(req.method==='GET'&&path==='/api/state')return send(200,{...read(),groups});
       if(req.method==='GET'&&path==='/api/order'){
-        const {order,position}=read();return send(200,{order,position,groups:rosterGroups,schedule});
+        const state=read(),{order,position}=state;
+        if(new URL(req.url,origin).searchParams.has('refresh'))void refresh();
+        return send(200,{order,position,groups:presentationGroups(state),schedule});
       }
       if(req.method!=='POST')return send(404,{error:'Not found'});
       if(req.headers.origin!==origin||req.headers['content-type']!=='application/json')return send(403,{error:'Only the local desk can make changes.'});

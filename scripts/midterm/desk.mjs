@@ -178,9 +178,13 @@ try{
   setInterval(async()=>{
     try{
       const {order,position}=await api('order');
-      if(JSON.stringify(order)!==JSON.stringify(state.order)){
-        Object.assign(state,{order,position});renderList();
-        status('message','The roster page drew a new order. Scorecards were kept.');
+      const newDraw=JSON.stringify(order)!==JSON.stringify(state.order);
+      if(newDraw||position!==state.position){
+        const wasFollowing=selected===state.order[Math.max(0,state.position)];
+        Object.assign(state,{order,position});
+        const active=order[Math.max(0,position)];
+        if(wasFollowing&&active&&!dirty.has(selected))selectGroup(active);else renderList();
+        if(newDraw)status('message','The roster page drew a new order. Scorecards were kept.');
       }
     }catch{/* A later successful poll restores the live lineup. */}
   },1500);

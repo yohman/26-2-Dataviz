@@ -32,8 +32,12 @@ test('grades allow unscored and zero, but reject out-of-range values',()=>{
   assert.ok(!validGrade({...row,url:'javascript:alert(1)'}));
 });
 
-test('the desk saves a single draw, refreshes links, and keeps grades off the projector',async()=>{
-  const server=createDesk({port:0,loadMaterials:async()=>[{week:10,imageIndex:245,studentName:'Example'}]});
+test('the desk shares the draw and group submissions while keeping grades off the projector',async()=>{
+  let polls=0;
+  const server=createDesk({port:0,loadMaterials:async()=>{
+    polls++;
+    return [{week:10,imageIndex:245,studentName:'Example',title:'Gallery work',notebookUrl:'https://docs.google.com/presentation/d/example/edit'}];
+  }});
   await new Promise((resolve,reject)=>server.listen(0,'127.0.0.1',resolve).once('error',reject));
   const base=`http://127.0.0.1:${server.address().port}`;
   const post=(path,body,origin=base)=>fetch(base+'/api/'+path,{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify(body)});
@@ -46,7 +50,7 @@ test('the desk saves a single draw, refreshes links, and keeps grades off the pr
     assert.equal(first.position,-1);
     assert.deepEqual(again,first);
     assert.equal((await post('position',{position:0}).then(r=>r.json())).position,0);
-    const score={group:first.order[0],scores:[0,4,5],comment:'A private note',url:'https://example.org/deck',material:null};
+    const score={group:first.order[0],scores:[0,4,5],comment:'A private note',url:'https://example.org/private-deck',material:245};
     assert.equal((await post('grade',score)).status,200);
     assert.equal((await post('position',{position:8})).status,200);
     assert.deepEqual((await get('state')).grades[score.group].scores,[0,4,5]);
@@ -55,7 +59,14 @@ test('the desk saves a single draw, refreshes links, and keeps grades off the pr
     assert.equal(order.groups.flatMap(g=>g.members).length,63);
     assert.ok(order.groups.every(g=>g.members.every(m=>Object.keys(m).sort().join(',')==='en,ja')));
     assert.deepEqual(order.schedule.map(s=>s.time),['10:50–11:00','11:00–11:32','11:32–11:42','11:42–12:14','12:14–12:20']);
-    assert.equal((await post('materials',{}).then(r=>r.json())).materials.length,1);
+    await get('order?refresh');
+    assert.equal(polls,1);
+    const projection=await get('order');
+    const linked=projection.groups.find(g=>g.id===score.group);
+    assert.equal(linked.submissions.length,1);
+    assert.match(linked.submissions[0].graphic,/gallery-work\.html\?week=10&id=10-245$/);
+    assert.match(linked.submissions[0].slides,/^https:\/\/docs\.google\.com/);
+    assert.doesNotMatch(JSON.stringify(projection),/private-deck|A private note|scores|updatedAt/);
     assert.equal((await get('state')).grades[score.group].comment,'A private note');
     assert.deepEqual(await post('position',{position:-1}).then(r=>r.json()),{position:-1});
     const redraw=await post('draw',{redraw:true}).then(r=>r.json());

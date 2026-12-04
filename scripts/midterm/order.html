@@ -8,10 +8,18 @@
     <nav aria-label="Presentation controls">
       <button id="shuffle" type="button" disabled>発表順を抽選</button>
       <button id="projection-language" type="button">EN</button>
+      <a id="project-view" href="/order?project=1">投影用</a>
       <a id="grading" href="/" target="_blank" rel="noopener">教員用</a>
     </nav>
   </header>
-  <section class="program-status"><p id="round"></p><h2 id="now"></h2><p id="on-deck"></p></section>
+  <section class="program-status">
+    <div aria-live="polite"><p id="round"></p><h2 id="now"></h2><p id="on-deck"></p></div>
+    <div id="show-controls" hidden>
+      <div id="current-work"></div>
+      <button id="previous" type="button">前の班</button>
+      <button id="advance" type="button">発表開始</button>
+    </div>
+  </section>
   <ol id="day-ribbon" aria-label="Class schedule"></ol>
   <div id="program-blocks"></div>
   <p id="projection-status" role="status"></p>
