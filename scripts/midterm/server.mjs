@@ -36,12 +36,12 @@ export function matchMaterials(items,students=roster){
     if(!owners.has(key))owners.set(key,new Set());
     owners.get(key).add(Number(id));
   }
-  return items.filter(x=>x.week===10&&Number.isSafeInteger(x.imageIndex)&&x.imageIndex>=0).map(x=>{
+  return items.filter(x=>[9,10].includes(x.week)&&Number.isSafeInteger(x.imageIndex)&&x.imageIndex>=0).map(x=>{
     const matches=new Set(aliases(x.studentName).flatMap(key=>[...(owners.get(key)||[])]));
-    return {id:x.imageIndex,group:matches.size===1?[...matches][0]:null,
+    return {id:x.imageIndex,week:x.week,group:matches.size===1?[...matches][0]:null,
       title:String(x.title||'Untitled').slice(0,200),submitter:String(x.studentName||'').slice(0,120),
-      slides:httpsURL(x.notebookUrl),graphic:new URL(`gallery-work.html?week=10&id=10-${x.imageIndex}`,site).href};
-  });
+      slides:httpsURL(x.notebookUrl),graphic:new URL(`gallery-work.html?week=${x.week}&id=${x.week}-${x.imageIndex}`,site).href};
+  }).sort((a,b)=>b.week-a.week||b.id-a.id);
 }
 function presentationGroups(state){
   const assigned=new Map();
@@ -52,7 +52,7 @@ function presentationGroups(state){
   return rosterGroups.map(group=>({
     ...group,
     submissions:state.materials.filter(m=>(assigned.get(m.id)??m.group)===group.id)
-      .map(({id,title,submitter,graphic,slides})=>({id,title,submitter,graphic,slides})),
+      .map(({id,week=10,title,submitter,graphic,slides})=>({id,week,title,submitter,graphic,slides})),
   }));
 }
 export function validGrade(row){

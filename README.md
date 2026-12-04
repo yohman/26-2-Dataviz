@@ -67,7 +67,8 @@ During the 10:50–11:00 prep, open the roster and click **Randomize groups**.
 **Shuffle again** animates the group rows before revealing a fresh draw. The latest draw
 is saved and shared with the grading desk.
 At 11:00, click **Start**, then **Next group** on the projector or advance from the grading desk.
-Click a group name to show its Week 10 work and any submitted slide links. The active group's
+Click a group name to show its work from Weeks 9 and 10 and any submitted slide links.
+Each work is labeled with its original submission week. The active group's
 links also appear next to the progress controls. Work opens in a new tab so the order stays put.
 Pause after group eight (11:32–11:42).
 If an order was drawn in rehearsal, **Lineup options → Draw again** makes a
@@ -75,5 +76,5 @@ fresh draw without changing any scorecards. **Show prep** keeps the current orde
 The grading desk autosaves scores, comments, and manually attached links and
 can export them as CSV. Its database lives in
 `~/Library/Application Support/Seeing Data/midterm-2026.sqlite`, outside this repository.
-Presentation materials come from the public Week 10 gallery. Use **Refresh links**
+Presentation materials come from the public Week 9 and 10 galleries. Use **Refresh links**
 after the submission deadline; match a submission manually or paste a link if needed.

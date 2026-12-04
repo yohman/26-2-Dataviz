@@ -44,7 +44,7 @@ function renderList(){
 function materialFor(id){
   const chosen=state.grades[id]?.material;
   if(chosen!==null&&chosen!==undefined)return state.materials.find(x=>x.id===chosen);
-  const matches=state.materials.filter(x=>x.group===id);
+  const matches=state.materials.filter(x=>x.group===id&&(x.week??10)===10);
   return matches.length===1?matches[0]:undefined;
 }
 function renderMaterials(){
@@ -53,11 +53,11 @@ function renderMaterials(){
   const link=(label,url)=>{const a=html('a',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';area.append(a);};
   const url=https(r.url)||m?.slides;
   if(url)link('Open presentation',url);
-  if(m?.graphic)link('Open final graphic',m.graphic);
-  $('submission').replaceChildren(new Option('Automatic match by name',''),...state.materials.map(x=>new Option(`${x.group?`G${pad(x.group)} · `:''}${x.submitter} — ${x.title}`,x.id)));
+  if(m?.graphic)link(`Open Week ${m.week??10} submission`,m.graphic);
+  $('submission').replaceChildren(new Option('Automatic Week 10 match by name',''),...state.materials.map(x=>new Option(`Week ${x.week??10} · ${x.group?`G${pad(x.group)} · `:''}${x.submitter} — ${x.title}`,x.id)));
   if(r.material!==null&&!state.materials.some(x=>x.id===r.material))$('submission').add(new Option('Saved selection unavailable',r.material));
   $('submission').value=r.material??'';
-  const hint=m?m.title:(matches.length>1?'Multiple possible matches. Choose the group’s submission below.':'No match yet. Choose a submission or paste a presentation link.');
+  const hint=m?`Week ${m.week??10} · ${m.title}`:matches.length?'Check Weeks 9 and 10 below and choose the work being presented.':'No match yet. Choose a submission or paste a presentation link.';
   const source=state.materialSource==='cached'?' · Live gallery unavailable; using saved links':'';
   status('materials-status',hint+source);
 }
@@ -115,10 +115,10 @@ async function changePosition(position){
 }
 async function refreshMaterials(){
   $('refresh').disabled=true;
-  status('materials-status','Looking for Week 10 submissions…');
+  status('materials-status','Looking for Week 9 and 10 submissions…');
   try{
     Object.assign(state,await api('materials',{}));renderMaterials();
-    status('message',state.materialSource==='live'?`${state.materials.length} Week 10 submission${state.materials.length===1?'':'s'} found in the gallery.`:'Could not reach the gallery. Saved and manually entered links are still available.',state.materialSource!=='live');
+    status('message',state.materialSource==='live'?`${state.materials.length} submissions found across Weeks 9 and 10.`:'Could not reach the gallery. Saved and manually entered links are still available.',state.materialSource!=='live');
   }catch(error){status('message',error.message,true);}
   finally{$('refresh').disabled=false;}
 }

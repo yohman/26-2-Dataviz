@@ -11,17 +11,19 @@ test('the draw covers exactly the 16 seating groups with no duplicate',()=>{
   assert.deepEqual(shuffled.sort((a,b)=>a-b),ids);
 });
 
-test('Week 10 materials match names in either language, omit unsafe URLs, and leave ambiguity unassigned',()=>{
+test('Week 9 and 10 materials use their original week and match names without guessing ambiguities',()=>{
   const roster={2:[{ja:'山田 太郎',en:'Yamada Taro'}],5:[{ja:'例 二',en:'Other Person'}],6:[{ja:'例 三',en:'Other Person'}]};
   const items=matchMaterials([
     {week:10,imageIndex:42,studentName:'Taro YAMADA',notebookUrl:'https://docs.google.com/presentation/d/example/edit'},
     {week:10,imageIndex:43,studentName:'山田　太郎',notebookUrl:'javascript:alert(0)'},
     {week:10,imageIndex:44,studentName:'Other Person'},
     {week:9,imageIndex:40,studentName:'Taro Yamada'},
+    {week:8,imageIndex:39,studentName:'Taro Yamada'},
   ],roster);
-  assert.deepEqual(items.map(x=>x.group),[2,2,null]);
-  assert.match(items[0].slides,/^https:\/\/docs\.google\.com/);
-  assert.equal(items[1].slides,'');
+  assert.deepEqual(items.map(x=>[x.week,x.id,x.group]),[[10,44,null],[10,43,2],[10,42,2],[9,40,2]]);
+  assert.match(items.find(x=>x.id===42).slides,/^https:\/\/docs\.google\.com/);
+  assert.equal(items.find(x=>x.id===43).slides,'');
+  assert.match(items.at(-1).graphic,/gallery-work\.html\?week=9&id=9-40$/);
 });
 
 test('grades allow unscored and zero, but reject out-of-range values',()=>{
@@ -36,7 +38,10 @@ test('the desk shares the draw and group submissions while keeping grades off th
   let polls=0;
   const server=createDesk({port:0,loadMaterials:async()=>{
     polls++;
-    return [{week:10,imageIndex:245,studentName:'Example',title:'Gallery work',notebookUrl:'https://docs.google.com/presentation/d/example/edit'}];
+    return [
+      {week:10,imageIndex:245,studentName:'Example',title:'Gallery work',notebookUrl:'https://docs.google.com/presentation/d/example/edit'},
+      {week:9,imageIndex:244,studentName:'Kurokawa Outa',title:'Group 1 earlier entry'},
+    ];
   }});
   await new Promise((resolve,reject)=>server.listen(0,'127.0.0.1',resolve).once('error',reject));
   const base=`http://127.0.0.1:${server.address().port}`;
@@ -63,9 +68,10 @@ test('the desk shares the draw and group submissions while keeping grades off th
     assert.equal(polls,1);
     const projection=await get('order');
     const linked=projection.groups.find(g=>g.id===score.group);
-    assert.equal(linked.submissions.length,1);
-    assert.match(linked.submissions[0].graphic,/gallery-work\.html\?week=10&id=10-245$/);
-    assert.match(linked.submissions[0].slides,/^https:\/\/docs\.google\.com/);
+    const midterm=linked.submissions.find(m=>m.week===10);
+    assert.match(midterm.graphic,/gallery-work\.html\?week=10&id=10-245$/);
+    assert.match(midterm.slides,/^https:\/\/docs\.google\.com/);
+    assert.match(projection.groups.find(g=>g.id===1).submissions.find(m=>m.week===9).graphic,/gallery-work\.html\?week=9&id=9-244$/);
     assert.doesNotMatch(JSON.stringify(projection),/private-deck|A private note|scores|updatedAt/);
     assert.equal((await get('state')).grades[score.group].comment,'A private note');
     assert.deepEqual(await post('position',{position:-1}).then(r=>r.json()),{position:-1});

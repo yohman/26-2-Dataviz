@@ -19,11 +19,12 @@ function link(label,url,className){
 function works(group,brief=false){
   const area=node('div',null,brief?'active-works':'group-works');
   if(!group?.submissions.length){
-    if(!brief)area.append(node('p',t('No matched Week 10 submission yet.','この班に紐づく第10週の提出はまだありません。')));
+    if(!brief)area.append(node('p',t('No matched submissions in Weeks 9 or 10.','第9・10週にこの班の提出は見つかりませんでした。')));
     return area;
   }
   for(const item of group.submissions){
     const row=node('div',null,'work-line');
+    row.append(node('span',t(`Week ${item.week}`,`第${item.week}週`),`work-week week-${item.week}`));
     row.append(link(brief&&group.submissions.length===1?t('Open submission','提出作品を開く'):item.title,item.graphic,'work-link'));
     if(item.slides)row.append(link(t('Slides','スライド'),item.slides,'slides-link'));
     area.append(row);
