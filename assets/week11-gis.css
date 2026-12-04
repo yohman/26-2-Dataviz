@@ -16,3 +16,6 @@
 .gis-action small{font:700 .72em ui-monospace,monospace;margin-left:.3rem}.gis-outline{color:var(--ink);border-color:#947965;background:none}
 .gis-part code,.gis-part pre{background:#eadfd0;padding:.12em .22em;overflow-wrap:anywhere}.gis-part pre{padding:.8rem;white-space:pre-wrap}.gis-part a:focus-visible,.gis-part button:focus-visible{outline:2px solid #752526;outline-offset:3px}
 #gis-copy-status{padding-left:.65rem}
+.gis-quake-reference{margin:1.8rem 0 0}.gis-quake-reference figcaption{font:700 1.25rem/1.4 Georgia,"Noto Serif JP",serif;margin-bottom:.35rem}
+.gis-quake-reference iframe{width:100%;height:clamp(305px,55vw,580px);display:block;border:0;background:#172421}
+.gis-part .gis-time-note{padding-left:1rem;border-left:3px solid #a33738;margin:1.5rem 0}

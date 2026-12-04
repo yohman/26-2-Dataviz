@@ -2,43 +2,44 @@
 <html lang="ja"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Week 11 · GIS field guide</title><link rel="icon" href="favicon.svg">
-<link rel="stylesheet" href="assets/styles.css"><link rel="stylesheet" href="assets/week11-gis.css?v=20261205">
-<script type="module" src="assets/week11-gis-guide.mjs?v=20261205"></script>
+<link rel="stylesheet" href="assets/styles.css"><link rel="stylesheet" href="assets/week11-gis.css?v=snow-quakes-20261205">
+<script type="module" src="assets/week11-gis-guide.mjs?v=snow-quakes-20261205"></script>
 </head><body class="gis-guide">
 <header class="gis-mast"><a href="agenda.html#week-11" data-agenda-link>DV / 26–2</a><span>WEEK 11</span><button id="gis-lang" type="button" aria-label="Switch to English">EN</button></header>
 <main class="gis-page">
   <p id="gis-status" role="status">授業資料を読み込んでいます…</p>
   <article id="gis-content" hidden>
     <header class="gis-heading">
-      <p class="gis-eyebrow">21 JUN — 15 JUL 2025 / UTC</p>
-      <h1><span data-course-lang="ja">一つのデータ、<br>二つの地図</span><span data-course-lang="en" hidden>One dataset,<br>two maps</span></h1>
-      <p><span data-course-lang="ja">日本周辺の地震118件。Kepler.glで分布を探り、MapLibreで読み手に合わせて地図をつくる。</span><span data-course-lang="en" hidden>118 recorded earthquakes near Japan. Explore their distribution in Kepler.gl, then design a map for a reader in MapLibre.</span></p>
+      <p class="gis-eyebrow">WEEK 11 / GIS</p>
+      <h1><span data-course-lang="ja">地図と空間的思考</span><span data-course-lang="en" hidden>Maps and spatial thinking</span></h1>
+      <p><span data-course-lang="ja">Kepler.glで世界の地震を時間で見る。MapLibreで日本周辺の地震を伝える。</span><span data-course-lang="en" hidden>Explore when earthquakes happen in Kepler.gl. Build a web map of earthquakes near Japan in MapLibre.</span></p>
       <nav aria-label="GIS activities"><a href="#kepler">01 Kepler.gl</a><a href="#maplibre">02 MapLibre</a><a href="#studio"><span data-course-lang="ja">03 グループ</span><span data-course-lang="en" hidden>03 Group studio</span></a></nav>
     </header>
     <section class="gis-part" id="kepler">
       <p class="gis-eyebrow">01 / 20 MIN</p><h2>Kepler.gl</h2>
-      <p class="gis-question"><span data-course-lang="ja">M5以上に絞ると、どこが目立つ？</span><span data-course-lang="en" hidden>What stands out when you show only M5+ earthquakes?</span></p>
+      <p class="gis-question"><span data-course-lang="ja">二つの地図を再現できる？</span><span data-course-lang="en" hidden>Can you recreate these two maps?</span></p>
+      <p data-course-lang="ja">世界の地震9,759件、30日分。見本を観察し、同じCSVを使って、データと見た目の対応をKepler.glで再現しよう。配色まで同じにする必要はありません。</p>
+      <p data-course-lang="en" hidden>9,759 reported earthquakes worldwide over 30 days. Use the same CSV to work out how to recreate the two views in Kepler.gl. You don’t need to match the colors exactly.</p>
       <div class="gis-actions">
-        <a class="gis-action" href="data/japan-earthquakes-week11.geojson" download><span data-course-lang="ja">地震データをダウンロード</span><span data-course-lang="en" hidden>Download earthquake data</span> <small>GEOJSON</small></a>
+        <a class="gis-action" href="data/usgs-earthquakes-30-days.csv" download><span data-course-lang="ja">地震データをダウンロード</span><span data-course-lang="en" hidden>Download earthquake data</span> <small>CSV</small></a>
         <a class="gis-action gis-outline" href="https://kepler.gl/demo" target="_blank" rel="noopener">Kepler.gl</a>
       </div>
-      <ol data-course-lang="ja">
-        <li><strong>データを開く。</strong> Kepler.glで <b>Add Data</b> を開き、ダウンロードした <code>japan-earthquakes-week11.geojson</code> をドラッグ。</li>
-        <li><strong>点を確認。</strong> <b>Layers</b> の <b>GeoJSON</b> レイヤーで地震の点を確認。地図を動かして日本全体と南西諸島を見比べる。</li>
-        <li><strong>絞って比べる。</strong> <b>Filters → Add Filter → magnitude</b>。最小値を <b>5.0</b> に（最大値はそのまま）。全件の地図と見比べる。</li>
-        <li><strong>見つけたことを一文に。</strong> 二つの状態を同じ縮尺で保存。目立つ場所が変わったか、近くの島や地域の名前を挙げて説明する。</li>
-      </ol>
-      <ol data-course-lang="en" hidden>
-        <li><strong>Open the data.</strong> In Kepler.gl, open <b>Add Data</b> and drop in <code>japan-earthquakes-week11.geojson</code>.</li>
-        <li><strong>Check the points.</strong> In <b>Layers</b>, use the <b>GeoJSON</b> layer. Explore both Japan-wide and around the southwest islands.</li>
-        <li><strong>Compare a filter.</strong> Choose <b>Filters → Add Filter → magnitude</b>. Set only the minimum to <b>5.0</b>. Compare with the unfiltered view.</li>
-        <li><strong>Write one finding.</strong> Save both views at the same zoom. Say whether the same place stands out, and name a nearby island or region.</li>
-      </ol>
+      <figure class="gis-quake-reference">
+        <figcaption><span data-course-lang="ja">A｜30日間の全体像</span><span data-course-lang="en" hidden>A · The whole month</span></figcaption>
+        <iframe data-quake-mode="all" title="Map A: the whole month" loading="lazy"></iframe>
+      </figure>
+      <figure class="gis-quake-reference">
+        <figcaption><span data-course-lang="ja">B｜動く3日間</span><span data-course-lang="en" hidden>B · Three days in motion</span></figcaption>
+        <iframe data-quake-mode="time" title="Map B: three days in motion" loading="lazy"></iframe>
+      </figure>
+      <p class="gis-time-note" data-course-lang="ja"><strong>時間フィルターのデモ：</strong><b>Filters → Add Filter → time</b>。地図の下に時間別の件数が出る。表示範囲を狭め、▶で再生。バーを動かして別の時間も比べられる。</p>
+      <p class="gis-time-note" data-course-lang="en" hidden><strong>Time filter demo:</strong> <b>Filters → Add Filter → time</b>. A histogram appears below the map. Narrow the window, then press ▶ or drag it to compare dates.</p>
+      <p><a href="https://docs.kepler.gl/docs/user-guides/h-playback" target="_blank" rel="noopener"><span data-course-lang="ja">Kepler.gl公式：時間フィルターの再生</span><span data-course-lang="en" hidden>Kepler.gl documentation: Time Playback</span></a></p>
       <details><summary><span data-course-lang="ja">データの項目と出典</span><span data-course-lang="en" hidden>Data fields and source</span></summary>
-        <dl><dt><code>geometry.coordinates</code></dt><dd>[longitude, latitude] / [経度、緯度]</dd><dt><code>magnitude</code></dt><dd>Magnitude / マグニチュード</dd><dt><code>depth_km</code></dt><dd>Depth in km / 深さ（km）</dd><dt><code>place</code></dt><dd>USGS location description / USGSの地点名</dd><dt><code>time_utc</code></dt><dd>Event time (UTC) / 発生時刻（UTC）</dd><dt><code>event_id</code></dt><dd>USGS event identifier / USGSイベントID</dd></dl>
-        <p><a href="https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&amp;starttime=2025-06-21&amp;endtime=2025-07-16&amp;minlatitude=26&amp;maxlatitude=45&amp;minlongitude=126&amp;maxlongitude=146&amp;minmagnitude=4.5&amp;eventtype=earthquake&amp;orderby=time-asc">USGS Earthquake Catalog data</a></p>
-        <p data-course-lang="ja">対象：北緯26〜45度、東経126〜146度、M4.5以上。期間と範囲を限定した記録で、地震の予測や被害の地図ではありません。</p>
-        <p data-course-lang="en" hidden>Bounds: 26–45°N, 126–146°E. This selected period includes M4.5+ events in the USGS catalog. This is neither a forecast nor a map of damage.</p>
+        <dl><dt><code>longitude, latitude</code></dt><dd>Epicenter / 震央の経度・緯度</dd><dt><code>mag</code></dt><dd>Magnitude / マグニチュード</dd><dt><code>depth</code></dt><dd>Depth in km / 深さ（km）</dd><dt><code>place</code></dt><dd>Location description / 地点名</dd><dt><code>time</code></dt><dd>Origin time (UTC) / 発生時刻（UTC）</dd><dt><code>id</code></dt><dd>USGS event identifier / USGSイベントID</dd></dl>
+        <p><a href="https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&amp;eventtype=earthquake&amp;starttime=2026-11-04T23%3A48%3A00Z&amp;endtime=2026-12-04T23%3A48%3A00Z&amp;orderby=time-asc">USGS Earthquake Catalog</a></p>
+        <p data-course-lang="ja">2026年11月4日23:48〜12月4日23:48（UTC）の固定データ。USGSが記録した地震をマグニチュードの下限なしで収録。小さな地震の検知しやすさは地域で異なります。</p>
+        <p data-course-lang="en" hidden>Fixed snapshot: 4 Nov 2026, 23:48 to 4 Dec 2026, 23:48 UTC. Includes every earthquake returned by the USGS catalog with no minimum magnitude. Small earthquakes are not detected equally everywhere.</p>
       </details>
     </section>
     <section class="gis-part" id="maplibre">

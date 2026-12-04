@@ -9,8 +9,8 @@ title: Maps and Spatial Thinking
 title_ja: 地図と空間的思考
 look: From John Snow’s cholera map to the bear-sightings project. What changes when we put observations on a map?
 look_ja: ジョン・スノーのコレラ地図から、クマの目撃情報の作品へ。記録を地図にすると、何が見えてくるか。
-learn: Explore Earthquake Catalog data in Kepler.gl, then make a web map from the same data in MapLibre.
-learn_ja: Kepler.glで地震データを探索し、同じデータでMapLibreのWeb地図をつくる。
+learn: Recreate two earthquake maps in Kepler.gl, then make a web map in MapLibre.
+learn_ja: Kepler.glで二つの地震地図を再現し、MapLibreでWeb地図をつくる。
 schedule: 10:40–11:00|GIS lecture|John Snow and the bear-sightings project;11:00–11:45|Two mapping challenges|20 minutes in Kepler.gl, then 25 minutes in MapLibre;11:45–12:20|Group studio|One spatial view for your midterm project
 schedule_ja: 10:40–11:00|GIS講義|ジョン・スノーとクマの目撃情報;11:00–11:45|二つの地図チャレンジ|Kepler.gl 20分、MapLibre 25分;11:45–12:20|グループ制作|中間発表の作品に空間ビューを一つ
 homework: Add one spatial view to your group project. One representative submits for the group.
@@ -31,27 +31,19 @@ image: assets/images/week11/snow-detail.webp
 ## In Class Activities
 
 ### Activity 1
-title: Kepler.gl — Japan earthquakes
-title_ja: Kepler.gl ― 日本周辺の地震
-text: 20 min · Does the same place stand out when you only show earthquakes of magnitude 5 or higher?
-text_ja: 20分 · M5以上に絞っても、同じ場所が目立つだろうか？
-steps:
-- Download the GeoJSON and drop it into Kepler.gl.
-- Compare all events with magnitude ≥ 5.0 at the same zoom.
-- Save both views and write one observation with a place name.
-steps_ja:
-- GeoJSONをダウンロードし、Kepler.glに読み込む。
-- 縮尺を変えず、全件とM5以上を見比べる。
-- 二つの状態を保存し、場所の名前を挙げて気づきを一文にする。
+title: Kepler.gl — Recreate the maps
+title_ja: Kepler.gl ― 地震地図を再現する
+text: 20 min · Use 30 days of worldwide USGS earthquake records to recreate the two maps on screen, including the moving time window.
+text_ja: 20分 · 世界の地震30日分のUSGSデータで、画面の二つの地図を再現する。動く時間範囲にも挑戦。
 link: week11-gis-guide.html#kepler
-link_label: Kepler.gl step-by-step
-link_label_ja: Kepler.glの手順
+link_label: Reference maps and time demo
+link_label_ja: 見本の地図と時間フィルターのデモ
 
 ### Activity 2
 title: MapLibre — Make a web map
 title_ja: MapLibre ― Web地図をつくる
-text: 25 min · Use the same data to make a map someone else can read.
-text_ja: 25分 · 同じデータで、他の人が読める地図をつくる。
+text: 25 min · Use the Japan-region earthquake sample to make a map someone else can read.
+text_ja: 25分 · 日本周辺の地震サンプルで、他の人が読める地図をつくる。
 steps:
 - Open the sample and click an earthquake. Try the M5+ filter.
 - Edit the starter HTML by hand or with an AI prompt. Change one design choice so your finding reads more clearly.
@@ -80,12 +72,13 @@ steps_ja:
 
 ## Activity 1 Materials
 
-- [Japan earthquake data](data/japan-earthquakes-week11.geojson) {data}
+- [USGS earthquakes · worldwide, 30 days](data/usgs-earthquakes-30-days.csv) {data}
 - [Kepler.gl](https://kepler.gl/demo) {reference}
 
 ## Activity 2 Materials
 
 - [Live MapLibre example](data/week11-map-starter.html) {reference}
+- [Japan-region earthquake sample](data/japan-earthquakes-week11.geojson) {data}
 
 ## Mori's Corner
 

@@ -27,6 +27,15 @@
       "sources":[{"label":{"en":"Snow, On the Mode of Communication of Cholera (1855)","ja":"スノー『コレラの伝播様式について』（1855年）"},"href":"https://wellcomecollection.org/works/uqa27qrt"}]
     },
     {
+      "id":"broadwick-today","kind":"gis-street","image":"assets/images/week11/pump-plaque.webp",
+      "title":{"en":"Broadwick Street today","ja":"現在のブロードウィック通り"},
+      "address":"39 Broadwick Street, Soho",
+      "mapHref":"https://www.google.com/maps/search/?api=1&query=Dr+John+Snow+plaque%2C+39+Broadwick+Street%2C+London&query_place_id=ChIJs0filNQEdkgRtsp267WyAFo",
+      "panoHref":"https://www.google.com/maps/@?api=1&map_action=pano&pano=vRz1d0vV7IRr4b92ZRGkEQ&viewpoint=51.5133542%2C-0.1367002&heading=173&pitch=-7&fov=72",
+      "notes":{"en":"The pin marks the John Snow pub at Broadwick and Lexington streets (formerly Broad and Cambridge streets). Street View faces the pub and shows the blue wall plaque above the sign and the replica pump at street level. The close-up shows the separate inscription on the base of the replica, reinstalled at the historic site in 2018. Photo resized; CC BY-SA 4.0.","ja":"ピンはブロードウィック通りとレキシントン通り（旧ブロード通りとケンブリッジ通り）の角にあるジョン・スノー・パブ。ストリートビューでは看板の上の青い銘板と、路上の復元ポンプが見える。拡大写真は、2018年に元の場所へ再設置された復元ポンプの台座にある別の銘板。写真はサイズを変更。CC BY-SA 4.0。"},
+      "sources":[{"label":{"en":"John Snow Society · 2018 reinstatement","ja":"ジョン・スノー協会：2018年の再設置"},"href":"https://blogs.lshtm.ac.uk/johnsnowsociety/files/2020/07/broad-sheet-2018.pdf#page=3"},{"label":{"en":"Plaque photograph · Jamzze / Wikimedia Commons","ja":"銘板の写真：Jamzze / Wikimedia Commons"},"href":"https://commons.wikimedia.org/wiki/File:Pump_Handle_-_John_Snow_-_plaque.jpg"},{"label":{"en":"Photo license: CC BY-SA 4.0","ja":"写真ライセンス：CC BY-SA 4.0"},"href":"https://creativecommons.org/licenses/by-sa/4.0/"}]
+    },
+    {
       "id":"layers","kind":"gis-layers","image":"assets/images/week11/snow-detail.webp",
       "title":{"en":"What GIS connects","ja":"GISで重ねる情報"},
       "lines":{"en":["Street network","Recorded deaths","Water pumps"],"ja":["街路","死亡記録","水のポンプ"]},
@@ -39,24 +48,28 @@
       "sources":[{"label":{"en":"Group 7’s published project","ja":"第7班の公開作品"},"href":"gallery-work.html?week=9&id=9-489"}]
     },
     {
-      "id":"earthquakes","kind":"gis-map","minimum":"4.5",
-      "title":{"en":"118 earthquakes","ja":"118件の地震"},
-      "note":{"en":"Japan region · 21 June–15 July 2025 (UTC)","ja":"日本周辺 · 2025年6月21日〜7月15日（UTC）"},
-      "notes":{"en":"One circle is one USGS catalog event; circle size follows magnitude. The snapshot is a fixed rectangular selection, not a complete count of seismicity in Japan. It spans 26–45°N and 126–146°E with a minimum magnitude of 4.5. Ask what catches the eye before changing the filter.","ja":"円一つはUSGSカタログの地震一件で、大きさはマグニチュード。日本の全地震ではなく、北緯26〜45度、東経126〜146度、M4.5以上に範囲を限定したデータ。フィルターの前にどこが目立つかを読む。"},
-      "sources":[{"label":{"en":"USGS Earthquake Catalog API","ja":"USGS地震カタログAPI"},"href":"https://earthquake.usgs.gov/fdsnws/event/1/"}]
+      "id":"earthquakes","kind":"gis-quakes","mode":"all",
+      "title":{"en":"Map A · The whole month","ja":"地図A｜30日間の全体像"},
+      "notes":{"en":"The worldwide snapshot contains every earthquake returned by the USGS catalog for the 30 days ending 4 Dec 2026 at 23:48 UTC: 9,759 events with no magnitude cutoff. One circle is one epicenter; size represents magnitude and color represents depth. Small events are not detected equally everywhere, so dots do not constitute a global hazard ranking.","ja":"USGSのカタログに2026年12月4日23:48（UTC）までの30日間に記録された世界の地震9,759件。マグニチュードの下限は設定していない。円は震央、大きさはマグニチュード、色は深さを表す。小さな地震の検知しやすさは地域で異なり、点の数は危険度の順位ではない。"},
+      "sources":[{"label":{"en":"USGS 30-day catalog query","ja":"USGS地震カタログ：30日間の検索"},"href":"https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&eventtype=earthquake&starttime=2026-11-04T23%3A48%3A00Z&endtime=2026-12-04T23%3A48%3A00Z&orderby=time-asc"}]
+    },
+    {
+      "id":"kepler-time","kind":"gis-quakes","mode":"demo",
+      "title":{"en":"What changes when time moves?","ja":"時間を動かすと何が変わる？"},
+      "notes":{"en":"Kepler.gl: Filters → Add Filter → time. A time histogram opens below the map. Its bars count events in time bins. Narrow the shaded selection to about three days; press play, or drag the window to another date. This embedded reference illustrates the same idea with a fixed three-day window. Events outside the window are hidden, not deleted.","ja":"Kepler.glでFilters → Add Filter → timeを選ぶと、地図の下に時間別の件数を示すヒストグラムが現れる。選択範囲を約3日間に絞り、再生するか、別の日付までドラッグする。この見本では3日間に固定。範囲外の地震は非表示になるだけで、データから消えない。"},
+      "sources":[{"label":{"en":"Kepler.gl · Time Playback","ja":"Kepler.gl公式：時間フィルターの再生"},"href":"https://docs.kepler.gl/docs/user-guides/h-playback"}]
     },
     {
       "id":"kepler","kind":"gis-tool","mark":"01","tool":"Kepler.gl",
-      "title":{"en":"Where does the cluster stay?","ja":"絞っても目立つ場所は？"},
-      "lines":{"en":["Drop in the GeoJSON","Compare all events with M5+","Save your two views"],"ja":["GeoJSONを読み込む","全件とM5以上を比べる","二つの状態を保存する"]},
+      "title":{"en":"Recreate these maps","ja":"見本の地図を再現する"},
+      "lines":{"en":["A · The whole month","B · Three days in motion"],"ja":["A｜30日間の全体像","B｜動く3日間"]},
       "section":"kepler",
-      "notes":{"en":"20 minutes, 11:00–11:20. In the browser app, choose Add Data and import the GeoJSON. Use its GeoJSON layer and set the magnitude filter minimum to 5.0. Keep the extent fixed for the comparison. Save the pair and write one observation with a place name.","ja":"11:00〜11:20、20分。ブラウザ版のAdd DataからGeoJSONを読み込み、GeoJSONレイヤーを表示。magnitudeの下限を5.0にする。同じ範囲で比較し、二つの状態を保存して地名を挙げた気づきを一文で書く。"}
+      "notes":{"en":"20 minutes, 11:00–11:20. Import the shared CSV into Kepler.gl and inspect the two references. The challenge is to work out the visual encodings, not to match the exact colors or follow a recipe. In Map B the same encodings remain, but a rolling window filters the events. No separate submission.","ja":"11:00〜11:20の20分。共通のCSVをKepler.glに読み込み、二つの見本を観察する。色を完全にそろえたり手順をなぞったりするのではなく、データと見た目の対応を自分で見つける。地図Bでも表現は同じだが、動く時間範囲に入った地震だけを表示する。個別の提出は不要。"}
     },
     {
-      "id":"magnitude-five","kind":"gis-map","minimum":"5",
-      "title":{"en":"24 of 118","ja":"118件のうち24件"},
-      "note":{"en":"M5.0+ · Same extent","ja":"M5.0以上 · 同じ表示範囲"},
-      "notes":{"en":"Reveal after the Kepler challenge. The dense southwest cluster remains visible at M5+, even though many points disappear. The drop from 118 to 24 reflects the filter, not a change in earthquake activity. The MapLibre version uses the same fixed snapshot and filter so it is comparable.","ja":"Keplerの課題の後に見せる。多くの点は消えるが、南西部の集中はM5以上でも見える。118件から24件への変化はフィルターによるもので、地震活動が変化したわけではない。MapLibreも同じデータと下限で比較できる。"}
+      "id":"kepler-map-b","kind":"gis-quakes","mode":"time",
+      "title":{"en":"Map B · Three days in motion","ja":"地図B｜動く3日間"},
+      "notes":{"en":"Play or scrub the reference and reconstruct it in Kepler.gl with the same CSV. Compare one three-day window with another. A cluster that looks continuous over 30 days may turn out to be concentrated in a much shorter period.","ja":"見本を再生したり時間を動かしたりし、同じCSVでKepler.glに再現する。二つの3日間を比較する。30日間では持続して見える集中も、短い期間に限られることがある。"}
     },
     {
       "id":"maplibre","kind":"gis-tool","mark":"02","tool":"MapLibre",

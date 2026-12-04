@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30 days of earthquakes</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;color:#f8edcf;background:#172421;font:14px system-ui,sans-serif}
+body{height:100dvh;display:flex;flex-direction:column;padding:clamp(8px,2vw,20px);gap:5px}
+header,footer,.time-head{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem 1rem;flex-wrap:wrap}
+h1,p{margin:0}h1{font:600 clamp(18px,4vw,40px)/1.1 Georgia,serif}small,footer{color:#c9c9ae;font-size:clamp(9px,1.9vw,12px)}a{color:inherit}
+canvas{display:block;width:100%;height:100%;object-fit:contain}
+#map{flex:1;min-height:0;position:relative;overflow:hidden;background:#111f1d}
+#loading{position:absolute;inset:40% 1rem auto;text-align:center}
+#labels{display:flex;flex-wrap:wrap;gap:4px 15px;align-items:center;font-size:clamp(10px,2vw,13px);color:#e1dbbd}
+#labels i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--dot);margin-right:4px}
+button{background:#f2c56b;color:#18241f;border:0;border-radius:3px;padding:6px 13px;font:inherit;font-weight:700;cursor:pointer;min-height:30px}
+button:focus-visible,input:focus-visible{outline:3px solid #fff2bd;outline-offset:2px}
+#time{padding-top:4px;border-top:1px solid #52605a}#time[hidden],button[hidden],#loading[hidden]{display:none}
+.time-head{align-items:center;font-size:clamp(10px,2vw,14px)}
+.hist-wrap{position:relative;padding-top:2px;height:clamp(24px,8vh,61px)}
+#hist{position:absolute;inset:2px 0 0;height:calc(100% - 2px)}
+#cursor{position:relative;z-index:1;display:block;margin:0;width:100%;height:100%;cursor:ew-resize;appearance:none;background:transparent}
+#cursor::-webkit-slider-thumb{appearance:none;width:14px;height:100%;min-height:23px;background:transparent;border:0}
+#cursor::-moz-range-thumb{width:14px;height:23px;background:transparent;border:0}
+.dates{display:flex;justify-content:space-between;gap:10px;font-variant-numeric:tabular-nums;color:#c9c9ae;font-size:10px}
+@media(max-width:480px){footer{gap:2px 8px}}
+body.slide-map{padding:25px;gap:10px}
+.slide-map h1{font-size:54px}
+.slide-map small,.slide-map footer,.slide-map .dates{font-size:20px}
+.slide-map #labels,.slide-map .time-head,.slide-map button{font-size:23px}
+.slide-map #labels i{width:14px;height:14px}
+.slide-map button{min-height:44px}
+</style>
+</head>
+<body>
+<header><h1 id="heading"></h1><small id="tally"></small></header>
+<div id="map"><canvas id="geography" role="img"></canvas><p id="loading" role="status"></p></div>
+<div id="labels"></div>
+<button id="add" type="button" hidden></button>
+<section id="time" hidden>
+  <div class="time-head"><button id="play" type="button">▶</button><span id="window"></span><small id="hist-key"></small></div>
+  <div class="hist-wrap"><canvas id="hist" aria-hidden="true"></canvas><input id="cursor" type="range" min="0" max="27" step=".25" value="0"></div>
+  <div class="dates"><span id="start"></span><span id="end"></span></div>
+</section>
+<footer><a href="https://earthquake.usgs.gov/fdsnws/event/1/" target="_blank" rel="noopener">USGS Earthquake Catalog</a><a href="https://www.naturalearthdata.com/about/terms-of-use/" target="_blank" rel="noopener">Natural Earth</a></footer>
+<script type="module" src="../assets/week11-quakes.mjs?v=20261205b"></script>
+</body></html>

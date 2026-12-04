@@ -14,6 +14,11 @@ function render(){
   $('[data-map-example]').href=`data/week11-map-starter.html?lang=${lang}${preview?'&p':''}`;
   $('#gis-copy-status').textContent='';
   const allowed=loaded&&(preview||Date.now()>=opening);
+  if(allowed)document.querySelectorAll('[data-quake-mode]').forEach(frame=>{
+    const href=`data/week11-quake-reference.html?lang=${lang}&mode=${frame.dataset.quakeMode}`;
+    if(frame.getAttribute('src')!==href)frame.setAttribute('src',href);
+    frame.title=frame.dataset.quakeMode==='all'?(ja?'地図A：30日間の全体像':'Map A: the whole month'):(ja?'地図B：動く3日間':'Map B: three days in motion');
+  });
   $('#gis-content').hidden=!allowed;
   $('#gis-status').hidden=allowed;
   $('#gis-status').textContent=loaded?(ja?'第11週の資料は12月10日 0:00 JST公開です。':'Week 11 materials open December 10 at 00:00 JST.'):

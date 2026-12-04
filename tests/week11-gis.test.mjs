@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
 import {renderWeek11} from '../assets/week11-visuals.mjs';
+import {quakeRows, countsPerDay, inWindow, START, END} from '../assets/week11-quakes.mjs';
 import {safeDeckReturn,studioDeckOpening} from '../assets/html-lecture-model.mjs';
 const text=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
 const json=path=>JSON.parse(text(path));
@@ -42,12 +43,32 @@ test('Week 11 retains its release, sequence and bilingual live guide links',()=>
     assert.ok(s.notes.en&&s.notes.ja,s.id);
   }
   assert.match(renderWeek11(deck.slides.find(s=>s.id==='maplibre'),{ja:true,preview:true}),/week11-gis-guide\.html\?p#maplibre/);
-  assert.match(renderWeek11(deck.slides.find(s=>s.id==='magnitude-five'),{ja:false}),/min=5/);
+  assert.deepEqual(deck.slides.slice(2,5).map(s=>s.id),['pump','broadwick-today','layers']);
+  assert.deepEqual(deck.slides.filter(s=>s.kind==='gis-quakes').map(s=>s.mode),['all','demo','time']);
+  const street=deck.slides.find(s=>s.id==='broadwick-today');
+  assert.equal(new URL(street.mapHref).searchParams.get('query_place_id'),'ChIJs0filNQEdkgRtsp267WyAFo');
+  const pano=new URL(street.panoHref);
+  assert.equal(pano.searchParams.get('map_action'),'pano');
+  assert.equal(pano.searchParams.get('pano'),'vRz1d0vV7IRr4b92ZRGkEQ');
+  assert.match(renderWeek11(street,{ja:true}),/ストリートビュー/);
 });
 
-test('the guide and starter share the same data and distinguish code edits from a live preview',()=>{
+test('the worldwide class snapshot contains each earthquake once, and the timeline preserves the time bounds',()=>{
+  const rows=quakeRows(text('data/usgs-earthquakes-30-days.csv'));
+  assert.equal(rows.length,9759);
+  assert.equal(new Set(rows.map(r=>r.id)).size,rows.length);
+  assert.ok(rows.every(r=>r.id&&r.type==='earthquake'&&r.time>=START&&r.time<=END&&Math.abs(r.lat)<=90&&Math.abs(r.lon)<=180));
+  assert.ok(rows.some(r=>r.mag<0));
+  const bins=countsPerDay(rows);
+  assert.equal(bins.reduce((a,b)=>a+b,0),rows.length);
+  assert.equal(rows.filter(r=>inWindow(r,0)).length,bins[0]+bins[1]+bins[2]);
+  assert.equal(rows.filter(r=>inWindow(r,27)).length,bins[27]+bins[28]+bins[29]);
+  assert.match(text('week11-gis-guide.html'),/usgs-earthquakes-30-days\.csv" download/);
+});
+
+test('the separate MapLibre sample distinguishes code edits from a live preview',()=>{
   const html=text('data/week11-map-starter.html'),guide=text('week11-gis-guide.html');
-  assert.match(guide,/japan-earthquakes-week11\.geojson/);
+  assert.match(agenda,/japan-earthquakes-week11\.geojson/);
   assert.match(guide,/week11-map-starter\.html" download/);
   assert.match(guide,/Copy prompt/);
   assert.match(html,/const DATA = 'japan-earthquakes-week11\.geojson'/);
