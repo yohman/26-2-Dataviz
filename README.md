@@ -59,11 +59,11 @@ migration SQL, database backups, or credentials.
 On the teaching Mac, open `scripts/Start-Midterm.command` in Finder or run
 `node scripts/midterm/server.mjs` from this checkout (Node 22.13+).
 Keep the terminal running. The grading desk is at http://127.0.0.1:8788/
-and the projector-only page is at http://127.0.0.1:8788/order.
+and the bilingual group roster and presentation order is at http://127.0.0.1:8788/order.
 The desk has no public server and does not accept requests from other devices.
 
-During the 10:50–11:00 prep, open the projector view and click **Draw the order**.
-The saved draw puts all 16 groups in one order; both views survive a reload.
+During the 10:50–11:00 prep, open the roster and click **Randomize groups**.
+**Shuffle again** makes another draw. The latest draw is saved and shared with the grading desk.
 At 11:00, click **Start presentations**, then **Next group** to advance.
 Pause after group eight (11:32–11:42).
 If an order was drawn in rehearsal, **Lineup options → Draw again** makes a

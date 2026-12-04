@@ -51,13 +51,17 @@ test('the desk saves a single draw, refreshes links, and keeps grades off the pr
     assert.equal((await post('position',{position:8})).status,200);
     assert.deepEqual((await get('state')).grades[score.group].scores,[0,4,5]);
     const order=await get('order');assert.equal(order.position,8);
-    assert.deepEqual(Object.keys(order).sort(),['groups','order','position']);
+    assert.deepEqual(Object.keys(order).sort(),['groups','order','position','schedule']);
+    assert.equal(order.groups.flatMap(g=>g.members).length,63);
+    assert.ok(order.groups.every(g=>g.members.every(m=>Object.keys(m).sort().join(',')==='en,ja')));
+    assert.deepEqual(order.schedule.map(s=>s.time),['10:50–11:00','11:00–11:32','11:32–11:42','11:42–12:14','12:14–12:20']);
     assert.equal((await post('materials',{}).then(r=>r.json())).materials.length,1);
     assert.equal((await get('state')).grades[score.group].comment,'A private note');
     assert.deepEqual(await post('position',{position:-1}).then(r=>r.json()),{position:-1});
     const redraw=await post('draw',{redraw:true}).then(r=>r.json());
     assert.equal(redraw.position,-1);
     assert.equal(new Set(redraw.order).size,16);
+    assert.notDeepEqual(redraw.order,first.order);
     assert.equal((await get('state')).grades[score.group].comment,'A private note');
   }finally{await new Promise(resolve=>server.close(resolve));}
 });

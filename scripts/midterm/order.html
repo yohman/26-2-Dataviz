@@ -1,7 +1,19 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Midterm presentation order · Seeing Data</title><link rel="stylesheet" href="/desk.css"><script type="module" src="/order.mjs"></script></head>
-<body class="projection">
-<header class="top"><span class="brand">SEEING DATA</span><span>DEC 04 · MIDTERM</span><button class="quiet" id="projection-language" type="button">EN</button></header>
-<main><p class="eyebrow" id="round"></p><h1 id="now">発表順の抽選</h1><p id="on-deck"></p><ol id="projection-list"></ol><p id="projection-status" role="status"></p></main>
+<title>Midterm presentation order · Seeing Data</title><link rel="stylesheet" href="/program.css"><script type="module" src="/order.mjs"></script></head>
+<body class="program">
+<main>
+  <header class="program-header">
+    <div><p class="date">SEEING DATA · 04 DEC 2026</p><h1 id="program-title">中間発表</h1></div>
+    <nav aria-label="Presentation controls">
+      <button id="shuffle" type="button" disabled>発表順を抽選</button>
+      <button id="projection-language" type="button">EN</button>
+      <a id="grading" href="/" target="_blank" rel="noopener">教員用</a>
+    </nav>
+  </header>
+  <section class="program-status"><p id="round"></p><h2 id="now"></h2><p id="on-deck"></p></section>
+  <ol id="day-ribbon" aria-label="Class schedule"></ol>
+  <div id="program-blocks"></div>
+  <p id="projection-status" role="status"></p>
+</main>
 </body></html>

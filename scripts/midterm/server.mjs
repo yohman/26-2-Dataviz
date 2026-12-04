@@ -10,6 +10,8 @@ const here=dirname(fileURLToPath(import.meta.url)),root=resolve(here,'../..');
 const readJSON=path=>JSON.parse(readFileSync(join(root,path),'utf8'));
 const roster=readJSON('data/week09-seating.json');
 export const groups=readJSON('content/slides/week09.json').slides.find(s=>s.id==='studio-seating').groups.map(([id,en,ja])=>({id,en,ja}));
+const rosterGroups=groups.map(group=>({...group,members:(roster[group.id]||[]).map(({en,ja})=>({en,ja}))}));
+const schedule=readJSON('content/slides/week10.json').slides.find(s=>s.id==='agenda').schedule;
 const groupIDs=new Set(groups.map(g=>g.id));
 const empty=()=>({order:[],position:0,grades:{},materials:[],refreshedAt:null,materialSource:null});
 const site='https://yohman.github.io/26-2-Dataviz/';
@@ -73,10 +75,11 @@ const assets={
   '/desk.css':['desk.css','text/css; charset=utf-8'],
   '/desk.mjs':['desk.mjs','text/javascript; charset=utf-8'],
   '/order.mjs':['order.mjs','text/javascript; charset=utf-8'],
+  '/program.css':['program.css','text/css; charset=utf-8'],
 };
 const headers={
   'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer',
-  'Content-Security-Policy':"default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
+  'Content-Security-Policy':"default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
 };
 export function createDesk({filename=':memory:',port=8788,loadMaterials=fetchMaterials}={}){
   const db=new DatabaseSync(filename);
@@ -104,9 +107,10 @@ export function createDesk({filename=':memory:',port=8788,loadMaterials=fetchMat
       if(req.method==='GET'&&Object.hasOwn(assets,path)){
         const [file,type]=assets[path];return send(200,readFileSync(join(here,file)),type);
       }
+      if(req.method==='GET'&&path==='/paper.jpg')return send(200,readFileSync(join(root,'assets/images/week06/city-rural.jpg')),'image/jpeg');
       if(req.method==='GET'&&path==='/api/state')return send(200,{...read(),groups});
       if(req.method==='GET'&&path==='/api/order'){
-        const {order,position}=read();return send(200,{order,position,groups});
+        const {order,position}=read();return send(200,{order,position,groups:rosterGroups,schedule});
       }
       if(req.method!=='POST')return send(404,{error:'Not found'});
       if(req.headers.origin!==origin||req.headers['content-type']!=='application/json')return send(403,{error:'Only the local desk can make changes.'});
@@ -116,7 +120,11 @@ export function createDesk({filename=':memory:',port=8788,loadMaterials=fetchMat
       if(path==='/api/materials')return send(200,await refresh());
       const state=read();
       if(path==='/api/draw'){
-        if(!state.order.length||body?.redraw===true){state.order=drawOrder([...groupIDs]);state.position=-1;write(state);}
+        if(!state.order.length||body?.redraw===true){
+          let next;
+          do{next=drawOrder([...groupIDs]);}while(next.every((id,i)=>id===state.order[i]));
+          state.order=next;state.position=-1;write(state);
+        }
         return send(200,{order:state.order,position:state.position});
       }
       if(path==='/api/position'&&Number.isInteger(body?.position)&&body.position>=-1&&body.position<=state.order.length&&state.order.length){

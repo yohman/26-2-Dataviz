@@ -172,6 +172,16 @@ window.addEventListener('pagehide',()=>{
 });
 try{
   state=await api('state');
-  selectGroup(state.order[Math.max(0,state.position)]??state.groups[0].id);
+  const linked=Number(new URLSearchParams(location.search).get('group'));
+  selectGroup(state.groups.some(g=>g.id===linked)?linked:state.order[Math.max(0,state.position)]??state.groups[0].id);
   $('export').disabled=false;refreshMaterials();
+  setInterval(async()=>{
+    try{
+      const {order,position}=await api('order');
+      if(JSON.stringify(order)!==JSON.stringify(state.order)){
+        Object.assign(state,{order,position});renderList();
+        status('message','The roster page drew a new order. Scorecards were kept.');
+      }
+    }catch{/* A later successful poll restores the live lineup. */}
+  },1500);
 }catch(error){status('message',error.message,true);}
