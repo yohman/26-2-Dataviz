@@ -1,13 +1,16 @@
-import {clampSlide,scatterMarks,lineSegments,safeDeckReturn,studioDeckOpening} from './html-lecture-model.mjs?v=week10-20261203';
+import {clampSlide,scatterMarks,lineSegments,safeDeckReturn,studioDeckOpening} from './html-lecture-model.mjs?v=gis-20261205';
 import {renderWeek8,bindWeek8} from './week08-visuals.mjs?v=marker-20261120';
 import {renderWeek9,bindWeek9} from './week09-visuals.mjs?v=w9-seating-en-20261127';
 import {renderWeek10} from './week10-visuals.mjs?v=midterm-ink-20261203';
+import {renderWeek11} from './week11-visuals.mjs?v=gis-20261205';
 const $=s=>document.querySelector(s),params=new URLSearchParams(location.search),stage=$('[data-stage]'),surface=$('[data-surface]'),slide=$('[data-slide]'),viewer=$('.html-deck');
-const requestedWeek=Number(params.get('week')),week=[8,9,10].includes(requestedWeek)?requestedWeek:7;
+const requestedWeek=Number(params.get('week')),week=[8,9,10,11].includes(requestedWeek)?requestedWeek:7;
+const releaseFiles={9:'09-studio-test-improve.md',10:'10-midterm-presentations.md',11:'11-maps-spatial-thinking.md'};
+const revisions={9:'midterm-prep-20261203',10:'midterm-ink-20261203',11:'gis-20261205'};
 const allowedReturn=safeDeckReturn(params.get('return'),week);
 const returnParams=new URL(allowedReturn,location.href).searchParams;
 const preview=['127.0.0.1','localhost','[::1]'].includes(location.hostname)||params.has('p')||returnParams.has('p');
-const deckReturn=()=>[9,10].includes(week)&&params.has('p')&&!returnParams.has('p')?`agenda.html?p#week-${week}`:allowedReturn;
+const deckReturn=()=>releaseFiles[week]&&params.has('p')&&!returnParams.has('p')?`agenda.html?p#week-${week}`:allowedReturn;
 let lang='ja';try{lang=localStorage.getItem('dv-language')==='en'?'en':'ja';}catch{}
 const linkedLanguage=params.get('lang');
 if(linkedLanguage==='en'||linkedLanguage==='ja')lang=linkedLanguage;
@@ -41,6 +44,7 @@ function bars(){const rows=data.scatter.filter(r=>names[r.country]&&Number.isFin
 function table(headers,rows,classes=''){return `<table class="slide-table ${classes}"><thead><tr>${headers.map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map(v=>`<td${v===''?' class="missing-cell"':''}>${v===''?(ja()?'空欄':'blank'):esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;}
 const layout=html=>`<div class="slide-layout">${html}</div>`;
 function renderVisual(s){
+ if(week===11)return renderWeek11(s,{ja:ja(),preview});
  if(week===10)return renderWeek10(s,{ja:ja()});
  if(week===9)return renderWeek9(s,{ja:ja(),seating});
  if(week===8)return renderWeek8(s,{ja:ja(),data,returnTo:deckReturn()});
@@ -90,9 +94,8 @@ function fullscreen(active){viewer.classList.toggle('is-fullscreen',active);$('[
 async function toggleFullscreen(){const active=!viewer.classList.contains('is-fullscreen');fullscreen(active);try{if(active&&viewer.requestFullscreen)await viewer.requestFullscreen();else if(document.fullscreenElement)await document.exitFullscreen();}catch{/* CSS presentation mode remains available. */}}
 async function start(){
  try{
-  if([9,10].includes(week)&&!preview){
-   const releaseFile=week===9?'09-studio-test-improve.md':'10-midterm-presentations.md';
-   const response=await fetch(`content/weeks/${releaseFile}`,{cache:'no-store'});
+  if(releaseFiles[week]&&!preview){
+   const response=await fetch(`content/weeks/${releaseFiles[week]}`,{cache:'no-store'});
    if(!response.ok)throw new Error('Missing release time');
    const opening=studioDeckOpening(await response.text());
    if(!Number.isFinite(opening))throw new Error('Invalid release time');
@@ -105,7 +108,7 @@ async function start(){
   }
   const path=`content/slides/week${String(week).padStart(2,'0')}.json`;
   const load=async url=>{const response=await fetch(url,{cache:'no-cache'});if(!response.ok)throw new Error('Unavailable');return response.json();};
-  [deck,data,seating]=await Promise.all([load(week>=9?`${path}?v=${week===10?'midterm-ink-20261203':'midterm-prep-20261203'}`:path),week<9?load('data/week07-examples.json?v=20261112'):null,week===9?load('data/week09-seating.json?v=group17-20261127').catch(()=>null):null]);
+  [deck,data,seating]=await Promise.all([load(revisions[week]?`${path}?v=${revisions[week]}`:path),week<9?load('data/week07-examples.json?v=20261112'):null,week===9?load('data/week09-seating.json?v=group17-20261127').catch(()=>null):null]);
   if(week===9)for(const item of deck.slides.filter((item,i)=>item.image&&((i>0&&i<7)||item.kind==='studio-opening'))){
    const img=new Image();img.referrerPolicy='no-referrer';img.src=item.image;
   }

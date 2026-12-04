@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Week 11 · GIS field guide</title><link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="assets/styles.css"><link rel="stylesheet" href="assets/week11-gis.css?v=20261205">
+<script type="module" src="assets/week11-gis-guide.mjs?v=20261205"></script>
+</head><body class="gis-guide">
+<header class="gis-mast"><a href="agenda.html#week-11" data-agenda-link>DV / 26–2</a><span>WEEK 11</span><button id="gis-lang" type="button" aria-label="Switch to English">EN</button></header>
+<main class="gis-page">
+  <p id="gis-status" role="status">授業資料を読み込んでいます…</p>
+  <article id="gis-content" hidden>
+    <header class="gis-heading">
+      <p class="gis-eyebrow">21 JUN — 15 JUL 2025 / UTC</p>
+      <h1><span data-course-lang="ja">一つのデータ、<br>二つの地図</span><span data-course-lang="en" hidden>One dataset,<br>two maps</span></h1>
+      <p><span data-course-lang="ja">日本周辺の地震118件。Kepler.glで分布を探り、MapLibreで読み手に合わせて地図をつくる。</span><span data-course-lang="en" hidden>118 recorded earthquakes near Japan. Explore their distribution in Kepler.gl, then design a map for a reader in MapLibre.</span></p>
+      <nav aria-label="GIS activities"><a href="#kepler">01 Kepler.gl</a><a href="#maplibre">02 MapLibre</a><a href="#studio"><span data-course-lang="ja">03 グループ</span><span data-course-lang="en" hidden>03 Group studio</span></a></nav>
+    </header>
+    <section class="gis-part" id="kepler">
+      <p class="gis-eyebrow">01 / 20 MIN</p><h2>Kepler.gl</h2>
+      <p class="gis-question"><span data-course-lang="ja">M5以上に絞ると、どこが目立つ？</span><span data-course-lang="en" hidden>What stands out when you show only M5+ earthquakes?</span></p>
+      <div class="gis-actions">
+        <a class="gis-action" href="data/japan-earthquakes-week11.geojson" download><span data-course-lang="ja">地震データをダウンロード</span><span data-course-lang="en" hidden>Download earthquake data</span> <small>GEOJSON</small></a>
+        <a class="gis-action gis-outline" href="https://kepler.gl/demo" target="_blank" rel="noopener">Kepler.gl</a>
+      </div>
+      <ol data-course-lang="ja">
+        <li><strong>データを開く。</strong> Kepler.glで <b>Add Data</b> を開き、ダウンロードした <code>japan-earthquakes-week11.geojson</code> をドラッグ。</li>
+        <li><strong>点を確認。</strong> <b>Layers</b> の <b>GeoJSON</b> レイヤーで地震の点を確認。地図を動かして日本全体と南西諸島を見比べる。</li>
+        <li><strong>絞って比べる。</strong> <b>Filters → Add Filter → magnitude</b>。最小値を <b>5.0</b> に（最大値はそのまま）。全件の地図と見比べる。</li>
+        <li><strong>見つけたことを一文に。</strong> 二つの状態を同じ縮尺で保存。目立つ場所が変わったか、近くの島や地域の名前を挙げて説明する。</li>
+      </ol>
+      <ol data-course-lang="en" hidden>
+        <li><strong>Open the data.</strong> In Kepler.gl, open <b>Add Data</b> and drop in <code>japan-earthquakes-week11.geojson</code>.</li>
+        <li><strong>Check the points.</strong> In <b>Layers</b>, use the <b>GeoJSON</b> layer. Explore both Japan-wide and around the southwest islands.</li>
+        <li><strong>Compare a filter.</strong> Choose <b>Filters → Add Filter → magnitude</b>. Set only the minimum to <b>5.0</b>. Compare with the unfiltered view.</li>
+        <li><strong>Write one finding.</strong> Save both views at the same zoom. Say whether the same place stands out, and name a nearby island or region.</li>
+      </ol>
+      <details><summary><span data-course-lang="ja">データの項目と出典</span><span data-course-lang="en" hidden>Data fields and source</span></summary>
+        <dl><dt><code>geometry.coordinates</code></dt><dd>[longitude, latitude] / [経度、緯度]</dd><dt><code>magnitude</code></dt><dd>Magnitude / マグニチュード</dd><dt><code>depth_km</code></dt><dd>Depth in km / 深さ（km）</dd><dt><code>place</code></dt><dd>USGS location description / USGSの地点名</dd><dt><code>time_utc</code></dt><dd>Event time (UTC) / 発生時刻（UTC）</dd><dt><code>event_id</code></dt><dd>USGS event identifier / USGSイベントID</dd></dl>
+        <p><a href="https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&amp;starttime=2025-06-21&amp;endtime=2025-07-16&amp;minlatitude=26&amp;maxlatitude=45&amp;minlongitude=126&amp;maxlongitude=146&amp;minmagnitude=4.5&amp;eventtype=earthquake&amp;orderby=time-asc">USGS Earthquake Catalog data</a></p>
+        <p data-course-lang="ja">対象：北緯26〜45度、東経126〜146度、M4.5以上。期間と範囲を限定した記録で、地震の予測や被害の地図ではありません。</p>
+        <p data-course-lang="en" hidden>Bounds: 26–45°N, 126–146°E. This selected period includes M4.5+ events in the USGS catalog. This is neither a forecast nor a map of damage.</p>
+      </details>
+    </section>
+    <section class="gis-part" id="maplibre">
+      <p class="gis-eyebrow">02 / 25 MIN</p><h2>MapLibre</h2>
+      <p class="gis-question"><span data-course-lang="ja">探索した結果を、人が読める地図に。</span><span data-course-lang="en" hidden>Turn an exploration into a map someone else can read.</span></p>
+      <div class="gis-actions">
+        <a class="gis-action" href="data/week11-map-starter.html" data-map-example><span data-course-lang="ja">動くサンプル地図</span><span data-course-lang="en" hidden>Open the live map</span></a>
+        <a class="gis-action gis-outline" href="data/week11-map-starter.html" download><span data-course-lang="ja">ひな形をダウンロード</span><span data-course-lang="en" hidden>Download the starter</span> <small>HTML</small></a>
+      </div>
+      <p data-course-lang="ja">サンプルを開き、点をクリックして元の数値を読む。M5以上に絞り、円の色を変えて、どちらが伝えたいことに合うか考える。次に、手作業かAIのどちらかで自分の版をつくる。</p>
+      <p data-course-lang="en" hidden>Open the example and click a point to inspect its values. Filter to M5+, then change the circle color. Decide which settings help a reader see your finding. Make your own version by hand or with AI.</p>
+      <details open><summary><span data-course-lang="ja">手作業で直す</span><span data-course-lang="en" hidden>Edit it by hand</span></summary>
+        <p data-course-lang="ja">HTMLをエディタで開き、<code>START_SCALE</code> を <code>5</code> に。次に <code>START_COLOR</code> を好きな色に変更。保存し、ブラウザで開いて確認する。タイトルも問いに合わせて変えよう。</p>
+        <p data-course-lang="en" hidden>Open the HTML in an editor. Set <code>START_SCALE</code> to <code>5</code> and try a different <code>START_COLOR</code>. Save and open it in a browser. Give the map a title that matches your question.</p>
+        <p data-course-lang="ja">別のGeoJSONを使うときは、HTMLと同じフォルダに置き、<code>DATA</code> のファイル名を変更。そのフォルダをエディタのローカルプレビューで開くか、Pythonを使えるPCならそこで <code>python3 -m http.server 8000</code> を実行し、<code>http://localhost:8000/</code> からHTMLを開く（Windowsでは <code>py -m http.server 8000</code>）。</p>
+        <p data-course-lang="en" hidden>For your own GeoJSON, put it alongside the HTML and change the <code>DATA</code> filename. Serve that folder with your editor’s local preview or run <code>python3 -m http.server 8000</code> in it and open the HTML from <code>http://localhost:8000/</code> (Windows: <code>py -m http.server 8000</code>).</p>
+      </details>
+      <details><summary><span data-course-lang="ja">ソース・レイヤー・絞り込み</span><span data-course-lang="en" hidden>Source, layer, filter</span></summary>
+        <p data-course-lang="ja">地図の読み込み後に実行する3行。ソースは記録、レイヤーは描き方、フィルターは表示する行を指定する。ひな形ではさらに、円の大きさとクリック時の表示を設定している。</p>
+        <p data-course-lang="en" hidden>These three steps run after the map loads. The source holds records, the layer draws them, and the filter chooses which records to show. The starter adds size by magnitude and a popup on click.</p>
+        <pre><code>map.addSource('earthquakes', {type: 'geojson', data: quakeData});
+map.addLayer({id: 'quakes', type: 'circle', source: 'earthquakes'});
+map.setFilter('quakes', ['&gt;=', ['get', 'magnitude'], 5]);</code></pre>
+      </details>
+      <details><summary><span data-course-lang="ja">AIに変更を頼む</span><span data-course-lang="en" hidden>Ask AI to edit the starter</span></summary>
+        <p data-course-lang="ja">ひな形のHTMLをAIに添付または貼り付け、次のように頼む。</p>
+        <p data-course-lang="en" hidden>Attach or paste the starter HTML into your AI tool and ask:</p>
+        <pre id="map-prompt"><span data-course-lang="ja">このMapLibre地図を変更して。初期表示をM5以上にし、円の大きさでマグニチュードを示して。円をクリックすると場所・深さ・時刻が読めるように。データと出典は変えないで。</span><span data-course-lang="en" hidden>Edit this MapLibre map. Start at M5+, size circles by magnitude, and keep the place, depth and time on click. Keep the same data and credits.</span></pre>
+        <button id="gis-copy" class="gis-action gis-outline" type="button"><span data-course-lang="ja">プロンプトをコピー</span><span data-course-lang="en" hidden>Copy prompt</span></button><span id="gis-copy-status" role="status"></span>
+        <p data-course-lang="ja">変更後は、M5以上で24件になるか、点をクリックして元のデータが読めるかを確認する。</p>
+        <p data-course-lang="en" hidden>After the edit, check that M5+ shows 24 events, then click a circle to make sure its original values are intact.</p>
+      </details>
+      <p><a href="https://maplibre.org/maplibre-gl-js/docs/examples/display-a-popup-on-click/" target="_blank" rel="noopener"><span data-course-lang="ja">MapLibre公式：クリックでポップアップ</span><span data-course-lang="en" hidden>MapLibre docs: popups on click</span></a></p>
+    </section>
+    <section class="gis-part" id="studio">
+      <p class="gis-eyebrow">03 / 35 MIN</p>
+      <h2><span data-course-lang="ja">班のプロジェクト</span><span data-course-lang="en" hidden>Group studio</span></h2>
+      <ol data-course-lang="ja"><li>班の問いに、場所・距離・境界のどれが関わるか決める。</li><li>地図上の一つの比較を試作する。位置データが足りなければ、授業の地震データで別の問いを試す。</li><li>最後の5分で、図が示すことと、そこからは言えないことを班で確認する。</li></ol>
+      <ol data-course-lang="en" hidden><li>Decide whether place, distance, or a boundary matters to your group’s question.</li><li>Prototype one spatial comparison. If you lack location data, ask a new question of the shared earthquake data.</li><li>Use the last five minutes to agree on what your map shows and what it cannot establish.</li></ol>
+      <p><strong><span data-course-lang="ja">宿題：</span><span data-course-lang="en" hidden>Homework:</span></strong> <span data-course-lang="ja">班で1回提出。空間可視化1枚・出典・発見と限界を各1文。</span><span data-course-lang="en" hidden>One submission per group: one spatial graphic, its source, one finding and one limitation.</span></p>
+      <a class="gis-action" href="homework-submit.html?week=11"><span data-course-lang="ja">宿題を提出</span><span data-course-lang="en" hidden>Submit Week 11 homework</span></a>
+    </section>
+  </article>
+</main></body></html>

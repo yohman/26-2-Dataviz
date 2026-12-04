@@ -1,0 +1,82 @@
+{
+  "title":{"en":"Maps and Spatial Thinking","ja":"地図と空間的思考"},
+  "chapters":[
+    {"id":"soho","label":{"en":"GIS lecture","ja":"GIS講義"}},
+    {"id":"kepler","label":{"en":"Kepler.gl · 20 min","ja":"Kepler.gl · 20分"}},
+    {"id":"maplibre","label":{"en":"MapLibre · 25 min","ja":"MapLibre · 25分"}},
+    {"id":"studio","label":{"en":"Group studio · 35 min","ja":"グループ制作 · 35分"}},
+    {"id":"homework","label":{"en":"Homework","ja":"宿題"}}
+  ],
+  "slides":[
+    {
+      "id":"soho","kind":"gis-archive","image":"assets/images/week11/snow.webp",
+      "title":{"en":"Soho, 1854","ja":"ソーホー、1854年"},
+      "stamp":"1854",
+      "notes":{"en":"John Snow mapped deaths during the 1854 cholera outbreak in Soho, London. This map appeared in print in 1855. The black bars are deliberately left unexplained on the opening slide so the distribution can be read before the explanation. The printed sheet is shown at its original proportions.","ja":"ジョン・スノーは1854年にロンドンのソーホーで起きたコレラ流行の死者を地図に記録した。この地図は1855年に刊行された。冒頭では黒い棒の意味をまだ示さず、分布そのものを読めるようにしている。図版は元の比率で表示。"},
+      "sources":[{"label":{"en":"John Snow’s map · public-domain scan","ja":"ジョン・スノーの地図（パブリックドメイン）"},"href":"https://commons.wikimedia.org/wiki/File:Snow-cholera-map-1.jpg"},{"label":{"en":"John Snow’s report · Wellcome Collection","ja":"ジョン・スノーの報告書（ウェルカム・コレクション）"},"href":"https://wellcomecollection.org/works/uxgfjt62"}]
+    },
+    {
+      "id":"soho-detail","kind":"gis-detail","image":"assets/images/week11/snow-detail.webp",
+      "title":{"en":"Broad Street","ja":"ブロード・ストリート"},
+      "notes":{"en":"The black bars represent recorded deaths stacked at addresses. This crop enlarges the area around Broad Street. The lengths do not represent time or distance. The addresses represent records associated with those buildings, not necessarily where people were exposed.","ja":"黒い棒は、住所ごとに重ねた死亡記録。ブロード・ストリート付近を拡大している。棒は時間や距離を表さない。建物の住所は記録上の地点であり、感染した場所とは限らない。"}
+    },
+    {
+      "id":"pump","kind":"gis-detail","image":"assets/images/week11/snow-detail.webp","pump":true,
+      "title":{"en":"Broad Street pump","ja":"ブロード・ストリートのポンプ"},
+      "notes":{"en":"The ring identifies the pump printed near the corner of Broad and Cambridge streets. Finding a cluster near it supported investigating a common water source, but the map alone did not prove the cause. Snow also examined where people obtained their water. The other pumps and exceptions matter to the argument.","ja":"丸印はブロード・ストリートとケンブリッジ・ストリートの角付近に描かれたポンプを示す。その周囲への集中は共通の水源を調べる手掛かりだが、地図だけで原因を証明したわけではない。スノーは人々がどこから水を得ていたかも調べた。他のポンプや例外も重要。"},
+      "sources":[{"label":{"en":"Snow, On the Mode of Communication of Cholera (1855)","ja":"スノー『コレラの伝播様式について』（1855年）"},"href":"https://wellcomecollection.org/works/uqa27qrt"}]
+    },
+    {
+      "id":"layers","kind":"gis-layers","image":"assets/images/week11/snow-detail.webp",
+      "title":{"en":"What GIS connects","ja":"GISで重ねる情報"},
+      "lines":{"en":["Street network","Recorded deaths","Water pumps"],"ja":["街路","死亡記録","水のポンプ"]},
+      "notes":{"en":"A geographic information system links records to places so separate layers can be compared. Snow’s paper map lets us think like a GIS analyst: compare an event layer with a possible explanation and keep the street network as context. The age of a method does not limit its usefulness. Points, routes, and areas answer different questions.","ja":"GIS（地理情報システム）は記録を位置に結び付け、異なるレイヤーを比較できる。スノーの紙地図でも、出来事と原因の候補を街路の上で重ねて読める。点・経路・面はそれぞれ異なる問いに向く。"}
+    },
+    {
+      "id":"bear-project","kind":"gis-bears","image":"assets/images/week11/bear-project.webp",
+      "title":{"en":"Where are bears being reported?","ja":"クマの目撃報告はどこに集中する？"},
+      "notes":{"en":"Group 7 mapped how the distribution of reports in Tokyo changed over time. The original student graphic is shown with its personal identifiers cropped out. An extension would compare the same year’s reports with forest cover or the urban fringe. Record a reporting pattern, not a track of individual animals. Changes can reflect reporting effort as well as where encounters take place.","ja":"第7班は東京都の目撃等報告の分布の変化を地図にした。ここでは個人を特定する表示を除いた元の作品を示す。次の一手は同じ年の報告と森林や市街地の境界を重ねてみること。個々のクマの移動経路は分からず、報告のされやすさも分布に影響する。"},
+      "sources":[{"label":{"en":"Group 7’s published project","ja":"第7班の公開作品"},"href":"gallery-work.html?week=9&id=9-489"}]
+    },
+    {
+      "id":"earthquakes","kind":"gis-map","minimum":"4.5",
+      "title":{"en":"118 earthquakes","ja":"118件の地震"},
+      "note":{"en":"Japan region · 21 June–15 July 2025 (UTC)","ja":"日本周辺 · 2025年6月21日〜7月15日（UTC）"},
+      "notes":{"en":"One circle is one USGS catalog event; circle size follows magnitude. The snapshot is a fixed rectangular selection, not a complete count of seismicity in Japan. It spans 26–45°N and 126–146°E with a minimum magnitude of 4.5. Ask what catches the eye before changing the filter.","ja":"円一つはUSGSカタログの地震一件で、大きさはマグニチュード。日本の全地震ではなく、北緯26〜45度、東経126〜146度、M4.5以上に範囲を限定したデータ。フィルターの前にどこが目立つかを読む。"},
+      "sources":[{"label":{"en":"USGS Earthquake Catalog API","ja":"USGS地震カタログAPI"},"href":"https://earthquake.usgs.gov/fdsnws/event/1/"}]
+    },
+    {
+      "id":"kepler","kind":"gis-tool","mark":"01","tool":"Kepler.gl",
+      "title":{"en":"Where does the cluster stay?","ja":"絞っても目立つ場所は？"},
+      "lines":{"en":["Drop in the GeoJSON","Compare all events with M5+","Save your two views"],"ja":["GeoJSONを読み込む","全件とM5以上を比べる","二つの状態を保存する"]},
+      "section":"kepler",
+      "notes":{"en":"20 minutes, 11:00–11:20. In the browser app, choose Add Data and import the GeoJSON. Use its GeoJSON layer and set the magnitude filter minimum to 5.0. Keep the extent fixed for the comparison. Save the pair and write one observation with a place name.","ja":"11:00〜11:20、20分。ブラウザ版のAdd DataからGeoJSONを読み込み、GeoJSONレイヤーを表示。magnitudeの下限を5.0にする。同じ範囲で比較し、二つの状態を保存して地名を挙げた気づきを一文で書く。"}
+    },
+    {
+      "id":"magnitude-five","kind":"gis-map","minimum":"5",
+      "title":{"en":"24 of 118","ja":"118件のうち24件"},
+      "note":{"en":"M5.0+ · Same extent","ja":"M5.0以上 · 同じ表示範囲"},
+      "notes":{"en":"Reveal after the Kepler challenge. The dense southwest cluster remains visible at M5+, even though many points disappear. The drop from 118 to 24 reflects the filter, not a change in earthquake activity. The MapLibre version uses the same fixed snapshot and filter so it is comparable.","ja":"Keplerの課題の後に見せる。多くの点は消えるが、南西部の集中はM5以上でも見える。118件から24件への変化はフィルターによるもので、地震活動が変化したわけではない。MapLibreも同じデータと下限で比較できる。"}
+    },
+    {
+      "id":"maplibre","kind":"gis-tool","mark":"02","tool":"MapLibre",
+      "title":{"en":"A map for someone else","ja":"誰かに伝える地図"},
+      "lines":{"en":["GeoJSON source","Circle layer","Click for the record"],"ja":["GeoJSONのデータソース","円のレイヤー","クリックで元の数値"]},
+      "section":"maplibre",
+      "notes":{"en":"25 minutes, 11:20–11:45. First open the live sample and click a circle. The source holds the records; the layer chooses how they look; an event listener shows the original record on click. The guide includes the HTML and an AI editing prompt. Change one design choice and make sure the M5+ count is still 24. It is possible to use the live controls to test the design first, before editing any code.","ja":"11:20〜11:45、25分。まず実際の地図を開いて点をクリック。ソースは記録、レイヤーは表現、イベント処理はクリックで元の値を表示する。ガイドのひな形を手作業またはAIで変更し、M5以上で24件のままか確かめる。コード編集の前にサンプルの操作で試してもよい。"}
+    },
+    {
+      "id":"studio","kind":"gis-studio","mark":"35",
+      "title":{"en":"Where does your question happen?","ja":"班の問いは、どこで起きる？"},
+      "lines":{"en":["One spatial question","One rough map","One finding and one limit"],"ja":["場所に関わる問いを一つ","地図の試作を一つ","発見と限界を一つずつ"]},
+      "section":"studio",
+      "notes":{"en":"11:45–12:20. Use the first 30 minutes to agree on the spatial question and sketch or build one view for the group project. Use the last five minutes to check what the map shows and agree on what to revise. If the project lacks useful location data, pose a fresh question using the class earthquake snapshot. Nothing from the two practice labs needs to be submitted separately.","ja":"11:45〜12:20。最初の30分で空間的な問いを決め、班のプロジェクトの図を一つ下書きまたは試作する。最後の5分で図の根拠と次の修正を確認する。位置情報が使えない班は授業の地震データに新しい問いを立ててよい。前半二つの練習は別々に提出する必要はない。"}
+    },
+    {
+      "id":"homework","kind":"gis-homework","mark":"1",
+      "title":{"en":"One spatial graphic","ja":"空間可視化を一枚"},
+      "lines":{"en":["One image and the source link","One finding. One limitation."],"ja":["図1枚とデータの出典","発見と限界を各1文"]},
+      "notes":{"en":"One representative submits the refined spatial graphic by Thursday, Dec. 17 at 23:59 JST. An annotated screenshot is enough. A working map link is optional. The assignment uses the same project question as the studio whenever location is meaningful; the class data is an alternative.","ja":"12月17日（木）23:59 JSTまでに、代表者が修正版を一回提出する。注釈付きのスクリーンショットでよい。公開地図リンクは任意。場所が意味を持つ場合は制作時間に扱った班の問いを使い、難しければ授業のデータを使う。"}
+    }
+  ]
+}

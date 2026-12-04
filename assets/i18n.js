@@ -30,6 +30,8 @@ window.COURSE_TRANSLATIONS = { ja: {
   'Vibe Coding with Python': 'Pythonでバイブコーディング',
   'Florence Nightingale · 1820–1910': 'フローレンス・ナイチンゲール · 1820–1910',
   'USGS earthquake data': 'USGSの地震データ',
+  'Japan earthquake data': '日本周辺の地震データ',
+  'Live MapLibre example': 'MapLibreのサンプル地図',
   'iTunes Search API': 'iTunesの検索API',
   'Open-Meteo weather data': 'Open-Meteoの天気データ',
   'Pokemon CSV': 'ポケモンのCSVデータ',

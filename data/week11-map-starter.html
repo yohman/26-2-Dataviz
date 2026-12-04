@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Japan earthquakes · MapLibre</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<style>
+  :root{color-scheme:light;--paper:#fffaf1;--ink:#321c19;--accent:#ad3b39;font:16px system-ui,sans-serif}
+  *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink)}a{color:inherit}#map{height:64vh;min-height:320px;background:#bfd0d7}
+  main{max-width:1180px;padding:1.3rem;margin:auto}h1{font:600 clamp(2rem,6vw,3.8rem)/1.02 Georgia,serif;margin:.2rem 0}
+  p{line-height:1.45;margin:.55rem 0}.controls{display:flex;align-items:center;flex-wrap:wrap;gap:.65rem 1.3rem;margin:.8rem 0}
+  button,select,input{font:inherit;color:inherit;border:1px solid #9d877f;background:#fffdf7;padding:.3rem .5rem;border-radius:0}
+  input[type=color]{padding:.1rem;width:2.2rem;height:2rem;vertical-align:middle}
+  button,a,input,select{touch-action:manipulation}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #ad3b39;outline-offset:3px}
+  #status{font-variant-numeric:tabular-nums;font-weight:650}.eyebrow{font-size:.87rem;letter-spacing:.04em}
+  .maplibregl-popup{max-width:min(265px,75vw)!important}.maplibregl-popup-content{font: .95rem/1.45 system-ui,sans-serif;white-space:pre-line}
+  body.embed main{max-width:none;padding:0}body.embed .only-full{display:none}body.embed #map{height:100dvh;min-height:0}
+  body.embed #status{position:absolute;top:.4rem;right:.55rem;z-index:1;margin:0;padding:.3em .55em;background:var(--paper);box-shadow:0 1px 4px #34222240}
+  body.embed #status[data-error]{inset:1rem auto auto 1rem;max-width:85%}
+</style>
+</head>
+<body><main>
+  <header class="only-full">
+    <p class="eyebrow">WEEK 11 · MAPLIBRE GL JS</p>
+    <h1 data-t="title">Earthquakes near Japan</h1>
+    <p data-t="subtitle">June 21–July 15, 2025 (UTC). One circle is one recorded earthquake. Size follows magnitude.</p>
+    <div class="controls">
+      <label><span data-t="magnitude">Minimum magnitude</span> <select id="minimum"><option value="4.5">M4.5+</option><option value="5">M5.0+</option><option value="5.5">M5.5+</option></select></label>
+      <label><span data-t="color">Circle color</span> <input id="color" type="color" value="#ad3b39"></label>
+      <button id="lang" type="button">日本語</button>
+    </div>
+  </header>
+  <p id="status" role="status"></p>
+  <div id="map" aria-label="Map of earthquakes near Japan"></div>
+  <footer class="only-full"><p data-t="task">Click a circle to read its place, magnitude, depth, and UTC time. Filter to M5+ and look again.</p>
+  <p><a href="https://earthquake.usgs.gov/fdsnws/event/1/">USGS Earthquake Catalog</a> · <a href="https://maps.gsi.go.jp/development/ichiran.html">地理院タイル / GSI Japan</a> · <a id="guide-link" href="../week11-gis-guide.html#maplibre" data-t="guide">Course guide</a></p></footer>
+</main>
+<script>
+  // 1. The map and its basemap (Geospatial Information Authority of Japan).
+  const query = new URLSearchParams(location.search);
+  let savedLang = 'ja';
+  try { savedLang = localStorage.getItem('dv-language') || 'ja'; } catch {}
+  let ja = (query.get('lang') || savedLang) === 'ja';
+  const embed = query.has('embed');
+  document.body.classList.toggle('embed', embed);
+  const dict = {
+    title: ['Earthquakes near Japan','日本周辺の地震'],
+    subtitle: ['June 21–July 15, 2025 (UTC). One circle is one recorded earthquake. Size follows magnitude.','2025年6月21日〜7月15日（UTC）。円一つが地震一件。円の大きさはマグニチュード。'],
+    magnitude: ['Minimum magnitude','最小マグニチュード'], color: ['Circle color','円の色'],
+    task: ['Click a circle to read its place, magnitude, depth, and UTC time. Filter to M5+ and look again.','円をクリックして、場所・規模・深さ・発生時刻（UTC）を確認。M5以上に絞って見直してみよう。'],
+    guide: ['Course guide','授業の操作ガイド'],
+    loading: ['Loading the earthquake dataset…','地震データを読み込んでいます…'],
+    error: ['Map unavailable. Check your internet connection or use the Kepler.gl exercise.','地図を表示できません。接続を確認するか、Kepler.glの課題を使ってください。'],
+    count: ['events shown','件を表示'],
+    depth: ['Depth','深さ']
+  };
+  const t = key => dict[key][ja ? 1 : 0];
+  const minimum = document.getElementById('minimum');
+  const color = document.getElementById('color');
+  const status = document.getElementById('status');
+  const START_SCALE = 4.5; // Try 5 instead.
+  const START_COLOR = '#ad3b39'; // Try another color.
+  if (['4.5','5','5.5'].includes(query.get('min'))) minimum.value = query.get('min');
+  else minimum.value = String(START_SCALE);
+  color.value = START_COLOR;
+  let quakeData, map, popup;
+  function labels() {
+    document.documentElement.lang = ja ? 'ja' : 'en';
+    document.querySelectorAll('[data-t]').forEach(e => { e.textContent = t(e.dataset.t); });
+    document.getElementById('map').setAttribute('aria-label', t('title'));
+    document.getElementById('lang').textContent = ja ? 'EN' : '日本語';
+    const guide = location.protocol === 'file:' ? 'https://yohman.github.io/26-2-Dataviz/' : '../';
+    document.getElementById('guide-link').href = guide + 'week11-gis-guide.html?lang=' + (ja ? 'ja' : 'en') + (query.has('p') ? '&p' : '') + '#maplibre';
+    status.textContent = status.hasAttribute('data-error') ? t('error') : quakeData
+      ? quakeData.features.filter(f => f.properties.magnitude >= Number(minimum.value)).length + ' ' + t('count') : t('loading');
+  }
+  labels();
+  document.getElementById('lang').onclick = () => { ja = !ja; labels(); popup?.remove(); };
+  function fail(error) { status.dataset.error = ''; labels(); console.warn(error); }
+  async function start() {
+    map = new maplibregl.Map({
+      container: 'map',
+      style: {version: 8, sources: {base: {
+        type: 'raster', tiles: ['https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png'],
+        tileSize: 256, minzoom: 2, maxzoom: 18,
+        attribution: '<a href="https://maps.gsi.go.jp/development/ichiran.html">国土地理院 / GSI Japan</a> · <a href="https://earthquake.usgs.gov/fdsnws/event/1/">USGS</a>'
+      }}, layers: [{id:'sea',type:'background',paint:{'background-color':'#d4e2e9'}},{id:'basemap',type:'raster',source:'base',paint:{'raster-opacity':0.9}}]},
+      bounds: [[126, 26], [146, 45]], fitBoundsOptions: {padding: 32, duration: 0},
+      center: [136.1, 35.2], zoom: 4.3, maxZoom: 12, minZoom: 2,
+      interactive: !embed, scrollZoom: false, attributionControl: {compact: true}
+    });
+    if (!embed) map.addControl(new maplibregl.NavigationControl(), 'top-right');
+    // 2. One GeoJSON file; longitude comes before latitude.
+    const DATA = 'japan-earthquakes-week11.geojson';
+    const dataUrl = location.protocol === 'file:'
+      ? 'https://yohman.github.io/26-2-Dataviz/data/' + DATA
+      : DATA;
+    const ready = new Promise((resolve, reject) => {
+      map.once('load', resolve);
+      setTimeout(() => reject(new Error('Map load timed out')), 12000);
+    });
+    const file = fetch(dataUrl, {signal: AbortSignal.timeout(12000)}).then(r => {
+      if (!r.ok) throw new Error('Unable to read the GeoJSON.');
+      return r.json();
+    });
+    [, quakeData] = await Promise.all([ready, file]);
+    map.addSource('earthquakes', {type:'geojson', data:quakeData});
+    // 3. The layer tells MapLibre how to draw those records.
+    map.addLayer({id:'quakes',type:'circle',source:'earthquakes',paint:{
+      'circle-color':START_COLOR,'circle-opacity':0.68,'circle-stroke-width':0.8,'circle-stroke-color':'#fff8ee',
+      'circle-radius':['interpolate',['linear'],['get','magnitude'],4.5,3.5,5,7,6,13]
+    }});
+    const update = () => {
+      map.setFilter('quakes',['>=',['get','magnitude'],Number(minimum.value)]);
+      map.setPaintProperty('quakes','circle-color',color.value);
+      popup?.remove();
+      labels();
+    };
+    minimum.onchange = update;
+    color.oninput = update;
+    update();
+    document.body.dataset.ready = 'true';
+    // 4. Click a circle to check the values behind it.
+    if (!embed) {
+      popup = new maplibregl.Popup();
+      map.on('click','quakes',e => {
+        const f=e.features?.[0];
+        if (!f) return;
+        const v=f.properties;
+        popup.setLngLat(f.geometry.coordinates).setText(v.place+'\nM '+v.magnitude+' · '+t('depth')+' '+v.depth_km+' km\n'+v.time_utc).addTo(map);
+      });
+      map.on('mouseenter','quakes',()=>{map.getCanvas().style.cursor='pointer';});
+      map.on('mouseleave','quakes',()=>{map.getCanvas().style.cursor='';});
+    }
+  }
+  start().catch(fail);
+</script>
+</body>
+</html>

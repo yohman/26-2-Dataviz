@@ -119,7 +119,9 @@ function dashboardHomeworkGuide() {
 
 function materialLinks(materials, context = {}) {
   return [...materials].sort((first, second) => Number(second.type === 'slides') - Number(first.type === 'slides')).map(material => {
-    const href = safeResourceHref(material.href);
+    const safeHref = safeResourceHref(material.href);
+    const href = safeHref.startsWith('week11-gis-guide.html#') && context.returnTo?.includes('?p#')
+      ? safeHref.replace('#', '?p#') : safeHref;
     if (!href) return '';
     if (href === 'pokemon-variables.html' && window.POKEMON_VARIABLES) return pokemonVariableGuide();
     if (href === 'dubois-data-guide.html' && window.renderDuBoisGuide) return window.renderDuBoisGuide(isJapanese());
@@ -181,7 +183,7 @@ function activityTabs(week, sharedMaterials = '', returnTo = `agenda.html#week-$
   const tabs = week.activities.map((activity, index) => `<button type="button" role="tab" id="week-${week.week}-activity-${activity.number}-tab" aria-controls="week-${week.week}-activity-${activity.number}" aria-selected="${index === 0}" tabindex="${index === 0 ? '0' : '-1'}">${copy(`Activity ${activity.number}`, `アクティビティ ${activity.number}`)}</button>`).join('');
   const panels = week.activities.map((activity, index) => {
     const href = safeUrl(activity.link) || safeResourceHref(activity.link);
-    const link = href ? materialLinks([{ href, label: copy(activity.link_label, activity.link_label_ja) }], { week: week.week }) : '';
+    const link = href ? materialLinks([{ href, label: copy(activity.link_label, activity.link_label_ja) }], { week: week.week, returnTo }) : '';
     const resultsHref = safeUrl(activity.results_link) || safeResourceHref(activity.results_link);
     const resultsLink = resultsHref ? materialLinks([{ href: resultsHref, label: copy(activity.results_label, activity.results_label_ja) }], { week: week.week }) : '';
     const steps = copy(activity.steps, activity.steps_ja).map(step => `<li>${escapeHtml(step)}</li>`).join('');

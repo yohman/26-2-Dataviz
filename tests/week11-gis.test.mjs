@@ -1,0 +1,57 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync,existsSync} from 'node:fs';
+import {renderWeek11} from '../assets/week11-visuals.mjs';
+import {safeDeckReturn,studioDeckOpening} from '../assets/html-lecture-model.mjs';
+const text=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
+const json=path=>JSON.parse(text(path));
+const agenda=text('content/weeks/11-maps-spatial-thinking.md');
+const deck=json('content/slides/week11.json');
+const data=json('data/japan-earthquakes-week11.geojson');
+
+test('the fixed earthquake snapshot has a reproducible count, valid point fields and distinct events',()=>{
+  const rows=data.features;
+  assert.equal(data.type,'FeatureCollection');
+  assert.equal(data.metadata.count,118);
+  assert.equal(rows.length,118);
+  assert.equal(rows.filter(f=>f.properties.magnitude>=5).length,24);
+  assert.equal(rows.filter(f=>f.properties.magnitude>=5.5).length,3);
+  assert.equal(new Set(rows.map(f=>f.id)).size,118);
+  for(const f of rows){
+    const [x,y]=f.geometry.coordinates;
+    assert.equal(f.geometry.type,'Point');
+    assert.equal(f.geometry.coordinates.length,2);
+    assert.ok(x>=126&&x<=146&&y>=26&&y<=45);
+    assert.ok(f.properties.magnitude>=4.5&&Number.isFinite(f.properties.depth_km));
+    assert.ok(f.properties.time_utc>=data.metadata.from_utc&&f.properties.time_utc<data.metadata.until_utc);
+  }
+});
+
+test('Week 11 retains its release, sequence and bilingual live guide links',()=>{
+  assert.equal(studioDeckOpening(agenda),Date.parse('2026-12-10T00:00:00+09:00'));
+  assert.equal(safeDeckReturn('agenda.html?p#week-11',11),'agenda.html?p#week-11');
+  assert.match(agenda, /\[Lecture slides\]\(lecture\.html\?week=11\)/);
+  assert.match(agenda, /Kepler.gl[\s\S]*### Activity 2\ntitle: MapLibre[\s\S]*### Activity 3\ntitle: Group studio/);
+  assert.deepEqual(deck.chapters.map(c=>c.id),['soho','kepler','maplibre','studio','homework']);
+  assert.equal(deck.slides[1].image,deck.slides[2].image);
+  assert.equal(deck.slides[2].pump,true);
+  assert.equal(deck.slides.find(s=>s.id==='bear-project').sources[0].href,'gallery-work.html?week=9&id=9-489');
+  for(const s of deck.slides){
+    if(s.image)assert.ok(existsSync(new URL('../'+s.image,import.meta.url)));
+    for(const ja of [false,true])assert.ok(renderWeek11(s,{ja,preview:true}),s.id);
+    assert.ok(s.notes.en&&s.notes.ja,s.id);
+  }
+  assert.match(renderWeek11(deck.slides.find(s=>s.id==='maplibre'),{ja:true,preview:true}),/week11-gis-guide\.html\?p#maplibre/);
+  assert.match(renderWeek11(deck.slides.find(s=>s.id==='magnitude-five'),{ja:false}),/min=5/);
+});
+
+test('the guide and starter share the same data and distinguish code edits from a live preview',()=>{
+  const html=text('data/week11-map-starter.html'),guide=text('week11-gis-guide.html');
+  assert.match(guide,/japan-earthquakes-week11\.geojson/);
+  assert.match(guide,/week11-map-starter\.html" download/);
+  assert.match(guide,/Copy prompt/);
+  assert.match(html,/const DATA = 'japan-earthquakes-week11\.geojson'/);
+  assert.match(html,/map\.addSource/);assert.match(html,/map\.addLayer/);assert.match(html,/map\.setFilter/);
+  assert.match(html,/popup\.setLngLat.*\.setText/);
+  assert.match(text('assets/homework-submissions.js'),/isSpatial=week===11/);
+});

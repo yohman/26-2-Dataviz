@@ -1,0 +1,2143 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {
+    "source": "USGS Earthquake Hazards Program",
+    "query": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2025-06-21&endtime=2025-07-16&minlatitude=26&maxlatitude=45&minlongitude=126&maxlongitude=146&minmagnitude=4.5&eventtype=earthquake&orderby=time-asc",
+    "from_utc": "2025-06-21T00:00:00Z",
+    "until_utc": "2025-07-16T00:00:00Z",
+    "min_magnitude": 4.5,
+    "bounds": [
+      126,
+      26,
+      146,
+      45
+    ],
+    "count": 118
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "us6000qlmi",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.291,
+          29.3327
+        ]
+      },
+      "properties": {
+        "magnitude": 4.5,
+        "depth_km": 10,
+        "place": "102 km NNW of Tatsugō, Japan",
+        "time_utc": "2025-06-21T14:10:56.603Z",
+        "event_id": "us6000qlmi"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us6000qlnb",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.4856,
+          29.2727
+        ]
+      },
+      "properties": {
+        "magnitude": 4.5,
+        "depth_km": 10,
+        "place": "91 km N of Tatsugō, Japan",
+        "time_utc": "2025-06-21T17:52:08.102Z",
+        "event_id": "us6000qlnb"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us6000qlnq",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.3488,
+          29.3526
+        ]
+      },
+      "properties": {
+        "magnitude": 4.5,
+        "depth_km": 10,
+        "place": "102 km NNW of Tatsugō, Japan",
+        "time_utc": "2025-06-21T20:24:36.444Z",
+        "event_id": "us6000qlnq"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us6000qlny",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.4981,
+          29.187
+        ]
+      },
+      "properties": {
+        "magnitude": 4.7,
+        "depth_km": 10,
+        "place": "82 km N of Tatsugō, Japan",
+        "time_utc": "2025-06-21T20:53:15.999Z",
+        "event_id": "us6000qlny"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us6000qlp9",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.1139,
+          29.4276
+        ]
+      },
+      "properties": {
+        "magnitude": 4.5,
+        "depth_km": 10,
+        "place": "118 km NNW of Tatsugō, Japan",
+        "time_utc": "2025-06-21T22:27:27.885Z",
+        "event_id": "us6000qlp9"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us6000qlph",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.4602,
+          29.3037
+        ]
+      },
+      "properties": {
+        "magnitude": 4.7,
+        "depth_km": 10,
+        "place": "95 km N of Tatsugō, Japan",
+        "time_utc": "2025-06-22T00:15:42.782Z",
+        "event_id": "us6000qlph"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us6000qlq1",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.308,
+          29.343
+        ]
+      },
+      "properties": {
+        "magnitude": 4.8,
+        "depth_km": 10,
+        "place": "102 km NNW of Tatsugō, Japan",
+        "time_utc": "2025-06-22T03:12:25.050Z",
+        "event_id": "us6000qlq1"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us6000qlq7",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.3047,
+          29.2824
+        ]
+      },
+      "properties": {
+        "magnitude": 4.6,
+        "depth_km": 10,
+        "place": "96 km NNW of Tatsugō, Japan",
+        "time_utc": "2025-06-22T03:37:19.632Z",
+        "event_id": "us6000qlq7"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us6000qlqp",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.2546,
+          29.3918
+        ]
+      },
+      "properties": {
+        "magnitude": 4.6,
+        "depth_km": 10,
+        "place": "109 km NNW of Tatsugō, Japan",
+        "time_utc": "2025-06-22T05:27:03.835Z",
+        "event_id": "us6000qlqp"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us6000qlr7",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.4444,
+          29.2979
+        ]
+      },
+      "properties": {
+        "magnitude": 5,
+        "depth_km": 10,
+        "place": "95 km N of Tatsugō, Japan",
+        "time_utc": "2025-06-22T08:15:04.716Z",
+        "event_id": "us6000qlr7"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us6000qlri",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.5906,
+          29.3483
+        ]
+      },
+      "properties": {
+        "magnitude": 4.5,
+        "depth_km": 42.233,
+        "place": "98 km S of Koshima, Japan",
+        "time_utc": "2025-06-22T09:11:25.394Z",
+        "event_id": "us6000qlri"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us6000qlu4",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.3935,
+          29.3391
+        ]
+      },
+      "properties": {
+        "magnitude": 4.7,
+        "depth_km": 10,
+        "place": "100 km NNW of Tatsugō, Japan",
+        "time_utc": "2025-06-22T18:32:42.215Z",
+        "event_id": "us6000qlu4"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us6000qlvq",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.2927,
+          29.3266
+        ]
+      },
+      "properties": {
+        "magnitude": 4.5,
+        "depth_km": 8.12,
+        "place": "101 km NNW of Tatsugō, Japan",
+        "time_utc": "2025-06-23T01:13:17.509Z",
+        "event_id": "us6000qlvq"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us6000qlx3",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.5771,
+          29.2136
+        ]
+      },
+      "properties": {
+        "magnitude": 4.9,
+        "depth_km": 10,
+        "place": "84 km N of Tatsugō, Japan",
+        "time_utc": "2025-06-23T07:46:17.544Z",
+        "event_id": "us6000qlx3"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us6000qlxp",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.5979,
+          29.3256
+        ]
+      },
+      "properties": {
+        "magnitude": 4.5,
+        "depth_km": 10,
+        "place": "97 km N of Tatsugō, Japan",
+        "time_utc": "2025-06-23T07:50:56.991Z",
+        "event_id": "us6000qlxp"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us6000qlyn",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.3891,
+          29.2823
+        ]
+      },
+      "properties": {
+        "magnitude": 4.5,
+        "depth_km": 10,
+        "place": "94 km NNW of Tatsugō, Japan",
+        "time_utc": "2025-06-23T14:17:52.821Z",
+        "event_id": "us6000qlyn"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us6000qlyq",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.5391,
+          29.3027
+        ]
+      },
+      "properties": {
+        "magnitude": 5.1,
+        "depth_km": 10,
+        "place": "94 km N of Tatsugō, Japan",
+        "time_utc": "2025-06-23T14:36:18.769Z",
+        "event_id": "us6000qlyq"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000q863",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.5069,
+          29.2721
+        ]
+      },
+      "properties": {
+        "magnitude": 4.5,
+        "depth_km": 10,
+        "place": "91 km N of Tatsugō, Japan",
+        "time_utc": "2025-06-23T14:46:56.645Z",
+        "event_id": "us7000q863"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000q88k",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.3401,
+          29.3425
+        ]
+      },
+      "properties": {
+        "magnitude": 5,
+        "depth_km": 10,
+        "place": "102 km NNW of Tatsugō, Japan",
+        "time_utc": "2025-06-23T17:23:29.381Z",
+        "event_id": "us7000q88k"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000q88q",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          144.6299,
+          42.2035
+        ]
+      },
+      "properties": {
+        "magnitude": 4.8,
+        "depth_km": 34.552,
+        "place": "88 km SSE of Kushiro, Japan",
+        "time_utc": "2025-06-23T17:55:12.519Z",
+        "event_id": "us7000q88q"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000q8dd",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.3656,
+          29.3177
+        ]
+      },
+      "properties": {
+        "magnitude": 5.1,
+        "depth_km": 10,
+        "place": "98 km NNW of Tatsugō, Japan",
+        "time_utc": "2025-06-24T07:04:14.355Z",
+        "event_id": "us7000q8dd"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000q8dm",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.3592,
+          29.2029
+        ]
+      },
+      "properties": {
+        "magnitude": 4.5,
+        "depth_km": 10,
+        "place": "86 km NNW of Tatsugō, Japan",
+        "time_utc": "2025-06-24T07:54:09.531Z",
+        "event_id": "us7000q8dm"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000qb0u",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          131.2318,
+          30.0272
+        ]
+      },
+      "properties": {
+        "magnitude": 4.5,
+        "depth_km": 35,
+        "place": "68 km SE of Koseda, Japan",
+        "time_utc": "2025-06-25T00:45:17.121Z",
+        "event_id": "us7000qb0u"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000q8m5",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.4731,
+          29.3167
+        ]
+      },
+      "properties": {
+        "magnitude": 4.5,
+        "depth_km": 10,
+        "place": "96 km N of Tatsugō, Japan",
+        "time_utc": "2025-06-25T05:47:25.528Z",
+        "event_id": "us7000q8m5"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000q8n0",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          143.8286,
+          36.576
+        ]
+      },
+      "properties": {
+        "magnitude": 4.7,
+        "depth_km": 10,
+        "place": "264 km ESE of Tomioka, Japan",
+        "time_utc": "2025-06-25T09:08:47.775Z",
+        "event_id": "us7000q8n0"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000q8nd",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.4011,
+          29.1776
+        ]
+      },
+      "properties": {
+        "magnitude": 4.5,
+        "depth_km": 10,
+        "place": "82 km NNW of Tatsugō, Japan",
+        "time_utc": "2025-06-25T10:39:14.148Z",
+        "event_id": "us7000q8nd"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000q90k",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          140.4701,
+          36.5389
+        ]
+      },
+      "properties": {
+        "magnitude": 4.6,
+        "depth_km": 63.208,
+        "place": "4 km ESE of Ōmiya, Japan",
+        "time_utc": "2025-06-26T23:56:01.762Z",
+        "event_id": "us7000q90k"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000q91j",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.4653,
+          29.2677
+        ]
+      },
+      "properties": {
+        "magnitude": 4.9,
+        "depth_km": 10,
+        "place": "91 km N of Tatsugō, Japan",
+        "time_utc": "2025-06-27T04:17:04.996Z",
+        "event_id": "us7000q91j"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000q98u",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.3552,
+          29.3501
+        ]
+      },
+      "properties": {
+        "magnitude": 4.5,
+        "depth_km": 10.064,
+        "place": "102 km NNW of Tatsugō, Japan",
+        "time_utc": "2025-06-28T00:15:15.828Z",
+        "event_id": "us7000q98u"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000q9fq",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.1199,
+          29.2716
+        ]
+      },
+      "properties": {
+        "magnitude": 4.9,
+        "depth_km": 10,
+        "place": "102 km NNW of Tatsugō, Japan",
+        "time_utc": "2025-06-29T01:13:59.105Z",
+        "event_id": "us7000q9fq"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000q9fs",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.3422,
+          29.3062
+        ]
+      },
+      "properties": {
+        "magnitude": 5.4,
+        "depth_km": 10,
+        "place": "98 km NNW of Tatsugō, Japan",
+        "time_utc": "2025-06-29T01:15:25.559Z",
+        "event_id": "us7000q9fs"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000q9h6",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.4199,
+          29.3982
+        ]
+      },
+      "properties": {
+        "magnitude": 4.5,
+        "depth_km": 10,
+        "place": "106 km N of Tatsugō, Japan",
+        "time_utc": "2025-06-29T05:52:50.165Z",
+        "event_id": "us7000q9h6"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000q9hh",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.4814,
+          29.3819
+        ]
+      },
+      "properties": {
+        "magnitude": 5.2,
+        "depth_km": 10,
+        "place": "103 km N of Tatsugō, Japan",
+        "time_utc": "2025-06-29T07:11:56.977Z",
+        "event_id": "us7000q9hh"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000q9nf",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.3647,
+          29.3258
+        ]
+      },
+      "properties": {
+        "magnitude": 4.7,
+        "depth_km": 10,
+        "place": "99 km NNW of Tatsugō, Japan",
+        "time_utc": "2025-06-30T03:36:19.940Z",
+        "event_id": "us7000q9nf"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000q9q4",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.4518,
+          29.2866
+        ]
+      },
+      "properties": {
+        "magnitude": 5.2,
+        "depth_km": 10,
+        "place": "93 km N of Tatsugō, Japan",
+        "time_utc": "2025-06-30T09:33:22.117Z",
+        "event_id": "us7000q9q4"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000q9rm",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.4353,
+          29.296
+        ]
+      },
+      "properties": {
+        "magnitude": 4.6,
+        "depth_km": 10,
+        "place": "95 km N of Tatsugō, Japan",
+        "time_utc": "2025-06-30T15:22:27.163Z",
+        "event_id": "us7000q9rm"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000q9xr",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.4331,
+          29.3051
+        ]
+      },
+      "properties": {
+        "magnitude": 4.9,
+        "depth_km": 10,
+        "place": "96 km N of Tatsugō, Japan",
+        "time_utc": "2025-07-01T08:10:27.017Z",
+        "event_id": "us7000q9xr"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000q9y3",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.2133,
+          29.4224
+        ]
+      },
+      "properties": {
+        "magnitude": 4.5,
+        "depth_km": 10,
+        "place": "114 km NNW of Tatsugō, Japan",
+        "time_utc": "2025-07-01T09:17:07.632Z",
+        "event_id": "us7000q9y3"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000q9ye",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.4191,
+          29.3517
+        ]
+      },
+      "properties": {
+        "magnitude": 4.5,
+        "depth_km": 10,
+        "place": "101 km N of Tatsugō, Japan",
+        "time_utc": "2025-07-01T11:22:06.391Z",
+        "event_id": "us7000q9ye"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000q9yw",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.3874,
+          29.3871
+        ]
+      },
+      "properties": {
+        "magnitude": 4.6,
+        "depth_km": 10,
+        "place": "105 km NNW of Tatsugō, Japan",
+        "time_utc": "2025-07-01T14:03:40.562Z",
+        "event_id": "us7000q9yw"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000qa1v",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.4049,
+          29.3444
+        ]
+      },
+      "properties": {
+        "magnitude": 5.1,
+        "depth_km": 10,
+        "place": "100 km N of Tatsugō, Japan",
+        "time_utc": "2025-07-01T19:32:07.294Z",
+        "event_id": "us7000qa1v"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000qa28",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.9918,
+          30.5618
+        ]
+      },
+      "properties": {
+        "magnitude": 4.7,
+        "depth_km": 45.075,
+        "place": "19 km S of Nishinoomote, Japan",
+        "time_utc": "2025-07-01T20:18:05.835Z",
+        "event_id": "us7000qa28"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000qa2m",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.4924,
+          29.3458
+        ]
+      },
+      "properties": {
+        "magnitude": 4.6,
+        "depth_km": 12.131,
+        "place": "99 km N of Tatsugō, Japan",
+        "time_utc": "2025-07-01T21:31:45.758Z",
+        "event_id": "us7000qa2m"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000qa3f",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.3392,
+          29.2666
+        ]
+      },
+      "properties": {
+        "magnitude": 4.9,
+        "depth_km": 10,
+        "place": "94 km NNW of Tatsugō, Japan",
+        "time_utc": "2025-07-02T00:06:47.832Z",
+        "event_id": "us7000qa3f"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000qc2z",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.6197,
+          29.0741
+        ]
+      },
+      "properties": {
+        "magnitude": 4.5,
+        "depth_km": 10,
+        "place": "69 km N of Tatsugō, Japan",
+        "time_utc": "2025-07-02T00:14:30.991Z",
+        "event_id": "us7000qc2z"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000qa4z",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.3421,
+          29.2619
+        ]
+      },
+      "properties": {
+        "magnitude": 4.6,
+        "depth_km": 10,
+        "place": "93 km NNW of Tatsugō, Japan",
+        "time_utc": "2025-07-02T05:22:16.821Z",
+        "event_id": "us7000qa4z"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000qa52",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.5135,
+          28.9448
+        ]
+      },
+      "properties": {
+        "magnitude": 5.1,
+        "depth_km": 10,
+        "place": "55 km N of Tatsugō, Japan",
+        "time_utc": "2025-07-02T05:25:22.653Z",
+        "event_id": "us7000qa52"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000qa55",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.1858,
+          29.2292
+        ]
+      },
+      "properties": {
+        "magnitude": 5.2,
+        "depth_km": 10,
+        "place": "95 km NNW of Tatsugō, Japan",
+        "time_utc": "2025-07-02T05:51:48.593Z",
+        "event_id": "us7000qa55"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000qc41",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.5496,
+          29.3013
+        ]
+      },
+      "properties": {
+        "magnitude": 4.6,
+        "depth_km": 10,
+        "place": "94 km N of Tatsugō, Japan",
+        "time_utc": "2025-07-02T05:52:30.006Z",
+        "event_id": "us7000qc41"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000qa57",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.268,
+          29.2307
+        ]
+      },
+      "properties": {
+        "magnitude": 5.2,
+        "depth_km": 10,
+        "place": "92 km NNW of Tatsugō, Japan",
+        "time_utc": "2025-07-02T05:53:26.288Z",
+        "event_id": "us7000qa57"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000qa56",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.1728,
+          29.2039
+        ]
+      },
+      "properties": {
+        "magnitude": 5.3,
+        "depth_km": 10,
+        "place": "93 km NNW of Tatsugō, Japan",
+        "time_utc": "2025-07-02T05:59:01.496Z",
+        "event_id": "us7000qa56"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000qc3b",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.2889,
+          29.1121
+        ]
+      },
+      "properties": {
+        "magnitude": 4.5,
+        "depth_km": 10,
+        "place": "79 km NNW of Tatsugō, Japan",
+        "time_utc": "2025-07-02T06:03:07.056Z",
+        "event_id": "us7000qc3b"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000qa5c",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.549,
+          29.1409
+        ]
+      },
+      "properties": {
+        "magnitude": 5,
+        "depth_km": 10,
+        "place": "76 km N of Tatsugō, Japan",
+        "time_utc": "2025-07-02T06:07:21.756Z",
+        "event_id": "us7000qa5c"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000qa5e",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.1665,
+          29.2518
+        ]
+      },
+      "properties": {
+        "magnitude": 5.6,
+        "depth_km": 10,
+        "place": "98 km NNW of Tatsugō, Japan",
+        "time_utc": "2025-07-02T06:26:48.945Z",
+        "event_id": "us7000qa5e"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000qa5i",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.2135,
+          29.3086
+        ]
+      },
+      "properties": {
+        "magnitude": 5,
+        "depth_km": 10,
+        "place": "102 km NNW of Tatsugō, Japan",
+        "time_utc": "2025-07-02T07:17:57.148Z",
+        "event_id": "us7000qa5i"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000qc34",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.1585,
+          29.2265
+        ]
+      },
+      "properties": {
+        "magnitude": 4.7,
+        "depth_km": 10,
+        "place": "96 km NNW of Tatsugō, Japan",
+        "time_utc": "2025-07-02T07:19:38.930Z",
+        "event_id": "us7000qc34"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000qc35",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.0919,
+          29.0719
+        ]
+      },
+      "properties": {
+        "magnitude": 4.6,
+        "depth_km": 10,
+        "place": "84 km NW of Tatsugō, Japan",
+        "time_utc": "2025-07-02T07:24:41.650Z",
+        "event_id": "us7000qc35"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000qa5n",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.1007,
+          29.3015
+        ]
+      },
+      "properties": {
+        "magnitude": 4.6,
+        "depth_km": 10,
+        "place": "106 km NNW of Tatsugō, Japan",
+        "time_utc": "2025-07-02T07:29:12.281Z",
+        "event_id": "us7000qa5n"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000qa5p",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.2257,
+          29.2911
+        ]
+      },
+      "properties": {
+        "magnitude": 4.6,
+        "depth_km": 10,
+        "place": "100 km NNW of Tatsugō, Japan",
+        "time_utc": "2025-07-02T07:42:41.220Z",
+        "event_id": "us7000qa5p"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000qc39",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          128.9807,
+          29.2054
+        ]
+      },
+      "properties": {
+        "magnitude": 4.9,
+        "depth_km": 10,
+        "place": "103 km NW of Tatsugō, Japan",
+        "time_utc": "2025-07-02T07:43:47.945Z",
+        "event_id": "us7000qc39"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000qa72",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          140.9223,
+          31.1114
+        ]
+      },
+      "properties": {
+        "magnitude": 4.5,
+        "depth_km": 106.665,
+        "place": "Izu Islands, Japan region",
+        "time_utc": "2025-07-02T14:14:22.840Z",
+        "event_id": "us7000qa72"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000qa7e",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.2373,
+          29.2946
+        ]
+      },
+      "properties": {
+        "magnitude": 5.2,
+        "depth_km": 10,
+        "place": "100 km NNW of Tatsugō, Japan",
+        "time_utc": "2025-07-02T15:49:18.476Z",
+        "event_id": "us7000qa7e"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000qa9g",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.2434,
+          29.2499
+        ]
+      },
+      "properties": {
+        "magnitude": 4.9,
+        "depth_km": 10,
+        "place": "95 km NNW of Tatsugō, Japan",
+        "time_utc": "2025-07-02T17:32:57.020Z",
+        "event_id": "us7000qa9g"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000qabd",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.4546,
+          29.3572
+        ]
+      },
+      "properties": {
+        "magnitude": 4.7,
+        "depth_km": 9.968,
+        "place": "101 km N of Tatsugō, Japan",
+        "time_utc": "2025-07-02T21:51:29.399Z",
+        "event_id": "us7000qabd"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000qad4",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.5561,
+          29.3554
+        ]
+      },
+      "properties": {
+        "magnitude": 4.8,
+        "depth_km": 10,
+        "place": "100 km N of Tatsugō, Japan",
+        "time_utc": "2025-07-03T05:31:06.428Z",
+        "event_id": "us7000qad4"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000qadd",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.4377,
+          29.3943
+        ]
+      },
+      "properties": {
+        "magnitude": 4.8,
+        "depth_km": 10,
+        "place": "105 km N of Tatsugō, Japan",
+        "time_utc": "2025-07-03T06:11:48.093Z",
+        "event_id": "us7000qadd"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000qadj",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.6016,
+          29.2886
+        ]
+      },
+      "properties": {
+        "magnitude": 4.9,
+        "depth_km": 10,
+        "place": "92 km N of Tatsugō, Japan",
+        "time_utc": "2025-07-03T06:18:11.615Z",
+        "event_id": "us7000qadj"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000qadq",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.4372,
+          29.3421
+        ]
+      },
+      "properties": {
+        "magnitude": 4.5,
+        "depth_km": 10,
+        "place": "100 km N of Tatsugō, Japan",
+        "time_utc": "2025-07-03T06:35:01.597Z",
+        "event_id": "us7000qadq"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000qadp",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.4093,
+          29.3808
+        ]
+      },
+      "properties": {
+        "magnitude": 5.5,
+        "depth_km": 10,
+        "place": "104 km N of Tatsugō, Japan",
+        "time_utc": "2025-07-03T07:13:00.356Z",
+        "event_id": "us7000qadp"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000qajx",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.4375,
+          29.3581
+        ]
+      },
+      "properties": {
+        "magnitude": 4.5,
+        "depth_km": 10,
+        "place": "101 km N of Tatsugō, Japan",
+        "time_utc": "2025-07-04T00:02:56.321Z",
+        "event_id": "us7000qajx"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000qakl",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.3771,
+          29.3407
+        ]
+      },
+      "properties": {
+        "magnitude": 4.5,
+        "depth_km": 10,
+        "place": "101 km NNW of Tatsugō, Japan",
+        "time_utc": "2025-07-04T03:20:26.371Z",
+        "event_id": "us7000qakl"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000qctp",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.2979,
+          29.3846
+        ]
+      },
+      "properties": {
+        "magnitude": 4.8,
+        "depth_km": 10,
+        "place": "107 km NNW of Tatsugō, Japan",
+        "time_utc": "2025-07-04T04:50:44.342Z",
+        "event_id": "us7000qctp"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000qam0",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.4578,
+          29.3302
+        ]
+      },
+      "properties": {
+        "magnitude": 4.8,
+        "depth_km": 10,
+        "place": "98 km N of Tatsugō, Japan",
+        "time_utc": "2025-07-04T09:20:00.810Z",
+        "event_id": "us7000qam0"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000qaqc",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.4443,
+          29.3622
+        ]
+      },
+      "properties": {
+        "magnitude": 4.7,
+        "depth_km": 10,
+        "place": "102 km N of Tatsugō, Japan",
+        "time_utc": "2025-07-04T17:58:00.357Z",
+        "event_id": "us7000qaqc"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000qaqd",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.5515,
+          29.3104
+        ]
+      },
+      "properties": {
+        "magnitude": 4.6,
+        "depth_km": 10,
+        "place": "95 km N of Tatsugō, Japan",
+        "time_utc": "2025-07-04T18:02:39.197Z",
+        "event_id": "us7000qaqd"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000qaqf",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          142.0931,
+          36.6939
+        ]
+      },
+      "properties": {
+        "magnitude": 4.8,
+        "depth_km": 21.461,
+        "place": "114 km ESE of Iwaki, Japan",
+        "time_utc": "2025-07-04T18:14:34.608Z",
+        "event_id": "us7000qaqf"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000qaqh",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.5296,
+          29.3499
+        ]
+      },
+      "properties": {
+        "magnitude": 4.7,
+        "depth_km": 10,
+        "place": "99 km N of Tatsugō, Japan",
+        "time_utc": "2025-07-04T18:44:36.679Z",
+        "event_id": "us7000qaqh"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000qarl",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.3214,
+          29.3862
+        ]
+      },
+      "properties": {
+        "magnitude": 5.4,
+        "depth_km": 10,
+        "place": "107 km NNW of Tatsugō, Japan",
+        "time_utc": "2025-07-04T21:29:39.130Z",
+        "event_id": "us7000qarl"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000qasl",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.559,
+          29.2848
+        ]
+      },
+      "properties": {
+        "magnitude": 4.9,
+        "depth_km": 10,
+        "place": "92 km N of Tatsugō, Japan",
+        "time_utc": "2025-07-05T03:47:41.118Z",
+        "event_id": "us7000qasl"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000qat4",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.5229,
+          29.276
+        ]
+      },
+      "properties": {
+        "magnitude": 4.5,
+        "depth_km": 10,
+        "place": "91 km N of Tatsugō, Japan",
+        "time_utc": "2025-07-05T07:16:36.357Z",
+        "event_id": "us7000qat4"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000qauv",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.3634,
+          29.2751
+        ]
+      },
+      "properties": {
+        "magnitude": 4.6,
+        "depth_km": 10,
+        "place": "94 km NNW of Tatsugō, Japan",
+        "time_utc": "2025-07-05T16:57:13.108Z",
+        "event_id": "us7000qauv"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000qay2",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.4202,
+          29.3161
+        ]
+      },
+      "properties": {
+        "magnitude": 4.6,
+        "depth_km": 10,
+        "place": "97 km N of Tatsugō, Japan",
+        "time_utc": "2025-07-06T04:19:52.331Z",
+        "event_id": "us7000qay2"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000qay5",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.3391,
+          29.3983
+        ]
+      },
+      "properties": {
+        "magnitude": 4.5,
+        "depth_km": 10,
+        "place": "108 km NNW of Tatsugō, Japan",
+        "time_utc": "2025-07-06T04:25:13.360Z",
+        "event_id": "us7000qay5"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000qaye",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.4634,
+          29.3596
+        ]
+      },
+      "properties": {
+        "magnitude": 4.9,
+        "depth_km": 10,
+        "place": "101 km N of Tatsugō, Japan",
+        "time_utc": "2025-07-06T05:01:21.369Z",
+        "event_id": "us7000qaye"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000qayf",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.5412,
+          29.3813
+        ]
+      },
+      "properties": {
+        "magnitude": 5.5,
+        "depth_km": 10,
+        "place": "103 km N of Tatsugō, Japan",
+        "time_utc": "2025-07-06T05:07:02.820Z",
+        "event_id": "us7000qayf"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000qb0e",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.4491,
+          29.3581
+        ]
+      },
+      "properties": {
+        "magnitude": 4.6,
+        "depth_km": 10,
+        "place": "101 km N of Tatsugō, Japan",
+        "time_utc": "2025-07-06T14:44:00.172Z",
+        "event_id": "us7000qb0e"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000qb0g",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.467,
+          29.3411
+        ]
+      },
+      "properties": {
+        "magnitude": 4.7,
+        "depth_km": 10,
+        "place": "99 km N of Tatsugō, Japan",
+        "time_utc": "2025-07-06T14:50:43.460Z",
+        "event_id": "us7000qb0g"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000qb0l",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.5778,
+          29.3263
+        ]
+      },
+      "properties": {
+        "magnitude": 4.7,
+        "depth_km": 10,
+        "place": "97 km N of Tatsugō, Japan",
+        "time_utc": "2025-07-06T15:08:47.146Z",
+        "event_id": "us7000qb0l"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000qb0k",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.5654,
+          29.2736
+        ]
+      },
+      "properties": {
+        "magnitude": 4.8,
+        "depth_km": 10,
+        "place": "91 km N of Tatsugō, Japan",
+        "time_utc": "2025-07-06T15:12:07.105Z",
+        "event_id": "us7000qb0k"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000qb2x",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.444,
+          29.3269
+        ]
+      },
+      "properties": {
+        "magnitude": 4.8,
+        "depth_km": 10,
+        "place": "98 km N of Tatsugō, Japan",
+        "time_utc": "2025-07-07T03:02:15.092Z",
+        "event_id": "us7000qb2x"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000qb8g",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.7262,
+          29.6596
+        ]
+      },
+      "properties": {
+        "magnitude": 4.5,
+        "depth_km": 10,
+        "place": "95 km SW of Kurio, Japan",
+        "time_utc": "2025-07-07T20:34:26.760Z",
+        "event_id": "us7000qb8g"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000qb9r",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.3426,
+          29.3557
+        ]
+      },
+      "properties": {
+        "magnitude": 4.8,
+        "depth_km": 10,
+        "place": "103 km NNW of Tatsugō, Japan",
+        "time_utc": "2025-07-08T02:00:13.810Z",
+        "event_id": "us7000qb9r"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000qbhs",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          144.2886,
+          37.6612
+        ]
+      },
+      "properties": {
+        "magnitude": 4.9,
+        "depth_km": 10,
+        "place": "264 km ESE of Onagawa Chō, Japan",
+        "time_utc": "2025-07-09T02:21:40.233Z",
+        "event_id": "us7000qbhs"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000qbi2",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          145.9902,
+          43.4164
+        ]
+      },
+      "properties": {
+        "magnitude": 4.7,
+        "depth_km": 110.62,
+        "place": "35 km ENE of Nemuro, Japan",
+        "time_utc": "2025-07-09T03:39:50.177Z",
+        "event_id": "us7000qbi2"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000qbjt",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          140.1616,
+          30.629
+        ]
+      },
+      "properties": {
+        "magnitude": 4.5,
+        "depth_km": 10,
+        "place": "Izu Islands, Japan region",
+        "time_utc": "2025-07-09T11:59:07.015Z",
+        "event_id": "us7000qbjt"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000qbk1",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          140.162,
+          30.6514
+        ]
+      },
+      "properties": {
+        "magnitude": 5.3,
+        "depth_km": 10,
+        "place": "Izu Islands, Japan region",
+        "time_utc": "2025-07-09T12:31:59.987Z",
+        "event_id": "us7000qbk1"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000qbm3",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          140.0531,
+          30.7244
+        ]
+      },
+      "properties": {
+        "magnitude": 4.7,
+        "depth_km": 10,
+        "place": "Izu Islands, Japan region",
+        "time_utc": "2025-07-09T16:08:21.754Z",
+        "event_id": "us7000qbm3"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000qby6",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.4711,
+          29.3423
+        ]
+      },
+      "properties": {
+        "magnitude": 4.6,
+        "depth_km": 10,
+        "place": "99 km N of Tatsug?, Japan",
+        "time_utc": "2025-07-11T01:06:09.515Z",
+        "event_id": "us7000qby6"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us6000ques",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.4627,
+          29.211
+        ]
+      },
+      "properties": {
+        "magnitude": 4.5,
+        "depth_km": 10,
+        "place": "85 km N of Tatsugō, Japan",
+        "time_utc": "2025-07-11T01:38:00.855Z",
+        "event_id": "us6000ques"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000qbz9",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.4519,
+          29.2844
+        ]
+      },
+      "properties": {
+        "magnitude": 4.6,
+        "depth_km": 10,
+        "place": "93 km N of Tatsug?, Japan",
+        "time_utc": "2025-07-11T07:09:09.090Z",
+        "event_id": "us7000qbz9"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000qbz8",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.2744,
+          29.3134
+        ]
+      },
+      "properties": {
+        "magnitude": 4.7,
+        "depth_km": 10,
+        "place": "100 km NNW of Tatsug?, Japan",
+        "time_utc": "2025-07-11T07:21:39.332Z",
+        "event_id": "us7000qbz8"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000qbza",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.389,
+          29.3148
+        ]
+      },
+      "properties": {
+        "magnitude": 4.8,
+        "depth_km": 10,
+        "place": "98 km NNW of Tatsug?, Japan",
+        "time_utc": "2025-07-11T07:30:16.214Z",
+        "event_id": "us7000qbza"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000qc6p",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.4194,
+          29.3393
+        ]
+      },
+      "properties": {
+        "magnitude": 4.8,
+        "depth_km": 10,
+        "place": "100 km N of Tatsug?, Japan",
+        "time_utc": "2025-07-12T02:00:45.595Z",
+        "event_id": "us7000qc6p"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000qc6r",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.4081,
+          29.3935
+        ]
+      },
+      "properties": {
+        "magnitude": 5,
+        "depth_km": 10,
+        "place": "106 km N of Tatsug?, Japan",
+        "time_utc": "2025-07-12T02:01:23.199Z",
+        "event_id": "us7000qc6r"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000qcbd",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.3309,
+          29.3521
+        ]
+      },
+      "properties": {
+        "magnitude": 4.8,
+        "depth_km": 10,
+        "place": "103 km NNW of Tatsug?, Japan",
+        "time_utc": "2025-07-12T20:32:52.482Z",
+        "event_id": "us7000qcbd"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000qcbh",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.3125,
+          29.4338
+        ]
+      },
+      "properties": {
+        "magnitude": 4.5,
+        "depth_km": 10,
+        "place": "112 km NNW of Tatsug?, Japan",
+        "time_utc": "2025-07-12T20:54:20.877Z",
+        "event_id": "us7000qcbh"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000qce9",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          142.5814,
+          36.0774
+        ]
+      },
+      "properties": {
+        "magnitude": 4.6,
+        "depth_km": 10,
+        "place": "162 km ENE of Hasaki, Japan",
+        "time_utc": "2025-07-13T10:46:42.631Z",
+        "event_id": "us7000qce9"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000qceg",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.5346,
+          29.3681
+        ]
+      },
+      "properties": {
+        "magnitude": 5,
+        "depth_km": 10,
+        "place": "101 km N of Tatsug?, Japan",
+        "time_utc": "2025-07-13T11:19:33.229Z",
+        "event_id": "us7000qceg"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us6000quqd",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.1909,
+          29.4111
+        ]
+      },
+      "properties": {
+        "magnitude": 4.5,
+        "depth_km": 10,
+        "place": "113 km NNW of Tatsug?, Japan",
+        "time_utc": "2025-07-13T11:22:47.909Z",
+        "event_id": "us6000quqd"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000qceh",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.4963,
+          29.2619
+        ]
+      },
+      "properties": {
+        "magnitude": 5,
+        "depth_km": 10,
+        "place": "90 km N of Tatsug?, Japan",
+        "time_utc": "2025-07-13T11:28:57.083Z",
+        "event_id": "us7000qceh"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000qcf5",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.4658,
+          29.3696
+        ]
+      },
+      "properties": {
+        "magnitude": 4.8,
+        "depth_km": 10,
+        "place": "102 km N of Tatsug?, Japan",
+        "time_utc": "2025-07-13T14:22:41.283Z",
+        "event_id": "us7000qcf5"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000qchf",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.611,
+          29.3466
+        ]
+      },
+      "properties": {
+        "magnitude": 4.5,
+        "depth_km": 10,
+        "place": "99 km N of Tatsug?, Japan",
+        "time_utc": "2025-07-13T23:32:15.779Z",
+        "event_id": "us7000qchf"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000qcln",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          140.8922,
+          30.3115
+        ]
+      },
+      "properties": {
+        "magnitude": 4.8,
+        "depth_km": 10,
+        "place": "Izu Islands, Japan region",
+        "time_utc": "2025-07-14T16:53:18.423Z",
+        "event_id": "us7000qcln"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us6000qv5v",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.9833,
+          28.2086
+        ]
+      },
+      "properties": {
+        "magnitude": 4.6,
+        "depth_km": 10,
+        "place": "138 km ESE of Tatsug?, Japan",
+        "time_utc": "2025-07-14T21:30:11.084Z",
+        "event_id": "us6000qv5v"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000qcqt",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.4346,
+          29.3332
+        ]
+      },
+      "properties": {
+        "magnitude": 5.2,
+        "depth_km": 10,
+        "place": "99 km N of Tatsug?, Japan",
+        "time_utc": "2025-07-15T04:20:00.992Z",
+        "event_id": "us7000qcqt"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us6000qvp7",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.4995,
+          29.2813
+        ]
+      },
+      "properties": {
+        "magnitude": 4.5,
+        "depth_km": 10,
+        "place": "92 km N of Tatsug?, Japan",
+        "time_utc": "2025-07-15T13:08:42.759Z",
+        "event_id": "us6000qvp7"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000qcsr",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          140.6382,
+          36.4413
+        ]
+      },
+      "properties": {
+        "magnitude": 4.9,
+        "depth_km": 50.873,
+        "place": "7 km ESE of Funaishikawa, Japan",
+        "time_utc": "2025-07-15T14:47:10.380Z",
+        "event_id": "us7000qcsr"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "us7000qctb",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.4541,
+          29.3123
+        ]
+      },
+      "properties": {
+        "magnitude": 4.9,
+        "depth_km": 10,
+        "place": "96 km N of Tatsug?, Japan",
+        "time_utc": "2025-07-15T17:15:25.809Z",
+        "event_id": "us7000qctb"
+      }
+    }
+  ]
+}

@@ -6,6 +6,7 @@
   const isIndividualRevision=week===8;
   const isStudioRevision=week===9;
   const isMidterm=week===10;
+  const isSpatial=week===11;
   const teammateSlots=[2,3,4];
   const label=(el,ja,en)=>{
     el.querySelector('[data-course-lang="ja"]').textContent=ja;
@@ -54,6 +55,16 @@
     form.elements.image2.labels[0].hidden=true;
     form.elements.image2.disabled=true;
   }
+  if(isSpatial) {
+    const hint=document.querySelector('#homework-week-note');
+    label(hint,'代表者が班で1回提出します。空間可視化（注釈付き画像でも可）と出典を添えてください。','One representative submits for the group. Include one spatial graphic (an annotated screenshot is fine) and its data source.');
+    hint.hidden=false;
+    label(form.elements.description.labels[0],'班名を冒頭に書く。地図から分かったことと、この図だけでは言えないことを各1文。','Start with your group name. In two sentences, give one finding and one limitation.');
+    label(form.elements.notebookUrl.labels[0],'公開地図のリンク（任意）','Live map link (optional)');
+    form.elements.notebookUrl.placeholder='https://…';
+    form.elements.image2.labels[0].hidden=true;
+    form.elements.image2.disabled=true;
+  }
   let schedule, deadlineTimer, pending;
   const browser=localStorage.getItem('dataviz-heart-browser') || crypto.randomUUID();
   localStorage.setItem('dataviz-heart-browser',browser);
@@ -66,6 +77,7 @@
     if(isIndividualRevision) document.querySelector('#homework-week').textContent=text('第8週 · 個人で改訂','Week 8 · Individual revision');
     else if(isStudioRevision) document.querySelector('#homework-week').textContent=text('第9週 · グループで一つの図、一つの問い','Week 9 · One group graphic, one question');
     else if(isMidterm) document.querySelector('#homework-week').textContent=text('第10週 · 中間グループ発表','Week 10 · Midterm group presentations');
+    else if(isSpatial) document.querySelector('#homework-week').textContent=text('第11週 · 空間ビュー','Week 11 · Spatial view');
     else if(schedule) document.querySelector('#homework-week').textContent=schedule.challenge;
     if(!schedule) return;
     const open=Date.now()>=schedule.opensAt && Date.now()<schedule.deadline;
