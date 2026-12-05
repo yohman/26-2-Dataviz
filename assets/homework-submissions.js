@@ -57,11 +57,16 @@
   }
   if(isSpatial) {
     const hint=document.querySelector('#homework-week-note');
-    label(hint,'代表者が班で1回提出します。空間可視化（注釈付き画像でも可）と出典を添えてください。','One representative submits for the group. Include one spatial graphic (an annotated screenshot is fine) and its data source.');
+    label(document.querySelector('main h1'),'自分の地図を提出する','Submit your own map');
+    label(hint,'一人ひとりが自分で作った地図を、自分の氏名と学籍番号で提出してください。班のデータを使っても構いません。','Submit the map you made under your own name and student ID. You may use your group’s data.');
     hint.hidden=false;
-    label(form.elements.description.labels[0],'班名を冒頭に書く。地図から分かったことと、この図だけでは言えないことを各1文。','Start with your group name. In two sentences, give one finding and one limitation.');
+    label(form.elements.description.labels[0],'地図から分かったことと、この地図だけでは言えないことを各1文。','In two sentences, give one finding and one limitation.');
+    form.elements.description.rows=3;
+    form.elements.tools.placeholder='Kepler.gl, MapLibre…';
     label(form.elements.notebookUrl.labels[0],'公開地図のリンク（任意）','Live map link (optional)');
     form.elements.notebookUrl.placeholder='https://…';
+    label(form.elements.image1.closest('fieldset').querySelector('legend'),'自分の地図','Your map');
+    label(form.elements.image1.labels[0],'地図の画像（スクリーンショットでも可）','One map image (a screenshot is fine)');
     form.elements.image2.labels[0].hidden=true;
     form.elements.image2.disabled=true;
   }
@@ -77,7 +82,7 @@
     if(isIndividualRevision) document.querySelector('#homework-week').textContent=text('第8週 · 個人で改訂','Week 8 · Individual revision');
     else if(isStudioRevision) document.querySelector('#homework-week').textContent=text('第9週 · グループで一つの図、一つの問い','Week 9 · One group graphic, one question');
     else if(isMidterm) document.querySelector('#homework-week').textContent=text('第10週 · 中間グループ発表','Week 10 · Midterm group presentations');
-    else if(isSpatial) document.querySelector('#homework-week').textContent=text('第11週 · 空間ビュー','Week 11 · Spatial view');
+    else if(isSpatial) document.querySelector('#homework-week').textContent=text('第11週 · 個人制作','Week 11 · Individual map');
     else if(schedule) document.querySelector('#homework-week').textContent=schedule.challenge;
     if(!schedule) return;
     const open=Date.now()>=schedule.opensAt && Date.now()<schedule.deadline;
@@ -108,7 +113,7 @@
       const savedKey=`dataviz-revision-${week}-${body.studentId.toLowerCase()}`;
       body.revisionToken=form.elements.revisionCode.value.trim() || localStorage.getItem(savedKey) || crypto.randomUUID();
       localStorage.setItem(savedKey,body.revisionToken);
-      const imageInputs=isIndividualRevision||isMidterm?['image1']:['image1','image2'];
+      const imageInputs=isIndividualRevision||isMidterm||isSpatial?['image1']:['image1','image2'];
       const images=imageInputs.map(name=>form.elements[name].files[0]).filter(Boolean);
       if(isStudioRevision&&images.length!==2) throw new Error(text('完成版と最初の試作の画像を両方選んでください。','Choose both the final graphic and the first group draft.'));
       body.images=await Promise.all(images.map(compress));

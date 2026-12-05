@@ -11,12 +11,12 @@ look: From John Snow’s cholera map to the bear-sightings project. What changes
 look_ja: ジョン・スノーのコレラ地図から、クマの目撃情報の作品へ。記録を地図にすると、何が見えてくるか。
 learn: Recreate two earthquake maps in Kepler.gl, then make a web map in MapLibre.
 learn_ja: Kepler.glで二つの地震地図を再現し、MapLibreでWeb地図をつくる。
-schedule: 10:40–11:00|GIS lecture|John Snow and the bear-sightings project;11:00–11:45|Two mapping challenges|20 minutes in Kepler.gl, then 25 minutes in MapLibre;11:45–12:20|Group studio|One spatial view for your midterm project
-schedule_ja: 10:40–11:00|GIS講義|ジョン・スノーとクマの目撃情報;11:00–11:45|二つの地図チャレンジ|Kepler.gl 20分、MapLibre 25分;11:45–12:20|グループ制作|中間発表の作品に空間ビューを一つ
-homework: Add one spatial view to your group project. One representative submits for the group.
-homework_ja: 班のプロジェクトに空間ビューを一つ加える。代表者が班で1回提出する。
-requirements: Submit one spatial graphic or annotated screenshot and its data-source link.;In two sentences, explain one finding and one limit. A live map link is optional.;If your topic has no usable location data, the class earthquake dataset is fine.
-requirements_ja: 空間可視化または注釈付き画像を1枚と、データの出典リンクを提出する。;発見したことと、この図だけでは言えないことを各1文。公開地図のリンクは任意。;位置情報が使えないテーマなら、授業の地震データでも構いません。
+schedule: 10:40–11:00|GIS lecture|John Snow and the bear-sightings project;11:00–11:45|Two mapping challenges|20 minutes in Kepler.gl, then 25 minutes in MapLibre;11:45–12:20|Individual mapping studio|Draft your own map
+schedule_ja: 10:40–11:00|GIS講義|ジョン・スノーとクマの目撃情報;11:00–11:45|二つの地図チャレンジ|Kepler.gl 20分、MapLibre 25分;11:45–12:20|個人制作|自分の地図を試作する
+homework: Each student makes and submits their own map. You can map one aspect of your group project, use the class earthquake data, or choose another topic.
+homework_ja: 一人ひとりが自分で地図を作り、個人で提出します。班のプロジェクトの一面、授業の地震データ、または別のテーマを選べます。
+requirements: Submit one image of your map (a screenshot is fine) and its data-source link.;In two sentences, explain one finding and one limit. A live map link is optional.
+requirements_ja: 自分の地図の画像（スクリーンショットでも可）1枚と、データの出典リンクを提出する。;発見したことと、この地図だけでは言えないことを各1文。公開地図のリンクは任意。
 challenge: Spatial view
 challenge_ja: 空間ビュー
 tools: Kepler.gl or MapLibre
@@ -57,18 +57,16 @@ link_label: MapLibre guide, starter, and prompts
 link_label_ja: MapLibreの手順・ひな形・プロンプト
 
 ### Activity 3
-title: Group studio — What does location explain?
-title_ja: グループ制作 ― 場所から何が分かる？
-text: 35 min · Use a spatial comparison to answer one question about your project.
-text_ja: 35分 · 班のプロジェクトから問いを一つ選び、空間的な比較で答える。
+title: Individual mapping studio
+title_ja: 個人制作 ― 自分の地図
+text: 35 min · Pick one question a map could answer. Your group’s data is an option, but the map is your own.
+text_ja: 35分 · 地図で答えられる問いを一つ選ぶ。班のデータを使ってもよいが、地図は自分で作る。
 steps:
-- Agree on a question that needs a map. Identify the location data you actually have.
-- Build or sketch one view using points, a route, or areas. Use the class data if your project has no usable locations.
-- In the final five minutes, agree on one finding and one limitation. Refine this graphic for homework.
+- Work on your own map using the group project, the class earthquake data, or another topic.
+- In the final five minutes, note one finding and one limitation. Refine this map for homework.
 steps_ja:
-- 地図が必要な問いを一つ決め、使える位置データを確認する。
-- 点・経路・面のどれかで図を一つ試作する。位置情報がなければ授業のデータを使う。
-- 最後の5分で発見と限界を一つずつ確認する。この図を宿題で仕上げる。
+- 班のプロジェクト、授業の地震データ、または別のテーマから、自分の地図を試作する。
+- 最後の5分で、発見と限界を一つずつメモする。この地図を宿題で仕上げる。
 
 ## Activity 1 Materials
 

@@ -4,7 +4,7 @@
     {"id":"soho","label":{"en":"GIS lecture","ja":"GIS講義"}},
     {"id":"kepler","label":{"en":"Kepler.gl · 20 min","ja":"Kepler.gl · 20分"}},
     {"id":"maplibre","label":{"en":"MapLibre · 25 min","ja":"MapLibre · 25分"}},
-    {"id":"studio","label":{"en":"Group studio · 35 min","ja":"グループ制作 · 35分"}},
+    {"id":"studio","label":{"en":"Individual studio · 35 min","ja":"個人制作 · 35分"}},
     {"id":"homework","label":{"en":"Homework","ja":"宿題"}}
   ],
   "slides":[
@@ -80,16 +80,16 @@
     },
     {
       "id":"studio","kind":"gis-studio","mark":"35",
-      "title":{"en":"Where does your question happen?","ja":"班の問いは、どこで起きる？"},
-      "lines":{"en":["One spatial question","One rough map","One finding and one limit"],"ja":["場所に関わる問いを一つ","地図の試作を一つ","発見と限界を一つずつ"]},
+      "title":{"en":"Your own map","ja":"自分の地図"},
+      "lines":{"en":["One question a map can answer","Use your group’s data or choose a new topic."],"ja":["地図で答えられる問いを一つ","班のデータでも新しいテーマでも可"]},
       "section":"studio",
-      "notes":{"en":"11:45–12:20. Use the first 30 minutes to agree on the spatial question and sketch or build one view for the group project. Use the last five minutes to check what the map shows and agree on what to revise. If the project lacks useful location data, pose a fresh question using the class earthquake snapshot. Nothing from the two practice labs needs to be submitted separately.","ja":"11:45〜12:20。最初の30分で空間的な問いを決め、班のプロジェクトの図を一つ下書きまたは試作する。最後の5分で図の根拠と次の修正を確認する。位置情報が使えない班は授業の地震データに新しい問いを立ててよい。前半二つの練習は別々に提出する必要はない。"}
+      "notes":{"en":"11:45–12:20. Use the first 30 minutes to choose a spatial question and draft your own map. You can focus on one aspect of your group project, use the class earthquake data, or choose another topic. Use the last five minutes to note what the map shows and what it cannot tell you. There is no separate submission for the two practice labs.","ja":"11:45〜12:20。最初の30分で場所に関わる問いを決め、自分の地図を試作する。班のプロジェクトの一面、授業の地震データ、または別のテーマを使ってよい。最後の5分で、地図から分かることと分からないことをメモする。前半二つの練習の提出は不要。"}
     },
     {
       "id":"homework","kind":"gis-homework","mark":"1",
-      "title":{"en":"One spatial graphic","ja":"空間可視化を一枚"},
+      "title":{"en":"One map per student","ja":"一人一枚、自分の地図"},
       "lines":{"en":["One image and the source link","One finding. One limitation."],"ja":["図1枚とデータの出典","発見と限界を各1文"]},
-      "notes":{"en":"One representative submits the refined spatial graphic by Thursday, Dec. 17 at 23:59 JST. An annotated screenshot is enough. A working map link is optional. The assignment uses the same project question as the studio whenever location is meaningful; the class data is an alternative.","ja":"12月17日（木）23:59 JSTまでに、代表者が修正版を一回提出する。注釈付きのスクリーンショットでよい。公開地図リンクは任意。場所が意味を持つ場合は制作時間に扱った班の問いを使い、難しければ授業のデータを使う。"}
+      "notes":{"en":"Each student refines and submits their own map by Thursday, Dec. 17 at 23:59 JST. A screenshot is fine. Include the data source and two sentences: one finding and one limitation. A live map link is optional.","ja":"一人ひとりが自分の地図を仕上げ、12月17日（木）23:59 JSTまでに提出する。スクリーンショットでも可。データの出典と、発見・限界を各1文添える。公開地図のリンクは任意。"}
     }
   ]
 }

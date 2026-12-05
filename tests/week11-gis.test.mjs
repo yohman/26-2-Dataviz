@@ -32,7 +32,7 @@ test('Week 11 retains its release, sequence and bilingual live guide links',()=>
   assert.equal(studioDeckOpening(agenda),Date.parse('2026-12-10T00:00:00+09:00'));
   assert.equal(safeDeckReturn('agenda.html?p#week-11',11),'agenda.html?p#week-11');
   assert.match(agenda, /\[Lecture slides\]\(lecture\.html\?week=11\)/);
-  assert.match(agenda, /Kepler.gl[\s\S]*### Activity 2\ntitle: MapLibre[\s\S]*### Activity 3\ntitle: Group studio/);
+  assert.match(agenda, /Kepler.gl[\s\S]*### Activity 2\ntitle: MapLibre[\s\S]*### Activity 3\ntitle: Individual mapping studio/);
   assert.deepEqual(deck.chapters.map(c=>c.id),['soho','kepler','maplibre','studio','homework']);
   assert.equal(deck.slides[1].image,deck.slides[2].image);
   assert.equal(deck.slides[2].pump,true);
@@ -75,4 +75,17 @@ test('the separate MapLibre sample distinguishes code edits from a live preview'
   assert.match(html,/map\.addSource/);assert.match(html,/map\.addLayer/);assert.match(html,/map\.setFilter/);
   assert.match(html,/popup\.setLngLat.*\.setText/);
   assert.match(text('assets/homework-submissions.js'),/isSpatial=week===11/);
+});
+
+test('Week 11 assigns one map per student and keeps group data optional',()=>{
+  assert.match(agenda,/Each student makes and submits their own map/);
+  assert.match(agenda,/You can map one aspect of your group project/);
+  assert.match(text('week11-gis-guide.html'),/Each student submits one image of their own map/);
+  const homework=deck.slides.find(s=>s.id==='homework');
+  assert.match(renderWeek11(homework,{ja:false}),/One map per student/);
+  assert.match(renderWeek11(homework,{ja:true}),/一人一枚、自分の地図/);
+  const form=text('assets/homework-submissions.js');
+  assert.match(form,/isSpatial\) \{[\s\S]*?under your own name and student ID/);
+  assert.match(form,/\|\|isSpatial\?\['image1'\]/);
+  assert.match(form,/if\(isMidterm\)body.teammates/);
 });
