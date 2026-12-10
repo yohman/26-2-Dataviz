@@ -1,23 +1,100 @@
-const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc = value => String(value ?? '').replace(/[&<>"']/g, character =>
+  ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[character]);
 
-export function renderWeek11(slide,{ja=false,preview=false}={}){
-  const lang=ja?'ja':'en',t=o=>o?.[lang]||'';
-  const title=esc(t(slide.title));
-  const img=(alt=title)=>`<img src="${esc(slide.image)}" alt="${alt}" draggable="false">`;
-  const guide=section=>`week11-gis-guide.html${preview?'?p':''}#${section}`;
-  const mapHref=`data/week11-map-starter.html?lang=${lang}${preview?'&p':''}`;
-  const lines=(o,tag='ol')=>`<${tag} class="w11-lines">${(o?.[lang]||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</${tag}>`;
-  const act=(href,label,extra='',external=false)=>`<a class="w11-link ${extra}" href="${esc(href)}"${external?' target="_blank" rel="noopener noreferrer"':''}>${esc(label)}</a>`;
-  if(slide.kind==='gis-archive')return `<figure class="w11-archive">${img()}<figcaption><span>SOHO</span><strong>${esc(slide.stamp)}</strong></figcaption></figure>`;
-  if(slide.kind==='gis-detail')return `<figure class="w11-detail">${img()}${slide.pump?`<div class="w11-pump" aria-hidden="true"></div><figcaption>${title}</figcaption>`:''}</figure>`;
-  if(slide.kind==='gis-street')return `<div class="w11-street"><div><h1>${title}</h1><p>${esc(slide.address)}</p><div class="w11-actions">${act(slide.mapHref,'Google Maps','w11-outline',true)}${act(slide.panoHref,ja?'ストリートビュー':'Street View','',true)}</div></div><figure>${img(ja?'復元ポンプの台座にある銘板':'The informational plaque on the base of the replica pump')}<figcaption>Jamzze / Wikimedia Commons · CC BY-SA 4.0</figcaption></figure></div>`;
-  if(slide.kind==='gis-layers')return `<div class="w11-layers">${img(ja?'ブロード・ストリート周辺':'Streets around Broad Street')}<div><h1>${title}</h1>${lines(slide.lines,'ul')}</div></div>`;
-  if(slide.kind==='gis-bears')return `<figure class="w11-bears"><figcaption>${title}</figcaption>${img()}</figure>`;
-  if(slide.kind==='gis-map')return `<div class="w11-map-art"><iframe src="${esc(mapHref)}&amp;embed=1&amp;min=${esc(slide.minimum)}" title="${title}" tabindex="-1" loading="eager"></iframe><div class="w11-map-label"><h1>${title}</h1><p>${esc(t(slide.note))}</p></div></div>`;
-  if(slide.kind==='gis-quakes')return `<div class="w11-quakes"><iframe src="data/week11-quake-reference.html?lang=${lang}&amp;mode=${esc(slide.mode)}&amp;slide=1" title="${title}"></iframe></div>`;
-  const when=slide.section==='kepler'?'11:00–11:20':slide.section==='maplibre'?'11:20–11:45':'11:45–12:20';
-  if(slide.kind==='gis-tool')return `<div class="w11-tool w11-tool-${esc(slide.section)}"><div class="w11-tool-name"><span>${esc(slide.mark)}</span><strong>${esc(slide.tool)}</strong><time>${when}</time></div><div class="w11-tool-task"><h1>${title}</h1>${lines(slide.lines,'ul')}<div class="w11-actions">${act(guide(slide.section),slide.section==='kepler'?(ja?'見本の地図':'Reference maps'):(ja?'操作ガイド':'Open the guide'))}${slide.section==='maplibre'?act(mapHref,ja?'動く地図':'Live map','w11-outline'):act('data/usgs-earthquakes-30-days.csv',ja?'地震データ CSV':'Earthquake CSV','w11-outline').replace('<a ','<a download ')}</div></div></div>`;
-  if(slide.kind==='gis-studio')return `<div class="w11-studio"><div class="w11-clock"><strong>35</strong><span>${ja?'分':'minutes'}</span></div><div class="w11-studio-copy"><time>${when}</time><h1>${title}</h1>${lines(slide.lines,'ul')}${act(guide('studio'),ja?'個人制作の案内':'Studio instructions')}</div></div>`;
-  if(slide.kind==='gis-homework')return `<div class="w11-homework"><div class="w11-homework-num" aria-hidden="true">1</div><div><p class="w11-act-label">${ja?'宿題':'HOMEWORK'}</p><h1>${title}</h1>${lines(slide.lines,'ul')}<time datetime="2026-12-17T23:59:00+09:00">${ja?'12月17日（木）23:59 JST':'Thu, Dec 17 · 23:59 JST'}</time>${act('homework-submit.html?week=11',ja?'宿題を提出':'Submit homework')}</div></div>`;
+export function renderWeek11(slide, {ja = false, preview = false} = {}) {
+  const lang = ja ? 'ja' : 'en';
+  const localize = value => value?.[lang] || '';
+  const title = esc(localize(slide.title));
+  const image = (alt = title) => `<img src="${esc(slide.image)}" alt="${alt}" draggable="false">`;
+  const guide = section => `week11-gis-guide.html${preview ? '?p' : ''}#${section}`;
+  const map = `data/week11-map-starter.html?lang=${lang}${preview ? '&p' : ''}`;
+  const list = (items, className = 'w11-lines') =>
+    `<ul class="${className}">${(localize(items) || []).map(item => `<li>${esc(item)}</li>`).join('')}</ul>`;
+  const link = (href, label, attributes = '') =>
+    `<a class="w11-link" href="${esc(href)}"${attributes}>${esc(label)}</a>`;
+  const external = ' target="_blank" rel="noopener noreferrer"';
+
+  if (slide.kind === 'gis-archive') return `
+    <figure class="w11-archive">
+      ${image(ja ? '1854年のソーホーを記録したジョン・スノーのコレラ地図' : 'John Snow’s map of the 1854 Soho cholera outbreak')}
+      <figcaption><span>SOHO</span><strong>${esc(slide.stamp)}</strong></figcaption>
+    </figure>`;
+
+  if (slide.kind === 'gis-detail') return `
+    <figure class="w11-detail">
+      ${image()}
+      ${slide.pump ? `<div class="w11-pump" aria-hidden="true"></div><figcaption>${title}</figcaption>` : ''}
+    </figure>`;
+
+  if (slide.kind === 'gis-street') return `
+    <div class="w11-street">
+      <div class="w11-street-copy">
+        <h1>${title}</h1><p>${esc(slide.address)}</p>
+        <div class="w11-actions">
+          ${link(slide.panoHref, ja ? 'ストリートビュー' : 'Street View', external)}
+          ${link(slide.mapHref, 'Google Maps', external)}
+        </div>
+      </div>
+      <figure>
+        ${image(ja ? '復元ポンプの台座にある銘板' : 'The informational plaque on the base of the replica pump')}
+        <figcaption>Jamzze / Wikimedia Commons · CC BY-SA 4.0</figcaption>
+      </figure>
+    </div>`;
+
+  if (slide.kind === 'gis-layers') return `
+    <div class="w11-layers">
+      ${image(ja ? 'ブロード・ストリート周辺' : 'Streets around Broad Street')}
+      <div class="w11-layers-copy"><h1>${title}</h1>${list(slide.lines, 'w11-layer-list')}</div>
+    </div>`;
+
+  if (slide.kind === 'gis-bears') return `
+    <figure class="w11-bears">
+      ${image(ja ? '東京都で報告されたクマの目撃情報を比較する学生作品' : 'Student maps comparing reported bear sightings around Tokyo')}
+      <figcaption>${title}</figcaption>
+    </figure>`;
+
+  if (slide.kind === 'gis-map') return `
+    <div class="w11-map-art">
+      <iframe src="${esc(map)}&amp;embed=1&amp;min=${esc(slide.minimum)}" title="${title}"></iframe>
+      <div class="w11-map-label"><h1>${title}</h1><p>${esc(localize(slide.note))}</p></div>
+    </div>`;
+
+  if (slide.kind === 'gis-quakes') return `
+    <div class="w11-quakes">
+      <iframe src="data/week11-quake-reference.html?lang=${lang}&amp;mode=${esc(slide.mode)}&amp;slide=1&amp;v=full-width-20261210" title="${title}"></iframe>
+    </div>`;
+
+  if (slide.kind === 'gis-tool') {
+    const kepler = slide.section === 'kepler';
+    return `
+      <div class="w11-brief w11-brief-${esc(slide.section)}">
+        <p class="w11-context"><span>${esc(slide.tool)}</span><time>${kepler ? '11:00–11:20' : '11:20–11:45'}</time></p>
+        <h1>${title}</h1>
+        ${list(slide.lines)}
+        <div class="w11-actions">
+          ${link(guide(slide.section), kepler ? (ja ? '見本の地図' : 'Reference maps') : (ja ? '操作ガイド' : 'Open the guide'))}
+          ${kepler ? link('data/usgs-earthquakes-30-days.csv', ja ? '地震データ CSV' : 'Earthquake CSV', ' download') : link(map, ja ? '動く地図' : 'Live map')}
+        </div>
+      </div>`;
+  }
+
+  if (slide.kind === 'gis-studio') return `
+    <div class="w11-brief w11-brief-studio">
+      <p class="w11-context"><span>${ja ? '個人制作' : 'Individual studio'}</span><time>11:45–12:20</time></p>
+      <h1>${title}</h1>
+      ${list(slide.lines)}
+      <div class="w11-actions">${link(guide('studio'), ja ? '個人制作の案内' : 'Studio instructions')}</div>
+    </div>`;
+
+  if (slide.kind === 'gis-homework') return `
+    <div class="w11-brief w11-brief-homework">
+      <p class="w11-context">${ja ? '宿題' : 'Homework'}</p>
+      <h1>${title}</h1>
+      ${list(slide.lines)}
+      <div class="w11-actions">
+        ${link('homework-submit.html?week=11', ja ? '宿題を提出' : 'Submit homework')}
+        <time class="w11-deadline" datetime="2026-12-17T23:59:00+09:00">${ja ? '12月17日（木）23:59 JST' : 'Thu, Dec 17, 23:59 JST'}</time>
+      </div>
+    </div>`;
   return '';
 }

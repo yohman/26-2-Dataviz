@@ -24,12 +24,18 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff2bd;outline-offse
 #cursor::-moz-range-thumb{width:14px;height:23px;background:transparent;border:0}
 .dates{display:flex;justify-content:space-between;gap:10px;font-variant-numeric:tabular-nums;color:#c9c9ae;font-size:10px}
 @media(max-width:480px){footer{gap:2px 8px}}
-body.slide-map{padding:25px;gap:10px}
-.slide-map h1{font-size:54px}
-.slide-map small,.slide-map footer,.slide-map .dates{font-size:20px}
-.slide-map #labels,.slide-map .time-head,.slide-map button{font-size:23px}
-.slide-map #labels i{width:14px;height:14px}
-.slide-map button{min-height:44px}
+html.slide-map, body.slide-map { background: #fff; color: #231f1c; }
+body.slide-map { padding: clamp(10px, 2.6vh, 30px) clamp(12px, 4vw, 72px) 10px; gap: clamp(4px, 1vh, 11px); }
+.slide-map h1 { font: 650 clamp(1.23rem, 3.3vw, 3rem)/1.14 system-ui, sans-serif; letter-spacing: -.045em; }
+.slide-map small, .slide-map footer, .slide-map .dates { color: #625b53; font-size: clamp(.64rem, 1.1vw, .92rem); }
+.slide-map #labels, .slide-map .time-head, .slide-map button { color: #302720; font-size: clamp(.67rem, 1.24vw, 1rem); }
+.slide-map #map { background: #fff; }
+.slide-map #add { align-self: start; }
+.slide-map button { min-height: 34px; background: #f3eaea; color: #832b3a; }
+.slide-map button:hover { background: #eedddd; }
+.slide-map button:focus-visible, .slide-map input:focus-visible { outline: 2px solid #983345; }
+.slide-map #time { border-color: #e7e1d9; }
+.slide-map .hist-wrap { height: clamp(22px, 7vh, 57px); }
 </style>
 </head>
 <body>
@@ -43,5 +49,5 @@ body.slide-map{padding:25px;gap:10px}
   <div class="dates"><span id="start"></span><span id="end"></span></div>
 </section>
 <footer><a href="https://earthquake.usgs.gov/fdsnws/event/1/" target="_blank" rel="noopener">USGS Earthquake Catalog</a><a href="https://www.naturalearthdata.com/about/terms-of-use/" target="_blank" rel="noopener">Natural Earth</a></footer>
-<script type="module" src="../assets/week11-quakes.mjs?v=20261205b"></script>
+<script type="module" src="../assets/week11-quakes.mjs?v=full-width-20261210"></script>
 </body></html>

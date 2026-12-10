@@ -28,11 +28,22 @@ async function drawReference(){
   const $=id=>document.getElementById(id),params=new URLSearchParams(location.search);
   const ja=params.get('lang')==='ja', tr=(en,jp)=>ja?jp:en;
   const mode=['time','demo'].includes(params.get('mode'))?params.get('mode'):'all';
-  const palette=['#f4c46a','#ee846c','#9bbde5'],date=new Intl.DateTimeFormat(ja?'ja-JP':'en-GB',{month:'short',day:'numeric',timeZone:'UTC'});
+  const inLecture = params.has('slide');
+  const colors = inLecture ? {
+    depth: ['#b98939','#a63345','#386553'],
+    ocean: '#fff', grid: '#eeeae4', land: '#ebe5da', coast: '#c8bfb3',
+    range: '#f7eceb', selected: '#a63345', bars: '#baa99f'
+  } : {
+    depth: ['#f4c46a','#ee846c','#9bbde5'],
+    ocean: '#111f1d', grid: '#253730', land: '#394840', coast: '#657268',
+    range: '#364330', selected: '#f4c46a', bars: '#89938b'
+  };
+  const palette=colors.depth,date=new Intl.DateTimeFormat(ja?'ja-JP':'en-GB',{month:'short',day:'numeric',timeZone:'UTC'});
   const display=t=>date.format(t);
   let active=mode==='time',offset=0,timer=null;
   document.documentElement.lang=ja?'ja':'en';
-  document.body.classList.toggle('slide-map',params.has('slide'));
+  document.documentElement.classList.toggle('slide-map',inLecture);
+  document.body.classList.toggle('slide-map',inLecture);
   $('heading').textContent=mode==='all'?tr('30 days of earthquakes','30日間の地震'):tr('Earthquakes in motion','地震を時間で見る');
   $('geography').ariaLabel=tr('World map of recorded earthquake epicenters','世界の地震の震央を示した地図');
   $('loading').textContent=tr('Loading earthquake records…','地震データを読み込み中…');
@@ -65,12 +76,12 @@ async function drawReference(){
       [w,h]=[b.width,b.height];dpr=Math.min(window.devicePixelRatio||1,2);scale=Math.min(w/361,h/196);
       map.width=base.width=Math.round(w*dpr);map.height=base.height=Math.round(h*dpr);
       const bc=base.getContext('2d');bc.setTransform(dpr,0,0,dpr,0,0);
-      bc.fillStyle='#111f1d';bc.fillRect(0,0,w,h);
+      bc.fillStyle=colors.ocean;bc.fillRect(0,0,w,h);
       bc.save();bc.beginPath();bc.rect(x(-20),0,360*scale,h);bc.clip();
-      bc.strokeStyle='#253730';bc.lineWidth=.65;
+      bc.strokeStyle=colors.grid;bc.lineWidth=.65;
       for(let i=0;i<360;i+=30){const px=x(i);bc.beginPath();bc.moveTo(px,0);bc.lineTo(px,h);bc.stroke();}
       for(let i=-60;i<=75;i+=15){const py=y(i);bc.beginPath();bc.moveTo(x(-20),py);bc.lineTo(x(340),py);bc.stroke();}
-      bc.fillStyle='#394840';bc.strokeStyle='#657268';bc.lineWidth=.55;
+      bc.fillStyle=colors.land;bc.strokeStyle=colors.coast;bc.lineWidth=.55;
       for(const polygon of landPolygons)for(const shift of [-360,0,360]){
         bc.beginPath();
         for(const ring of polygon){
@@ -110,9 +121,9 @@ async function drawReference(){
       hist.width=Math.round(b.width*dpr);hist.height=Math.round(b.height*dpr);
       const hc=hist.getContext('2d');hc.scale(dpr,dpr);
       const step=b.width/30,left=offset*step,right=(offset+WINDOW)*step;
-      hc.fillStyle='#364330';hc.fillRect(left,0,right-left,b.height);
-      bins.forEach((n,i)=>{const bar=n/highest*(b.height-3);hc.fillStyle=i+.5>=offset&&i+.5<offset+WINDOW?'#f4c46a':'#89938b';hc.fillRect(i*step+1,b.height-bar,Math.max(1,step-2),bar);});
-      hc.strokeStyle='#f4c46a';hc.strokeRect(left+.5,.5,Math.max(1,right-left-1),b.height-1);
+      hc.fillStyle=colors.range;hc.fillRect(left,0,right-left,b.height);
+      bins.forEach((n,i)=>{const bar=n/highest*(b.height-3);hc.fillStyle=i+.5>=offset&&i+.5<offset+WINDOW?colors.selected:colors.bars;hc.fillRect(i*step+1,b.height-bar,Math.max(1,step-2),bar);});
+      hc.strokeStyle=colors.selected;hc.strokeRect(left+.5,.5,Math.max(1,right-left-1),b.height-1);
     }
     function reveal(){active=true;$('add').hidden=true;$('time').hidden=false;resize();}
     function stop(){clearInterval(timer);timer=null;$('play').textContent='▶';$('play').ariaLabel=tr('Play timeline','時間変化を再生');}
