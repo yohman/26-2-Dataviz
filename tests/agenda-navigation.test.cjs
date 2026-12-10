@@ -10,7 +10,9 @@ test('Week 11 agenda renders three guest talks and three hands-on activity tabs'
   vm.runInContext("var week = parseWeek(source, '11-maps-spatial-thinking.md')", context);
   assert.equal(vm.runInContext("week.guestTalks.map(talk => talk.name).join(', ')", context), 'AK, Ryunosuke, Moriumi');
   assert.equal(vm.runInContext("week.activities.map(activity => activity.tab).join(', ')", context), 'Kepler.gl, MapLibre, Folium');
-  assert.match(vm.runInContext("guestProgram(week, 'lecture.html?week=11')", context), /John Snow[\s\S]*Ryunosuke[\s\S]*Closing remarks[\s\S]*11:25–11:55[\s\S]*11:55–12:10[\s\S]*12:10–12:20/);
+  const program = vm.runInContext("guestProgram(week, 'lecture.html?week=11')", context);
+  assert.match(program, /John Snow[\s\S]*Ryunosuke[\s\S]*Closing remarks[\s\S]*Kepler\.gl[\s\S]*MapLibre[\s\S]*Folium/);
+  assert.doesNotMatch(program, /<time|\d{1,2}:\d{2}/);
   context.window.courseLanguage = 'ja';
   assert.match(vm.runInContext("guestProgram(week, 'lecture.html?week=11')", context), /ジョン・スノー[\s\S]*リュウノスケ[\s\S]*モリウミ[\s\S]*地図づくり/);
 });

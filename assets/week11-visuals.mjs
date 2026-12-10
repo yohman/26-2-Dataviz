@@ -52,8 +52,9 @@ export function renderWeek11(slide, {ja = false, preview = false} = {}) {
     </figure>`;
 
   if (slide.kind === 'gis-detail') return `
-    <figure class="w11-detail${slide.fit === 'contain' ? ' w11-detail-contain' : ''}">
-      ${image()}
+    <figure class="w11-detail${slide.fit === 'contain' ? ' w11-detail-contain' : ''}"${slide.credit ? ' data-credited' : ''}>
+      ${image(slide.imageAlt ? esc(localize(slide.imageAlt)) : title)}
+      ${credit(slide.credit)}
       ${slide.pump ? `<div class="w11-pump" aria-hidden="true"></div><figcaption>${title}</figcaption>` : ''}
     </figure>`;
 
@@ -84,7 +85,7 @@ export function renderWeek11(slide, {ja = false, preview = false} = {}) {
     </div>`;
 
   if (slide.kind === 'gis-guest') {
-    const caption = `<h1>${title}</h1><p>${esc(localize(slide.topic))}</p><time>${esc(slide.time)}</time>`;
+    const caption = `<h1>${title}</h1><p>${esc(localize(slide.topic))}</p>`;
     if (slide.image) return `
       <figure class="w11-guest-photo" data-guest="${esc(slide.id)}">
         ${image(esc(localize(slide.imageAlt)))}
@@ -114,7 +115,7 @@ export function renderWeek11(slide, {ja = false, preview = false} = {}) {
     const kepler = slide.section === 'kepler';
     return `
       <div class="w11-brief w11-brief-${esc(slide.section)}">
-        <p class="w11-context"><span>${esc(slide.tool)}</span><time>${esc(slide.time)}</time></p>
+        <p class="w11-context"><span>${esc(slide.tool)}</span></p>
         <h1>${title}</h1>
         ${list(slide.lines)}
         <div class="w11-actions">
@@ -131,7 +132,6 @@ export function renderWeek11(slide, {ja = false, preview = false} = {}) {
         <div class="w11-live-heading">
           <div><h1>${title}</h1><p>${esc(localize(slide.topic))}</p></div>
           <div class="w11-live-actions">
-            ${slide.time ? `<time>${esc(slide.time)}</time>` : ''}
             ${folium ? link(colab, ja ? 'Colabで開く' : 'Open in Colab', external) : ''}
             ${link(guide(slide.section), ja ? '操作ガイド' : 'Open the guide')}
           </div>

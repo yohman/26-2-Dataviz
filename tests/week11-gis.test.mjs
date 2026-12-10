@@ -34,7 +34,8 @@ test('Week 11 retains its release, sequence and bilingual live guide links',()=>
   assert.match(agenda, /\[Lecture slides\]\(lecture\.html\?week=11\)/);
   assert.match(agenda, /### Activity 1\ntitle: Build a map in Kepler.gl[\s\S]*### Activity 2\ntitle: A quick MapLibre tutorial/);
   assert.match(agenda, /### Activity 3\ntitle: Make a map with Python/);
-  assert.match(agenda, /11:25–11:55\|Kepler.gl[\s\S]*11:55–12:10\|MapLibre[\s\S]*12:10–12:20\|Folium/);
+  assert.match(agenda, /^schedule: \|Kepler\.gl\|.*;\|MapLibre\|.*;\|Folium\|/m);
+  assert.doesNotMatch(agenda, /\d{1,2}:\d{2}[–〜]\d{1,2}:\d{2}/);
   assert.equal(deck.slides.at(-1).id, 'map-data');
   assert.deepEqual(deck.chapters.map(c=>c.id),['minard','cholera-london','soho','guest-ak','gis-big-players','kepler-intro','kepler-layer-gallery','kepler-cases','kepler','maplibre','folium','studio','homework','bear-project','kepler-extra','map-tools','map-data']);
   const [minard, cholera, question, soho, detail, pump] = deck.slides;
@@ -48,10 +49,11 @@ test('Week 11 retains its release, sequence and bilingual live guide links',()=>
     if(s.image)assert.ok(existsSync(new URL('../'+s.image,import.meta.url)));
     for(const ja of [false,true])assert.ok(renderWeek11(s,{ja,preview:true}),s.id);
     assert.ok(s.notes.en&&s.notes.ja,s.id);
+    assert.equal(s.time, undefined, s.id);
   }
   assert.match(renderWeek11(deck.slides.find(s=>s.id==='maplibre'),{ja:true,preview:true}),/week11-gis-guide\.html\?p#maplibre/);
   assert.deepEqual(deck.slides.slice(5,8).map(s=>s.id),['pump','broadwick-today','layers']);
-  assert.deepEqual(deck.slides.slice(8,13).map(s=>s.id),['snow-overlay','guest-ak','guest-ryunosuke','guest-moriumi','closing-remarks']);
+  assert.deepEqual(deck.slides.slice(8,14).map(s=>s.id),['snow-overlay','jhu-covid','guest-ak','guest-ryunosuke','guest-moriumi','closing-remarks']);
   assert.match(renderWeek11(deck.slides[8],{ja:true}),/week11-snow-overlay\.html\?lang=ja/);
   const overlay=text('data/week11-snow-overlay.html');
   assert.match(overlay,/World_Imagery\/MapServer/);

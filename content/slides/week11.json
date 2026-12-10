@@ -98,12 +98,23 @@
       "sources":[{"label":{"en":"Georeferenced Snow map · Esri","ja":"スノーの歴史地図（位置合わせ済み） · Esri"},"href":"https://tiles.arcgis.com/tiles/j80Jz20at6Bi0thr/arcgis/rest/services/Snow_cholera_map_detailed/MapServer"},{"label":{"en":"Esri World Imagery","ja":"Esri 世界衛星画像"},"href":"https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9"}]
     },
     {
+      "id":"jhu-covid",
+      "kind":"gis-detail",
+      "fit":"contain",
+      "annotationPage":32,
+      "image":"assets/images/week11/jhu-covid-map.webp",
+      "imageAlt":{"en":"The Johns Hopkins COVID-19 world map with red circles of different sizes showing cumulative reported cases","ja":"報告された累計感染者数を赤い円の大きさで示したジョンズ・ホプキンズ大学の世界地図"},
+      "title":{"en":"Johns Hopkins COVID-19 Dashboard","ja":"ジョンズ・ホプキンズ大学 COVID-19 ダッシュボード"},
+      "credit":{"label":{"en":"Johns Hopkins CSSE · 27 Oct 2020","ja":"ジョンズ・ホプキンズ大学 CSSE · 2020年10月27日"},"href":"https://observatoriocibermedios.upf.edu/wp-content/uploads/2022/04/INDOCS_All_2022.pdf#page=135"},
+      "notes":{"en":"Snow stacked marks for recorded deaths at individual addresses in Soho. This October 2020 screenshot of the Johns Hopkins dashboard shows cumulative reported COVID-19 cases for areas around the world. Larger red circles represent higher totals. Reporting areas vary in size, and the counts depend on testing and reporting. The map shows totals, so population is needed to compare rates.","ja":"スノーはソーホーで、住所ごとに死亡記録の印を重ねた。ジョンズ・ホプキンズ大学の2020年10月の地図は、世界各地で報告されたCOVID-19の累計感染者数を示す。合計が多いほど赤い円が大きい。集計地域の広さはさまざまで、件数は検査や報告の状況に左右される。人口あたりの割合を比べるには、各地域の人口データも必要になる。"},
+      "sources":[{"label":{"en":"Johns Hopkins Coronavirus Resource Center","ja":"ジョンズ・ホプキンズ大学 コロナウイルス情報センター"},"href":"https://coronavirus.jhu.edu/"},{"label":{"en":"Archived screenshot · Figure 4, INDOCS 2022","ja":"保存された画面 · INDOCS 2022、図4"},"href":"https://observatoriocibermedios.upf.edu/wp-content/uploads/2022/04/INDOCS_All_2022.pdf#page=135"}]
+    },
+    {
       "id":"guest-ak","kind":"gis-guest","accent":"red","annotationPage":14,
       "title":{"en":"AK","ja":"AK"},
       "image":"assets/images/week11/ak.webp",
       "imageAlt":{"en":"A person with a camera among concrete foundations and tall grass","ja":"コンクリートの基礎と草むらの中でカメラを手にした人"},
       "topic":{"en":"Designing urban spaces in Los Angeles","ja":"ロサンゼルスの都市空間をデザインする"},
-      "time":"10:50–11:00",
       "notes":{"en":"AK is an urban planner from Los Angeles.","ja":"AKはロサンゼルスの都市計画家。"}
     },
     {
@@ -112,7 +123,6 @@
       "image":"assets/images/week11/ryunosuke.webp",
       "imageAlt":{"en":"People working at laptops around a table","ja":"テーブルを囲んでノートPCで作業する人たち"},
       "topic":{"en":"Mapping a fieldwork journey through Bangladesh","ja":"バングラデシュでの卒業研究の旅を地図にする"},
-      "time":"11:00–11:10",
       "notes":{"en":"Ryunosuke is a senior. The mapping is part of his thesis fieldwork.","ja":"リュウノスケは4年生。地図づくりは卒業研究のフィールドワークの一環。"}
     },
     {
@@ -121,14 +131,12 @@
       "image":"assets/images/week11/moriumi.webp",
       "imageAlt":{"en":"Black-and-white photograph of a person seen from behind, facing bright lights","ja":"明るい照明に向かって立つ人の後ろ姿を写した白黒写真"},
       "topic":{"en":"Building map projects to explore engineering ideas","ja":"地図を使ったプロジェクトづくりから技術の関心を広げる"},
-      "time":"11:10–11:20",
       "notes":{"en":"Moriumi is the class student assistant and will show his own map projects.","ja":"授業のSAを務めるモリウミが、自分で制作した地図プロジェクトを紹介する。"}
     },
     {
       "id":"closing-remarks","kind":"gis-guest","accent":"ink","annotationPage":17,
       "title":{"en":"Yoh","ja":"ヨウ"},
       "topic":{"en":"Maps in my research since the 1990s","ja":"1990年代から続く、地図と私の研究"},
-      "time":"11:20–11:25",
       "notes":{"en":"Maps have informed my research since the 1990s and continue to do so today.","ja":"地図は1990年代から現在まで、私の研究を支えてきました。"}
     },
     {
@@ -249,11 +257,11 @@
       "sources":[{"label":{"en":"Kepler.gl · Time Playback","ja":"Kepler.gl公式：時間フィルターの再生"},"href":"https://docs.kepler.gl/docs/user-guides/h-playback"}]
     },
     {
-      "id":"kepler","kind":"gis-tool","mark":"01","tool":"Kepler.gl","time":"11:25–11:55","annotationPage":9,
+      "id":"kepler","kind":"gis-tool","mark":"01","tool":"Kepler.gl","annotationPage":9,
       "title":{"en":"Build an earthquake map","ja":"地震地図をつくる"},
       "lines":{"en":["Recreate the two reference views","Make a map that shows one pattern you found"],"ja":["二つの見本を再現する","気づいた傾向が伝わる地図をつくる"]},
       "section":"kepler",
-      "notes":{"en":"11:25–11:55. Import the class CSV and recreate the two reference views. In Map B, a moving time window filters the events. Then make your own map showing a pattern you found. You may refine this map for homework.","ja":"11:25〜11:55。共通のCSVを読み込み、二つの見本を再現する。地図Bでは、動く時間範囲に入った地震を表示する。そのあと、見つけた傾向が伝わる地図をつくる。この地図を宿題で仕上げてもよい。"}
+      "notes":{"en":"Import the class CSV and recreate the two reference views. In Map B, a moving time window filters the events. Then make your own map showing a pattern you found. You may refine this map for homework.","ja":"共通のCSVを読み込み、二つの見本を再現する。地図Bでは、動く時間範囲に入った地震を表示する。そのあと、見つけた傾向が伝わる地図をつくる。この地図を宿題で仕上げてもよい。"}
     },
     {
       "id":"kepler-map-b","kind":"gis-quakes","mode":"time","annotationPage":10,
@@ -261,11 +269,11 @@
       "notes":{"en":"Play or scrub the reference and reconstruct it in Kepler.gl with the same CSV. Compare one three-day window with another. A cluster that looks continuous over 30 days may turn out to be concentrated in a much shorter period.","ja":"見本を再生したり時間を動かしたりし、同じCSVでKepler.glに再現する。二つの3日間を比較する。30日間では持続して見える集中も、短い期間に限られることがある。"}
     },
     {
-      "id":"maplibre","kind":"gis-tool","mark":"02","tool":"MapLibre","time":"11:55–12:10","annotationPage":11,
+      "id":"maplibre","kind":"gis-tool","mark":"02","tool":"MapLibre","annotationPage":11,
       "title":{"en":"A map for someone else","ja":"誰かに伝える地図"},
       "lines":{"en":["GeoJSON source","Circle layer","Click for the record"],"ja":["GeoJSONのデータソース","円のレイヤー","クリックで元の数値"]},
       "section":"maplibre",
-      "notes":{"en":"11:55–12:10. Open the live map, click a point and try the M5+ filter. Change the point color and find the matching setting in the starter HTML. The source holds the records, the layer draws them, and the controls change what readers see.","ja":"11:55〜12:10。サンプル地図を開いて点をクリックし、M5以上に絞る。点の色を変え、ひな形のHTMLで対応する設定を探す。ソースは記録を持ち、レイヤーはそれを描き、操作によって表示が変わる。"}
+      "notes":{"en":"Open the live map, click a point and try the M5+ filter. Change the point color and find the matching setting in the starter HTML. The source holds the records, the layer draws them, and the controls change what readers see.","ja":"サンプル地図を開いて点をクリックし、M5以上に絞る。点の色を変え、ひな形のHTMLで対応する設定を探す。ソースは記録を持ち、レイヤーはそれを描き、操作によって表示が変わる。"}
     },
     {
       "id":"folium",
@@ -273,10 +281,9 @@
       "annotationPage":19,
       "title":{"en":"Folium","ja":"Folium"},
       "topic":{"en":"Python → map → HTML","ja":"Python → 地図 → HTML"},
-      "time":"12:10–12:20",
       "file":"data/week11-folium-map.html",
       "section":"folium",
-      "notes":{"en":"12:10–12:20. The same 118 USGS events used in the MapLibre starter become a Leaflet map from a Python notebook. Run the first three code cells in Colab. Change MIN_MAGNITUDE from 4.5 to 5.0 and rerun the map cell. The count should change from 118 to 24. The optional final cell saves an HTML map. GeoJSON stores longitude first and Folium takes latitude first.","ja":"12:10〜12:20。MapLibreと同じUSGSの118件を、PythonのノートブックでLeaflet地図にする。Colabで最初の3つのコードセルを実行。MIN_MAGNITUDEを4.5から5.0に変えて地図のセルを再実行すると、118件から24件になる。最後のセルは任意でHTMLを保存する。GeoJSONは経度が先、Foliumは緯度が先。"},
+      "notes":{"en":"The same 118 USGS events used in the MapLibre starter become a Leaflet map from a Python notebook. Run the first three code cells in Colab. Change MIN_MAGNITUDE from 4.5 to 5.0 and rerun the map cell. The count should change from 118 to 24. The optional final cell saves an HTML map. GeoJSON stores longitude first and Folium takes latitude first.","ja":"MapLibreと同じUSGSの118件を、PythonのノートブックでLeaflet地図にする。Colabで最初の3つのコードセルを実行。MIN_MAGNITUDEを4.5から5.0に変えて地図のセルを再実行すると、118件から24件になる。最後のセルは任意でHTMLを保存する。GeoJSONは経度が先、Foliumは緯度が先。"},
       "sources":[{"label":{"en":"Folium documentation","ja":"Folium公式ガイド"},"href":"https://python-visualization.github.io/folium/latest/getting_started.html"}]
     },
     {

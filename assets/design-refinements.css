@@ -102,3 +102,50 @@
 }
 
 .agenda-page #week-8 .lecture-summary{font:600 clamp(3.2rem,5.5vw,5.5rem)/1 var(--serif);letter-spacing:-.045em}
+
+/* Week 11 home feature. */
+.cholera-splash {
+  display: grid;
+  position: relative;
+  isolation: isolate;
+  align-items: end;
+  min-height: clamp(28rem, 58vw, 44rem);
+  overflow: hidden;
+  background: #1c1715;
+  color: white;
+  text-decoration: none;
+}
+.cholera-splash img {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 55%;
+}
+.cholera-splash::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(0deg, #191410f5, #191410aa 27%, #19141030 49%, transparent 72%);
+}
+.cholera-splash-copy { padding-block: 3rem clamp(2rem, 5vw, 4rem); }
+.cholera-splash .eyebrow { margin: 0 0 .75rem; color: #ffd9a6; }
+.cholera-splash h1 {
+  margin: 0;
+  font: 500 clamp(2.85rem, 7.2vw, 7rem)/.98 var(--serif);
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+.cholera-splash-context { margin: .65rem 0 1.2rem; color: rgb(255 255 255 / 70%); font-size: clamp(1rem, 2.1vw, 1.6rem); }
+.cholera-splash:hover, .cholera-splash:focus-visible { color: white; }
+.cholera-splash:focus-visible { outline: 3px solid #ffd9a6; outline-offset: -5px; }
+.cholera-splash:hover #splash-link, .cholera-splash:focus-visible #splash-link { text-decoration: underline; text-underline-offset: .3em; }
+.cholera-splash-credit { margin-block: .7rem 0; color: var(--muted); font-size: .75rem; }
+.cholera-splash-credit a { color: inherit; text-underline-offset: .2em; }
+@media (max-width: 640px) {
+  .cholera-splash img { object-position: 49% center; }
+  .cholera-splash::before { background: linear-gradient(0deg, #191410fa, #191410bf 31%, #19141030 55%, transparent 80%); }
+}

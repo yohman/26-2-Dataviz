@@ -76,7 +76,7 @@ function parseGuestTalks(source) {
   const section = source.match(/^## Guest Talks\s*\n([\s\S]*?)(?=^##\s+|$(?![\s\S]))/mi)?.[1] || '';
   return section.split('\n').filter(line => line.startsWith('- ')).flatMap(line => {
     const parts = line.slice(2).split('|').map(part => part.trim());
-    if (parts.length !== 7 || parts.some(part => !part)) return [];
+    if (parts.length !== 7 || parts.slice(1).some(part => !part)) return [];
     const [time, name, nameJa, role, roleJa, topic, topicJa] = parts;
     return [{ time, name, nameJa, role, roleJa, topic, topicJa }];
   });
@@ -157,13 +157,14 @@ function classAgenda(week) {
   if (!raw) return '';
   const items = raw.split(';').map(item => item.split('|').map(part => part.trim())).filter(item => item.length === 3);
   if (!items.length) return '';
-  return `<ol class="class-agenda class-agenda--${items.length}" aria-label="${copy('Class timing', '授業の時間配分')}">${items.map(([time, title, description]) => `<li><time>${escapeHtml(time)}</time><strong>${escapeHtml(title)}</strong><span>${escapeHtml(description)}</span></li>`).join('')}</ol>`;
+  const label = items.some(([time]) => time) ? copy('Class timing', '授業の時間配分') : copy('Class activities', '授業内課題');
+  return `<ol class="class-agenda class-agenda--${items.length}" aria-label="${label}">${items.map(([time, title, description]) => `<li>${time ? `<time>${escapeHtml(time)}</time>` : ''}<strong>${escapeHtml(title)}</strong><span>${escapeHtml(description)}</span></li>`).join('')}</ol>`;
 }
 
 function guestProgram(week, slideHref, returnTo) {
   const talks = week.guestTalks.map(talk => `
     <li class="gis-speaker">
-      <time>${escapeHtml(talk.time)}</time>
+      ${talk.time ? `<time>${escapeHtml(talk.time)}</time>` : ''}
       <h4>${escapeHtml(copy(talk.name, talk.nameJa))}</h4>
       <p class="gis-speaker-role">${escapeHtml(copy(talk.role, talk.roleJa))}</p>
       <p class="gis-speaker-topic">${escapeHtml(copy(talk.topic, talk.topicJa))}</p>
@@ -172,16 +173,15 @@ function guestProgram(week, slideHref, returnTo) {
     <header class="gis-program-heading">
       <div><p class="gis-program-label">${copy('Guest talks', 'ゲストトーク')}</p>
         <h3 id="guest-program-${week.week}">${copy('GIS in practice', '現場で使うGIS')}</h3></div>
-      <p>${copy('10 minutes per speaker', '各10分')}</p>
     </header>
-    ${week.guest_open_time ? `<div class="gis-program-opening">
-      <time>${escapeHtml(week.guest_open_time)}</time>
+    ${week.guest_open ? `<div class="gis-program-opening">
+      ${week.guest_open_time ? `<time>${escapeHtml(week.guest_open_time)}</time>` : ''}
       <strong>${escapeHtml(copy(week.guest_open, week.guest_open_ja))}</strong>
       ${slideHref ? `<a class="gis-program-reference" href="${escapeHtml(slideHref)}">${copy('Open slides', 'スライドを開く')} <span aria-hidden="true">↗</span></a>` : ''}
     </div>` : ''}
     <ol class="gis-speakers">${talks}</ol>
     <div class="gis-program-wrap">
-      <time>${escapeHtml(week.guest_wrap_time)}</time>
+      ${week.guest_wrap_time ? `<time>${escapeHtml(week.guest_wrap_time)}</time>` : ''}
       <strong>${copy('Yoh · Closing remarks', 'ヨウ・まとめ')}</strong>
       <p>${escapeHtml(copy(week.guest_wrap, week.guest_wrap_ja))}</p>
     </div>
@@ -401,7 +401,7 @@ function renderAgenda() {
     const no = String(week.week).padStart(2, '0');
     const locked = weekIsLocked(week, previewAll);
     const classTime = week.date.match(/\d{1,2}:\d{2}\s*[–-]\s*\d{1,2}:\d{2}/)?.[0] || '';
-    const weekIndex = `<span class="week-index"><span class="week-number">${no}</span><span class="week-date"><span>${escapeHtml(compactDate(week.course_date))}</span><span>${escapeHtml(classTime)}</span></span></span>`;
+    const weekIndex = `<span class="week-index"><span class="week-number">${no}</span><span class="week-date"><span>${escapeHtml(compactDate(week.course_date))}</span>${classTime ? `<span>${escapeHtml(classTime)}</span>` : ''}</span></span>`;
     const slideMaterials = week.materials.filter(material => material.type === 'slides' || material.href.startsWith('lectures/'));
     const activityMaterials = week.materials.filter(material => !slideMaterials.includes(material));
     const returnTo = `agenda.html${previewAll ? '?p' : ''}#week-${week.week}`;

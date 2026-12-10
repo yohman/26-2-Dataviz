@@ -3,20 +3,18 @@ week: 11
 act: MAKE
 course_date: 2026-12-11
 opens_at: 2026-12-10T00:00:00+09:00
-date: Fri 11 Dec 2026 · P2 · 10:40–12:20
-date_ja: 2026年12月11日（金） · 2限 · 10:40–12:20
+date: Fri 11 Dec 2026 · P2
+date_ja: 2026年12月11日（金） · 2限
 title: Maps and Spatial Thinking
 title_ja: 地図と空間的思考
 look: Minard and John Snow open a session on how GIS informs urban planning, fieldwork, and engineering.
 look_ja: ミナールとジョン・スノーの地図を出発点に、都市計画、フィールドワーク、エンジニアリングでのGIS活用を考えます。
 learn: Map earthquakes three ways with Kepler.gl, MapLibre, and Python (Folium).
 learn_ja: Kepler.gl・MapLibre・Python（Folium）の3つの方法で地震を地図にします。
-schedule: 11:25–11:55|Kepler.gl|Recreate and animate an earthquake map;11:55–12:10|MapLibre|Edit a web map;12:10–12:20|Folium|Draw and filter a map in Python
-schedule_ja: 11:25–11:55|Kepler.gl|地震地図を再現し、時間の変化を再生する;11:55–12:10|MapLibre|Web地図を編集する;12:10–12:20|Folium|Pythonで地図を描き、絞り込む
-guest_open_time: 10:40–10:50
+schedule: |Kepler.gl|Recreate and animate an earthquake map;|MapLibre|Edit a web map;|Folium|Draw and filter a map in Python
+schedule_ja: |Kepler.gl|地震地図を再現し、時間の変化を再生する;|MapLibre|Web地図を編集する;|Folium|Pythonで地図を描き、絞り込む
 guest_open: Minard’s campaign map → John Snow’s cholera map
 guest_open_ja: ミナールの遠征地図 → ジョン・スノーのコレラ地図
-guest_wrap_time: 11:20–11:25
 guest_wrap: How maps have informed my research since the 1990s.
 guest_wrap_ja: 1990年代から今まで、地図が私の研究にどう関わってきたか。
 homework: Each student makes and submits their own map. You can map one aspect of your group project, use the class earthquake data, or choose another topic.
@@ -41,9 +39,9 @@ image: assets/images/week11/snow-detail.webp
 
 ## Guest Talks
 
-- 10:50–11:00 | AK | AK | Urban planner | 都市計画家 | Designing urban spaces in Los Angeles | ロサンゼルスの都市空間をデザインする
-- 11:00–11:10 | Ryunosuke | リュウノスケ | Senior | 4年生 | Mapping his thesis fieldwork journey through Bangladesh | バングラデシュでの卒業研究の旅を地図にする
-- 11:10–11:20 | Moriumi | モリウミ | Student assistant | SA | Building map projects to explore engineering ideas | 地図を使ったプロジェクトづくりから技術の関心を広げる
+- | AK | AK | Urban planner | 都市計画家 | Designing urban spaces in Los Angeles | ロサンゼルスの都市空間をデザインする
+- | Ryunosuke | リュウノスケ | Senior | 4年生 | Mapping his thesis fieldwork journey through Bangladesh | バングラデシュでの卒業研究の旅を地図にする
+- | Moriumi | モリウミ | Student assistant | SA | Building map projects to explore engineering ideas | 地図を使ったプロジェクトづくりから技術の関心を広げる
 
 ## In Class Activities
 
@@ -51,8 +49,8 @@ image: assets/images/week11/snow-detail.webp
 title: Build a map in Kepler.gl
 title_ja: Kepler.glで地震地図をつくる
 tab: Kepler.gl
-text: 30 min · Use 30 days of worldwide USGS earthquake records to build your own map. Use the two example maps as a starting point.
-text_ja: 30分 · 世界の地震30日分のUSGSデータで、自分の地図をつくる。二つの見本から始めよう。
+text: Use 30 days of worldwide USGS earthquake records to build your own map. Use the two example maps as a starting point.
+text_ja: 世界の地震30日分のUSGSデータで、自分の地図をつくる。二つの見本から始めよう。
 steps:
 - Load the CSV and recreate the view that shows the whole month.
 - Add a time filter, then play a moving window to compare dates.
@@ -71,8 +69,8 @@ link_label_ja: 見本の地図と発展課題
 title: A quick MapLibre tutorial
 title_ja: MapLibreのミニチュートリアル
 tab: MapLibre
-text: 15 min · Use the Japan-region earthquake sample to see how a web map connects its data, layers, and controls.
-text_ja: 15分 · 日本周辺の地震を例に、Web地図のデータ・レイヤー・操作の関係を確認する。
+text: Use the Japan-region earthquake sample to see how a web map connects its data, layers, and controls.
+text_ja: 日本周辺の地震を例に、Web地図のデータ・レイヤー・操作の関係を確認する。
 steps:
 - Open the sample and click an earthquake. Try the M5+ filter.
 - Change the point color in the live map. Find the matching setting in the starter HTML.
@@ -89,8 +87,8 @@ link_label_ja: MapLibreの手順・ひな形・プロンプト
 title: Make a map with Python
 title_ja: Pythonで地図をつくる
 tab: Folium
-text: 10 min · Map the same Japan-region earthquakes in a Colab notebook.
-text_ja: 10分 · 同じ日本周辺の地震データをColabで地図にする。
+text: Map the same Japan-region earthquakes in a Colab notebook.
+text_ja: 同じ日本周辺の地震データをColabで地図にする。
 steps:
 - Open the notebook in Colab and run the first three code cells.
 - Change MIN_MAGNITUDE to 5.0 and rerun the map cell. Compare the counts.
