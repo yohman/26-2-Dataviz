@@ -46,6 +46,8 @@
     {
       "id":"guest-ak","kind":"gis-guest","accent":"red","annotationPage":14,
       "title":{"en":"AK","ja":"AK"},
+      "image":"assets/images/week11/ak.webp",
+      "imageAlt":{"en":"A person with a camera among concrete foundations and tall grass","ja":"コンクリートの基礎と草むらの中でカメラを手にした人"},
       "topic":{"en":"Designing urban spaces in Los Angeles","ja":"ロサンゼルスの都市空間をデザインする"},
       "time":"10:50–11:00",
       "notes":{"en":"AK is an urban planner from Los Angeles.","ja":"AKはロサンゼルスの都市計画家。"}
