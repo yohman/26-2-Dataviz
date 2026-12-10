@@ -314,6 +314,11 @@ body.week11-viewport {
   line-height: 1.3;
 }
 .w11-guest-photo time { font: 500 .9rem/1.5 "DM Mono", monospace; }
+.w11-guest-photo[data-guest="guest-moriumi"] img { object-position: 60% 50%; }
+.w11-guest-photo[data-guest="guest-moriumi"]::after { content: none; }
+.w11-guest-photo[data-guest="guest-moriumi"] figcaption {
+  inset: clamp(24px, 9cqh, 90px) var(--w11-gutter) auto;
+}
 .w11-lines {
   list-style: none;
   padding: 0;

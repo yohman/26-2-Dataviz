@@ -64,6 +64,8 @@
     {
       "id":"guest-moriumi","kind":"gis-guest","accent":"green","annotationPage":16,
       "title":{"en":"Moriumi","ja":"モリウミ"},
+      "image":"assets/images/week11/moriumi.webp",
+      "imageAlt":{"en":"Black-and-white photograph of a person seen from behind, facing bright lights","ja":"明るい照明に向かって立つ人の後ろ姿を写した白黒写真"},
       "topic":{"en":"Building map projects to explore engineering ideas","ja":"地図を使ったプロジェクトづくりから技術の関心を広げる"},
       "time":"11:10–11:20",
       "notes":{"en":"Moriumi is the class student assistant and will show his own map projects.","ja":"授業のSAを務めるモリウミが、自分で制作した地図プロジェクトを紹介する。"}

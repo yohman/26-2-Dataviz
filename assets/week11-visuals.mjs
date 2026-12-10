@@ -50,7 +50,7 @@ export function renderWeek11(slide, {ja = false, preview = false} = {}) {
   if (slide.kind === 'gis-guest') {
     const caption = `<h1>${title}</h1><p>${esc(localize(slide.topic))}</p><time>${esc(slide.time)}</time>`;
     if (slide.image) return `
-      <figure class="w11-guest-photo">
+      <figure class="w11-guest-photo" data-guest="${esc(slide.id)}">
         ${image(esc(localize(slide.imageAlt)))}
         <figcaption>${caption}</figcaption>
       </figure>`;
