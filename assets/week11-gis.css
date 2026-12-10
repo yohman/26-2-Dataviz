@@ -15,7 +15,25 @@
 .gis-action{display:inline-block;background:#9c3535;color:#fffdf7;font:700 1rem/1.3 system-ui,sans-serif;border:1px solid #9c3535;text-decoration:none;padding:.55rem .85rem;cursor:pointer}
 .gis-action small{font:700 .72em ui-monospace,monospace;margin-left:.3rem}.gis-outline{color:var(--ink);border-color:#947965;background:none}
 .gis-part code,.gis-part pre{background:#eadfd0;padding:.12em .22em;overflow-wrap:anywhere}.gis-part pre{padding:.8rem;white-space:pre-wrap}.gis-part a:focus-visible,.gis-part button:focus-visible{outline:2px solid #752526;outline-offset:3px}
-#gis-copy-status{padding-left:.65rem}
+.gis-copy-status{padding-left:.65rem}
 .gis-quake-reference{margin:1.8rem 0 0}.gis-quake-reference figcaption{font:700 1.25rem/1.4 Georgia,"Noto Serif JP",serif;margin-bottom:.35rem}
 .gis-quake-reference iframe{width:100%;height:clamp(305px,55vw,580px);display:block;border:0;background:#172421}
 .gis-part .gis-time-note{padding-left:1rem;border-left:3px solid #a33738;margin:1.5rem 0}
+.gis-extension { margin-top: 2.2rem; padding: .9rem 0 0 1rem; border-top: 1px solid #c8b6a6; border-left: 3px solid #9c3535; }
+.gis-extension h3, .gis-resources h3 { font: 500 clamp(1.3rem, 3vw, 1.85rem)/1.25 Georgia, "Noto Serif JP", serif; margin: .2rem 0 .65rem; }
+.gis-extension ul { margin: 0 0 .8rem; padding-left: 1.25rem; max-width: 54rem; }
+.gis-resources .gis-heading nav { margin-top: 1.3rem; }
+.gis-resources .gis-part h3 { margin-top: 2.1rem; }
+.gis-resources .gis-part li { padding: .55rem 0; }
+.gis-index { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; }
+.gis-index li { border-top: 1px solid #c8b6a6; }
+.gis-index a { font-weight: 700; }
+.gis-index li p { margin: .12rem 0; font-size: .96rem; }
+@media (max-width: 640px) { .gis-index { grid-template-columns: 1fr; } }
+
+.gis-prompts .gis-part h3 { font: 500 clamp(1.3rem, 3vw, 1.85rem)/1.25 Georgia, "Noto Serif JP", serif; margin: .2rem 0 .3rem; }
+.gis-prompt { max-width: 62rem; margin: 1.6rem 0; padding: 1rem 0 0; border-top: 1px solid #c8b6a6; }
+.gis-prompt p { margin: .3rem 0 .8rem; }
+.gis-prompt blockquote { margin: 0; padding: .85rem 1rem; color: var(--ink); border-left: 3px solid var(--red); background: #fffaf1; font-size: 1.06rem; line-height: 1.6; }
+.gis-copy { margin-top: .4rem; padding: .35rem 0; border: 0; background: transparent; color: #752526; font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: .22em; cursor: pointer; }
+.gis-prompts #design ul { max-width: 56rem; padding-left: 1.25rem; }

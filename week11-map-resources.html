@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Week 11 · Map data &amp; tools</title><link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="assets/styles.css"><link rel="stylesheet" href="assets/week11-gis.css?v=gis-three-tools-20261211">
+<script type="module" src="assets/week11-gis-guide.mjs?v=gis-three-tools-20261211"></script>
+</head><body class="gis-guide gis-resources">
+<header class="gis-mast"><a href="agenda.html#week-11" data-agenda-link>DV / 26–2</a><a data-gis-link href="week11-gis-guide.html">Week 11</a><button id="gis-lang" type="button" aria-label="Switch to English">EN</button></header>
+<main class="gis-page">
+  <p id="gis-status" role="status">授業資料を読み込んでいます…</p>
+  <article id="gis-content" hidden>
+    <header class="gis-heading">
+      <h1><span data-course-lang="ja">地図のデータとツール</span><span data-course-lang="en" hidden>Map data &amp; tools</span></h1>
+      <nav aria-label="On this page / ページ内リンク"><a href="#data"><span data-course-lang="ja">データを探す</span><span data-course-lang="en" hidden>Data sources</span></a><a href="#tools"><span data-course-lang="ja">ツールを選ぶ</span><span data-course-lang="en" hidden>Mapping tools</span></a><a data-gis-link href="week11-map-prompts.html"><span data-course-lang="ja">AIプロンプト</span><span data-course-lang="en" hidden>AI map prompts</span></a></nav>
+    </header>
+    <section class="gis-part" id="data">
+      <h2><span data-course-lang="ja">データを探す</span><span data-course-lang="en" hidden>Data sources</span></h2>
+      <p><span data-course-lang="ja">データを入手したら、出典・時期・対象地域を控えよう。</span><span data-course-lang="en" hidden>Note the source, date, and geographic coverage when you download data.</span></p>
+      <h3><span data-course-lang="ja">そのまま使える授業データ</span><span data-course-lang="en" hidden>Ready to map</span></h3>
+      <ul class="gis-index">
+        <li><a href="data/usgs-earthquakes-30-days.csv" download><span data-course-lang="ja">世界の地震 · CSV</span><span data-course-lang="en" hidden>Worldwide earthquakes · CSV</span></a>
+          <p><span data-course-lang="ja">USGSの地震30日分、9,759件。Kepler.glの課題用。</span><span data-course-lang="en" hidden>9,759 USGS events over 30 days. Use it in Kepler.gl.</span></p></li>
+        <li><a href="data/japan-earthquakes-week11.geojson" download><span data-course-lang="ja">日本周辺の地震 · GeoJSON</span><span data-course-lang="en" hidden>Earthquakes near Japan · GeoJSON</span></a>
+          <p><span data-course-lang="ja">2025年6〜7月のUSGS記録118件。MapLibreとFoliumの課題用。</span><span data-course-lang="en" hidden>118 USGS records from June–July 2025. Use it in MapLibre or Folium.</span></p></li>
+      </ul>
+      <h3><span data-course-lang="ja">日本のデータ</span><span data-course-lang="en" hidden>Japan</span></h3>
+      <ul class="gis-index">
+        <li><a href="https://www.e-stat.go.jp/gis" target="_blank" rel="noopener"><span data-course-lang="ja">e-Stat 統計地理情報</span><span data-course-lang="en" hidden>e-Stat GIS</span></a>
+          <p><span data-course-lang="ja">国勢調査データと小地域の境界。地区別の人口など。</span><span data-course-lang="en" hidden>Census data and small-area boundaries. Try mapping population by district.</span></p></li>
+        <li><a href="https://nlftp.mlit.go.jp/ksj/" target="_blank" rel="noopener"><span data-course-lang="ja">国土交通省 国土数値情報</span><span data-course-lang="en" hidden>MLIT National Land Numerical Information</span></a>
+          <p><span data-course-lang="ja">行政区域・土地利用・鉄道・公共施設など。</span><span data-course-lang="en" hidden>Administrative boundaries, land use, railways and public facilities.</span></p></li>
+        <li><a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener"><span data-course-lang="ja">国土地理院 地理院タイル</span><span data-course-lang="en" hidden>GSI map tiles</span></a>
+          <p><span data-course-lang="ja">背景地図、空中写真、地形。使用するタイルの出典表記を確認しよう。</span><span data-course-lang="en" hidden>Basemaps, aerial photos and terrain. Check attribution for the tile you choose.</span></p></li>
+        <li><a href="https://download.geofabrik.de/asia/japan/index.html" target="_blank" rel="noopener"><span data-course-lang="ja">OpenStreetMap 日本 · Geofabrik</span><span data-course-lang="en" hidden>OpenStreetMap Japan · Geofabrik</span></a>
+          <p><span data-course-lang="ja">道路・建物・施設などのデータを地域ごとに取得。</span><span data-course-lang="en" hidden>Download regional extracts of roads, buildings and amenities.</span></p></li>
+      </ul>
+      <h3><span data-course-lang="ja">世界のデータ</span><span data-course-lang="en" hidden>Worldwide</span></h3>
+      <ul class="gis-index">
+        <li><a href="https://earthquake.usgs.gov/earthquakes/search/" target="_blank" rel="noopener"><span data-course-lang="ja">USGS 地震カタログ</span><span data-course-lang="en" hidden>USGS Earthquake Catalog</span></a>
+          <p><span data-course-lang="ja">期間・範囲・マグニチュードを選んで、CSVやGeoJSONで出力。</span><span data-course-lang="en" hidden>Choose your own dates, area, and magnitude range. Export CSV or GeoJSON.</span></p></li>
+        <li><a href="https://www.naturalearthdata.com/downloads/" target="_blank" rel="noopener">Natural Earth</a>
+          <p><span data-course-lang="ja">国境や海岸線など、世界地図向けのレイヤー。</span><span data-course-lang="en" hidden>Country boundaries, coastlines and other layers for world maps.</span></p></li>
+      </ul>
+    </section>
+    <section class="gis-part" id="tools">
+      <h2><span data-course-lang="ja">ツールを選ぶ</span><span data-course-lang="en" hidden>Mapping tools</span></h2>
+      <h3><span data-course-lang="ja">すぐにつくる · ブラウザ</span><span data-course-lang="en" hidden>Quick maps · browser</span></h3>
+      <ul class="gis-index">
+        <li><a href="https://mymaps.google.com/" target="_blank" rel="noopener"><span data-course-lang="ja">Google マイマップ</span><span data-course-lang="en" hidden>Google My Maps</span></a>
+          <p><span data-course-lang="ja">場所のリストを地図に載せ、経路を描いてリンクで共有。</span><span data-course-lang="en" hidden>Plot places from a list, trace a route, and share a link.</span></p></li>
+        <li><a href="https://earth.google.com/web/" target="_blank" rel="noopener">Google Earth</a>
+          <p><span data-course-lang="ja">衛星画像と3D地球儀で、ツアーやフィールドワークを紹介。</span><span data-course-lang="en" hidden>Use satellite imagery and a 3D globe for a tour or a fieldwork story.</span></p></li>
+        <li><a href="https://www.datawrapper.de/maps" target="_blank" rel="noopener">Datawrapper</a>
+          <p><span data-course-lang="ja">位置図、記号地図、階級区分図を公開。</span><span data-course-lang="en" hidden>Publish a locator, symbol, or region-color map.</span></p></li>
+      </ul>
+      <h3><span data-course-lang="ja">探索・分析する</span><span data-course-lang="en" hidden>Explore and analyze</span></h3>
+      <ul class="gis-index">
+        <li><a href="https://kepler.gl/demo" target="_blank" rel="noopener"><span data-course-lang="ja">Kepler.gl · ブラウザ</span><span data-course-lang="en" hidden>Kepler.gl · browser</span></a>
+          <p><span data-course-lang="ja">多数の点をレイヤー、時間フィルター、3D集計で探索。</span><span data-course-lang="en" hidden>Explore many points with layers, time filters, and 3D bins.</span></p></li>
+        <li><a href="https://public.tableau.com/" target="_blank" rel="noopener"><span data-course-lang="ja">Tableau Public · ブラウザ・デスクトップ</span><span data-course-lang="en" hidden>Tableau Public · browser or desktop</span></a>
+          <p><span data-course-lang="ja">地図・グラフ・フィルターを一つのダッシュボードに。</span><span data-course-lang="en" hidden>Combine a map with charts and filters in one dashboard.</span></p></li>
+        <li><a href="https://qgis.org/" target="_blank" rel="noopener"><span data-course-lang="ja">QGIS · デスクトップ</span><span data-course-lang="en" hidden>QGIS · desktop</span></a>
+          <p><span data-course-lang="ja">データと境界の結合、投影法の設定、印刷用地図の制作。</span><span data-course-lang="en" hidden>Join data to boundaries, work with projections, and design a print map.</span></p></li>
+      </ul>
+      <h3><span data-course-lang="ja">コードでつくる</span><span data-course-lang="en" hidden>Code a map</span></h3>
+      <ul class="gis-index">
+        <li><a href="https://python-visualization.github.io/folium/latest/getting_started.html" target="_blank" rel="noopener">Folium · Python</a>
+          <p><span data-course-lang="ja">ノートブックで操作できるLeaflet地図をつくり、HTMLに出力。</span><span data-course-lang="en" hidden>Make a clickable Leaflet map inside a notebook and export it to HTML.</span></p></li>
+        <li><a href="https://leafletjs.com/" target="_blank" rel="noopener">Leaflet · JavaScript</a>
+          <p><span data-course-lang="ja">マーカーやレイヤーを使った軽量な2DのWeb地図。</span><span data-course-lang="en" hidden>Build a lightweight 2D web map with markers and layers.</span></p></li>
+        <li><a href="https://maplibre.org/maplibre-gl-js/docs/" target="_blank" rel="noopener">MapLibre GL JS · JavaScript</a>
+          <p><span data-course-lang="ja">ベクタースタイルや操作、3D表示を備えたWeb地図。</span><span data-course-lang="en" hidden>Build a custom web map with vector styles, interaction, or 3D.</span></p></li>
+        <li><a href="https://geopandas.org/en/stable/" target="_blank" rel="noopener">GeoPandas · Python</a>
+          <p><span data-course-lang="ja">地図にする前に、空間データの座標変換・結合・集計。</span><span data-course-lang="en" hidden>Reproject, join, and summarize spatial data before you map it.</span></p></li>
+      </ul>
+    </section>
+  </article>
+</main></body></html>

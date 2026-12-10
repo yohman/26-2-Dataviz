@@ -2,8 +2,8 @@
 <html lang="ja"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Week 11 · GIS field guide</title><link rel="icon" href="favicon.svg">
-<link rel="stylesheet" href="assets/styles.css"><link rel="stylesheet" href="assets/week11-gis.css?v=snow-quakes-20261205">
-<script type="module" src="assets/week11-gis-guide.mjs?v=snow-quakes-20261205"></script>
+<link rel="stylesheet" href="assets/styles.css"><link rel="stylesheet" href="assets/week11-gis.css?v=gis-three-tools-20261211">
+<script type="module" src="assets/week11-gis-guide.mjs?v=gis-three-tools-20261211"></script>
 </head><body class="gis-guide">
 <header class="gis-mast"><a href="agenda.html#week-11" data-agenda-link>DV / 26–2</a><span>WEEK 11</span><button id="gis-lang" type="button" aria-label="Switch to English">EN</button></header>
 <main class="gis-page">
@@ -12,11 +12,11 @@
     <header class="gis-heading">
       <p class="gis-eyebrow">WEEK 11 / GIS</p>
       <h1><span data-course-lang="ja">地図と空間的思考</span><span data-course-lang="en" hidden>Maps and spatial thinking</span></h1>
-      <p><span data-course-lang="ja">Kepler.glで世界の地震を時間で見る。MapLibreで日本周辺の地震を伝える。</span><span data-course-lang="en" hidden>Explore when earthquakes happen in Kepler.gl. Build a web map of earthquakes near Japan in MapLibre.</span></p>
-      <nav aria-label="GIS activities"><a href="#kepler">01 Kepler.gl</a><a href="#maplibre">02 MapLibre</a><a href="#studio"><span data-course-lang="ja">宿題</span><span data-course-lang="en" hidden>Homework</span></a></nav>
+      <p><span data-course-lang="ja">世界の地震をKepler.glで探索し、日本周辺の地震をMapLibreとFoliumで描く。</span><span data-course-lang="en" hidden>Explore earthquakes with Kepler.gl, then map the same Japan-region data with MapLibre and Folium.</span></p>
+      <nav aria-label="GIS activities"><a href="#kepler">01 Kepler.gl</a><a href="#maplibre">02 MapLibre</a><a href="#folium">03 Folium</a><a data-gis-link href="week11-map-resources.html#data"><span data-course-lang="ja">地図のデータとツール</span><span data-course-lang="en" hidden>Map data &amp; tools</span></a><a data-gis-link href="week11-map-prompts.html"><span data-course-lang="ja">AIプロンプト</span><span data-course-lang="en" hidden>AI prompts</span></a><a href="#studio"><span data-course-lang="ja">宿題</span><span data-course-lang="en" hidden>Homework</span></a></nav>
     </header>
     <section class="gis-part" id="kepler">
-      <p class="gis-eyebrow">11:25–12:05</p><h2>Kepler.gl</h2>
+      <p class="gis-eyebrow">11:25–11:55</p><h2>Kepler.gl</h2>
       <p class="gis-question"><span data-course-lang="ja">二つの地図を再現できる？</span><span data-course-lang="en" hidden>Can you recreate these two maps?</span></p>
       <p data-course-lang="ja">世界の地震9,759件、30日分。二つの見本を再現したら、気づいた傾向を一つ選び、ほかの人にも伝わる地図をつくろう。</p>
       <p data-course-lang="en" hidden>9,759 reported earthquakes worldwide over 30 days. Recreate the two views in Kepler.gl. Then make your own map that highlights one pattern you found.</p>
@@ -41,12 +41,26 @@
         <p data-course-lang="ja">2026年11月4日23:48〜12月4日23:48（UTC）の固定データ。USGSが記録した地震をマグニチュードの下限なしで収録。小さな地震の検知しやすさは地域で異なります。</p>
         <p data-course-lang="en" hidden>Fixed snapshot: 4 Nov 2026, 23:48 to 4 Dec 2026, 23:48 UTC. Includes every earthquake returned by the USGS catalog with no minimum magnitude. Small earthquakes are not detected equally everywhere.</p>
       </details>
+      <section class="gis-extension" id="kepler-challenges">
+        <h3><span data-course-lang="ja">発展課題</span><span data-course-lang="en" hidden>Extra challenges</span></h3>
+        <ul data-course-lang="ja">
+          <li><strong>件数を3Dで。</strong> Hexbin（六角形集計）で高さの表示をオンに。件数を高さにし、地図を傾けて真上からの表示と比べる。</li>
+          <li><strong>二つのフィルター。</strong> 時間の範囲を狭め、さらに深さ（<code>depth</code>）またはマグニチュード（<code>mag</code>）で絞る。</li>
+          <li><strong>集計の大きさを変える。</strong> 六角形の半径を2通り試す。どちらでも残るパターンはある？</li>
+        </ul>
+        <ul data-course-lang="en" hidden>
+          <li><strong>Show counts in 3D.</strong> Use Hexbin and enable height by count. Tilt the map, then compare with a top-down view.</li>
+          <li><strong>Combine two filters.</strong> Narrow the time window and filter by <code>depth</code> or <code>mag</code>.</li>
+          <li><strong>Change the bin size.</strong> Try two hexagon radii. Which patterns persist?</li>
+        </ul>
+        <p><a href="https://docs.kepler.gl/docs/user-guides/c-types-of-layers" target="_blank" rel="noopener">Kepler.gl · Hexbin</a></p>
+      </section>
     </section>
     <section class="gis-part" id="maplibre">
-      <p class="gis-eyebrow">12:05–12:20</p><h2>MapLibre</h2>
+      <p class="gis-eyebrow">11:55–12:10</p><h2>MapLibre</h2>
       <p class="gis-question"><span data-course-lang="ja">探索した結果を、人が読める地図に。</span><span data-course-lang="en" hidden>Turn an exploration into a map someone else can read.</span></p>
       <div class="gis-actions">
-        <a class="gis-action" href="data/week11-map-starter.html" data-map-example><span data-course-lang="ja">動くサンプル地図</span><span data-course-lang="en" hidden>Open the live map</span></a>
+        <a class="gis-action" href="data/week11-map-starter.html" data-gis-link><span data-course-lang="ja">動くサンプル地図</span><span data-course-lang="en" hidden>Open the live map</span></a>
         <a class="gis-action gis-outline" href="data/week11-map-starter.html" download><span data-course-lang="ja">ひな形をダウンロード</span><span data-course-lang="en" hidden>Download the starter</span> <small>HTML</small></a>
       </div>
       <p data-course-lang="ja">サンプルを開き、点をクリックして数値を読む。M5以上に絞り、円の色を変える。ひな形のHTMLを開き、色を指定している行を探そう。</p>
@@ -68,11 +82,50 @@ map.setFilter('quakes', ['&gt;=', ['get', 'magnitude'], 5]);</code></pre>
         <p data-course-lang="ja">ひな形のHTMLをAIに添付または貼り付け、次のように頼む。</p>
         <p data-course-lang="en" hidden>Attach or paste the starter HTML into your AI tool and ask:</p>
         <pre id="map-prompt"><span data-course-lang="ja">このMapLibre地図を変更して。初期表示をM5以上にし、円の大きさでマグニチュードを示して。円をクリックすると場所・深さ・時刻が読めるように。データと出典は変えないで。</span><span data-course-lang="en" hidden>Edit this MapLibre map. Start at M5+, size circles by magnitude, and keep the place, depth and time on click. Keep the same data and credits.</span></pre>
-        <button id="gis-copy" class="gis-action gis-outline" type="button"><span data-course-lang="ja">プロンプトをコピー</span><span data-course-lang="en" hidden>Copy prompt</span></button><span id="gis-copy-status" role="status"></span>
+        <button data-copy-prompt="map-prompt" class="gis-action gis-outline" type="button"><span data-course-lang="ja">プロンプトをコピー</span><span data-course-lang="en" hidden>Copy prompt</span></button><span class="gis-copy-status" role="status"></span>
         <p data-course-lang="ja">変更後は、M5以上で24件になるか、点をクリックして元のデータが読めるかを確認する。</p>
         <p data-course-lang="en" hidden>After the edit, check that M5+ shows 24 events, then click a circle to make sure its original values are intact.</p>
+        <a data-gis-link href="week11-map-prompts.html"><span data-course-lang="ja">ほかのプロンプト例</span><span data-course-lang="en" hidden>More map prompts</span></a>
       </details>
       <p><a href="https://maplibre.org/maplibre-gl-js/docs/examples/display-a-popup-on-click/" target="_blank" rel="noopener"><span data-course-lang="ja">MapLibre公式：クリックでポップアップ</span><span data-course-lang="en" hidden>MapLibre docs: popups on click</span></a></p>
+      <section class="gis-extension" id="maplibre-challenges">
+        <h3><span data-course-lang="ja">発展課題</span><span data-course-lang="en" hidden>Extra challenges</span></h3>
+        <ul data-course-lang="ja">
+          <li><strong>フィルターを組み合わせる。</strong> 深さ70 km以下の選択を追加し、<code>setFilter()</code>で規模と深さの両方を満たす地震を表示する。</li>
+          <li><strong>件数を3Dの柱に。</strong> 点を区画ごとに数え、区画のポリゴンを<code>fill-extrusion</code>で立ち上げる。高さは区画内の地震件数を示す。</li>
+          <li><strong>凡例と件数。</strong> 深さで点の色を分け、単位を示す凡例をつける。絞り込み後の件数も更新する。</li>
+        </ul>
+        <ul data-course-lang="en" hidden>
+          <li><strong>Combine filters.</strong> Add a depth control for ≤ 70 km. Use <code>setFilter()</code> to require both a minimum magnitude and a maximum depth.</li>
+          <li><strong>Build 3D columns.</strong> Count points per grid cell, then extrude the cell polygons with <code>fill-extrusion</code>. Height represents the number of events in the cell.</li>
+          <li><strong>Add a legend and a count.</strong> Color points by depth, label the units, and update the count when a filter changes.</li>
+        </ul>
+        <div class="gis-actions">
+          <a class="gis-action" href="data/week11-map-3d.html" data-gis-link><span data-course-lang="ja">3Dの見本を試す</span><span data-course-lang="en" hidden>Try the 3D reference</span></a>
+          <a href="https://maplibre.org/maplibre-gl-js/docs/examples/filter-within-a-layer/" target="_blank" rel="noopener">MapLibre · setFilter</a>
+          <a href="https://maplibre.org/maplibre-style-spec/layers/#fill-extrusion" target="_blank" rel="noopener">MapLibre · fill-extrusion</a>
+        </div>
+      </section>
+    </section>
+    <section class="gis-part" id="folium">
+      <p class="gis-eyebrow">12:10–12:20</p><h2>Folium</h2>
+      <p class="gis-question"><span data-course-lang="ja">Pythonで描く、クリックできる地図。</span><span data-course-lang="en" hidden>Build a clickable map in Python.</span></p>
+      <div class="gis-actions">
+        <a class="gis-action" href="https://colab.research.google.com/github/yohman/26-2-Dataviz/blob/main/data/week11-folium.ipynb" target="_blank" rel="noopener"><span data-course-lang="ja">Colabで開く</span><span data-course-lang="en" hidden>Open in Colab</span></a>
+        <a class="gis-action gis-outline" href="data/week11-folium.ipynb" download><span data-course-lang="ja">ノートブックを保存</span><span data-course-lang="en" hidden>Download notebook</span></a>
+        <a href="data/week11-folium-map.html" data-gis-link><span data-course-lang="ja">操作できる見本</span><span data-course-lang="en" hidden>Live example</span></a>
+      </div>
+      <ol data-course-lang="ja">
+        <li>上から3つのコードセルを実行。Foliumの準備、データの読み込み、地図の描画。</li>
+        <li><code>MIN_MAGNITUDE</code>を<code>5.0</code>に変更し、地図のセルを再実行。表示件数が118件から24件になる。</li>
+        <li>任意：最後のセルでHTMLを書き出し、Colabのファイル欄からダウンロード。</li>
+      </ol>
+      <ol data-course-lang="en" hidden>
+        <li>Run the first three code cells. They install Folium, load the GeoJSON, and draw the map.</li>
+        <li>Set <code>MIN_MAGNITUDE</code> to <code>5.0</code> and rerun the map cell. The count drops from 118 to 24.</li>
+        <li>Optional: run the last cell to save the map as HTML and download it from Colab’s Files panel.</li>
+      </ol>
+      <p><a href="https://python-visualization.github.io/folium/latest/getting_started.html" target="_blank" rel="noopener">Folium · Getting started</a></p>
     </section>
     <section class="gis-part" id="studio">
       <p class="gis-eyebrow"><span data-course-lang="ja">宿題</span><span data-course-lang="en" hidden>Homework</span></p>

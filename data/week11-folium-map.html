@@ -1,0 +1,4012 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <title>Earthquakes near Japan / 日本周辺の地震 · Folium</title>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_fd5347021558d7de134b74d6ed2d77ef {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+
+</head>
+<body>
+
+
+<style>
+  .folium-caption { position: absolute; z-index: 800; bottom: 32px; left: 14px; padding: .55rem .7rem;
+    background: #fffdf8; color: #33251e; border-left: 3px solid #9e3643; line-height: 1.35;
+    font: 13px/1.35 system-ui, sans-serif; max-width: calc(100% - 28px); }
+</style>
+<aside class="folium-caption"><strong>118 · M4.5+</strong><br>
+Earthquakes near Japan / 日本周辺の地震 · <a href="https://earthquake.usgs.gov/earthquakes/search/">USGS</a></aside>
+
+            <div class="folium-map" id="map_fd5347021558d7de134b74d6ed2d77ef" ></div>
+
+</body>
+<script>
+
+
+            var map_fd5347021558d7de134b74d6ed2d77ef = L.map(
+                "map_fd5347021558d7de134b74d6ed2d77ef",
+                {
+                    center: [36.0, 137.0],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 5,
+  "zoomControl": true,
+  "preferCanvas": false,
+  "scrollWheelZoom": false,
+}
+
+                }
+            );
+            L.control.scale().addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+
+
+
+            var tile_layer_9eae50c2c5745141bdef97002ffa0ae2 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+
+
+            tile_layer_9eae50c2c5745141bdef97002ffa0ae2.addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+            var circle_marker_0edf36ad546dd573192d0d1e139c2ea4 = L.circleMarker(
+                [29.3327, 129.291],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_a664ce5831ed7aad222f08ac2db12cdd = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_7132bcbf454c2145dff3c352c2e40223 = $(`<div id="html_7132bcbf454c2145dff3c352c2e40223" style="width: 100.0%; height: 100.0%;">102 km NNW of Tatsugō, Japan<br>2025-06-21T14:10:56.603Z</div>`)[0];
+                popup_a664ce5831ed7aad222f08ac2db12cdd.setContent(html_7132bcbf454c2145dff3c352c2e40223);
+
+
+
+        circle_marker_0edf36ad546dd573192d0d1e139c2ea4.bindPopup(popup_a664ce5831ed7aad222f08ac2db12cdd)
+        ;
+
+
+
+
+            circle_marker_0edf36ad546dd573192d0d1e139c2ea4.bindTooltip(
+                `<div>
+                     M 4.5 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_d653294a3d30bb209e6e0737d43fcf59 = L.circleMarker(
+                [29.2727, 129.4856],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_7662d436db0e0f32fd4afa86559f369f = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_13618c8cd84873026617d3c5a87b4284 = $(`<div id="html_13618c8cd84873026617d3c5a87b4284" style="width: 100.0%; height: 100.0%;">91 km N of Tatsugō, Japan<br>2025-06-21T17:52:08.102Z</div>`)[0];
+                popup_7662d436db0e0f32fd4afa86559f369f.setContent(html_13618c8cd84873026617d3c5a87b4284);
+
+
+
+        circle_marker_d653294a3d30bb209e6e0737d43fcf59.bindPopup(popup_7662d436db0e0f32fd4afa86559f369f)
+        ;
+
+
+
+
+            circle_marker_d653294a3d30bb209e6e0737d43fcf59.bindTooltip(
+                `<div>
+                     M 4.5 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_00d717e68e8f8bf48cf2924aaf777913 = L.circleMarker(
+                [29.3526, 129.3488],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_126b7270a7eeb0c29a2f4992bc2f8f6e = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_9e8866ea6eaa0d40aa217fed5db879a2 = $(`<div id="html_9e8866ea6eaa0d40aa217fed5db879a2" style="width: 100.0%; height: 100.0%;">102 km NNW of Tatsugō, Japan<br>2025-06-21T20:24:36.444Z</div>`)[0];
+                popup_126b7270a7eeb0c29a2f4992bc2f8f6e.setContent(html_9e8866ea6eaa0d40aa217fed5db879a2);
+
+
+
+        circle_marker_00d717e68e8f8bf48cf2924aaf777913.bindPopup(popup_126b7270a7eeb0c29a2f4992bc2f8f6e)
+        ;
+
+
+
+
+            circle_marker_00d717e68e8f8bf48cf2924aaf777913.bindTooltip(
+                `<div>
+                     M 4.5 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_c9c69a334a7360ac84a804f7eb4edff8 = L.circleMarker(
+                [29.187, 129.4981],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.200000000000001, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_7a103f406658dba6ca8cb64e836a7048 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_61f3f814fc53904b0a1a7763b70e687e = $(`<div id="html_61f3f814fc53904b0a1a7763b70e687e" style="width: 100.0%; height: 100.0%;">82 km N of Tatsugō, Japan<br>2025-06-21T20:53:15.999Z</div>`)[0];
+                popup_7a103f406658dba6ca8cb64e836a7048.setContent(html_61f3f814fc53904b0a1a7763b70e687e);
+
+
+
+        circle_marker_c9c69a334a7360ac84a804f7eb4edff8.bindPopup(popup_7a103f406658dba6ca8cb64e836a7048)
+        ;
+
+
+
+
+            circle_marker_c9c69a334a7360ac84a804f7eb4edff8.bindTooltip(
+                `<div>
+                     M 4.7 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_a3b8c1cd03a7d2fc4b267881a1d12fca = L.circleMarker(
+                [29.4276, 129.1139],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_7fcaaf386b85ea48ad0d888b693b0dd8 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_f72fdea11c45b6c42f8c68dd01b368a6 = $(`<div id="html_f72fdea11c45b6c42f8c68dd01b368a6" style="width: 100.0%; height: 100.0%;">118 km NNW of Tatsugō, Japan<br>2025-06-21T22:27:27.885Z</div>`)[0];
+                popup_7fcaaf386b85ea48ad0d888b693b0dd8.setContent(html_f72fdea11c45b6c42f8c68dd01b368a6);
+
+
+
+        circle_marker_a3b8c1cd03a7d2fc4b267881a1d12fca.bindPopup(popup_7fcaaf386b85ea48ad0d888b693b0dd8)
+        ;
+
+
+
+
+            circle_marker_a3b8c1cd03a7d2fc4b267881a1d12fca.bindTooltip(
+                `<div>
+                     M 4.5 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_27dbf5a2b70ed460ac410011c0364c21 = L.circleMarker(
+                [29.3037, 129.4602],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.200000000000001, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_a194792f93075eed67c1b3b88796bb93 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_011bdc3b48c793ad340776fe9e498cd2 = $(`<div id="html_011bdc3b48c793ad340776fe9e498cd2" style="width: 100.0%; height: 100.0%;">95 km N of Tatsugō, Japan<br>2025-06-22T00:15:42.782Z</div>`)[0];
+                popup_a194792f93075eed67c1b3b88796bb93.setContent(html_011bdc3b48c793ad340776fe9e498cd2);
+
+
+
+        circle_marker_27dbf5a2b70ed460ac410011c0364c21.bindPopup(popup_a194792f93075eed67c1b3b88796bb93)
+        ;
+
+
+
+
+            circle_marker_27dbf5a2b70ed460ac410011c0364c21.bindTooltip(
+                `<div>
+                     M 4.7 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_85f80a46d3c6b0e42e0fbf3062829900 = L.circleMarker(
+                [29.343, 129.308],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.799999999999999, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_297c9a408409bb91de410c6f43bff978 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_158039cb9b502bc6b7c3e1e03f88d72e = $(`<div id="html_158039cb9b502bc6b7c3e1e03f88d72e" style="width: 100.0%; height: 100.0%;">102 km NNW of Tatsugō, Japan<br>2025-06-22T03:12:25.050Z</div>`)[0];
+                popup_297c9a408409bb91de410c6f43bff978.setContent(html_158039cb9b502bc6b7c3e1e03f88d72e);
+
+
+
+        circle_marker_85f80a46d3c6b0e42e0fbf3062829900.bindPopup(popup_297c9a408409bb91de410c6f43bff978)
+        ;
+
+
+
+
+            circle_marker_85f80a46d3c6b0e42e0fbf3062829900.bindTooltip(
+                `<div>
+                     M 4.8 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_d1bca52ca90a51e41b86bfe7ab322b5d = L.circleMarker(
+                [29.2824, 129.3047],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.599999999999998, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_23fe4dd5fe107d75c67dd9247ea708c2 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_4f42f23e8eddb3f00772369e26a51285 = $(`<div id="html_4f42f23e8eddb3f00772369e26a51285" style="width: 100.0%; height: 100.0%;">96 km NNW of Tatsugō, Japan<br>2025-06-22T03:37:19.632Z</div>`)[0];
+                popup_23fe4dd5fe107d75c67dd9247ea708c2.setContent(html_4f42f23e8eddb3f00772369e26a51285);
+
+
+
+        circle_marker_d1bca52ca90a51e41b86bfe7ab322b5d.bindPopup(popup_23fe4dd5fe107d75c67dd9247ea708c2)
+        ;
+
+
+
+
+            circle_marker_d1bca52ca90a51e41b86bfe7ab322b5d.bindTooltip(
+                `<div>
+                     M 4.6 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_fbe3f505ee12f300e24cdeb903acb05a = L.circleMarker(
+                [29.3918, 129.2546],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.599999999999998, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_083bbecc990c7bb31a97571f46a5b347 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_fe4b0731a37d5e6363770f35828ba1d1 = $(`<div id="html_fe4b0731a37d5e6363770f35828ba1d1" style="width: 100.0%; height: 100.0%;">109 km NNW of Tatsugō, Japan<br>2025-06-22T05:27:03.835Z</div>`)[0];
+                popup_083bbecc990c7bb31a97571f46a5b347.setContent(html_fe4b0731a37d5e6363770f35828ba1d1);
+
+
+
+        circle_marker_fbe3f505ee12f300e24cdeb903acb05a.bindPopup(popup_083bbecc990c7bb31a97571f46a5b347)
+        ;
+
+
+
+
+            circle_marker_fbe3f505ee12f300e24cdeb903acb05a.bindTooltip(
+                `<div>
+                     M 4.6 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_06ede979c46cce897ca902d231b3550a = L.circleMarker(
+                [29.2979, 129.4444],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.0, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_8d1cf341baf36807b2f70e26c15a6309 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_a32dd9dcdf3a3d9b2afab1016e267520 = $(`<div id="html_a32dd9dcdf3a3d9b2afab1016e267520" style="width: 100.0%; height: 100.0%;">95 km N of Tatsugō, Japan<br>2025-06-22T08:15:04.716Z</div>`)[0];
+                popup_8d1cf341baf36807b2f70e26c15a6309.setContent(html_a32dd9dcdf3a3d9b2afab1016e267520);
+
+
+
+        circle_marker_06ede979c46cce897ca902d231b3550a.bindPopup(popup_8d1cf341baf36807b2f70e26c15a6309)
+        ;
+
+
+
+
+            circle_marker_06ede979c46cce897ca902d231b3550a.bindTooltip(
+                `<div>
+                     M 5 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_dafb95213c8fa31f7f719a82e0779028 = L.circleMarker(
+                [29.3483, 130.5906],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_d0fb25950c4282d435d4183911f7b371 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_a35eee0ff81e0e99101fe8e364715f9a = $(`<div id="html_a35eee0ff81e0e99101fe8e364715f9a" style="width: 100.0%; height: 100.0%;">98 km S of Koshima, Japan<br>2025-06-22T09:11:25.394Z</div>`)[0];
+                popup_d0fb25950c4282d435d4183911f7b371.setContent(html_a35eee0ff81e0e99101fe8e364715f9a);
+
+
+
+        circle_marker_dafb95213c8fa31f7f719a82e0779028.bindPopup(popup_d0fb25950c4282d435d4183911f7b371)
+        ;
+
+
+
+
+            circle_marker_dafb95213c8fa31f7f719a82e0779028.bindTooltip(
+                `<div>
+                     M 4.5 · 42.233 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_fea8879fc9a41873ea553ffd56a53e8e = L.circleMarker(
+                [29.3391, 129.3935],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.200000000000001, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_d95527dd6381662692285c0d310d50db = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_d54a488cea6e36c4be47fae1f80d775e = $(`<div id="html_d54a488cea6e36c4be47fae1f80d775e" style="width: 100.0%; height: 100.0%;">100 km NNW of Tatsugō, Japan<br>2025-06-22T18:32:42.215Z</div>`)[0];
+                popup_d95527dd6381662692285c0d310d50db.setContent(html_d54a488cea6e36c4be47fae1f80d775e);
+
+
+
+        circle_marker_fea8879fc9a41873ea553ffd56a53e8e.bindPopup(popup_d95527dd6381662692285c0d310d50db)
+        ;
+
+
+
+
+            circle_marker_fea8879fc9a41873ea553ffd56a53e8e.bindTooltip(
+                `<div>
+                     M 4.7 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_36978a8f0fcb71670ec32b069f80f485 = L.circleMarker(
+                [29.3266, 129.2927],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_a7ecda4150b0d54b7b26ea3c1534538b = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_6fab8b49b5f1c7ae1fcfd182059566d7 = $(`<div id="html_6fab8b49b5f1c7ae1fcfd182059566d7" style="width: 100.0%; height: 100.0%;">101 km NNW of Tatsugō, Japan<br>2025-06-23T01:13:17.509Z</div>`)[0];
+                popup_a7ecda4150b0d54b7b26ea3c1534538b.setContent(html_6fab8b49b5f1c7ae1fcfd182059566d7);
+
+
+
+        circle_marker_36978a8f0fcb71670ec32b069f80f485.bindPopup(popup_a7ecda4150b0d54b7b26ea3c1534538b)
+        ;
+
+
+
+
+            circle_marker_36978a8f0fcb71670ec32b069f80f485.bindTooltip(
+                `<div>
+                     M 4.5 · 8.12 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_709cd1f06a63cad2b65e905fe5a649a5 = L.circleMarker(
+                [29.2136, 129.5771],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.400000000000002, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_c1c4e599d786e834e404e0468ac11f40 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_968fb7e8ac1118a9d62368729e4f8a7d = $(`<div id="html_968fb7e8ac1118a9d62368729e4f8a7d" style="width: 100.0%; height: 100.0%;">84 km N of Tatsugō, Japan<br>2025-06-23T07:46:17.544Z</div>`)[0];
+                popup_c1c4e599d786e834e404e0468ac11f40.setContent(html_968fb7e8ac1118a9d62368729e4f8a7d);
+
+
+
+        circle_marker_709cd1f06a63cad2b65e905fe5a649a5.bindPopup(popup_c1c4e599d786e834e404e0468ac11f40)
+        ;
+
+
+
+
+            circle_marker_709cd1f06a63cad2b65e905fe5a649a5.bindTooltip(
+                `<div>
+                     M 4.9 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_021d89066c9fc23150e8ce6e3c15e59b = L.circleMarker(
+                [29.3256, 129.5979],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_55fc2670506f979129e08a481c72e88f = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_29f818298c4166c388786922c37f2951 = $(`<div id="html_29f818298c4166c388786922c37f2951" style="width: 100.0%; height: 100.0%;">97 km N of Tatsugō, Japan<br>2025-06-23T07:50:56.991Z</div>`)[0];
+                popup_55fc2670506f979129e08a481c72e88f.setContent(html_29f818298c4166c388786922c37f2951);
+
+
+
+        circle_marker_021d89066c9fc23150e8ce6e3c15e59b.bindPopup(popup_55fc2670506f979129e08a481c72e88f)
+        ;
+
+
+
+
+            circle_marker_021d89066c9fc23150e8ce6e3c15e59b.bindTooltip(
+                `<div>
+                     M 4.5 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_77d9693edb221cee3eff25d1f231a846 = L.circleMarker(
+                [29.2823, 129.3891],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_b47265cd0561401b16a733ffe9bf4231 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_68d1408dbae5cf994bce48c639809636 = $(`<div id="html_68d1408dbae5cf994bce48c639809636" style="width: 100.0%; height: 100.0%;">94 km NNW of Tatsugō, Japan<br>2025-06-23T14:17:52.821Z</div>`)[0];
+                popup_b47265cd0561401b16a733ffe9bf4231.setContent(html_68d1408dbae5cf994bce48c639809636);
+
+
+
+        circle_marker_77d9693edb221cee3eff25d1f231a846.bindPopup(popup_b47265cd0561401b16a733ffe9bf4231)
+        ;
+
+
+
+
+            circle_marker_77d9693edb221cee3eff25d1f231a846.bindTooltip(
+                `<div>
+                     M 4.5 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_f4b6fb29498eba6a72f672027ad7c4b2 = L.circleMarker(
+                [29.3027, 129.5391],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.599999999999998, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_2d3a2a163f9c4de3d9862000ec68ec33 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_6a4383cd34d7218d07e864591ec8bb4b = $(`<div id="html_6a4383cd34d7218d07e864591ec8bb4b" style="width: 100.0%; height: 100.0%;">94 km N of Tatsugō, Japan<br>2025-06-23T14:36:18.769Z</div>`)[0];
+                popup_2d3a2a163f9c4de3d9862000ec68ec33.setContent(html_6a4383cd34d7218d07e864591ec8bb4b);
+
+
+
+        circle_marker_f4b6fb29498eba6a72f672027ad7c4b2.bindPopup(popup_2d3a2a163f9c4de3d9862000ec68ec33)
+        ;
+
+
+
+
+            circle_marker_f4b6fb29498eba6a72f672027ad7c4b2.bindTooltip(
+                `<div>
+                     M 5.1 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_2aed5a1004783c3fbb3118761f552bdb = L.circleMarker(
+                [29.2721, 129.5069],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_82e38641b404a711d06683d27c0d1a28 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_4375d4bb8d9933e4ea91ed081df5a3bd = $(`<div id="html_4375d4bb8d9933e4ea91ed081df5a3bd" style="width: 100.0%; height: 100.0%;">91 km N of Tatsugō, Japan<br>2025-06-23T14:46:56.645Z</div>`)[0];
+                popup_82e38641b404a711d06683d27c0d1a28.setContent(html_4375d4bb8d9933e4ea91ed081df5a3bd);
+
+
+
+        circle_marker_2aed5a1004783c3fbb3118761f552bdb.bindPopup(popup_82e38641b404a711d06683d27c0d1a28)
+        ;
+
+
+
+
+            circle_marker_2aed5a1004783c3fbb3118761f552bdb.bindTooltip(
+                `<div>
+                     M 4.5 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_9a240f84b1799d56800c0a795db4f44f = L.circleMarker(
+                [29.3425, 129.3401],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.0, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_21039e6107b9ac180d10c73b140fe41c = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_e6e8ff568db6117878872cdb2cea3472 = $(`<div id="html_e6e8ff568db6117878872cdb2cea3472" style="width: 100.0%; height: 100.0%;">102 km NNW of Tatsugō, Japan<br>2025-06-23T17:23:29.381Z</div>`)[0];
+                popup_21039e6107b9ac180d10c73b140fe41c.setContent(html_e6e8ff568db6117878872cdb2cea3472);
+
+
+
+        circle_marker_9a240f84b1799d56800c0a795db4f44f.bindPopup(popup_21039e6107b9ac180d10c73b140fe41c)
+        ;
+
+
+
+
+            circle_marker_9a240f84b1799d56800c0a795db4f44f.bindTooltip(
+                `<div>
+                     M 5 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_4ec5a0e40ccbf5f77cf52c36ce37e275 = L.circleMarker(
+                [42.2035, 144.6299],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.799999999999999, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_dee73736fd8f893fbab61cb1d4d5111a = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_1a7a14d9dd312511a7adc05b30529545 = $(`<div id="html_1a7a14d9dd312511a7adc05b30529545" style="width: 100.0%; height: 100.0%;">88 km SSE of Kushiro, Japan<br>2025-06-23T17:55:12.519Z</div>`)[0];
+                popup_dee73736fd8f893fbab61cb1d4d5111a.setContent(html_1a7a14d9dd312511a7adc05b30529545);
+
+
+
+        circle_marker_4ec5a0e40ccbf5f77cf52c36ce37e275.bindPopup(popup_dee73736fd8f893fbab61cb1d4d5111a)
+        ;
+
+
+
+
+            circle_marker_4ec5a0e40ccbf5f77cf52c36ce37e275.bindTooltip(
+                `<div>
+                     M 4.8 · 34.552 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_3c301400d581d29f51de6eca0eff4805 = L.circleMarker(
+                [29.3177, 129.3656],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.599999999999998, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_76bea21c8971d374bee24d0f18f951dd = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_dacbea4563e5e97498ee1363df73dba1 = $(`<div id="html_dacbea4563e5e97498ee1363df73dba1" style="width: 100.0%; height: 100.0%;">98 km NNW of Tatsugō, Japan<br>2025-06-24T07:04:14.355Z</div>`)[0];
+                popup_76bea21c8971d374bee24d0f18f951dd.setContent(html_dacbea4563e5e97498ee1363df73dba1);
+
+
+
+        circle_marker_3c301400d581d29f51de6eca0eff4805.bindPopup(popup_76bea21c8971d374bee24d0f18f951dd)
+        ;
+
+
+
+
+            circle_marker_3c301400d581d29f51de6eca0eff4805.bindTooltip(
+                `<div>
+                     M 5.1 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_e33669dd8ef8a9c22f3b637931254887 = L.circleMarker(
+                [29.2029, 129.3592],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_c56bc4dd2c6fbfb028b78eaae4de05d8 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_2db73c3727e11f6ef301d4dac3406b07 = $(`<div id="html_2db73c3727e11f6ef301d4dac3406b07" style="width: 100.0%; height: 100.0%;">86 km NNW of Tatsugō, Japan<br>2025-06-24T07:54:09.531Z</div>`)[0];
+                popup_c56bc4dd2c6fbfb028b78eaae4de05d8.setContent(html_2db73c3727e11f6ef301d4dac3406b07);
+
+
+
+        circle_marker_e33669dd8ef8a9c22f3b637931254887.bindPopup(popup_c56bc4dd2c6fbfb028b78eaae4de05d8)
+        ;
+
+
+
+
+            circle_marker_e33669dd8ef8a9c22f3b637931254887.bindTooltip(
+                `<div>
+                     M 4.5 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_42f8dbfb55d7132451da3e4baabfd96d = L.circleMarker(
+                [30.0272, 131.2318],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_0735bc815609233b41880cbce814e6e5 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_8398a0865bc30eb2f5af4afd16956a1d = $(`<div id="html_8398a0865bc30eb2f5af4afd16956a1d" style="width: 100.0%; height: 100.0%;">68 km SE of Koseda, Japan<br>2025-06-25T00:45:17.121Z</div>`)[0];
+                popup_0735bc815609233b41880cbce814e6e5.setContent(html_8398a0865bc30eb2f5af4afd16956a1d);
+
+
+
+        circle_marker_42f8dbfb55d7132451da3e4baabfd96d.bindPopup(popup_0735bc815609233b41880cbce814e6e5)
+        ;
+
+
+
+
+            circle_marker_42f8dbfb55d7132451da3e4baabfd96d.bindTooltip(
+                `<div>
+                     M 4.5 · 35 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_52f295b99ed21d7c44f72e53b046b336 = L.circleMarker(
+                [29.3167, 129.4731],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_b400ba82b661c989c3d8f6d790ec56ad = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_d80f5dfe134d73dc2a24a97df62e3d7a = $(`<div id="html_d80f5dfe134d73dc2a24a97df62e3d7a" style="width: 100.0%; height: 100.0%;">96 km N of Tatsugō, Japan<br>2025-06-25T05:47:25.528Z</div>`)[0];
+                popup_b400ba82b661c989c3d8f6d790ec56ad.setContent(html_d80f5dfe134d73dc2a24a97df62e3d7a);
+
+
+
+        circle_marker_52f295b99ed21d7c44f72e53b046b336.bindPopup(popup_b400ba82b661c989c3d8f6d790ec56ad)
+        ;
+
+
+
+
+            circle_marker_52f295b99ed21d7c44f72e53b046b336.bindTooltip(
+                `<div>
+                     M 4.5 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_7d9f136a7d1abde99be8318b9a2d735d = L.circleMarker(
+                [36.576, 143.8286],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.200000000000001, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_984b84b5d6598d392264b4a3f5515d65 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_479ac4d1dca30787dbcd4f1f837e5a8e = $(`<div id="html_479ac4d1dca30787dbcd4f1f837e5a8e" style="width: 100.0%; height: 100.0%;">264 km ESE of Tomioka, Japan<br>2025-06-25T09:08:47.775Z</div>`)[0];
+                popup_984b84b5d6598d392264b4a3f5515d65.setContent(html_479ac4d1dca30787dbcd4f1f837e5a8e);
+
+
+
+        circle_marker_7d9f136a7d1abde99be8318b9a2d735d.bindPopup(popup_984b84b5d6598d392264b4a3f5515d65)
+        ;
+
+
+
+
+            circle_marker_7d9f136a7d1abde99be8318b9a2d735d.bindTooltip(
+                `<div>
+                     M 4.7 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_ae84baa6dad85518f4ffc10118784021 = L.circleMarker(
+                [29.1776, 129.4011],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_17bd47ba13ed732571d40871aa56fa79 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_86f9adc5778583ae4a593b142036aa67 = $(`<div id="html_86f9adc5778583ae4a593b142036aa67" style="width: 100.0%; height: 100.0%;">82 km NNW of Tatsugō, Japan<br>2025-06-25T10:39:14.148Z</div>`)[0];
+                popup_17bd47ba13ed732571d40871aa56fa79.setContent(html_86f9adc5778583ae4a593b142036aa67);
+
+
+
+        circle_marker_ae84baa6dad85518f4ffc10118784021.bindPopup(popup_17bd47ba13ed732571d40871aa56fa79)
+        ;
+
+
+
+
+            circle_marker_ae84baa6dad85518f4ffc10118784021.bindTooltip(
+                `<div>
+                     M 4.5 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_217fc65869161386a4ef514e211ac650 = L.circleMarker(
+                [36.5389, 140.4701],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.599999999999998, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_55067965b786adea790aa324f0cb1e8d = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_c9221af7b15aba119a71423956fba252 = $(`<div id="html_c9221af7b15aba119a71423956fba252" style="width: 100.0%; height: 100.0%;">4 km ESE of Ōmiya, Japan<br>2025-06-26T23:56:01.762Z</div>`)[0];
+                popup_55067965b786adea790aa324f0cb1e8d.setContent(html_c9221af7b15aba119a71423956fba252);
+
+
+
+        circle_marker_217fc65869161386a4ef514e211ac650.bindPopup(popup_55067965b786adea790aa324f0cb1e8d)
+        ;
+
+
+
+
+            circle_marker_217fc65869161386a4ef514e211ac650.bindTooltip(
+                `<div>
+                     M 4.6 · 63.208 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_e6d1ed3dd9adb71fac5c778f18bd200f = L.circleMarker(
+                [29.2677, 129.4653],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.400000000000002, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_cc64cd42d653eca1fef2926c5b32a968 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_07de8a3320ed439e9f73bd92c3f1b84e = $(`<div id="html_07de8a3320ed439e9f73bd92c3f1b84e" style="width: 100.0%; height: 100.0%;">91 km N of Tatsugō, Japan<br>2025-06-27T04:17:04.996Z</div>`)[0];
+                popup_cc64cd42d653eca1fef2926c5b32a968.setContent(html_07de8a3320ed439e9f73bd92c3f1b84e);
+
+
+
+        circle_marker_e6d1ed3dd9adb71fac5c778f18bd200f.bindPopup(popup_cc64cd42d653eca1fef2926c5b32a968)
+        ;
+
+
+
+
+            circle_marker_e6d1ed3dd9adb71fac5c778f18bd200f.bindTooltip(
+                `<div>
+                     M 4.9 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_756b6fedf2cd0b6ad2cf76f4a8fcb707 = L.circleMarker(
+                [29.3501, 129.3552],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_115a5a83accf960a3c61000e98eba66f = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_73ddef610f9213281874219520f2a9c8 = $(`<div id="html_73ddef610f9213281874219520f2a9c8" style="width: 100.0%; height: 100.0%;">102 km NNW of Tatsugō, Japan<br>2025-06-28T00:15:15.828Z</div>`)[0];
+                popup_115a5a83accf960a3c61000e98eba66f.setContent(html_73ddef610f9213281874219520f2a9c8);
+
+
+
+        circle_marker_756b6fedf2cd0b6ad2cf76f4a8fcb707.bindPopup(popup_115a5a83accf960a3c61000e98eba66f)
+        ;
+
+
+
+
+            circle_marker_756b6fedf2cd0b6ad2cf76f4a8fcb707.bindTooltip(
+                `<div>
+                     M 4.5 · 10.064 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_1857c405df1e929c866bbc6ea513028d = L.circleMarker(
+                [29.2716, 129.1199],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.400000000000002, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_dc8e8def73386f8e91e1a133405e6847 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_2884e4d53fe879b4f3b68b898be5a2be = $(`<div id="html_2884e4d53fe879b4f3b68b898be5a2be" style="width: 100.0%; height: 100.0%;">102 km NNW of Tatsugō, Japan<br>2025-06-29T01:13:59.105Z</div>`)[0];
+                popup_dc8e8def73386f8e91e1a133405e6847.setContent(html_2884e4d53fe879b4f3b68b898be5a2be);
+
+
+
+        circle_marker_1857c405df1e929c866bbc6ea513028d.bindPopup(popup_dc8e8def73386f8e91e1a133405e6847)
+        ;
+
+
+
+
+            circle_marker_1857c405df1e929c866bbc6ea513028d.bindTooltip(
+                `<div>
+                     M 4.9 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_ccaca0b1dd0375a135ede8d43b95b392 = L.circleMarker(
+                [29.3062, 129.3422],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.400000000000002, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_b23a1f257fbf60ea4dcdb35b48456448 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_bfe7ce63d696bb9911ae9d629869c7c8 = $(`<div id="html_bfe7ce63d696bb9911ae9d629869c7c8" style="width: 100.0%; height: 100.0%;">98 km NNW of Tatsugō, Japan<br>2025-06-29T01:15:25.559Z</div>`)[0];
+                popup_b23a1f257fbf60ea4dcdb35b48456448.setContent(html_bfe7ce63d696bb9911ae9d629869c7c8);
+
+
+
+        circle_marker_ccaca0b1dd0375a135ede8d43b95b392.bindPopup(popup_b23a1f257fbf60ea4dcdb35b48456448)
+        ;
+
+
+
+
+            circle_marker_ccaca0b1dd0375a135ede8d43b95b392.bindTooltip(
+                `<div>
+                     M 5.4 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_da78c1e48378f120c357b94d16dcb924 = L.circleMarker(
+                [29.3982, 129.4199],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_ebc5824a4ba7652eac7cb98fbd744520 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_2c2676a800878d22b59d89149dead6d6 = $(`<div id="html_2c2676a800878d22b59d89149dead6d6" style="width: 100.0%; height: 100.0%;">106 km N of Tatsugō, Japan<br>2025-06-29T05:52:50.165Z</div>`)[0];
+                popup_ebc5824a4ba7652eac7cb98fbd744520.setContent(html_2c2676a800878d22b59d89149dead6d6);
+
+
+
+        circle_marker_da78c1e48378f120c357b94d16dcb924.bindPopup(popup_ebc5824a4ba7652eac7cb98fbd744520)
+        ;
+
+
+
+
+            circle_marker_da78c1e48378f120c357b94d16dcb924.bindTooltip(
+                `<div>
+                     M 4.5 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_9ce3a529e4f69d581cf7fd31b9c7960e = L.circleMarker(
+                [29.3819, 129.4814],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.200000000000001, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_17989b07c66a2c94041d38ba698223f1 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_a0bc04749fbcc0a36a46b3d5e96a9db0 = $(`<div id="html_a0bc04749fbcc0a36a46b3d5e96a9db0" style="width: 100.0%; height: 100.0%;">103 km N of Tatsugō, Japan<br>2025-06-29T07:11:56.977Z</div>`)[0];
+                popup_17989b07c66a2c94041d38ba698223f1.setContent(html_a0bc04749fbcc0a36a46b3d5e96a9db0);
+
+
+
+        circle_marker_9ce3a529e4f69d581cf7fd31b9c7960e.bindPopup(popup_17989b07c66a2c94041d38ba698223f1)
+        ;
+
+
+
+
+            circle_marker_9ce3a529e4f69d581cf7fd31b9c7960e.bindTooltip(
+                `<div>
+                     M 5.2 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_aab8c3b3b0feeaa95d988b366a152928 = L.circleMarker(
+                [29.3258, 129.3647],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.200000000000001, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_21e70a30d1b59f44cc71539b02c467c8 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_6fdf8e5f710c5244f6bd57c282933571 = $(`<div id="html_6fdf8e5f710c5244f6bd57c282933571" style="width: 100.0%; height: 100.0%;">99 km NNW of Tatsugō, Japan<br>2025-06-30T03:36:19.940Z</div>`)[0];
+                popup_21e70a30d1b59f44cc71539b02c467c8.setContent(html_6fdf8e5f710c5244f6bd57c282933571);
+
+
+
+        circle_marker_aab8c3b3b0feeaa95d988b366a152928.bindPopup(popup_21e70a30d1b59f44cc71539b02c467c8)
+        ;
+
+
+
+
+            circle_marker_aab8c3b3b0feeaa95d988b366a152928.bindTooltip(
+                `<div>
+                     M 4.7 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_992bcae175179834fef2a98360c3f9c9 = L.circleMarker(
+                [29.2866, 129.4518],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.200000000000001, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_fddb1adba798f2f749d737609aa1b513 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_37ee9750ffe976e185ed4274f88a1f74 = $(`<div id="html_37ee9750ffe976e185ed4274f88a1f74" style="width: 100.0%; height: 100.0%;">93 km N of Tatsugō, Japan<br>2025-06-30T09:33:22.117Z</div>`)[0];
+                popup_fddb1adba798f2f749d737609aa1b513.setContent(html_37ee9750ffe976e185ed4274f88a1f74);
+
+
+
+        circle_marker_992bcae175179834fef2a98360c3f9c9.bindPopup(popup_fddb1adba798f2f749d737609aa1b513)
+        ;
+
+
+
+
+            circle_marker_992bcae175179834fef2a98360c3f9c9.bindTooltip(
+                `<div>
+                     M 5.2 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_f264c5e4f8727e304664275f4b25a5a8 = L.circleMarker(
+                [29.296, 129.4353],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.599999999999998, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_5f29818fa6aa5dabce43adbfed1af2da = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_8348700d42a12bb9bd6c20f15531dbe7 = $(`<div id="html_8348700d42a12bb9bd6c20f15531dbe7" style="width: 100.0%; height: 100.0%;">95 km N of Tatsugō, Japan<br>2025-06-30T15:22:27.163Z</div>`)[0];
+                popup_5f29818fa6aa5dabce43adbfed1af2da.setContent(html_8348700d42a12bb9bd6c20f15531dbe7);
+
+
+
+        circle_marker_f264c5e4f8727e304664275f4b25a5a8.bindPopup(popup_5f29818fa6aa5dabce43adbfed1af2da)
+        ;
+
+
+
+
+            circle_marker_f264c5e4f8727e304664275f4b25a5a8.bindTooltip(
+                `<div>
+                     M 4.6 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_cda48aa1dcdeb5c3b6721dec9fc5767f = L.circleMarker(
+                [29.3051, 129.4331],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.400000000000002, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_da98bdc2750d5adedfa6e672283a14e1 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_93138dbe68b7ab0662174b148cf50da9 = $(`<div id="html_93138dbe68b7ab0662174b148cf50da9" style="width: 100.0%; height: 100.0%;">96 km N of Tatsugō, Japan<br>2025-07-01T08:10:27.017Z</div>`)[0];
+                popup_da98bdc2750d5adedfa6e672283a14e1.setContent(html_93138dbe68b7ab0662174b148cf50da9);
+
+
+
+        circle_marker_cda48aa1dcdeb5c3b6721dec9fc5767f.bindPopup(popup_da98bdc2750d5adedfa6e672283a14e1)
+        ;
+
+
+
+
+            circle_marker_cda48aa1dcdeb5c3b6721dec9fc5767f.bindTooltip(
+                `<div>
+                     M 4.9 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_2480571a437cd83170675ab4037bc042 = L.circleMarker(
+                [29.4224, 129.2133],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_a14219b2fa8a3cea630440564a512ebd = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_ae3af91a763d84550d46246bc6eca17d = $(`<div id="html_ae3af91a763d84550d46246bc6eca17d" style="width: 100.0%; height: 100.0%;">114 km NNW of Tatsugō, Japan<br>2025-07-01T09:17:07.632Z</div>`)[0];
+                popup_a14219b2fa8a3cea630440564a512ebd.setContent(html_ae3af91a763d84550d46246bc6eca17d);
+
+
+
+        circle_marker_2480571a437cd83170675ab4037bc042.bindPopup(popup_a14219b2fa8a3cea630440564a512ebd)
+        ;
+
+
+
+
+            circle_marker_2480571a437cd83170675ab4037bc042.bindTooltip(
+                `<div>
+                     M 4.5 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_15280697ee9a95e8714ec6d0347e5f74 = L.circleMarker(
+                [29.3517, 129.4191],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_cb88345b58dd56e8c7fdbd02db13325d = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_594cbf2b5cf8ceb8cc7ab0b7c25358c3 = $(`<div id="html_594cbf2b5cf8ceb8cc7ab0b7c25358c3" style="width: 100.0%; height: 100.0%;">101 km N of Tatsugō, Japan<br>2025-07-01T11:22:06.391Z</div>`)[0];
+                popup_cb88345b58dd56e8c7fdbd02db13325d.setContent(html_594cbf2b5cf8ceb8cc7ab0b7c25358c3);
+
+
+
+        circle_marker_15280697ee9a95e8714ec6d0347e5f74.bindPopup(popup_cb88345b58dd56e8c7fdbd02db13325d)
+        ;
+
+
+
+
+            circle_marker_15280697ee9a95e8714ec6d0347e5f74.bindTooltip(
+                `<div>
+                     M 4.5 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_d42382e9bc978cc93fadcd0b9845fce6 = L.circleMarker(
+                [29.3871, 129.3874],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.599999999999998, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_de4f7ae3daae85b3140ab60865f759be = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_c1208d6f9d6e99dffb72919a22847334 = $(`<div id="html_c1208d6f9d6e99dffb72919a22847334" style="width: 100.0%; height: 100.0%;">105 km NNW of Tatsugō, Japan<br>2025-07-01T14:03:40.562Z</div>`)[0];
+                popup_de4f7ae3daae85b3140ab60865f759be.setContent(html_c1208d6f9d6e99dffb72919a22847334);
+
+
+
+        circle_marker_d42382e9bc978cc93fadcd0b9845fce6.bindPopup(popup_de4f7ae3daae85b3140ab60865f759be)
+        ;
+
+
+
+
+            circle_marker_d42382e9bc978cc93fadcd0b9845fce6.bindTooltip(
+                `<div>
+                     M 4.6 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_28ea8e73bf963a74369f695e667a6dfb = L.circleMarker(
+                [29.3444, 129.4049],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.599999999999998, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_a0375e2ff2650906b8a63c09733a87a3 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_7a30f083b980afc8ee96517a50959ddd = $(`<div id="html_7a30f083b980afc8ee96517a50959ddd" style="width: 100.0%; height: 100.0%;">100 km N of Tatsugō, Japan<br>2025-07-01T19:32:07.294Z</div>`)[0];
+                popup_a0375e2ff2650906b8a63c09733a87a3.setContent(html_7a30f083b980afc8ee96517a50959ddd);
+
+
+
+        circle_marker_28ea8e73bf963a74369f695e667a6dfb.bindPopup(popup_a0375e2ff2650906b8a63c09733a87a3)
+        ;
+
+
+
+
+            circle_marker_28ea8e73bf963a74369f695e667a6dfb.bindTooltip(
+                `<div>
+                     M 5.1 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_e6f56e71951f226bbf6ed96f827be081 = L.circleMarker(
+                [30.5618, 130.9918],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.200000000000001, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_ff954cce59c6a63dd9ec6e4b1d64eb6e = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_b6e43ee28d1d979391e084d490b96227 = $(`<div id="html_b6e43ee28d1d979391e084d490b96227" style="width: 100.0%; height: 100.0%;">19 km S of Nishinoomote, Japan<br>2025-07-01T20:18:05.835Z</div>`)[0];
+                popup_ff954cce59c6a63dd9ec6e4b1d64eb6e.setContent(html_b6e43ee28d1d979391e084d490b96227);
+
+
+
+        circle_marker_e6f56e71951f226bbf6ed96f827be081.bindPopup(popup_ff954cce59c6a63dd9ec6e4b1d64eb6e)
+        ;
+
+
+
+
+            circle_marker_e6f56e71951f226bbf6ed96f827be081.bindTooltip(
+                `<div>
+                     M 4.7 · 45.075 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_875801bbbb301013fb2352181b3839ad = L.circleMarker(
+                [29.3458, 129.4924],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.599999999999998, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_ac191be8b4eea077d62f716b835a55d5 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_b9bbc15b250f7c949cc8bfe8c9eacb3e = $(`<div id="html_b9bbc15b250f7c949cc8bfe8c9eacb3e" style="width: 100.0%; height: 100.0%;">99 km N of Tatsugō, Japan<br>2025-07-01T21:31:45.758Z</div>`)[0];
+                popup_ac191be8b4eea077d62f716b835a55d5.setContent(html_b9bbc15b250f7c949cc8bfe8c9eacb3e);
+
+
+
+        circle_marker_875801bbbb301013fb2352181b3839ad.bindPopup(popup_ac191be8b4eea077d62f716b835a55d5)
+        ;
+
+
+
+
+            circle_marker_875801bbbb301013fb2352181b3839ad.bindTooltip(
+                `<div>
+                     M 4.6 · 12.131 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_b886791f22286bb05c5553fe205437ed = L.circleMarker(
+                [29.2666, 129.3392],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.400000000000002, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_d2c2bde641c9ca90820cdf45cff274bd = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_3c801e0ab7c579351f9bdbfcdba86e21 = $(`<div id="html_3c801e0ab7c579351f9bdbfcdba86e21" style="width: 100.0%; height: 100.0%;">94 km NNW of Tatsugō, Japan<br>2025-07-02T00:06:47.832Z</div>`)[0];
+                popup_d2c2bde641c9ca90820cdf45cff274bd.setContent(html_3c801e0ab7c579351f9bdbfcdba86e21);
+
+
+
+        circle_marker_b886791f22286bb05c5553fe205437ed.bindPopup(popup_d2c2bde641c9ca90820cdf45cff274bd)
+        ;
+
+
+
+
+            circle_marker_b886791f22286bb05c5553fe205437ed.bindTooltip(
+                `<div>
+                     M 4.9 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_294dc35e1d453c9ef31bb8cf53e8d330 = L.circleMarker(
+                [29.0741, 129.6197],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_858dd7e142a9aea0ce7a0f0c7ba8865a = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_ab92fb3b91b9ed4b5fb26decdbb707db = $(`<div id="html_ab92fb3b91b9ed4b5fb26decdbb707db" style="width: 100.0%; height: 100.0%;">69 km N of Tatsugō, Japan<br>2025-07-02T00:14:30.991Z</div>`)[0];
+                popup_858dd7e142a9aea0ce7a0f0c7ba8865a.setContent(html_ab92fb3b91b9ed4b5fb26decdbb707db);
+
+
+
+        circle_marker_294dc35e1d453c9ef31bb8cf53e8d330.bindPopup(popup_858dd7e142a9aea0ce7a0f0c7ba8865a)
+        ;
+
+
+
+
+            circle_marker_294dc35e1d453c9ef31bb8cf53e8d330.bindTooltip(
+                `<div>
+                     M 4.5 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_0e31ed73f2af671d78e748cf86b2eeab = L.circleMarker(
+                [29.2619, 129.3421],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.599999999999998, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_317b3224d7812b758bf01c149d1a7d76 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_194f04f6ba6fc74729fde632a1de9f6c = $(`<div id="html_194f04f6ba6fc74729fde632a1de9f6c" style="width: 100.0%; height: 100.0%;">93 km NNW of Tatsugō, Japan<br>2025-07-02T05:22:16.821Z</div>`)[0];
+                popup_317b3224d7812b758bf01c149d1a7d76.setContent(html_194f04f6ba6fc74729fde632a1de9f6c);
+
+
+
+        circle_marker_0e31ed73f2af671d78e748cf86b2eeab.bindPopup(popup_317b3224d7812b758bf01c149d1a7d76)
+        ;
+
+
+
+
+            circle_marker_0e31ed73f2af671d78e748cf86b2eeab.bindTooltip(
+                `<div>
+                     M 4.6 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_a579eea82d14aa3dca5167fd3f77855d = L.circleMarker(
+                [28.9448, 129.5135],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.599999999999998, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_7a5bf15c682a2e5ee91ff6c3a880c719 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_14e68f596be60b9f27e3049a6548bde6 = $(`<div id="html_14e68f596be60b9f27e3049a6548bde6" style="width: 100.0%; height: 100.0%;">55 km N of Tatsugō, Japan<br>2025-07-02T05:25:22.653Z</div>`)[0];
+                popup_7a5bf15c682a2e5ee91ff6c3a880c719.setContent(html_14e68f596be60b9f27e3049a6548bde6);
+
+
+
+        circle_marker_a579eea82d14aa3dca5167fd3f77855d.bindPopup(popup_7a5bf15c682a2e5ee91ff6c3a880c719)
+        ;
+
+
+
+
+            circle_marker_a579eea82d14aa3dca5167fd3f77855d.bindTooltip(
+                `<div>
+                     M 5.1 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_f2cf982282e6ebc2b42cb9323454be37 = L.circleMarker(
+                [29.2292, 129.1858],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.200000000000001, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_6cd9ac5c086410d2899703ad871c9c25 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_267a227fc6f83a6b4a5c0bca82a4665b = $(`<div id="html_267a227fc6f83a6b4a5c0bca82a4665b" style="width: 100.0%; height: 100.0%;">95 km NNW of Tatsugō, Japan<br>2025-07-02T05:51:48.593Z</div>`)[0];
+                popup_6cd9ac5c086410d2899703ad871c9c25.setContent(html_267a227fc6f83a6b4a5c0bca82a4665b);
+
+
+
+        circle_marker_f2cf982282e6ebc2b42cb9323454be37.bindPopup(popup_6cd9ac5c086410d2899703ad871c9c25)
+        ;
+
+
+
+
+            circle_marker_f2cf982282e6ebc2b42cb9323454be37.bindTooltip(
+                `<div>
+                     M 5.2 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_5f38915a4fc12a00a1f392ec7b7e4bdb = L.circleMarker(
+                [29.3013, 129.5496],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.599999999999998, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_247a19bdbf3d0bf6628fbd894567ebf4 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_73b85f03a1ad69d24fb4d62bc525c573 = $(`<div id="html_73b85f03a1ad69d24fb4d62bc525c573" style="width: 100.0%; height: 100.0%;">94 km N of Tatsugō, Japan<br>2025-07-02T05:52:30.006Z</div>`)[0];
+                popup_247a19bdbf3d0bf6628fbd894567ebf4.setContent(html_73b85f03a1ad69d24fb4d62bc525c573);
+
+
+
+        circle_marker_5f38915a4fc12a00a1f392ec7b7e4bdb.bindPopup(popup_247a19bdbf3d0bf6628fbd894567ebf4)
+        ;
+
+
+
+
+            circle_marker_5f38915a4fc12a00a1f392ec7b7e4bdb.bindTooltip(
+                `<div>
+                     M 4.6 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_04fb5461b543ce533e6ee05424ef7efa = L.circleMarker(
+                [29.2307, 129.268],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.200000000000001, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_eaf14109a301cd908f6c06724e46b032 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_c7ea822fa7686ab400f147b6ff945d57 = $(`<div id="html_c7ea822fa7686ab400f147b6ff945d57" style="width: 100.0%; height: 100.0%;">92 km NNW of Tatsugō, Japan<br>2025-07-02T05:53:26.288Z</div>`)[0];
+                popup_eaf14109a301cd908f6c06724e46b032.setContent(html_c7ea822fa7686ab400f147b6ff945d57);
+
+
+
+        circle_marker_04fb5461b543ce533e6ee05424ef7efa.bindPopup(popup_eaf14109a301cd908f6c06724e46b032)
+        ;
+
+
+
+
+            circle_marker_04fb5461b543ce533e6ee05424ef7efa.bindTooltip(
+                `<div>
+                     M 5.2 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_f572f472aa3e7ea9d090784ea75fd1da = L.circleMarker(
+                [29.2039, 129.1728],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.799999999999999, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_ea4409fc28833519edea5364d93c7a4c = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_92d6cb44800bdd97cfddb52adefed70f = $(`<div id="html_92d6cb44800bdd97cfddb52adefed70f" style="width: 100.0%; height: 100.0%;">93 km NNW of Tatsugō, Japan<br>2025-07-02T05:59:01.496Z</div>`)[0];
+                popup_ea4409fc28833519edea5364d93c7a4c.setContent(html_92d6cb44800bdd97cfddb52adefed70f);
+
+
+
+        circle_marker_f572f472aa3e7ea9d090784ea75fd1da.bindPopup(popup_ea4409fc28833519edea5364d93c7a4c)
+        ;
+
+
+
+
+            circle_marker_f572f472aa3e7ea9d090784ea75fd1da.bindTooltip(
+                `<div>
+                     M 5.3 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_2d8a8c9520d8b9a2b6a9efcefe57e30b = L.circleMarker(
+                [29.1121, 129.2889],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_a6d11f1e0abeb3c5341cb365e0555b48 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_37baf89505dc47fc79569c6dd3752a86 = $(`<div id="html_37baf89505dc47fc79569c6dd3752a86" style="width: 100.0%; height: 100.0%;">79 km NNW of Tatsugō, Japan<br>2025-07-02T06:03:07.056Z</div>`)[0];
+                popup_a6d11f1e0abeb3c5341cb365e0555b48.setContent(html_37baf89505dc47fc79569c6dd3752a86);
+
+
+
+        circle_marker_2d8a8c9520d8b9a2b6a9efcefe57e30b.bindPopup(popup_a6d11f1e0abeb3c5341cb365e0555b48)
+        ;
+
+
+
+
+            circle_marker_2d8a8c9520d8b9a2b6a9efcefe57e30b.bindTooltip(
+                `<div>
+                     M 4.5 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_b80a9a187f1ddaa59ccfb70700a95072 = L.circleMarker(
+                [29.1409, 129.549],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.0, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_a1c607f25df8c018841534e0095fec46 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_2ee0513db4cc45ca8a4cfce5581533d4 = $(`<div id="html_2ee0513db4cc45ca8a4cfce5581533d4" style="width: 100.0%; height: 100.0%;">76 km N of Tatsugō, Japan<br>2025-07-02T06:07:21.756Z</div>`)[0];
+                popup_a1c607f25df8c018841534e0095fec46.setContent(html_2ee0513db4cc45ca8a4cfce5581533d4);
+
+
+
+        circle_marker_b80a9a187f1ddaa59ccfb70700a95072.bindPopup(popup_a1c607f25df8c018841534e0095fec46)
+        ;
+
+
+
+
+            circle_marker_b80a9a187f1ddaa59ccfb70700a95072.bindTooltip(
+                `<div>
+                     M 5 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_3decc47c82aa4c6e93b415dcdda4291c = L.circleMarker(
+                [29.2518, 129.1665],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.599999999999998, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_cffeeb2e30d6e0d097089cc1ebd90338 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_196018fb3f8a49031e52be11c8db2ba5 = $(`<div id="html_196018fb3f8a49031e52be11c8db2ba5" style="width: 100.0%; height: 100.0%;">98 km NNW of Tatsugō, Japan<br>2025-07-02T06:26:48.945Z</div>`)[0];
+                popup_cffeeb2e30d6e0d097089cc1ebd90338.setContent(html_196018fb3f8a49031e52be11c8db2ba5);
+
+
+
+        circle_marker_3decc47c82aa4c6e93b415dcdda4291c.bindPopup(popup_cffeeb2e30d6e0d097089cc1ebd90338)
+        ;
+
+
+
+
+            circle_marker_3decc47c82aa4c6e93b415dcdda4291c.bindTooltip(
+                `<div>
+                     M 5.6 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_6bce0abd350fa8a800c09913070bbd6f = L.circleMarker(
+                [29.3086, 129.2135],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.0, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_bb42aae760264b4506f222f9f574f251 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_44cf2aa2ad4b1575e98af4a025b6c909 = $(`<div id="html_44cf2aa2ad4b1575e98af4a025b6c909" style="width: 100.0%; height: 100.0%;">102 km NNW of Tatsugō, Japan<br>2025-07-02T07:17:57.148Z</div>`)[0];
+                popup_bb42aae760264b4506f222f9f574f251.setContent(html_44cf2aa2ad4b1575e98af4a025b6c909);
+
+
+
+        circle_marker_6bce0abd350fa8a800c09913070bbd6f.bindPopup(popup_bb42aae760264b4506f222f9f574f251)
+        ;
+
+
+
+
+            circle_marker_6bce0abd350fa8a800c09913070bbd6f.bindTooltip(
+                `<div>
+                     M 5 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_937b940cd9fff66598bd241d31695071 = L.circleMarker(
+                [29.2265, 129.1585],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.200000000000001, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_10c2c0f8cf527bdd5fbdbf9440b3fa3c = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_de3109a561db03a6c86a1fa64d66cf67 = $(`<div id="html_de3109a561db03a6c86a1fa64d66cf67" style="width: 100.0%; height: 100.0%;">96 km NNW of Tatsugō, Japan<br>2025-07-02T07:19:38.930Z</div>`)[0];
+                popup_10c2c0f8cf527bdd5fbdbf9440b3fa3c.setContent(html_de3109a561db03a6c86a1fa64d66cf67);
+
+
+
+        circle_marker_937b940cd9fff66598bd241d31695071.bindPopup(popup_10c2c0f8cf527bdd5fbdbf9440b3fa3c)
+        ;
+
+
+
+
+            circle_marker_937b940cd9fff66598bd241d31695071.bindTooltip(
+                `<div>
+                     M 4.7 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_48f5f41be38835aa643b54e366c8e74f = L.circleMarker(
+                [29.0719, 129.0919],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.599999999999998, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_541214d24a2a648c4873ca5118400b21 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_8e9cdba8b8ddc982de801cb4850be3d3 = $(`<div id="html_8e9cdba8b8ddc982de801cb4850be3d3" style="width: 100.0%; height: 100.0%;">84 km NW of Tatsugō, Japan<br>2025-07-02T07:24:41.650Z</div>`)[0];
+                popup_541214d24a2a648c4873ca5118400b21.setContent(html_8e9cdba8b8ddc982de801cb4850be3d3);
+
+
+
+        circle_marker_48f5f41be38835aa643b54e366c8e74f.bindPopup(popup_541214d24a2a648c4873ca5118400b21)
+        ;
+
+
+
+
+            circle_marker_48f5f41be38835aa643b54e366c8e74f.bindTooltip(
+                `<div>
+                     M 4.6 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_a7e47017f13f16c5a88f5f214cd74186 = L.circleMarker(
+                [29.3015, 129.1007],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.599999999999998, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_d2c8c54675e6bd6c2e6d264c245be624 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_dbe4dea604dab050651f6a51bde5f321 = $(`<div id="html_dbe4dea604dab050651f6a51bde5f321" style="width: 100.0%; height: 100.0%;">106 km NNW of Tatsugō, Japan<br>2025-07-02T07:29:12.281Z</div>`)[0];
+                popup_d2c8c54675e6bd6c2e6d264c245be624.setContent(html_dbe4dea604dab050651f6a51bde5f321);
+
+
+
+        circle_marker_a7e47017f13f16c5a88f5f214cd74186.bindPopup(popup_d2c8c54675e6bd6c2e6d264c245be624)
+        ;
+
+
+
+
+            circle_marker_a7e47017f13f16c5a88f5f214cd74186.bindTooltip(
+                `<div>
+                     M 4.6 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_037fdb55ce4b6502b802b8a0dde1c282 = L.circleMarker(
+                [29.2911, 129.2257],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.599999999999998, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_b3186a36604c2d91e445a453da452203 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_7762d315dee801ea24b4d625f179eb3b = $(`<div id="html_7762d315dee801ea24b4d625f179eb3b" style="width: 100.0%; height: 100.0%;">100 km NNW of Tatsugō, Japan<br>2025-07-02T07:42:41.220Z</div>`)[0];
+                popup_b3186a36604c2d91e445a453da452203.setContent(html_7762d315dee801ea24b4d625f179eb3b);
+
+
+
+        circle_marker_037fdb55ce4b6502b802b8a0dde1c282.bindPopup(popup_b3186a36604c2d91e445a453da452203)
+        ;
+
+
+
+
+            circle_marker_037fdb55ce4b6502b802b8a0dde1c282.bindTooltip(
+                `<div>
+                     M 4.6 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_15fa3574239760bf65ede6ddec647edb = L.circleMarker(
+                [29.2054, 128.9807],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.400000000000002, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_4b4e68fac2732aa7a7b06ad7b29074c2 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_2e967d5451ec8b8bdccfa5fa5d0a9da6 = $(`<div id="html_2e967d5451ec8b8bdccfa5fa5d0a9da6" style="width: 100.0%; height: 100.0%;">103 km NW of Tatsugō, Japan<br>2025-07-02T07:43:47.945Z</div>`)[0];
+                popup_4b4e68fac2732aa7a7b06ad7b29074c2.setContent(html_2e967d5451ec8b8bdccfa5fa5d0a9da6);
+
+
+
+        circle_marker_15fa3574239760bf65ede6ddec647edb.bindPopup(popup_4b4e68fac2732aa7a7b06ad7b29074c2)
+        ;
+
+
+
+
+            circle_marker_15fa3574239760bf65ede6ddec647edb.bindTooltip(
+                `<div>
+                     M 4.9 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_7eb9b7a3570d6bd619d085638ead9826 = L.circleMarker(
+                [31.1114, 140.9223],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_52c0d1143413859a239ae8b21c606114 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_d8a1d497900c381980dac96a2152cb91 = $(`<div id="html_d8a1d497900c381980dac96a2152cb91" style="width: 100.0%; height: 100.0%;">Izu Islands, Japan region<br>2025-07-02T14:14:22.840Z</div>`)[0];
+                popup_52c0d1143413859a239ae8b21c606114.setContent(html_d8a1d497900c381980dac96a2152cb91);
+
+
+
+        circle_marker_7eb9b7a3570d6bd619d085638ead9826.bindPopup(popup_52c0d1143413859a239ae8b21c606114)
+        ;
+
+
+
+
+            circle_marker_7eb9b7a3570d6bd619d085638ead9826.bindTooltip(
+                `<div>
+                     M 4.5 · 106.665 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_2ba2601c414317df3afec2a37578b480 = L.circleMarker(
+                [29.2946, 129.2373],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.200000000000001, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_5a50ee6155e51f8a6b68b15f3bdb6ff3 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_aa1fc498c7a4a2edfbbd7ee5a30253fa = $(`<div id="html_aa1fc498c7a4a2edfbbd7ee5a30253fa" style="width: 100.0%; height: 100.0%;">100 km NNW of Tatsugō, Japan<br>2025-07-02T15:49:18.476Z</div>`)[0];
+                popup_5a50ee6155e51f8a6b68b15f3bdb6ff3.setContent(html_aa1fc498c7a4a2edfbbd7ee5a30253fa);
+
+
+
+        circle_marker_2ba2601c414317df3afec2a37578b480.bindPopup(popup_5a50ee6155e51f8a6b68b15f3bdb6ff3)
+        ;
+
+
+
+
+            circle_marker_2ba2601c414317df3afec2a37578b480.bindTooltip(
+                `<div>
+                     M 5.2 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_06b390bc1006353bdf79bee010c9db99 = L.circleMarker(
+                [29.2499, 129.2434],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.400000000000002, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_449a16e12f8dd03d38ea20defcbff0ef = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_8a9bfc65565567322648ac3d47237044 = $(`<div id="html_8a9bfc65565567322648ac3d47237044" style="width: 100.0%; height: 100.0%;">95 km NNW of Tatsugō, Japan<br>2025-07-02T17:32:57.020Z</div>`)[0];
+                popup_449a16e12f8dd03d38ea20defcbff0ef.setContent(html_8a9bfc65565567322648ac3d47237044);
+
+
+
+        circle_marker_06b390bc1006353bdf79bee010c9db99.bindPopup(popup_449a16e12f8dd03d38ea20defcbff0ef)
+        ;
+
+
+
+
+            circle_marker_06b390bc1006353bdf79bee010c9db99.bindTooltip(
+                `<div>
+                     M 4.9 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_145faed7694d50cca51eb0350449c66e = L.circleMarker(
+                [29.3572, 129.4546],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.200000000000001, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_0a860462ec08f2d904994f48b64c10f3 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_4cfe73fc2e761d71330076781756abd1 = $(`<div id="html_4cfe73fc2e761d71330076781756abd1" style="width: 100.0%; height: 100.0%;">101 km N of Tatsugō, Japan<br>2025-07-02T21:51:29.399Z</div>`)[0];
+                popup_0a860462ec08f2d904994f48b64c10f3.setContent(html_4cfe73fc2e761d71330076781756abd1);
+
+
+
+        circle_marker_145faed7694d50cca51eb0350449c66e.bindPopup(popup_0a860462ec08f2d904994f48b64c10f3)
+        ;
+
+
+
+
+            circle_marker_145faed7694d50cca51eb0350449c66e.bindTooltip(
+                `<div>
+                     M 4.7 · 9.968 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_97a88da2f5e31a95a43231468be56508 = L.circleMarker(
+                [29.3554, 129.5561],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.799999999999999, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_f591ce3dabc20c7d2b42ebcbdca12660 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_8d9afb8d98c4e44a2c4d0665f1d378a6 = $(`<div id="html_8d9afb8d98c4e44a2c4d0665f1d378a6" style="width: 100.0%; height: 100.0%;">100 km N of Tatsugō, Japan<br>2025-07-03T05:31:06.428Z</div>`)[0];
+                popup_f591ce3dabc20c7d2b42ebcbdca12660.setContent(html_8d9afb8d98c4e44a2c4d0665f1d378a6);
+
+
+
+        circle_marker_97a88da2f5e31a95a43231468be56508.bindPopup(popup_f591ce3dabc20c7d2b42ebcbdca12660)
+        ;
+
+
+
+
+            circle_marker_97a88da2f5e31a95a43231468be56508.bindTooltip(
+                `<div>
+                     M 4.8 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_b4441bd860b58db5798c60e1a0ff4468 = L.circleMarker(
+                [29.3943, 129.4377],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.799999999999999, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_057f1eaf23b9ecb194839347bbcb64a2 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_12ab37a6fc7cd5d5422a1b450895c987 = $(`<div id="html_12ab37a6fc7cd5d5422a1b450895c987" style="width: 100.0%; height: 100.0%;">105 km N of Tatsugō, Japan<br>2025-07-03T06:11:48.093Z</div>`)[0];
+                popup_057f1eaf23b9ecb194839347bbcb64a2.setContent(html_12ab37a6fc7cd5d5422a1b450895c987);
+
+
+
+        circle_marker_b4441bd860b58db5798c60e1a0ff4468.bindPopup(popup_057f1eaf23b9ecb194839347bbcb64a2)
+        ;
+
+
+
+
+            circle_marker_b4441bd860b58db5798c60e1a0ff4468.bindTooltip(
+                `<div>
+                     M 4.8 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_eb81260742e5c5710e6edbe407eeaf35 = L.circleMarker(
+                [29.2886, 129.6016],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.400000000000002, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_8b97ab11eacda1b61ac59c63afd431dc = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_acf1eb4d4d35e2efac1292ed3f1a1618 = $(`<div id="html_acf1eb4d4d35e2efac1292ed3f1a1618" style="width: 100.0%; height: 100.0%;">92 km N of Tatsugō, Japan<br>2025-07-03T06:18:11.615Z</div>`)[0];
+                popup_8b97ab11eacda1b61ac59c63afd431dc.setContent(html_acf1eb4d4d35e2efac1292ed3f1a1618);
+
+
+
+        circle_marker_eb81260742e5c5710e6edbe407eeaf35.bindPopup(popup_8b97ab11eacda1b61ac59c63afd431dc)
+        ;
+
+
+
+
+            circle_marker_eb81260742e5c5710e6edbe407eeaf35.bindTooltip(
+                `<div>
+                     M 4.9 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_11968717544a27eaaa3b57a48c3da302 = L.circleMarker(
+                [29.3421, 129.4372],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_20267d7783c2e23042f48a54c6ffceb3 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_4de6e0003fc0c3f4f3c37d14bda64d20 = $(`<div id="html_4de6e0003fc0c3f4f3c37d14bda64d20" style="width: 100.0%; height: 100.0%;">100 km N of Tatsugō, Japan<br>2025-07-03T06:35:01.597Z</div>`)[0];
+                popup_20267d7783c2e23042f48a54c6ffceb3.setContent(html_4de6e0003fc0c3f4f3c37d14bda64d20);
+
+
+
+        circle_marker_11968717544a27eaaa3b57a48c3da302.bindPopup(popup_20267d7783c2e23042f48a54c6ffceb3)
+        ;
+
+
+
+
+            circle_marker_11968717544a27eaaa3b57a48c3da302.bindTooltip(
+                `<div>
+                     M 4.5 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_373b15c2d643414f35fdb60588939aa8 = L.circleMarker(
+                [29.3808, 129.4093],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.0, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_a634b9553d5088886f3b5b5d837bc333 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_cb6866895885533326d4136f1672f937 = $(`<div id="html_cb6866895885533326d4136f1672f937" style="width: 100.0%; height: 100.0%;">104 km N of Tatsugō, Japan<br>2025-07-03T07:13:00.356Z</div>`)[0];
+                popup_a634b9553d5088886f3b5b5d837bc333.setContent(html_cb6866895885533326d4136f1672f937);
+
+
+
+        circle_marker_373b15c2d643414f35fdb60588939aa8.bindPopup(popup_a634b9553d5088886f3b5b5d837bc333)
+        ;
+
+
+
+
+            circle_marker_373b15c2d643414f35fdb60588939aa8.bindTooltip(
+                `<div>
+                     M 5.5 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_7ecf7acd6fcb2cacda1a394db24d740b = L.circleMarker(
+                [29.3581, 129.4375],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_6e9799db3b5437d9c7f6995e67ddc8ed = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_9f7a7b3ac928263fbb7f7307cbf88116 = $(`<div id="html_9f7a7b3ac928263fbb7f7307cbf88116" style="width: 100.0%; height: 100.0%;">101 km N of Tatsugō, Japan<br>2025-07-04T00:02:56.321Z</div>`)[0];
+                popup_6e9799db3b5437d9c7f6995e67ddc8ed.setContent(html_9f7a7b3ac928263fbb7f7307cbf88116);
+
+
+
+        circle_marker_7ecf7acd6fcb2cacda1a394db24d740b.bindPopup(popup_6e9799db3b5437d9c7f6995e67ddc8ed)
+        ;
+
+
+
+
+            circle_marker_7ecf7acd6fcb2cacda1a394db24d740b.bindTooltip(
+                `<div>
+                     M 4.5 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_cb5ff6806acc753eea5cd05790d8616e = L.circleMarker(
+                [29.3407, 129.3771],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_3a38082118c1a39bc2a71b8d1ca876ac = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_347c6e22ce0a6b6405af5d5642c5961c = $(`<div id="html_347c6e22ce0a6b6405af5d5642c5961c" style="width: 100.0%; height: 100.0%;">101 km NNW of Tatsugō, Japan<br>2025-07-04T03:20:26.371Z</div>`)[0];
+                popup_3a38082118c1a39bc2a71b8d1ca876ac.setContent(html_347c6e22ce0a6b6405af5d5642c5961c);
+
+
+
+        circle_marker_cb5ff6806acc753eea5cd05790d8616e.bindPopup(popup_3a38082118c1a39bc2a71b8d1ca876ac)
+        ;
+
+
+
+
+            circle_marker_cb5ff6806acc753eea5cd05790d8616e.bindTooltip(
+                `<div>
+                     M 4.5 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_3950bb609bb1d8b7d8603eb5627f43a7 = L.circleMarker(
+                [29.3846, 129.2979],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.799999999999999, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_932a2fdd74dce73f322cb41eed9b7a3a = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_83204ec2c98e0e5e74efa20603611307 = $(`<div id="html_83204ec2c98e0e5e74efa20603611307" style="width: 100.0%; height: 100.0%;">107 km NNW of Tatsugō, Japan<br>2025-07-04T04:50:44.342Z</div>`)[0];
+                popup_932a2fdd74dce73f322cb41eed9b7a3a.setContent(html_83204ec2c98e0e5e74efa20603611307);
+
+
+
+        circle_marker_3950bb609bb1d8b7d8603eb5627f43a7.bindPopup(popup_932a2fdd74dce73f322cb41eed9b7a3a)
+        ;
+
+
+
+
+            circle_marker_3950bb609bb1d8b7d8603eb5627f43a7.bindTooltip(
+                `<div>
+                     M 4.8 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_90aaac83b17a70f8bbda23c135ffefe1 = L.circleMarker(
+                [29.3302, 129.4578],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.799999999999999, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_54664cb08eb771ec74cbd60b41900399 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_6d8c5006bee9a3fc1f732b41c4d42677 = $(`<div id="html_6d8c5006bee9a3fc1f732b41c4d42677" style="width: 100.0%; height: 100.0%;">98 km N of Tatsugō, Japan<br>2025-07-04T09:20:00.810Z</div>`)[0];
+                popup_54664cb08eb771ec74cbd60b41900399.setContent(html_6d8c5006bee9a3fc1f732b41c4d42677);
+
+
+
+        circle_marker_90aaac83b17a70f8bbda23c135ffefe1.bindPopup(popup_54664cb08eb771ec74cbd60b41900399)
+        ;
+
+
+
+
+            circle_marker_90aaac83b17a70f8bbda23c135ffefe1.bindTooltip(
+                `<div>
+                     M 4.8 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_ccffd6f9a7013c0a233d58247fd6e8b1 = L.circleMarker(
+                [29.3622, 129.4443],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.200000000000001, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_976723eb822eb568d9691ea05a5fa4fd = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_f6186afb1c941fc73f68b4ee8ac29071 = $(`<div id="html_f6186afb1c941fc73f68b4ee8ac29071" style="width: 100.0%; height: 100.0%;">102 km N of Tatsugō, Japan<br>2025-07-04T17:58:00.357Z</div>`)[0];
+                popup_976723eb822eb568d9691ea05a5fa4fd.setContent(html_f6186afb1c941fc73f68b4ee8ac29071);
+
+
+
+        circle_marker_ccffd6f9a7013c0a233d58247fd6e8b1.bindPopup(popup_976723eb822eb568d9691ea05a5fa4fd)
+        ;
+
+
+
+
+            circle_marker_ccffd6f9a7013c0a233d58247fd6e8b1.bindTooltip(
+                `<div>
+                     M 4.7 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_78265119b5eeb8248943d4d3892c173c = L.circleMarker(
+                [29.3104, 129.5515],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.599999999999998, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_5c5bc5f09f2617c34b71c65a0dc92e38 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_460acd560af14be0f9f0340f4d24688b = $(`<div id="html_460acd560af14be0f9f0340f4d24688b" style="width: 100.0%; height: 100.0%;">95 km N of Tatsugō, Japan<br>2025-07-04T18:02:39.197Z</div>`)[0];
+                popup_5c5bc5f09f2617c34b71c65a0dc92e38.setContent(html_460acd560af14be0f9f0340f4d24688b);
+
+
+
+        circle_marker_78265119b5eeb8248943d4d3892c173c.bindPopup(popup_5c5bc5f09f2617c34b71c65a0dc92e38)
+        ;
+
+
+
+
+            circle_marker_78265119b5eeb8248943d4d3892c173c.bindTooltip(
+                `<div>
+                     M 4.6 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_f4e5c5147bd0338397eaa2fea25d1e27 = L.circleMarker(
+                [36.6939, 142.0931],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.799999999999999, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_1a20df57677501cbf6b58290827b6289 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_2b419a6fcaa4b7a71377977410bc46c9 = $(`<div id="html_2b419a6fcaa4b7a71377977410bc46c9" style="width: 100.0%; height: 100.0%;">114 km ESE of Iwaki, Japan<br>2025-07-04T18:14:34.608Z</div>`)[0];
+                popup_1a20df57677501cbf6b58290827b6289.setContent(html_2b419a6fcaa4b7a71377977410bc46c9);
+
+
+
+        circle_marker_f4e5c5147bd0338397eaa2fea25d1e27.bindPopup(popup_1a20df57677501cbf6b58290827b6289)
+        ;
+
+
+
+
+            circle_marker_f4e5c5147bd0338397eaa2fea25d1e27.bindTooltip(
+                `<div>
+                     M 4.8 · 21.461 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_5a1f49884b0b78f7cf05a6cd410dc1d3 = L.circleMarker(
+                [29.3499, 129.5296],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.200000000000001, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_54e9c7b0c34b1e5c4ed0a12f323b7465 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_04e74d7d996bcabd7d4366126dea2958 = $(`<div id="html_04e74d7d996bcabd7d4366126dea2958" style="width: 100.0%; height: 100.0%;">99 km N of Tatsugō, Japan<br>2025-07-04T18:44:36.679Z</div>`)[0];
+                popup_54e9c7b0c34b1e5c4ed0a12f323b7465.setContent(html_04e74d7d996bcabd7d4366126dea2958);
+
+
+
+        circle_marker_5a1f49884b0b78f7cf05a6cd410dc1d3.bindPopup(popup_54e9c7b0c34b1e5c4ed0a12f323b7465)
+        ;
+
+
+
+
+            circle_marker_5a1f49884b0b78f7cf05a6cd410dc1d3.bindTooltip(
+                `<div>
+                     M 4.7 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_fbf08ad8acf91c38b7455acd4b27d8ed = L.circleMarker(
+                [29.3862, 129.3214],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.400000000000002, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_a5412bc9eb18ccf12f76700a7f9fbae6 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_bfbe78f82eb8252fbcf39f1ef1e8f828 = $(`<div id="html_bfbe78f82eb8252fbcf39f1ef1e8f828" style="width: 100.0%; height: 100.0%;">107 km NNW of Tatsugō, Japan<br>2025-07-04T21:29:39.130Z</div>`)[0];
+                popup_a5412bc9eb18ccf12f76700a7f9fbae6.setContent(html_bfbe78f82eb8252fbcf39f1ef1e8f828);
+
+
+
+        circle_marker_fbf08ad8acf91c38b7455acd4b27d8ed.bindPopup(popup_a5412bc9eb18ccf12f76700a7f9fbae6)
+        ;
+
+
+
+
+            circle_marker_fbf08ad8acf91c38b7455acd4b27d8ed.bindTooltip(
+                `<div>
+                     M 5.4 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_5a121bb29568660ba982ee053602687a = L.circleMarker(
+                [29.2848, 129.559],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.400000000000002, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_b85c2882ffc836b01d7137878ea67518 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_76c3383df5f9b1272485ad2a74e92fdd = $(`<div id="html_76c3383df5f9b1272485ad2a74e92fdd" style="width: 100.0%; height: 100.0%;">92 km N of Tatsugō, Japan<br>2025-07-05T03:47:41.118Z</div>`)[0];
+                popup_b85c2882ffc836b01d7137878ea67518.setContent(html_76c3383df5f9b1272485ad2a74e92fdd);
+
+
+
+        circle_marker_5a121bb29568660ba982ee053602687a.bindPopup(popup_b85c2882ffc836b01d7137878ea67518)
+        ;
+
+
+
+
+            circle_marker_5a121bb29568660ba982ee053602687a.bindTooltip(
+                `<div>
+                     M 4.9 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_ce5defe22535a255ad5816bd5330d812 = L.circleMarker(
+                [29.276, 129.5229],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_90a3fc7539af37f478230b7bbe30fd9a = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_9a937b3a78007ef41354d1b466e2fc84 = $(`<div id="html_9a937b3a78007ef41354d1b466e2fc84" style="width: 100.0%; height: 100.0%;">91 km N of Tatsugō, Japan<br>2025-07-05T07:16:36.357Z</div>`)[0];
+                popup_90a3fc7539af37f478230b7bbe30fd9a.setContent(html_9a937b3a78007ef41354d1b466e2fc84);
+
+
+
+        circle_marker_ce5defe22535a255ad5816bd5330d812.bindPopup(popup_90a3fc7539af37f478230b7bbe30fd9a)
+        ;
+
+
+
+
+            circle_marker_ce5defe22535a255ad5816bd5330d812.bindTooltip(
+                `<div>
+                     M 4.5 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_6ca10cba5e62cf2ed280ea9fef2d18ec = L.circleMarker(
+                [29.2751, 129.3634],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.599999999999998, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_bf6a177a272eb0d782b149da6045c7b6 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_ad746ef8b032e78bb6024619ebd1592e = $(`<div id="html_ad746ef8b032e78bb6024619ebd1592e" style="width: 100.0%; height: 100.0%;">94 km NNW of Tatsugō, Japan<br>2025-07-05T16:57:13.108Z</div>`)[0];
+                popup_bf6a177a272eb0d782b149da6045c7b6.setContent(html_ad746ef8b032e78bb6024619ebd1592e);
+
+
+
+        circle_marker_6ca10cba5e62cf2ed280ea9fef2d18ec.bindPopup(popup_bf6a177a272eb0d782b149da6045c7b6)
+        ;
+
+
+
+
+            circle_marker_6ca10cba5e62cf2ed280ea9fef2d18ec.bindTooltip(
+                `<div>
+                     M 4.6 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_dfb4a9bbf36bf4692eaffb29129b54d9 = L.circleMarker(
+                [29.3161, 129.4202],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.599999999999998, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_c11ec1a3342b3bacd82051cb154a4bd5 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_b81986dee96ca68a032f8c8089db04a7 = $(`<div id="html_b81986dee96ca68a032f8c8089db04a7" style="width: 100.0%; height: 100.0%;">97 km N of Tatsugō, Japan<br>2025-07-06T04:19:52.331Z</div>`)[0];
+                popup_c11ec1a3342b3bacd82051cb154a4bd5.setContent(html_b81986dee96ca68a032f8c8089db04a7);
+
+
+
+        circle_marker_dfb4a9bbf36bf4692eaffb29129b54d9.bindPopup(popup_c11ec1a3342b3bacd82051cb154a4bd5)
+        ;
+
+
+
+
+            circle_marker_dfb4a9bbf36bf4692eaffb29129b54d9.bindTooltip(
+                `<div>
+                     M 4.6 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_fdc9e6a5f413b899d7590bc7b23a1439 = L.circleMarker(
+                [29.3983, 129.3391],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_f493daf59684f4f9644cd43ddb0b2b9b = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_2a9f24b5b60bee3472598033d2b0a98e = $(`<div id="html_2a9f24b5b60bee3472598033d2b0a98e" style="width: 100.0%; height: 100.0%;">108 km NNW of Tatsugō, Japan<br>2025-07-06T04:25:13.360Z</div>`)[0];
+                popup_f493daf59684f4f9644cd43ddb0b2b9b.setContent(html_2a9f24b5b60bee3472598033d2b0a98e);
+
+
+
+        circle_marker_fdc9e6a5f413b899d7590bc7b23a1439.bindPopup(popup_f493daf59684f4f9644cd43ddb0b2b9b)
+        ;
+
+
+
+
+            circle_marker_fdc9e6a5f413b899d7590bc7b23a1439.bindTooltip(
+                `<div>
+                     M 4.5 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_f8412a0aaab3b03ce8e86afef6807da5 = L.circleMarker(
+                [29.3596, 129.4634],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.400000000000002, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_0d26d586f54b3d6a9a04e0b2f2f2b4d9 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_43ce054cb92ffa810290a6f7a85556ef = $(`<div id="html_43ce054cb92ffa810290a6f7a85556ef" style="width: 100.0%; height: 100.0%;">101 km N of Tatsugō, Japan<br>2025-07-06T05:01:21.369Z</div>`)[0];
+                popup_0d26d586f54b3d6a9a04e0b2f2f2b4d9.setContent(html_43ce054cb92ffa810290a6f7a85556ef);
+
+
+
+        circle_marker_f8412a0aaab3b03ce8e86afef6807da5.bindPopup(popup_0d26d586f54b3d6a9a04e0b2f2f2b4d9)
+        ;
+
+
+
+
+            circle_marker_f8412a0aaab3b03ce8e86afef6807da5.bindTooltip(
+                `<div>
+                     M 4.9 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_5063c0d80910d4c0ba8dc02a51e66557 = L.circleMarker(
+                [29.3813, 129.5412],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.0, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_97f61eedbf7a8140605e2a7e44bc4482 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_084e34626e5bb0dedd8f6116603fab31 = $(`<div id="html_084e34626e5bb0dedd8f6116603fab31" style="width: 100.0%; height: 100.0%;">103 km N of Tatsugō, Japan<br>2025-07-06T05:07:02.820Z</div>`)[0];
+                popup_97f61eedbf7a8140605e2a7e44bc4482.setContent(html_084e34626e5bb0dedd8f6116603fab31);
+
+
+
+        circle_marker_5063c0d80910d4c0ba8dc02a51e66557.bindPopup(popup_97f61eedbf7a8140605e2a7e44bc4482)
+        ;
+
+
+
+
+            circle_marker_5063c0d80910d4c0ba8dc02a51e66557.bindTooltip(
+                `<div>
+                     M 5.5 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_681070c72c612ec625635f08f3d48e3d = L.circleMarker(
+                [29.3581, 129.4491],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.599999999999998, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_202e33dcc45f3bc83c77c5d8eeef7ee0 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_6afee98f91c5c468af8ac4173dea449d = $(`<div id="html_6afee98f91c5c468af8ac4173dea449d" style="width: 100.0%; height: 100.0%;">101 km N of Tatsugō, Japan<br>2025-07-06T14:44:00.172Z</div>`)[0];
+                popup_202e33dcc45f3bc83c77c5d8eeef7ee0.setContent(html_6afee98f91c5c468af8ac4173dea449d);
+
+
+
+        circle_marker_681070c72c612ec625635f08f3d48e3d.bindPopup(popup_202e33dcc45f3bc83c77c5d8eeef7ee0)
+        ;
+
+
+
+
+            circle_marker_681070c72c612ec625635f08f3d48e3d.bindTooltip(
+                `<div>
+                     M 4.6 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_ddc03a4281a42b262b1cc0d3f78a1f7f = L.circleMarker(
+                [29.3411, 129.467],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.200000000000001, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_bd0a23a52e54a095178f14ca714effe0 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_0931954ac9afe2c47841e7a940b42b50 = $(`<div id="html_0931954ac9afe2c47841e7a940b42b50" style="width: 100.0%; height: 100.0%;">99 km N of Tatsugō, Japan<br>2025-07-06T14:50:43.460Z</div>`)[0];
+                popup_bd0a23a52e54a095178f14ca714effe0.setContent(html_0931954ac9afe2c47841e7a940b42b50);
+
+
+
+        circle_marker_ddc03a4281a42b262b1cc0d3f78a1f7f.bindPopup(popup_bd0a23a52e54a095178f14ca714effe0)
+        ;
+
+
+
+
+            circle_marker_ddc03a4281a42b262b1cc0d3f78a1f7f.bindTooltip(
+                `<div>
+                     M 4.7 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_4b399cd332305317bc24dd49ecb8ff1d = L.circleMarker(
+                [29.3263, 129.5778],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.200000000000001, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_e01668788b342845455edc2e7316f502 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_c21c90f58f803382941f486988b579c9 = $(`<div id="html_c21c90f58f803382941f486988b579c9" style="width: 100.0%; height: 100.0%;">97 km N of Tatsugō, Japan<br>2025-07-06T15:08:47.146Z</div>`)[0];
+                popup_e01668788b342845455edc2e7316f502.setContent(html_c21c90f58f803382941f486988b579c9);
+
+
+
+        circle_marker_4b399cd332305317bc24dd49ecb8ff1d.bindPopup(popup_e01668788b342845455edc2e7316f502)
+        ;
+
+
+
+
+            circle_marker_4b399cd332305317bc24dd49ecb8ff1d.bindTooltip(
+                `<div>
+                     M 4.7 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_7682050f6b51ac04928a7c1346355f8c = L.circleMarker(
+                [29.2736, 129.5654],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.799999999999999, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_171ab1b3e4b4368e721e8c2db654a7a4 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_5d4872329abbdfaf7596a09afa839b7d = $(`<div id="html_5d4872329abbdfaf7596a09afa839b7d" style="width: 100.0%; height: 100.0%;">91 km N of Tatsugō, Japan<br>2025-07-06T15:12:07.105Z</div>`)[0];
+                popup_171ab1b3e4b4368e721e8c2db654a7a4.setContent(html_5d4872329abbdfaf7596a09afa839b7d);
+
+
+
+        circle_marker_7682050f6b51ac04928a7c1346355f8c.bindPopup(popup_171ab1b3e4b4368e721e8c2db654a7a4)
+        ;
+
+
+
+
+            circle_marker_7682050f6b51ac04928a7c1346355f8c.bindTooltip(
+                `<div>
+                     M 4.8 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_1c179d5281da6e8ff6e62c83d1c0366e = L.circleMarker(
+                [29.3269, 129.444],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.799999999999999, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_2a681da3315740b56c47e618d8df76a0 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_dea0f1e49bbb59c34ec53d67d516f394 = $(`<div id="html_dea0f1e49bbb59c34ec53d67d516f394" style="width: 100.0%; height: 100.0%;">98 km N of Tatsugō, Japan<br>2025-07-07T03:02:15.092Z</div>`)[0];
+                popup_2a681da3315740b56c47e618d8df76a0.setContent(html_dea0f1e49bbb59c34ec53d67d516f394);
+
+
+
+        circle_marker_1c179d5281da6e8ff6e62c83d1c0366e.bindPopup(popup_2a681da3315740b56c47e618d8df76a0)
+        ;
+
+
+
+
+            circle_marker_1c179d5281da6e8ff6e62c83d1c0366e.bindTooltip(
+                `<div>
+                     M 4.8 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_2569e065500417f0d0c300f66d1c97b5 = L.circleMarker(
+                [29.6596, 129.7262],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_31526e8a212ac636a747353a93aa3f78 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_ea7a120996d55594445fdd328e4ddb4a = $(`<div id="html_ea7a120996d55594445fdd328e4ddb4a" style="width: 100.0%; height: 100.0%;">95 km SW of Kurio, Japan<br>2025-07-07T20:34:26.760Z</div>`)[0];
+                popup_31526e8a212ac636a747353a93aa3f78.setContent(html_ea7a120996d55594445fdd328e4ddb4a);
+
+
+
+        circle_marker_2569e065500417f0d0c300f66d1c97b5.bindPopup(popup_31526e8a212ac636a747353a93aa3f78)
+        ;
+
+
+
+
+            circle_marker_2569e065500417f0d0c300f66d1c97b5.bindTooltip(
+                `<div>
+                     M 4.5 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_67c90e4e4fa93b00d8e0c9b9fab37530 = L.circleMarker(
+                [29.3557, 129.3426],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.799999999999999, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_d77818ef985a64adf7e6be7f2c92c6bb = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_d92fd6a42a213b542cfc205c4905c914 = $(`<div id="html_d92fd6a42a213b542cfc205c4905c914" style="width: 100.0%; height: 100.0%;">103 km NNW of Tatsugō, Japan<br>2025-07-08T02:00:13.810Z</div>`)[0];
+                popup_d77818ef985a64adf7e6be7f2c92c6bb.setContent(html_d92fd6a42a213b542cfc205c4905c914);
+
+
+
+        circle_marker_67c90e4e4fa93b00d8e0c9b9fab37530.bindPopup(popup_d77818ef985a64adf7e6be7f2c92c6bb)
+        ;
+
+
+
+
+            circle_marker_67c90e4e4fa93b00d8e0c9b9fab37530.bindTooltip(
+                `<div>
+                     M 4.8 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_40874d8746e677cab311aabeb7279a03 = L.circleMarker(
+                [37.6612, 144.2886],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.400000000000002, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_db111c2a4a527eaf00fa4a40ffe664c2 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_ea0e70415ae2d5e730ba18cba6e1a12c = $(`<div id="html_ea0e70415ae2d5e730ba18cba6e1a12c" style="width: 100.0%; height: 100.0%;">264 km ESE of Onagawa Chō, Japan<br>2025-07-09T02:21:40.233Z</div>`)[0];
+                popup_db111c2a4a527eaf00fa4a40ffe664c2.setContent(html_ea0e70415ae2d5e730ba18cba6e1a12c);
+
+
+
+        circle_marker_40874d8746e677cab311aabeb7279a03.bindPopup(popup_db111c2a4a527eaf00fa4a40ffe664c2)
+        ;
+
+
+
+
+            circle_marker_40874d8746e677cab311aabeb7279a03.bindTooltip(
+                `<div>
+                     M 4.9 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_028e0a738ee83de3d9f7441fb498de7b = L.circleMarker(
+                [43.4164, 145.9902],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.200000000000001, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_c63130e2fd172a283d128d60f0def562 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_979fdc72ed570e90641118182051e1ab = $(`<div id="html_979fdc72ed570e90641118182051e1ab" style="width: 100.0%; height: 100.0%;">35 km ENE of Nemuro, Japan<br>2025-07-09T03:39:50.177Z</div>`)[0];
+                popup_c63130e2fd172a283d128d60f0def562.setContent(html_979fdc72ed570e90641118182051e1ab);
+
+
+
+        circle_marker_028e0a738ee83de3d9f7441fb498de7b.bindPopup(popup_c63130e2fd172a283d128d60f0def562)
+        ;
+
+
+
+
+            circle_marker_028e0a738ee83de3d9f7441fb498de7b.bindTooltip(
+                `<div>
+                     M 4.7 · 110.62 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_3d542ed2e0dfb4591406793976bc92a5 = L.circleMarker(
+                [30.629, 140.1616],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_2a86b1530e5de777e1edb864a979abcb = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_856d122964055990f0144bbd5d40fb5d = $(`<div id="html_856d122964055990f0144bbd5d40fb5d" style="width: 100.0%; height: 100.0%;">Izu Islands, Japan region<br>2025-07-09T11:59:07.015Z</div>`)[0];
+                popup_2a86b1530e5de777e1edb864a979abcb.setContent(html_856d122964055990f0144bbd5d40fb5d);
+
+
+
+        circle_marker_3d542ed2e0dfb4591406793976bc92a5.bindPopup(popup_2a86b1530e5de777e1edb864a979abcb)
+        ;
+
+
+
+
+            circle_marker_3d542ed2e0dfb4591406793976bc92a5.bindTooltip(
+                `<div>
+                     M 4.5 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_5d7242f5f2352548035fe5e243c0f3e3 = L.circleMarker(
+                [30.6514, 140.162],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.799999999999999, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_15a11f81edd96bffa5419fc405565370 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_3cc3e17bbd29f9a32940cd103f7db9a6 = $(`<div id="html_3cc3e17bbd29f9a32940cd103f7db9a6" style="width: 100.0%; height: 100.0%;">Izu Islands, Japan region<br>2025-07-09T12:31:59.987Z</div>`)[0];
+                popup_15a11f81edd96bffa5419fc405565370.setContent(html_3cc3e17bbd29f9a32940cd103f7db9a6);
+
+
+
+        circle_marker_5d7242f5f2352548035fe5e243c0f3e3.bindPopup(popup_15a11f81edd96bffa5419fc405565370)
+        ;
+
+
+
+
+            circle_marker_5d7242f5f2352548035fe5e243c0f3e3.bindTooltip(
+                `<div>
+                     M 5.3 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_9b455c74873109c3b333eb77385d3309 = L.circleMarker(
+                [30.7244, 140.0531],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.200000000000001, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_f63f00ac518ed69d6196c506046f3fa0 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_9aed5f073fbbcaee8514b6ad648850ad = $(`<div id="html_9aed5f073fbbcaee8514b6ad648850ad" style="width: 100.0%; height: 100.0%;">Izu Islands, Japan region<br>2025-07-09T16:08:21.754Z</div>`)[0];
+                popup_f63f00ac518ed69d6196c506046f3fa0.setContent(html_9aed5f073fbbcaee8514b6ad648850ad);
+
+
+
+        circle_marker_9b455c74873109c3b333eb77385d3309.bindPopup(popup_f63f00ac518ed69d6196c506046f3fa0)
+        ;
+
+
+
+
+            circle_marker_9b455c74873109c3b333eb77385d3309.bindTooltip(
+                `<div>
+                     M 4.7 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_569d63aa458b9122456ac8d0dcd9ad70 = L.circleMarker(
+                [29.3423, 129.4711],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.599999999999998, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_4779e6aa9d7495bfe697e34434412da1 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_12b4e8fb206919d71353e78c353e0500 = $(`<div id="html_12b4e8fb206919d71353e78c353e0500" style="width: 100.0%; height: 100.0%;">99 km N of Tatsug?, Japan<br>2025-07-11T01:06:09.515Z</div>`)[0];
+                popup_4779e6aa9d7495bfe697e34434412da1.setContent(html_12b4e8fb206919d71353e78c353e0500);
+
+
+
+        circle_marker_569d63aa458b9122456ac8d0dcd9ad70.bindPopup(popup_4779e6aa9d7495bfe697e34434412da1)
+        ;
+
+
+
+
+            circle_marker_569d63aa458b9122456ac8d0dcd9ad70.bindTooltip(
+                `<div>
+                     M 4.6 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_a91773c57361b8e9d1903bda75be6b8b = L.circleMarker(
+                [29.211, 129.4627],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_4f29d7b8fb5c5d3e261b4dc865f69305 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_99c7384e3440a72e114cb07e9e2ee0e3 = $(`<div id="html_99c7384e3440a72e114cb07e9e2ee0e3" style="width: 100.0%; height: 100.0%;">85 km N of Tatsugō, Japan<br>2025-07-11T01:38:00.855Z</div>`)[0];
+                popup_4f29d7b8fb5c5d3e261b4dc865f69305.setContent(html_99c7384e3440a72e114cb07e9e2ee0e3);
+
+
+
+        circle_marker_a91773c57361b8e9d1903bda75be6b8b.bindPopup(popup_4f29d7b8fb5c5d3e261b4dc865f69305)
+        ;
+
+
+
+
+            circle_marker_a91773c57361b8e9d1903bda75be6b8b.bindTooltip(
+                `<div>
+                     M 4.5 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_bb17ae73343569b54467fa40334390cc = L.circleMarker(
+                [29.2844, 129.4519],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.599999999999998, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_1a1f8bbc8b40ff5e76592087e7b6f93c = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_b8abe79686386f74b04d9e968a1e7e04 = $(`<div id="html_b8abe79686386f74b04d9e968a1e7e04" style="width: 100.0%; height: 100.0%;">93 km N of Tatsug?, Japan<br>2025-07-11T07:09:09.090Z</div>`)[0];
+                popup_1a1f8bbc8b40ff5e76592087e7b6f93c.setContent(html_b8abe79686386f74b04d9e968a1e7e04);
+
+
+
+        circle_marker_bb17ae73343569b54467fa40334390cc.bindPopup(popup_1a1f8bbc8b40ff5e76592087e7b6f93c)
+        ;
+
+
+
+
+            circle_marker_bb17ae73343569b54467fa40334390cc.bindTooltip(
+                `<div>
+                     M 4.6 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_d72947a9d88fa6cb58bb173a575022de = L.circleMarker(
+                [29.3134, 129.2744],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.200000000000001, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_eb56862aa07c6f7158df06d5029e9dfc = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_f78a639f95939ef4169d18ee08210927 = $(`<div id="html_f78a639f95939ef4169d18ee08210927" style="width: 100.0%; height: 100.0%;">100 km NNW of Tatsug?, Japan<br>2025-07-11T07:21:39.332Z</div>`)[0];
+                popup_eb56862aa07c6f7158df06d5029e9dfc.setContent(html_f78a639f95939ef4169d18ee08210927);
+
+
+
+        circle_marker_d72947a9d88fa6cb58bb173a575022de.bindPopup(popup_eb56862aa07c6f7158df06d5029e9dfc)
+        ;
+
+
+
+
+            circle_marker_d72947a9d88fa6cb58bb173a575022de.bindTooltip(
+                `<div>
+                     M 4.7 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_fdf1264b7a849c7a648cbf153cb7f23c = L.circleMarker(
+                [29.3148, 129.389],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.799999999999999, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_b94f1a7a2ee990727e0c3d5b63d3dbc6 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_b9ea520cf92a7b4198eab26f85f57eea = $(`<div id="html_b9ea520cf92a7b4198eab26f85f57eea" style="width: 100.0%; height: 100.0%;">98 km NNW of Tatsug?, Japan<br>2025-07-11T07:30:16.214Z</div>`)[0];
+                popup_b94f1a7a2ee990727e0c3d5b63d3dbc6.setContent(html_b9ea520cf92a7b4198eab26f85f57eea);
+
+
+
+        circle_marker_fdf1264b7a849c7a648cbf153cb7f23c.bindPopup(popup_b94f1a7a2ee990727e0c3d5b63d3dbc6)
+        ;
+
+
+
+
+            circle_marker_fdf1264b7a849c7a648cbf153cb7f23c.bindTooltip(
+                `<div>
+                     M 4.8 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_f448fd6bdd1412fa04531a0556747a4f = L.circleMarker(
+                [29.3393, 129.4194],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.799999999999999, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_6a8bf5854e22e57ce1b223fe357ba608 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_5fd5fdc34c3ae9a2bf7d533364c7d12d = $(`<div id="html_5fd5fdc34c3ae9a2bf7d533364c7d12d" style="width: 100.0%; height: 100.0%;">100 km N of Tatsug?, Japan<br>2025-07-12T02:00:45.595Z</div>`)[0];
+                popup_6a8bf5854e22e57ce1b223fe357ba608.setContent(html_5fd5fdc34c3ae9a2bf7d533364c7d12d);
+
+
+
+        circle_marker_f448fd6bdd1412fa04531a0556747a4f.bindPopup(popup_6a8bf5854e22e57ce1b223fe357ba608)
+        ;
+
+
+
+
+            circle_marker_f448fd6bdd1412fa04531a0556747a4f.bindTooltip(
+                `<div>
+                     M 4.8 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_891323cf81a900724b50d6fd874ab2a5 = L.circleMarker(
+                [29.3935, 129.4081],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.0, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_4e7302aa3d11342ac1028f78c986d256 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_a6d32af8e13aa46de701ea58c0c117d8 = $(`<div id="html_a6d32af8e13aa46de701ea58c0c117d8" style="width: 100.0%; height: 100.0%;">106 km N of Tatsug?, Japan<br>2025-07-12T02:01:23.199Z</div>`)[0];
+                popup_4e7302aa3d11342ac1028f78c986d256.setContent(html_a6d32af8e13aa46de701ea58c0c117d8);
+
+
+
+        circle_marker_891323cf81a900724b50d6fd874ab2a5.bindPopup(popup_4e7302aa3d11342ac1028f78c986d256)
+        ;
+
+
+
+
+            circle_marker_891323cf81a900724b50d6fd874ab2a5.bindTooltip(
+                `<div>
+                     M 5 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_b1ff474b50174d761850eb8d5a2e5dad = L.circleMarker(
+                [29.3521, 129.3309],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.799999999999999, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_9bff1bc26c57dd91aaacf01c55af7213 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_676df513ebf46510e951905df415c975 = $(`<div id="html_676df513ebf46510e951905df415c975" style="width: 100.0%; height: 100.0%;">103 km NNW of Tatsug?, Japan<br>2025-07-12T20:32:52.482Z</div>`)[0];
+                popup_9bff1bc26c57dd91aaacf01c55af7213.setContent(html_676df513ebf46510e951905df415c975);
+
+
+
+        circle_marker_b1ff474b50174d761850eb8d5a2e5dad.bindPopup(popup_9bff1bc26c57dd91aaacf01c55af7213)
+        ;
+
+
+
+
+            circle_marker_b1ff474b50174d761850eb8d5a2e5dad.bindTooltip(
+                `<div>
+                     M 4.8 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_3eb8a3a94d1d04f15aeb74019f28f1a0 = L.circleMarker(
+                [29.4338, 129.3125],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_da0862f331335bba828e0f7112d4044b = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_442b1d61accfe69ed90c519493a81727 = $(`<div id="html_442b1d61accfe69ed90c519493a81727" style="width: 100.0%; height: 100.0%;">112 km NNW of Tatsug?, Japan<br>2025-07-12T20:54:20.877Z</div>`)[0];
+                popup_da0862f331335bba828e0f7112d4044b.setContent(html_442b1d61accfe69ed90c519493a81727);
+
+
+
+        circle_marker_3eb8a3a94d1d04f15aeb74019f28f1a0.bindPopup(popup_da0862f331335bba828e0f7112d4044b)
+        ;
+
+
+
+
+            circle_marker_3eb8a3a94d1d04f15aeb74019f28f1a0.bindTooltip(
+                `<div>
+                     M 4.5 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_5041d66fd4fa2ac6e4a4cdc443ce3d20 = L.circleMarker(
+                [36.0774, 142.5814],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.599999999999998, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_06b3496b2c10e3b32a7e990080ed63e5 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_a59859268253fbab75ced5cd236ead0e = $(`<div id="html_a59859268253fbab75ced5cd236ead0e" style="width: 100.0%; height: 100.0%;">162 km ENE of Hasaki, Japan<br>2025-07-13T10:46:42.631Z</div>`)[0];
+                popup_06b3496b2c10e3b32a7e990080ed63e5.setContent(html_a59859268253fbab75ced5cd236ead0e);
+
+
+
+        circle_marker_5041d66fd4fa2ac6e4a4cdc443ce3d20.bindPopup(popup_06b3496b2c10e3b32a7e990080ed63e5)
+        ;
+
+
+
+
+            circle_marker_5041d66fd4fa2ac6e4a4cdc443ce3d20.bindTooltip(
+                `<div>
+                     M 4.6 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_3ab7a14ebfc9c6af2fa3729a4e186d28 = L.circleMarker(
+                [29.3681, 129.5346],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.0, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_52581608c31aba509baf7749618ec920 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_71524318c0dfe26f6874d5cf5b222659 = $(`<div id="html_71524318c0dfe26f6874d5cf5b222659" style="width: 100.0%; height: 100.0%;">101 km N of Tatsug?, Japan<br>2025-07-13T11:19:33.229Z</div>`)[0];
+                popup_52581608c31aba509baf7749618ec920.setContent(html_71524318c0dfe26f6874d5cf5b222659);
+
+
+
+        circle_marker_3ab7a14ebfc9c6af2fa3729a4e186d28.bindPopup(popup_52581608c31aba509baf7749618ec920)
+        ;
+
+
+
+
+            circle_marker_3ab7a14ebfc9c6af2fa3729a4e186d28.bindTooltip(
+                `<div>
+                     M 5 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_894137465029c06cd4210246daf8b231 = L.circleMarker(
+                [29.4111, 129.1909],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_f6835b00b2e79e964bd212b1430ef256 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_d4ddc08281956818f8f0f184568192f1 = $(`<div id="html_d4ddc08281956818f8f0f184568192f1" style="width: 100.0%; height: 100.0%;">113 km NNW of Tatsug?, Japan<br>2025-07-13T11:22:47.909Z</div>`)[0];
+                popup_f6835b00b2e79e964bd212b1430ef256.setContent(html_d4ddc08281956818f8f0f184568192f1);
+
+
+
+        circle_marker_894137465029c06cd4210246daf8b231.bindPopup(popup_f6835b00b2e79e964bd212b1430ef256)
+        ;
+
+
+
+
+            circle_marker_894137465029c06cd4210246daf8b231.bindTooltip(
+                `<div>
+                     M 4.5 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_f42107af056fdb2d8c5c8ee3678b5179 = L.circleMarker(
+                [29.2619, 129.4963],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.0, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_1c0532e99387f060956a47fce1ccbe34 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_f997faa3e931b186fb0e002e730c6d33 = $(`<div id="html_f997faa3e931b186fb0e002e730c6d33" style="width: 100.0%; height: 100.0%;">90 km N of Tatsug?, Japan<br>2025-07-13T11:28:57.083Z</div>`)[0];
+                popup_1c0532e99387f060956a47fce1ccbe34.setContent(html_f997faa3e931b186fb0e002e730c6d33);
+
+
+
+        circle_marker_f42107af056fdb2d8c5c8ee3678b5179.bindPopup(popup_1c0532e99387f060956a47fce1ccbe34)
+        ;
+
+
+
+
+            circle_marker_f42107af056fdb2d8c5c8ee3678b5179.bindTooltip(
+                `<div>
+                     M 5 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_81e6636a6c207ecb0b04e10163f060c7 = L.circleMarker(
+                [29.3696, 129.4658],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.799999999999999, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_6946f4f9d1ba6d03f63a3d6d62ffc5aa = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_af25898f45601d4a8054876053821846 = $(`<div id="html_af25898f45601d4a8054876053821846" style="width: 100.0%; height: 100.0%;">102 km N of Tatsug?, Japan<br>2025-07-13T14:22:41.283Z</div>`)[0];
+                popup_6946f4f9d1ba6d03f63a3d6d62ffc5aa.setContent(html_af25898f45601d4a8054876053821846);
+
+
+
+        circle_marker_81e6636a6c207ecb0b04e10163f060c7.bindPopup(popup_6946f4f9d1ba6d03f63a3d6d62ffc5aa)
+        ;
+
+
+
+
+            circle_marker_81e6636a6c207ecb0b04e10163f060c7.bindTooltip(
+                `<div>
+                     M 4.8 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_53957ddba94ea0366c680ecbfa85866c = L.circleMarker(
+                [29.3466, 129.611],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_5f3c22f85241cf63e0f1500b355cbd6e = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_dc9ff1fc4711f1794b392b65db55d20d = $(`<div id="html_dc9ff1fc4711f1794b392b65db55d20d" style="width: 100.0%; height: 100.0%;">99 km N of Tatsug?, Japan<br>2025-07-13T23:32:15.779Z</div>`)[0];
+                popup_5f3c22f85241cf63e0f1500b355cbd6e.setContent(html_dc9ff1fc4711f1794b392b65db55d20d);
+
+
+
+        circle_marker_53957ddba94ea0366c680ecbfa85866c.bindPopup(popup_5f3c22f85241cf63e0f1500b355cbd6e)
+        ;
+
+
+
+
+            circle_marker_53957ddba94ea0366c680ecbfa85866c.bindTooltip(
+                `<div>
+                     M 4.5 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_4b809a367f3d114b4e3930742e709ea7 = L.circleMarker(
+                [30.3115, 140.8922],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.799999999999999, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_59727f95cf849f20d0c853ee801bae1a = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_3b721a217725d0d394e22f4e62163662 = $(`<div id="html_3b721a217725d0d394e22f4e62163662" style="width: 100.0%; height: 100.0%;">Izu Islands, Japan region<br>2025-07-14T16:53:18.423Z</div>`)[0];
+                popup_59727f95cf849f20d0c853ee801bae1a.setContent(html_3b721a217725d0d394e22f4e62163662);
+
+
+
+        circle_marker_4b809a367f3d114b4e3930742e709ea7.bindPopup(popup_59727f95cf849f20d0c853ee801bae1a)
+        ;
+
+
+
+
+            circle_marker_4b809a367f3d114b4e3930742e709ea7.bindTooltip(
+                `<div>
+                     M 4.8 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_8fa1744e05b7537f48cdcf4d8cf33ab7 = L.circleMarker(
+                [28.2086, 130.9833],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.599999999999998, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_57006802321617ee4d8fa754f1f486b7 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_438f28e705d429ee4e05f0df474b110b = $(`<div id="html_438f28e705d429ee4e05f0df474b110b" style="width: 100.0%; height: 100.0%;">138 km ESE of Tatsug?, Japan<br>2025-07-14T21:30:11.084Z</div>`)[0];
+                popup_57006802321617ee4d8fa754f1f486b7.setContent(html_438f28e705d429ee4e05f0df474b110b);
+
+
+
+        circle_marker_8fa1744e05b7537f48cdcf4d8cf33ab7.bindPopup(popup_57006802321617ee4d8fa754f1f486b7)
+        ;
+
+
+
+
+            circle_marker_8fa1744e05b7537f48cdcf4d8cf33ab7.bindTooltip(
+                `<div>
+                     M 4.6 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_89a56db8149ca3aebb1defa957b7635e = L.circleMarker(
+                [29.3332, 129.4346],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.200000000000001, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_f017d1de8b5a6f7eccd180aa3ec1e368 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_639aad291d6802034f76ac416f212a7c = $(`<div id="html_639aad291d6802034f76ac416f212a7c" style="width: 100.0%; height: 100.0%;">99 km N of Tatsug?, Japan<br>2025-07-15T04:20:00.992Z</div>`)[0];
+                popup_f017d1de8b5a6f7eccd180aa3ec1e368.setContent(html_639aad291d6802034f76ac416f212a7c);
+
+
+
+        circle_marker_89a56db8149ca3aebb1defa957b7635e.bindPopup(popup_f017d1de8b5a6f7eccd180aa3ec1e368)
+        ;
+
+
+
+
+            circle_marker_89a56db8149ca3aebb1defa957b7635e.bindTooltip(
+                `<div>
+                     M 5.2 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_ed3df0e627f2c96a9c3f47f918db143f = L.circleMarker(
+                [29.2813, 129.4995],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_44ae472c1c3cf5aaf0b1897d2f5cea8b = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_0404c410903cf11946df77d49ff44f67 = $(`<div id="html_0404c410903cf11946df77d49ff44f67" style="width: 100.0%; height: 100.0%;">92 km N of Tatsug?, Japan<br>2025-07-15T13:08:42.759Z</div>`)[0];
+                popup_44ae472c1c3cf5aaf0b1897d2f5cea8b.setContent(html_0404c410903cf11946df77d49ff44f67);
+
+
+
+        circle_marker_ed3df0e627f2c96a9c3f47f918db143f.bindPopup(popup_44ae472c1c3cf5aaf0b1897d2f5cea8b)
+        ;
+
+
+
+
+            circle_marker_ed3df0e627f2c96a9c3f47f918db143f.bindTooltip(
+                `<div>
+                     M 4.5 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_e269aae020d46a553ee440e43ea36c6c = L.circleMarker(
+                [36.4413, 140.6382],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.400000000000002, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_92b8afdde98737a5f7768800f585bf99 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_d9f5a6e33bb96f3588ea22deec6c363e = $(`<div id="html_d9f5a6e33bb96f3588ea22deec6c363e" style="width: 100.0%; height: 100.0%;">7 km ESE of Funaishikawa, Japan<br>2025-07-15T14:47:10.380Z</div>`)[0];
+                popup_92b8afdde98737a5f7768800f585bf99.setContent(html_d9f5a6e33bb96f3588ea22deec6c363e);
+
+
+
+        circle_marker_e269aae020d46a553ee440e43ea36c6c.bindPopup(popup_92b8afdde98737a5f7768800f585bf99)
+        ;
+
+
+
+
+            circle_marker_e269aae020d46a553ee440e43ea36c6c.bindTooltip(
+                `<div>
+                     M 4.9 · 50.873 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_26f725ba1165833b79d2696c47485ea2 = L.circleMarker(
+                [29.3123, 129.4541],
+                {"bubblingMouseEvents": true, "color": "#fff9f2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9e3643", "fillOpacity": 0.74, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.400000000000002, "stroke": true, "weight": 1}
+            ).addTo(map_fd5347021558d7de134b74d6ed2d77ef);
+
+
+        var popup_20c5135c61e5ca73774522b594b95161 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_ae00d5a51ac6d10f7404289e52ec8134 = $(`<div id="html_ae00d5a51ac6d10f7404289e52ec8134" style="width: 100.0%; height: 100.0%;">96 km N of Tatsug?, Japan<br>2025-07-15T17:15:25.809Z</div>`)[0];
+                popup_20c5135c61e5ca73774522b594b95161.setContent(html_ae00d5a51ac6d10f7404289e52ec8134);
+
+
+
+        circle_marker_26f725ba1165833b79d2696c47485ea2.bindPopup(popup_20c5135c61e5ca73774522b594b95161)
+        ;
+
+
+
+
+            circle_marker_26f725ba1165833b79d2696c47485ea2.bindTooltip(
+                `<div>
+                     M 4.9 · 10 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            map_fd5347021558d7de134b74d6ed2d77ef.fitBounds(
+                [[26, 126], [45, 146]],
+                {"padding": [24, 24]}
+            );
+
+</script>
+</html>

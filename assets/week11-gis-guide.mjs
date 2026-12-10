@@ -11,8 +11,13 @@ function render(){
   $('#gis-lang').textContent=ja?'EN':'JP';
   $('#gis-lang').ariaLabel=ja?'Switch to English':'日本語に切り替える';
   $('[data-agenda-link]').href=`agenda.html${preview?'?p':''}#week-11`;
-  $('[data-map-example]').href=`data/week11-map-starter.html?lang=${lang}${preview?'&p':''}`;
-  $('#gis-copy-status').textContent='';
+  for (const link of document.querySelectorAll('[data-gis-link]')) {
+    const url = new URL(link.getAttribute('href'), location.href);
+    url.searchParams.set('lang', lang);
+    if (preview) url.searchParams.set('p', '');
+    link.href = url.href;
+  }
+  document.querySelectorAll('.gis-copy-status').forEach(status => { status.textContent = ''; });
   const allowed=loaded&&(preview||Date.now()>=opening);
   if(allowed)document.querySelectorAll('[data-quake-mode]').forEach(frame=>{
     const href=`data/week11-quake-reference.html?lang=${lang}&mode=${frame.dataset.quakeMode}`;
@@ -25,11 +30,18 @@ function render(){
     (ja?'授業資料を読み込んでいます…':'Loading course materials…');
 }
 $('#gis-lang').onclick=()=>{lang=lang==='ja'?'en':'ja';try{localStorage.setItem('dv-language',lang);}catch{}if(query.has('lang')){query.set('lang',lang);history.replaceState(null,'','?'+query+location.hash);}render();};
-$('#gis-copy').onclick=async()=>{
-  const prompt=$('#map-prompt > :not([hidden])').textContent;
-  try{await navigator.clipboard.writeText(prompt);$('#gis-copy-status').textContent=lang==='ja'?'コピーしました。':'Copied.';}
-  catch{$('#gis-copy-status').textContent=lang==='ja'?'上のテキストを選んでコピーしてください。':'Select and copy the text above.';}
-};
+for (const button of document.querySelectorAll('[data-copy-prompt]')) {
+  button.addEventListener('click', async () => {
+    const prompt = document.getElementById(button.dataset.copyPrompt).querySelector(':not([hidden])');
+    const status = button.nextElementSibling;
+    try {
+      await navigator.clipboard.writeText(prompt.textContent);
+      status.textContent = lang === 'ja' ? 'コピーしました。' : 'Copied.';
+    } catch {
+      status.textContent = lang === 'ja' ? 'プロンプトを選択してコピーしてください。' : 'Select the prompt and copy it.';
+    }
+  });
+}
 render();
 try {
   if(!preview){

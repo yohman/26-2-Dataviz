@@ -6,6 +6,7 @@ export function renderWeek11(slide, {ja = false, preview = false} = {}) {
   const localize = value => value?.[lang] || '';
   const title = esc(localize(slide.title));
   const image = (alt = title) => `<img src="${esc(slide.image)}" alt="${alt}" draggable="false">`;
+  const colab = 'https://colab.research.google.com/github/yohman/26-2-Dataviz/blob/main/data/week11-folium.ipynb';
   const guide = section => `week11-gis-guide.html${preview ? '?p' : ''}#${section}`;
   const map = `data/week11-map-starter.html?lang=${lang}${preview ? '&p' : ''}`;
   const list = (items, className = 'w11-lines') =>
@@ -78,13 +79,44 @@ export function renderWeek11(slide, {ja = false, preview = false} = {}) {
     const kepler = slide.section === 'kepler';
     return `
       <div class="w11-brief w11-brief-${esc(slide.section)}">
-        <p class="w11-context"><span>${esc(slide.tool)}</span><time>${kepler ? '11:25–12:05' : '12:05–12:20'}</time></p>
+        <p class="w11-context"><span>${esc(slide.tool)}</span><time>${esc(slide.time)}</time></p>
         <h1>${title}</h1>
         ${list(slide.lines)}
         <div class="w11-actions">
           ${link(guide(slide.section), kepler ? (ja ? '見本の地図' : 'Reference maps') : (ja ? '操作ガイド' : 'Open the guide'))}
           ${kepler ? link('data/usgs-earthquakes-30-days.csv', ja ? '地震データ CSV' : 'Earthquake CSV', ' download') : link(map, ja ? '動く地図' : 'Live map')}
         </div>
+      </div>`;
+  }
+
+  if (slide.kind === 'gis-live') {
+    const folium = slide.section === 'folium';
+    return `
+      <div class="w11-live">
+        <div class="w11-live-heading">
+          <div><h1>${title}</h1><p>${esc(localize(slide.topic))}</p></div>
+          <div class="w11-live-actions">
+            ${slide.time ? `<time>${esc(slide.time)}</time>` : ''}
+            ${folium ? link(colab, ja ? 'Colabで開く' : 'Open in Colab', external) : ''}
+            ${link(guide(slide.section), ja ? '操作ガイド' : 'Open the guide')}
+          </div>
+        </div>
+        <iframe src="${esc(slide.file)}?lang=${lang}" title="${title}"></iframe>
+      </div>`;
+  }
+
+  if (slide.kind === 'gis-choices') {
+    const resourcesHref = href => preview ? href.replace(/#|$/, match => `?p${match}`) : href;
+    return `
+      <div class="w11-brief w11-choices">
+        <h1>${title}</h1>
+        <ul class="w11-choice-list">${slide.options.map(option => `
+          <li>${option.href
+            ? link(option.href, localize(option.label), ' download')
+            : `<strong>${esc(localize(option.label))}</strong>`}
+            <span>${esc(localize(option.detail))}</span></li>`).join('')}</ul>
+        <div class="w11-actions">${slide.links.map(action =>
+          link(action.section ? guide(action.section) : resourcesHref(action.href), localize(action.label))).join('')}</div>
       </div>`;
   }
 

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Week 11 · AI prompts for maps</title><link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="assets/styles.css"><link rel="stylesheet" href="assets/week11-gis.css?v=gis-three-tools-20261211">
+<script type="module" src="assets/week11-gis-guide.mjs?v=gis-three-tools-20261211"></script>
+</head><body class="gis-guide gis-prompts">
+<header class="gis-mast"><a href="agenda.html#week-11" data-agenda-link>DV / 26–2</a><a data-gis-link href="week11-gis-guide.html">Week 11</a><button id="gis-lang" type="button" aria-label="Switch to English">EN</button></header>
+<main class="gis-page">
+  <p id="gis-status" role="status">授業資料を読み込んでいます…</p>
+  <article id="gis-content" hidden>
+    <header class="gis-heading">
+      <h1><span data-course-lang="ja">AIで地図をつくる</span><span data-course-lang="en" hidden>AI prompts for maps</span></h1>
+      <p><span data-course-lang="ja">まずデータを添付。次に、何を読み取れる地図にしたいかを伝えよう。</span><span data-course-lang="en" hidden>Attach your data first. Then ask for the map you want someone to read.</span></p>
+      <nav aria-label="On this page / ページ内リンク"><a href="#prompts"><span data-course-lang="ja">プロンプトを選ぶ</span><span data-course-lang="en" hidden>Copy a prompt</span></a><a href="#design"><span data-course-lang="ja">デザインの確認</span><span data-course-lang="en" hidden>Design checks</span></a><a data-gis-link href="week11-map-resources.html#data"><span data-course-lang="ja">データを探す</span><span data-course-lang="en" hidden>Find data</span></a></nav>
+    </header>
+    <section class="gis-part" id="prompts">
+      <h2><span data-course-lang="ja">試してみるプロンプト</span><span data-course-lang="en" hidden>Prompts to try</span></h2>
+      <section class="gis-prompt" aria-labelledby="folium-title">
+        <h3 id="folium-title"><span data-course-lang="ja">地震の点地図 · Folium</span><span data-course-lang="en" hidden>Earthquake points · Folium</span></h3>
+        <p><span data-course-lang="ja">授業のGeoJSONを添付。</span><span data-course-lang="en" hidden>Attach the class GeoJSON.</span> <a href="data/japan-earthquakes-week11.geojson" download><span data-course-lang="ja">日本周辺の地震 · GeoJSON</span><span data-course-lang="en" hidden>Earthquakes near Japan · GeoJSON</span> ↓</a></p>
+        <blockquote id="folium-prompt"><span data-course-lang="ja">添付したGeoJSONを使い、Colabで動くFoliumの地図をつくって。地震1件を円1つで表し、円の面積はマグニチュード、色は深さ（km）に対応させて。場所とUTCの発生時刻はツールチップに。背景地図を控えめにし、単位付きの凡例をつけて。最小マグニチュードを変更できるようにし、件数を表示してHTMLで保存して。</span><span data-course-lang="en" hidden>Use my attached GeoJSON to make a Folium map in Colab. Draw a circle per earthquake. Scale circle area by magnitude, color by depth in km, and put place and UTC time in the tooltip. Use a quiet basemap and a labeled legend. Give me a minimum-magnitude setting, print the count, and save the result as HTML.</span></blockquote>
+        <button class="gis-copy" data-copy-prompt="folium-prompt" type="button"><span data-course-lang="ja">コピー</span><span data-course-lang="en" hidden>Copy prompt</span></button><span class="gis-copy-status" role="status"></span>
+      </section>
+      <section class="gis-prompt" aria-labelledby="filters-title">
+        <h3 id="filters-title"><span data-course-lang="ja">Web地図を絞り込む · MapLibre</span><span data-course-lang="en" hidden>Filter a web map · MapLibre</span></h3>
+        <p><span data-course-lang="ja">授業のGeoJSONを添付。</span><span data-course-lang="en" hidden>Attach the class GeoJSON.</span> <a href="data/japan-earthquakes-week11.geojson" download><span data-course-lang="ja">日本周辺の地震 · GeoJSON</span><span data-course-lang="en" hidden>Earthquakes near Japan · GeoJSON</span> ↓</a></p>
+        <blockquote id="filters-prompt"><span data-course-lang="ja">添付したGeoJSONからMapLibreのHTMLページをつくって。最小マグニチュードと最大深さ（km）で同時に絞り込み、該当件数を表示して。淡い背景地図と読みやすいクリック時の詳細を使って。ブラウザでHTMLを直接開けるよう、データはHTMLに埋め込んで。データと背景地図の出典も残して。</span><span data-course-lang="en" hidden>Build a MapLibre HTML page from my attached GeoJSON. Add controls for minimum magnitude and maximum depth in km. Apply both filters together and show the number of matching records. Use a pale basemap and clear click details. Embed the data so I can open the HTML directly in a browser. Keep the data and basemap credits.</span></blockquote>
+        <button class="gis-copy" data-copy-prompt="filters-prompt" type="button"><span data-course-lang="ja">コピー</span><span data-course-lang="en" hidden>Copy prompt</span></button><span class="gis-copy-status" role="status"></span>
+      </section>
+      <section class="gis-prompt" aria-labelledby="counts-title">
+        <h3 id="counts-title"><span data-course-lang="ja">地震件数を3Dで · MapLibre</span><span data-course-lang="en" hidden>Counts in 3D · MapLibre</span></h3>
+        <p><span data-course-lang="ja">授業のGeoJSONを添付。</span><span data-course-lang="en" hidden>Attach the class GeoJSON.</span> <a href="data/japan-earthquakes-week11.geojson" download><span data-course-lang="ja">日本周辺の地震 · GeoJSON</span><span data-course-lang="en" hidden>Earthquakes near Japan · GeoJSON</span> ↓</a></p>
+        <blockquote id="counts-prompt"><span data-course-lang="ja">添付の地震データでMapLibre地図をつくって。1°×1°の区画ごとに件数を集計し、地震があった区画に柱を1本ずつ描いて。高さと色は件数を示して。比較用の2D表示、集計も更新するマグニチュードの絞り込み、クリックで読める件数を加えて。データを埋め込んだHTML 1ファイルにして。</span><span data-course-lang="en" hidden>Use the attached earthquake points to build a MapLibre map. Count events in each 1° × 1° cell and draw one column per nonempty cell. Height and color show event count. Add a 2D view for comparison, a magnitude filter that recomputes counts, and a click label with the exact count. Give me one HTML file with the data embedded.</span></blockquote>
+        <button class="gis-copy" data-copy-prompt="counts-prompt" type="button"><span data-course-lang="ja">コピー</span><span data-course-lang="en" hidden>Copy prompt</span></button><span class="gis-copy-status" role="status"></span>
+      </section>
+      <section class="gis-prompt" aria-labelledby="rates-title">
+        <h3 id="rates-title"><span data-course-lang="ja">地域別の割合を比べる · Python</span><span data-course-lang="en" hidden>Compare rates by area · Python</span></h3>
+        <p><span data-course-lang="ja">境界のGeoJSONと、area_code・cases・populationを含むCSVを添付。</span><span data-course-lang="en" hidden>Attach a boundary GeoJSON and a CSV with area_code, cases, and population.</span></p>
+        <blockquote id="rates-prompt"><span data-course-lang="ja">境界のGeoJSONとCSVをPythonでarea_codeを使って結合して。先頭の0を残し、一致しないコードを知らせて。人口1万人あたりの件数を明るい色から暗い色で表示し、欠損は灰色、凡例には単位を。ツールチップで割合と実際の件数を比べられるようにし、Folium地図をHTMLで保存して。</span><span data-course-lang="en" hidden>Join my boundary GeoJSON and CSV in Python by area_code. Report unmatched codes and keep leading zeros. Map cases per 10,000 people with a single light-to-dark scale. Use gray for missing values and a legend with units. Compare the rate with the raw count in the tooltip, and save the Folium map as HTML.</span></blockquote>
+        <button class="gis-copy" data-copy-prompt="rates-prompt" type="button"><span data-course-lang="ja">コピー</span><span data-course-lang="en" hidden>Copy prompt</span></button><span class="gis-copy-status" role="status"></span>
+      </section>
+      <section class="gis-prompt" aria-labelledby="journey-title">
+        <h3 id="journey-title"><span data-course-lang="ja">移動の記録を見せる · MapLibre</span><span data-course-lang="en" hidden>Show a journey · MapLibre</span></h3>
+        <p><span data-course-lang="ja">longitude・latitude・time・placeを含む経路CSVを添付。</span><span data-course-lang="en" hidden>Attach a route CSV with longitude, latitude, time, and place.</span></p>
+        <blockquote id="journey-prompt"><span data-course-lang="ja">経路CSVからMapLibreのWeb地図をつくって。時刻順に点を結び、出発・到着・名前のある地点を示して。時間を動かすと経路が順に現れるようにして。背景を控えめにして経路を目立たせて。記録にある位置を使い、記録が途切れた区間を示して。データを埋め込んだHTMLにして。</span><span data-course-lang="en" hidden>Create a MapLibre web map from my route CSV. Connect records in timestamp order and label the start, finish, and named stops. Let readers scrub through time to reveal the journey. Use a muted basemap so the route stands out. Plot the recorded positions and mark gaps in the record. Return an HTML file with its data embedded.</span></blockquote>
+        <button class="gis-copy" data-copy-prompt="journey-prompt" type="button"><span data-course-lang="ja">コピー</span><span data-course-lang="en" hidden>Copy prompt</span></button><span class="gis-copy-status" role="status"></span>
+      </section>
+    </section>
+    <section class="gis-part" id="design">
+      <h2><span data-course-lang="ja">デザインの確認</span><span data-course-lang="en" hidden>Design checks</span></h2>
+      <ul>
+        <li><span data-course-lang="ja">問いから始める。何を比べ、どこを見つけ、何をたどる地図なのかを書く。</span><span data-course-lang="en" hidden>Start with a question. Name what the reader should be able to compare, find, or follow.</span></li>
+        <li><span data-course-lang="ja">ファイル名・項目名・単位・期間を書く。描画前に欠損や不明な列を報告してもらう。</span><span data-course-lang="en" hidden>Name the file, fields, units, and date range. Ask AI to report missing values or unfamiliar columns before mapping.</span></li>
+        <li><span data-course-lang="ja">データを最も目立たせる。背景は控えめにし、色数を絞り、色・大きさ・高さの意味を示す。</span><span data-course-lang="en" hidden>Make the data the strongest layer. Quiet the basemap, use a small palette, and label what color, size, or height means.</span></li>
+        <li><span data-course-lang="ja">出力を点検する。絞り込みの件数を元データと照合し、一地点をクリックして値を確かめる。</span><span data-course-lang="en" hidden>Check the output. Test a filter, compare its count with the source, and click one location to verify its values.</span></li>
+      </ul>
+      <h3><span data-course-lang="ja">避けたいこと</span><span data-course-lang="en" hidden>What to avoid</span></h3>
+      <ul>
+        <li><span data-course-lang="ja">座標の推測や、欠損の無断補完・除外。取り除いた行と理由を示してもらう。</span><span data-course-lang="en" hidden>Invented coordinates, filled-in gaps, or silent row drops. Have AI list what it excluded and why.</span></li>
+        <li><span data-course-lang="ja">装飾だけの3D、情報の多すぎる背景、凡例のない色。高さを使うなら、何の値かを明示する。</span><span data-course-lang="en" hidden>Decorative 3D, busy basemaps, and color scales with no legend. Use height only when it encodes a named measure.</span></li>
+        <li><span data-course-lang="ja">地域間の割合を比較するのに件数だけを使うこと。分母・地域・年をそろえ、欠損を0と区別する。</span><span data-course-lang="en" hidden>Raw counts as regional rates. Match the denominator, area, and year. Keep missing values distinct from zero.</span></li>
+      </ul>
+    </section>
+  </article>
+</main></body></html>

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Earthquake counts in 3D / 地震件数の3D地図</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.4 system-ui, sans-serif; color: #292720; }
+  #map { position: absolute; inset: 0; background: #dde6e7; }
+  .controls { position: absolute; inset: 14px auto auto 14px; z-index: 1; width: min(335px, calc(100% - 78px)); padding: .8rem 1rem; background: #fffdf8; border-left: 3px solid #9e3643; }
+  h1 { margin: 0 0 .55rem; font: 500 clamp(1.1rem, 3vw, 1.65rem)/1.1 Georgia, serif; }
+  .options { display: flex; gap: .55rem .8rem; flex-wrap: wrap; align-items: center; }
+  select, button { font: inherit; color: inherit; background: #fffdf8; border: 1px solid #b3a79b; padding: .15rem .3rem; }
+  button { cursor: pointer; }
+  button:focus-visible, select:focus-visible { outline: 2px solid #9e3643; outline-offset: 2px; }
+  #count { margin: .5rem 0 0; font-weight: 650; font-variant-numeric: tabular-nums; }
+  .definition { margin: .18rem 0 0; color: #5d554c; }
+</style>
+</head>
+<body>
+<main>
+  <div id="map"></div>
+  <section class="controls" aria-labelledby="title">
+    <h1 id="title">Earthquakes per cell</h1>
+    <div class="options">
+      <label><span id="mag-label">Magnitude</span> <select id="magnitude"><option value="4.5">M4.5+</option><option value="5">M5+</option><option value="5.5">M5.5+</option></select></label>
+      <label><span id="depth-label">Depth</span> <select id="depth"><option value="Infinity" id="all-depth">All</option><option value="70">≤ 70 km</option><option value="300">≤ 300 km</option></select></label>
+      <button id="view" type="button" aria-pressed="true">3D</button>
+    </div>
+    <p id="count" role="status">Loading earthquake records…</p>
+    <p class="definition" id="definition">Height = count in each 1° × 1° cell.</p>
+  </section>
+</main>
+<script type="module">
+  const query = new URLSearchParams(location.search);
+  let lang = query.get('lang');
+  if (!lang) { try { lang = localStorage.getItem('dv-language'); } catch {} }
+  const ja = lang === 'ja';
+  const $ = id => document.getElementById(id);
+  const tr = (en, jp) => ja ? jp : en;
+  document.documentElement.lang = ja ? 'ja' : 'en';
+  $('title').textContent = tr('Earthquakes per cell', '区画ごとの地震件数');
+  $('map').setAttribute('aria-label', tr('Map of earthquake counts near Japan', '日本周辺の地震件数の地図'));
+  $('mag-label').textContent = tr('Magnitude', '規模');
+  $('depth-label').textContent = tr('Depth', '深さ');
+  $('all-depth').textContent = tr('All', 'すべて');
+  $('count').textContent = tr('Loading earthquake records…', '地震データを読み込んでいます…');
+
+  function summarize(events, minimum, maxDepth) {
+    const counts = new Map();
+    let total = 0;
+    for (const event of events) {
+      const { magnitude, depth_km } = event.properties;
+      if (magnitude < minimum || depth_km > maxDepth) continue;
+      const [x, y] = event.geometry.coordinates.map(Math.floor);
+      const key = `${x},${y}`;
+      const cell = counts.get(key) ?? { x, y, count: 0 };
+      cell.count += 1;
+      counts.set(key, cell);
+      total += 1;
+    }
+
+    const features = [...counts.values()].map(({ x, y, count }) => {
+      const a = x + .03, b = y + .03, c = x + .97, d = y + .97;
+      return {
+        type: 'Feature',
+        properties: { count },
+        geometry: { type: 'Polygon', coordinates: [[[a,b],[c,b],[c,d],[a,d],[a,b]]] }
+      };
+    });
+    return { total, cells: { type: 'FeatureCollection', features } };
+  }
+
+  async function start() {
+    const response = await fetch('japan-earthquakes-week11.geojson', { signal: AbortSignal.timeout(10000) });
+    if (!response.ok) throw new Error('Could not fetch earthquake data');
+    const { features } = await response.json();
+    const map = new maplibregl.Map({
+      container: 'map',
+      style: { version: 8, sources: { base: {
+        type: 'raster', tiles: ['https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png'], tileSize: 256,
+        attribution: '<a href="https://maps.gsi.go.jp/development/ichiran.html">国土地理院 / GSI Japan</a> · <a href="https://earthquake.usgs.gov/earthquakes/search/">USGS</a>'
+      } }, layers: [
+        { id:'sea',type:'background',paint:{'background-color':'#dde6e7'} },
+        { id:'base',type:'raster',source:'base',paint:{'raster-opacity':0.74} }
+      ] },
+      bounds: [[126, 26], [146, 45]], fitBoundsOptions: { padding: 36, duration: 0 },
+      pitch: 54, bearing: -15, minZoom: 2, maxZoom: 12, scrollZoom: false,
+      attributionControl: { compact: true }
+    });
+    map.addControl(new maplibregl.NavigationControl(), 'top-right');
+    const popup = new maplibregl.Popup({ closeButton: false });
+    let is3d = true;
+    const color = ['interpolate',['linear'],['get','count'],1,'#e1a258',5,'#c45b3b',12,'#84273c'];
+    const readFilters = () => summarize(features, Number($('magnitude').value), Number($('depth').value));
+    function update() {
+      const { total, cells } = readFilters();
+      map.getSource('cells').setData(cells);
+      $('count').textContent = tr(`${total} events · ${cells.features.length} cells`, `地震 ${total}件 · ${cells.features.length}区画`);
+      popup.remove();
+    }
+
+    map.once('load', () => {
+      map.addSource('cells', { type: 'geojson', data: readFilters().cells });
+      map.addLayer({ id:'counts-2d', type:'fill', source:'cells', layout:{ visibility:'none' },
+        paint:{ 'fill-color':color, 'fill-opacity':0.84, 'fill-outline-color':'#fffdf8' } });
+      map.addLayer({ id:'counts-3d', type:'fill-extrusion', source:'cells',
+        paint:{ 'fill-extrusion-color':color, 'fill-extrusion-height':['*',['get','count'],14000], 'fill-extrusion-opacity':0.87 } });
+      $('magnitude').onchange = update;
+      $('depth').onchange = update;
+      $('view').onclick = () => {
+        is3d = !is3d;
+        $('view').textContent = is3d ? '3D' : '2D';
+        $('view').setAttribute('aria-pressed', is3d);
+        $('definition').textContent = is3d
+          ? tr('Height = count in each 1° × 1° cell.', '高さは1°×1°の区画ごとの件数。')
+          : tr('Color = count in each 1° × 1° cell.', '色は1°×1°の区画ごとの件数。');
+        map.setLayoutProperty('counts-2d', 'visibility', is3d ? 'none' : 'visible');
+        map.setLayoutProperty('counts-3d', 'visibility', is3d ? 'visible' : 'none');
+        map.easeTo({ pitch:is3d ? 54 : 0, bearing:is3d ? -15 : 0, duration:500 });
+        popup.remove();
+      };
+      for (const layer of ['counts-2d','counts-3d']) {
+        map.on('click', layer, event => {
+          const count = event.features[0].properties.count;
+          popup.setLngLat(event.lngLat).setText(tr(`${count} recorded earthquakes`, `記録された地震 ${count}件`)).addTo(map);
+        });
+      }
+      $('definition').textContent = tr('Height = count in each 1° × 1° cell.', '高さは1°×1°の区画ごとの件数。');
+      update();
+    });
+  }
+  start().catch(() => {
+    $('count').textContent = tr('Could not load the map. Check your connection and WebGL.', '地図を表示できません。接続とWebGLを確認してください。');
+  });
+</script>
+</body>
+</html>

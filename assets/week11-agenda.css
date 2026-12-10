@@ -85,7 +85,7 @@
 .gis-program-workshop { margin-top: clamp(1.2rem, 2.75vw, 2.3rem); }
 .gis-program-workshop h4 { margin: 0 0 .7rem; font: 500 1.35rem/1.2 var(--serif); }
 .gis-program-workshop .class-agenda {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem 2rem;
   margin: 0;
   background: transparent;
@@ -97,6 +97,7 @@
   border-top: 1px solid var(--gis-line);
   background: transparent;
 }
+.gis-program-resources { margin-top: .9rem; }
 .gis-program-reference {
   display: inline-block;
   margin-top: 1.25rem;

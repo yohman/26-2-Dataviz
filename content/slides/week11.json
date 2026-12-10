@@ -6,9 +6,13 @@
     {"id":"guest-ak","label":{"en":"Guest talks","ja":"ゲストトーク"}},
     {"id":"kepler","label":{"en":"Kepler.gl","ja":"Kepler.gl"}},
     {"id":"maplibre","label":{"en":"MapLibre","ja":"MapLibre"}},
+    {"id":"folium","label":{"en":"Folium","ja":"Folium"}},
     {"id":"studio","label":{"en":"Plan your map","ja":"自分の地図を考える"}},
     {"id":"homework","label":{"en":"Homework","ja":"宿題"}},
-    {"id":"bear-project","label":{"en":"Student example","ja":"学生作品の例"}}
+    {"id":"bear-project","label":{"en":"Student example","ja":"学生作品の例"}},
+    {"id":"kepler-extra","label":{"en":"Extra challenges","ja":"発展課題"}},
+    {"id":"map-tools","label":{"en":"Mapping tools","ja":"地図ツール"}},
+    {"id":"map-data","label":{"en":"Data sources","ja":"データの出典"}}
   ],
   "slides":[
     {
@@ -97,11 +101,11 @@
       "sources":[{"label":{"en":"Kepler.gl · Time Playback","ja":"Kepler.gl公式：時間フィルターの再生"},"href":"https://docs.kepler.gl/docs/user-guides/h-playback"}]
     },
     {
-      "id":"kepler","kind":"gis-tool","mark":"01","tool":"Kepler.gl","annotationPage":9,
+      "id":"kepler","kind":"gis-tool","mark":"01","tool":"Kepler.gl","time":"11:25–11:55","annotationPage":9,
       "title":{"en":"Build an earthquake map","ja":"地震地図をつくる"},
       "lines":{"en":["Recreate the two reference views","Make a map that shows one pattern you found"],"ja":["二つの見本を再現する","気づいた傾向が伝わる地図をつくる"]},
       "section":"kepler",
-      "notes":{"en":"11:25–12:05. Import the class CSV and recreate the two reference views. In Map B, a moving time window filters the events. Then make your own map showing a pattern you found. You may refine this map for homework.","ja":"11:25〜12:05。共通のCSVを読み込み、二つの見本を再現する。地図Bでは、動く時間範囲に入った地震を表示する。そのあと、見つけた傾向が伝わる地図をつくる。この地図を宿題で仕上げてもよい。"}
+      "notes":{"en":"11:25–11:55. Import the class CSV and recreate the two reference views. In Map B, a moving time window filters the events. Then make your own map showing a pattern you found. You may refine this map for homework.","ja":"11:25〜11:55。共通のCSVを読み込み、二つの見本を再現する。地図Bでは、動く時間範囲に入った地震を表示する。そのあと、見つけた傾向が伝わる地図をつくる。この地図を宿題で仕上げてもよい。"}
     },
     {
       "id":"kepler-map-b","kind":"gis-quakes","mode":"time","annotationPage":10,
@@ -109,11 +113,23 @@
       "notes":{"en":"Play or scrub the reference and reconstruct it in Kepler.gl with the same CSV. Compare one three-day window with another. A cluster that looks continuous over 30 days may turn out to be concentrated in a much shorter period.","ja":"見本を再生したり時間を動かしたりし、同じCSVでKepler.glに再現する。二つの3日間を比較する。30日間では持続して見える集中も、短い期間に限られることがある。"}
     },
     {
-      "id":"maplibre","kind":"gis-tool","mark":"02","tool":"MapLibre","annotationPage":11,
+      "id":"maplibre","kind":"gis-tool","mark":"02","tool":"MapLibre","time":"11:55–12:10","annotationPage":11,
       "title":{"en":"A map for someone else","ja":"誰かに伝える地図"},
       "lines":{"en":["GeoJSON source","Circle layer","Click for the record"],"ja":["GeoJSONのデータソース","円のレイヤー","クリックで元の数値"]},
       "section":"maplibre",
-      "notes":{"en":"12:05–12:20. Open the live map, click a point and try the M5+ filter. Change the point color and find the matching setting in the starter HTML. The source holds the records, the layer draws them, and the controls change what readers see.","ja":"12:05〜12:20。サンプル地図を開いて点をクリックし、M5以上に絞る。点の色を変え、ひな形のHTMLで対応する設定を探す。ソースは記録を持ち、レイヤーはそれを描き、操作によって表示が変わる。"}
+      "notes":{"en":"11:55–12:10. Open the live map, click a point and try the M5+ filter. Change the point color and find the matching setting in the starter HTML. The source holds the records, the layer draws them, and the controls change what readers see.","ja":"11:55〜12:10。サンプル地図を開いて点をクリックし、M5以上に絞る。点の色を変え、ひな形のHTMLで対応する設定を探す。ソースは記録を持ち、レイヤーはそれを描き、操作によって表示が変わる。"}
+    },
+    {
+      "id":"folium",
+      "kind":"gis-live",
+      "annotationPage":19,
+      "title":{"en":"Folium","ja":"Folium"},
+      "topic":{"en":"Python → map → HTML","ja":"Python → 地図 → HTML"},
+      "time":"12:10–12:20",
+      "file":"data/week11-folium-map.html",
+      "section":"folium",
+      "notes":{"en":"12:10–12:20. The same 118 USGS events used in the MapLibre starter become a Leaflet map from a Python notebook. Run the first three code cells in Colab. Change MIN_MAGNITUDE from 4.5 to 5.0 and rerun the map cell. The count should change from 118 to 24. The optional final cell saves an HTML map. GeoJSON stores longitude first and Folium takes latitude first.","ja":"12:10〜12:20。MapLibreと同じUSGSの118件を、PythonのノートブックでLeaflet地図にする。Colabで最初の3つのコードセルを実行。MIN_MAGNITUDEを4.5から5.0に変えて地図のセルを再実行すると、118件から24件になる。最後のセルは任意でHTMLを保存する。GeoJSONは経度が先、Foliumは緯度が先。"},
+      "sources":[{"label":{"en":"Folium documentation","ja":"Folium公式ガイド"},"href":"https://python-visualization.github.io/folium/latest/getting_started.html"}]
     },
     {
       "id":"studio","kind":"gis-studio","mark":"35","annotationPage":12,
@@ -133,6 +149,45 @@
       "title":{"en":"Where are bears being reported?","ja":"クマの目撃報告はどこに集中する？"},
       "notes":{"en":"Group 7 mapped how the distribution of reports in Tokyo changed over time. The original student graphic is shown with its personal identifiers cropped out. An extension would compare the same year’s reports with forest cover or the urban fringe. Record a reporting pattern, not a track of individual animals. Changes can reflect reporting effort as well as where encounters take place.","ja":"第7班は東京都の目撃等報告の分布の変化を地図にした。ここでは個人を特定する表示を除いた元の作品を示す。次の一手は同じ年の報告と森林や市街地の境界を重ねてみること。個々のクマの移動経路は分からず、報告のされやすさも分布に影響する。"},
       "sources":[{"label":{"en":"Group 7’s published project","ja":"第7班の公開作品"},"href":"gallery-work.html?week=9&id=9-489"}]
+    },
+    {
+      "id":"kepler-extra",
+      "kind":"gis-choices",
+      "annotationPage":20,
+      "title":{"en":"Kepler.gl challenges","ja":"Kepler.glの発展課題"},
+      "options":[{"label":{"en":"3D hexbins","ja":"3Dの六角形"},"detail":{"en":"Height = event count","ja":"高さ = 地震件数"}},{"label":{"en":"Two filters","ja":"二つのフィルター"},"detail":{"en":"Time × depth or magnitude","ja":"時間 × 深さまたは規模"}},{"label":{"en":"Bin size","ja":"集計の大きさ"},"detail":{"en":"Which patterns hold up?","ja":"集計を変えても同じ傾向？"}}],
+      "links":[{"section":"kepler-challenges","label":{"en":"See the challenges","ja":"発展課題を開く"}}],
+      "notes":{"en":"In Kepler.gl, a Hexbin layer can use height to show the number of events it aggregates. Compare the same data from above and at an angle. To see which patterns hold up, try a second hexagon radius or pair the time filter with depth or magnitude.","ja":"Kepler.glのHexbinレイヤーでは、区画内に入る地震の件数を高さで表せる。真上と斜めから同じデータを比べる。六角形の半径を変えたり、時間と深さ・規模のフィルターを組み合わせたりして、どの傾向が残るかを見る。"},
+      "sources":[{"label":{"en":"Kepler.gl · Layer types","ja":"Kepler.gl公式：レイヤーの種類"},"href":"https://docs.kepler.gl/docs/user-guides/c-types-of-layers"}]
+    },
+    {
+      "id":"maplibre-extra",
+      "kind":"gis-live",
+      "annotationPage":21,
+      "title":{"en":"MapLibre in 3D","ja":"MapLibreで3D表示"},
+      "topic":{"en":"Filter → count → extrude","ja":"絞る → 数える → 立ち上げる"},
+      "file":"data/week11-map-3d.html",
+      "section":"maplibre-challenges",
+      "notes":{"en":"Filter by magnitude and depth, then count the matching earthquakes in each 1° × 1° cell. Column height shows event count. Click a column for its count and toggle the 2D view to see overlaps more clearly. These latitude–longitude cells vary in area. For a density comparison, use equal-area cells or divide by area.","ja":"規模と深さで絞り、1°×1°の区画ごとに地震を数える。柱の高さは件数を表す。柱をクリックして件数を読み、2D表示で重なりを確認する。緯度経度の区画は場所によって面積が異なる。密度を比較するなら等面積の区画を使うか、面積で割る。"},
+      "sources":[{"label":{"en":"MapLibre · Fill extrusion","ja":"MapLibre公式：Fill extrusion"},"href":"https://maplibre.org/maplibre-style-spec/layers/#fill-extrusion"}]
+    },
+    {
+      "id":"map-tools",
+      "kind":"gis-choices",
+      "annotationPage":22,
+      "title":{"en":"Choose a map tool","ja":"地図ツールを選ぶ"},
+      "options":[{"label":{"en":"Quick maps","ja":"すぐにつくる"},"detail":{"en":"My Maps · Google Earth · Datawrapper","ja":"マイマップ · Google Earth · Datawrapper"}},{"label":{"en":"Analyze","ja":"探索・分析する"},"detail":{"en":"Kepler.gl · Tableau Public · QGIS","ja":"Kepler.gl · Tableau Public · QGIS"}},{"label":{"en":"Code","ja":"コードでつくる"},"detail":{"en":"Folium · Leaflet · MapLibre","ja":"Folium · Leaflet · MapLibre"}}],
+      "links":[{"href":"week11-map-resources.html#tools","label":{"en":"Compare the tools","ja":"ツールを比較する"}},{"href":"week11-map-prompts.html","label":{"en":"AI map prompts","ja":"AIプロンプト例"}}],
+      "notes":{"en":"My Maps is useful for pins and routes. Google Earth provides satellite context. Kepler supports exploratory layers and time filters. QGIS is a desktop option for joins, projections and layouts. Folium runs in Python, while Leaflet and MapLibre make interactive web maps in JavaScript.","ja":"場所や経路にはマイマップ、衛星画像での紹介にはGoogle Earth。Keplerはレイヤーや時間での探索、デスクトップのQGISは結合や投影法、レイアウトに向く。FoliumはPython、LeafletとMapLibreはJavaScriptで操作できるWeb地図をつくる。"}
+    },
+    {
+      "id":"map-data",
+      "kind":"gis-choices",
+      "annotationPage":23,
+      "title":{"en":"Find data to map","ja":"地図にするデータを探す"},
+      "options":[{"label":{"en":"World earthquakes","ja":"世界の地震"},"detail":{"en":"Class file · CSV","ja":"授業データ · CSV"},"href":"data/usgs-earthquakes-30-days.csv"},{"label":{"en":"Japan earthquakes","ja":"日本周辺の地震"},"detail":{"en":"Class file · GeoJSON","ja":"授業データ · GeoJSON"},"href":"data/japan-earthquakes-week11.geojson"},{"label":{"en":"Open data","ja":"オープンデータ"},"detail":{"en":"Census · railways · terrain · more","ja":"国勢調査 · 鉄道 · 地形など"}}],
+      "links":[{"href":"week11-map-resources.html#data","label":{"en":"Open the data directory","ja":"データリンク集を開く"}},{"href":"week11-map-prompts.html","label":{"en":"AI map prompts","ja":"AIプロンプト例"}}],
+      "notes":{"en":"Start with the class files or find data that answers a project question. The directory includes e-Stat, MLIT, GSI, USGS, OpenStreetMap extracts, and Natural Earth. Record the source, dates, and geographic coverage before mapping.","ja":"授業ファイルで始めるか、自分の問いに合うデータを探す。リンク集にはe-Stat、国土数値情報、地理院タイル、USGS、OpenStreetMap、Natural Earthがある。出典・時期・対象地域を控えてから地図にする。"}
     }
   ]
 }

@@ -33,8 +33,10 @@ test('Week 11 retains its release, sequence and bilingual live guide links',()=>
   assert.equal(safeDeckReturn('agenda.html?p#week-11',11),'agenda.html?p#week-11');
   assert.match(agenda, /\[Lecture slides\]\(lecture\.html\?week=11\)/);
   assert.match(agenda, /### Activity 1\ntitle: Build a map in Kepler.gl[\s\S]*### Activity 2\ntitle: A quick MapLibre tutorial/);
-  assert.doesNotMatch(agenda, /### Activity 3/);
-  assert.deepEqual(deck.chapters.map(c=>c.id),['minard','soho','guest-ak','kepler','maplibre','studio','homework','bear-project']);
+  assert.match(agenda, /### Activity 3\ntitle: Make a map with Python/);
+  assert.match(agenda, /11:25–11:55\|Kepler.gl[\s\S]*11:55–12:10\|MapLibre[\s\S]*12:10–12:20\|Folium/);
+  assert.equal(deck.slides.at(-1).id, 'map-data');
+  assert.deepEqual(deck.chapters.map(c=>c.id),['minard','soho','guest-ak','kepler','maplibre','folium','studio','homework','bear-project','kepler-extra','map-tools','map-data']);
   const [minard, soho, detail, pump] = deck.slides;
   assert.deepEqual([minard.id, soho.id], ['minard', 'soho']);
   assert.match(agenda, /guest_open: Minard’s campaign map → John Snow’s cholera map/);
@@ -95,4 +97,21 @@ test('Week 11 assigns one map per student and keeps group data optional',()=>{
   assert.match(form,/isSpatial\) \{[\s\S]*?under your own name and student ID/);
   assert.match(form,/\|\|isSpatial\?\['image1'\]/);
   assert.match(form,/if\(isMidterm\)body.teammates/);
+});
+
+test('the Folium notebook, extensions, and resources are linked from Week 11', () => {
+  const guide = text('week11-gis-guide.html');
+  const notebook = json('data/week11-folium.ipynb');
+  const code = notebook.cells.filter(cell => cell.cell_type === 'code')
+    .map(cell => cell.source.join('')).join('\n');
+  assert.match(code, /folium\.CircleMarker/);
+  assert.match(code, /MIN_MAGNITUDE = 4\.5/);
+  assert.match(code, /m\.save\("my-earthquake-map.html"\)/);
+  assert.match(guide, /colab\.research\.google\.com\/github\/yohman\/26-2-Dataviz\/blob\/main\/data\/week11-folium\.ipynb/);
+  assert.match(guide, /id="kepler-challenges"[\s\S]+id="maplibre-challenges"/);
+  assert.match(renderWeek11(deck.slides.find(slide => slide.id === 'maplibre-extra')), /week11-map-3d\.html/);
+  assert.match(renderWeek11(deck.slides.at(-1), { preview: true }), /week11-map-resources\.html\?p#data/);
+  const prompts = text('week11-map-prompts.html');
+  assert.equal([...prompts.matchAll(/data-copy-prompt=/g)].length, 5);
+  assert.match(prompts, /What to avoid/);
 });

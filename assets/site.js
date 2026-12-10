@@ -130,8 +130,8 @@ function dashboardHomeworkGuide() {
 function materialLinks(materials, context = {}) {
   return [...materials].sort((first, second) => Number(second.type === 'slides') - Number(first.type === 'slides')).map(material => {
     const safeHref = safeResourceHref(material.href);
-    const href = safeHref.startsWith('week11-gis-guide.html#') && context.returnTo?.includes('?p#')
-      ? safeHref.replace('#', '?p#') : safeHref;
+    const href = /^week11-(?:gis-guide|map-resources|map-prompts)\.html(?:#|$)/.test(safeHref) && context.returnTo?.includes('?p#')
+      ? safeHref.replace(/#|$/, match => `?p${match}`) : safeHref;
     if (!href) return '';
     if (href === 'pokemon-variables.html' && window.POKEMON_VARIABLES) return pokemonVariableGuide();
     if (href === 'dubois-data-guide.html' && window.renderDuBoisGuide) return window.renderDuBoisGuide(isJapanese());
@@ -160,7 +160,7 @@ function classAgenda(week) {
   return `<ol class="class-agenda class-agenda--${items.length}" aria-label="${copy('Class timing', '授業の時間配分')}">${items.map(([time, title, description]) => `<li><time>${escapeHtml(time)}</time><strong>${escapeHtml(title)}</strong><span>${escapeHtml(description)}</span></li>`).join('')}</ol>`;
 }
 
-function guestProgram(week, slideHref) {
+function guestProgram(week, slideHref, returnTo) {
   const talks = week.guestTalks.map(talk => `
     <li class="gis-speaker">
       <time>${escapeHtml(talk.time)}</time>
@@ -188,6 +188,7 @@ function guestProgram(week, slideHref) {
     <div class="gis-program-workshop">
       <h4>${copy('Mapping workshop', '地図づくり')}</h4>
       ${classAgenda(week)}
+      ${week.lectureResources?.length ? `<div class="gis-program-resources">${materialLinks(week.lectureResources, { week: week.week, returnTo })}</div>` : ''}
     </div>
   </section>`;
 }
@@ -442,7 +443,7 @@ function renderAgenda() {
     html += `<details class="week" id="week-${week.week}"${week.week === focusedWeek?.week ? ' open' : ''}>
       <summary class="week-summary">${weekIndex}${weekMain}<span class="week-toggle"><span class="week-toggle-closed">${copy('Open week', '週の内容を見る')}</span><span class="week-toggle-open">${copy('Close week', '週の内容を閉じる')}</span><b aria-hidden="true">↓</b></span></summary>
       <div class="week-body">
-        ${week.guestTalks.length ? guestProgram(week, slideHref) : `<section class="week-lecture"><div class="week-section-heading"><div><p class="week-section-label">${copy('LECTURE', '講義')}</p><h3>${copy('What to expect', '今週の講義')}</h3></div></div>
+        ${week.guestTalks.length ? guestProgram(week, slideHref, returnTo) : `<section class="week-lecture"><div class="week-section-heading"><div><p class="week-section-label">${copy('LECTURE', '講義')}</p><h3>${copy('What to expect', '今週の講義')}</h3></div></div>
           ${timing}
           ${week.voices_session ? `<a class="justice-voices-link" href="${escapeHtml(week.voices_session)}" target="_blank" rel="noopener"><span aria-hidden="true">!</span><div><small>VOICES FOR JUSTICE</small><strong>${copy('Does that feel fair?', 'それ、おかしくない？')}</strong><p>${copy('Share an everyday injustice. Watch our voices become visible, together.', '日常の「不公平」をひとつ。みんなの声を、リアルタイムでかたちに。')}</p></div><b aria-hidden="true">↗</b></a>` : ''}
           ${Number(week.lecture_gallery_week) > 0 ? `<p class="lecture-gallery-link"><a class="inline-resource" href="gallery.html?week=${Number(week.lecture_gallery_week)}">${copy(`Review last week's work (Week ${Number(week.lecture_gallery_week)})`, `先週の作品を見る（第${Number(week.lecture_gallery_week)}週）`)} →</a></p>` : ''}
