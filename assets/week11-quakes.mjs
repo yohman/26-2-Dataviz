@@ -1,5 +1,5 @@
 const DAY=86400000;
-export const START=Date.parse('2026-11-04T23:48:00Z'), END=Date.parse('2026-12-04T23:48:00Z');
+export const START=Date.parse('2026-11-10T22:16:00Z'), END=Date.parse('2026-12-10T22:16:00Z');
 export const WINDOW=3;
 
 export function quakeRows(csv){
@@ -40,6 +40,7 @@ async function drawReference(){
   };
   const palette=colors.depth,date=new Intl.DateTimeFormat(ja?'ja-JP':'en-GB',{month:'short',day:'numeric',timeZone:'UTC'});
   const display=t=>date.format(t);
+  const dateRange=new Intl.DateTimeFormat(ja?'ja-JP':'en-GB',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'}).formatRange(START,END);
   let active=mode==='time',offset=0,timer=null;
   document.documentElement.lang=ja?'ja':'en';
   document.documentElement.classList.toggle('slide-map',inLecture);
@@ -56,7 +57,7 @@ async function drawReference(){
   $('labels').innerHTML=tr('<strong>Depth</strong>','<strong>深さ</strong>')+key(palette[0],'&lt; 70 km')+key(palette[1],'70–&lt; 300 km')+key(palette[2],'≥ 300 km')+'<span>'+tr('Larger circle = higher magnitude','円が大きいほどマグニチュードが大きい')+'</span>';
   try{
     const request=async(url,method)=>{const r=await fetch(url);if(!r.ok)throw new Error(url);return r[method]();};
-    const [csv,land]=await Promise.all([request('usgs-earthquakes-30-days.csv','text'),request('week11-world-land.geojson','json')]);
+    const [csv,land]=await Promise.all([request('usgs-earthquakes-30-days.csv?v=usgs-20261210-2216','text'),request('week11-world-land.geojson','json')]);
     const events=quakeRows(csv).sort((a,b)=>(a.mag||0)-(b.mag||0));
     for(const e of events){e.color=Number.isFinite(e.depth)?palette[e.depth<70?0:e.depth<300?1:2]:'#dfdfd2';e.radius=Number.isFinite(e.mag)?Math.max(1.15,1.1+Math.pow(Math.max(0,e.mag),2)*.16):1.15;}
     const bins=countsPerDay(events),highest=Math.max(...bins,1);
@@ -110,7 +111,7 @@ async function drawReference(){
         ctx.arc(x(wrap(e.lon)),y(e.lat),e.radius*Math.min(1,Math.max(.55,w/900)),0,Math.PI*2);ctx.fill();
       }
       ctx.globalAlpha=1;
-      $('tally').textContent=active?tr(count.toLocaleString()+' visible',count.toLocaleString()+'件を表示'):tr(count.toLocaleString()+' events · 4 Nov–4 Dec 2026 (UTC)',count.toLocaleString()+'件 · 2026/11/4〜12/4（UTC）');
+      $('tally').textContent=active?tr(count.toLocaleString()+' visible',count.toLocaleString()+'件を表示'):tr(count.toLocaleString()+' events · '+dateRange+' (UTC)',count.toLocaleString()+'件 · '+dateRange+'（UTC）');
       if(!active)return;
       const from=START+offset*DAY,to=from+WINDOW*DAY;
       const dates=display(from)+' – '+display(to)+' (UTC)';

@@ -64,7 +64,11 @@ test('Week 11 retains its release, sequence and bilingual live guide links',()=>
 
 test('the worldwide class snapshot contains each earthquake once, and the timeline preserves the time bounds',()=>{
   const rows=quakeRows(text('data/usgs-earthquakes-30-days.csv'));
-  assert.equal(rows.length,9759);
+  assert.equal(rows.length,10408);
+  assert.equal(END-START,30*24*60*60*1000);
+  const source=new URL(deck.slides.find(slide=>slide.id==='earthquakes').sources[0].href);
+  assert.equal(Date.parse(source.searchParams.get('starttime')),START);
+  assert.equal(Date.parse(source.searchParams.get('endtime')),END);
   assert.equal(new Set(rows.map(r=>r.id)).size,rows.length);
   assert.ok(rows.every(r=>r.id&&r.type==='earthquake'&&r.time>=START&&r.time<=END&&Math.abs(r.lat)<=90&&Math.abs(r.lon)<=180));
   assert.ok(rows.some(r=>r.mag<0));

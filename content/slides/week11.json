@@ -91,8 +91,8 @@
     {
       "id":"earthquakes","kind":"gis-quakes","mode":"all","annotationPage":7,
       "title":{"en":"Map A · The whole month","ja":"地図A｜30日間の全体像"},
-      "notes":{"en":"The worldwide snapshot contains every earthquake returned by the USGS catalog for the 30 days ending 4 Dec 2026 at 23:48 UTC: 9,759 events with no magnitude cutoff. One circle is one epicenter; size represents magnitude and color represents depth. Small events are not detected equally everywhere, so dots do not constitute a global hazard ranking.","ja":"USGSのカタログに2026年12月4日23:48（UTC）までの30日間に記録された世界の地震9,759件。マグニチュードの下限は設定していない。円は震央、大きさはマグニチュード、色は深さを表す。小さな地震の検知しやすさは地域で異なり、点の数は危険度の順位ではない。"},
-      "sources":[{"label":{"en":"USGS 30-day catalog query","ja":"USGS地震カタログ：30日間の検索"},"href":"https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&eventtype=earthquake&starttime=2026-11-04T23%3A48%3A00Z&endtime=2026-12-04T23%3A48%3A00Z&orderby=time-asc"}]
+      "notes":{"en":"The worldwide snapshot contains every earthquake returned by the USGS catalog for the 30 days ending 10 Dec 2026 at 22:16 UTC: 10,408 events with no magnitude cutoff. One circle is one epicenter; size represents magnitude and color represents depth. Small events are not detected equally everywhere, so dots do not constitute a global hazard ranking.","ja":"USGSのカタログに2026年12月10日22:16（UTC）までの30日間に記録された世界の地震10,408件。マグニチュードの下限は設定していない。円は震央、大きさはマグニチュード、色は深さを表す。小さな地震の検知しやすさは地域で異なり、点の数は危険度の順位ではない。"},
+      "sources":[{"label":{"en":"USGS 30-day catalog query","ja":"USGS地震カタログ：30日間の検索"},"href":"https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&eventtype=earthquake&starttime=2026-11-10T22%3A16%3A00Z&endtime=2026-12-10T22%3A16%3A00Z&orderby=time-asc"}]
     },
     {
       "id":"kepler-time","kind":"gis-quakes","mode":"demo","annotationPage":8,

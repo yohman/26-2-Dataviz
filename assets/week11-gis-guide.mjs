@@ -20,7 +20,7 @@ function render(){
   document.querySelectorAll('.gis-copy-status').forEach(status => { status.textContent = ''; });
   const allowed=loaded&&(preview||Date.now()>=opening);
   if(allowed)document.querySelectorAll('[data-quake-mode]').forEach(frame=>{
-    const href=`data/week11-quake-reference.html?lang=${lang}&mode=${frame.dataset.quakeMode}`;
+    const href=`data/week11-quake-reference.html?lang=${lang}&mode=${frame.dataset.quakeMode}&v=usgs-20261210-2216`;
     if(frame.getAttribute('src')!==href)frame.setAttribute('src',href);
     frame.title=frame.dataset.quakeMode==='all'?(ja?'地図A：30日間の全体像':'Map A: the whole month'):(ja?'地図B：動く3日間':'Map B: three days in motion');
   });

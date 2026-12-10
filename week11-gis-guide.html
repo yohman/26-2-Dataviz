@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Week 11 · GIS field guide</title><link rel="icon" href="favicon.svg">
 <link rel="stylesheet" href="assets/styles.css"><link rel="stylesheet" href="assets/week11-gis.css?v=gis-three-tools-20261211">
-<script type="module" src="assets/week11-gis-guide.mjs?v=gis-three-tools-20261211"></script>
+<script type="module" src="assets/week11-gis-guide.mjs?v=usgs-20261210-2216"></script>
 </head><body class="gis-guide">
 <header class="gis-mast"><a href="agenda.html#week-11" data-agenda-link>DV / 26–2</a><span>WEEK 11</span><button id="gis-lang" type="button" aria-label="Switch to English">EN</button></header>
 <main class="gis-page">
@@ -18,8 +18,8 @@
     <section class="gis-part" id="kepler">
       <p class="gis-eyebrow">11:25–11:55</p><h2>Kepler.gl</h2>
       <p class="gis-question"><span data-course-lang="ja">二つの地図を再現できる？</span><span data-course-lang="en" hidden>Can you recreate these two maps?</span></p>
-      <p data-course-lang="ja">世界の地震9,759件、30日分。二つの見本を再現したら、気づいた傾向を一つ選び、ほかの人にも伝わる地図をつくろう。</p>
-      <p data-course-lang="en" hidden>9,759 reported earthquakes worldwide over 30 days. Recreate the two views in Kepler.gl. Then make your own map that highlights one pattern you found.</p>
+      <p data-course-lang="ja">世界の地震10,408件、30日分。二つの見本を再現したら、気づいた傾向を一つ選び、ほかの人にも伝わる地図をつくろう。</p>
+      <p data-course-lang="en" hidden>10,408 reported earthquakes worldwide over 30 days. Recreate the two views in Kepler.gl. Then make your own map that highlights one pattern you found.</p>
       <div class="gis-actions">
         <a class="gis-action" href="data/usgs-earthquakes-30-days.csv" download><span data-course-lang="ja">地震データをダウンロード</span><span data-course-lang="en" hidden>Download earthquake data</span> <small>CSV</small></a>
         <a class="gis-action gis-outline" href="https://kepler.gl/demo" target="_blank" rel="noopener">Kepler.gl</a>
@@ -37,9 +37,9 @@
       <p><a href="https://docs.kepler.gl/docs/user-guides/h-playback" target="_blank" rel="noopener"><span data-course-lang="ja">Kepler.gl公式：時間フィルターの再生</span><span data-course-lang="en" hidden>Kepler.gl documentation: Time Playback</span></a></p>
       <details><summary><span data-course-lang="ja">データの項目と出典</span><span data-course-lang="en" hidden>Data fields and source</span></summary>
         <dl><dt><code>longitude, latitude</code></dt><dd>Epicenter / 震央の経度・緯度</dd><dt><code>mag</code></dt><dd>Magnitude / マグニチュード</dd><dt><code>depth</code></dt><dd>Depth in km / 深さ（km）</dd><dt><code>place</code></dt><dd>Location description / 地点名</dd><dt><code>time</code></dt><dd>Origin time (UTC) / 発生時刻（UTC）</dd><dt><code>id</code></dt><dd>USGS event identifier / USGSイベントID</dd></dl>
-        <p><a href="https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&amp;eventtype=earthquake&amp;starttime=2026-11-04T23%3A48%3A00Z&amp;endtime=2026-12-04T23%3A48%3A00Z&amp;orderby=time-asc">USGS Earthquake Catalog</a></p>
-        <p data-course-lang="ja">2026年11月4日23:48〜12月4日23:48（UTC）の固定データ。USGSが記録した地震をマグニチュードの下限なしで収録。小さな地震の検知しやすさは地域で異なります。</p>
-        <p data-course-lang="en" hidden>Fixed snapshot: 4 Nov 2026, 23:48 to 4 Dec 2026, 23:48 UTC. Includes every earthquake returned by the USGS catalog with no minimum magnitude. Small earthquakes are not detected equally everywhere.</p>
+        <p><a href="https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&amp;eventtype=earthquake&amp;starttime=2026-11-10T22%3A16%3A00Z&amp;endtime=2026-12-10T22%3A16%3A00Z&amp;orderby=time-asc">USGS Earthquake Catalog</a></p>
+        <p data-course-lang="ja">2026年11月10日22:16〜12月10日22:16（UTC）の固定データ。USGSが記録した地震をマグニチュードの下限なしで収録。小さな地震の検知しやすさは地域で異なります。</p>
+        <p data-course-lang="en" hidden>Fixed snapshot: 10 Nov 2026, 22:16 to 10 Dec 2026, 22:16 UTC. Includes every earthquake returned by the USGS catalog with no minimum magnitude. Small earthquakes are not detected equally everywhere.</p>
       </details>
       <section class="gis-extension" id="kepler-challenges">
         <h3><span data-course-lang="ja">発展課題</span><span data-course-lang="en" hidden>Extra challenges</span></h3>

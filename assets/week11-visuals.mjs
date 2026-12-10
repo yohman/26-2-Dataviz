@@ -72,7 +72,7 @@ export function renderWeek11(slide, {ja = false, preview = false} = {}) {
 
   if (slide.kind === 'gis-quakes') return `
     <div class="w11-quakes">
-      <iframe src="data/week11-quake-reference.html?lang=${lang}&amp;mode=${esc(slide.mode)}&amp;slide=1&amp;v=full-width-20261210" title="${title}"></iframe>
+      <iframe src="data/week11-quake-reference.html?lang=${lang}&amp;mode=${esc(slide.mode)}&amp;slide=1&amp;v=usgs-20261210-2216" title="${title}"></iframe>
     </div>`;
 
   if (slide.kind === 'gis-tool') {
