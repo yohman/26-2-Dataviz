@@ -2,7 +2,7 @@ import {clampSlide,scatterMarks,lineSegments,safeDeckReturn,studioDeckOpening} f
 import {renderWeek8,bindWeek8} from './week08-visuals.mjs?v=marker-20261120';
 import {renderWeek9,bindWeek9} from './week09-visuals.mjs?v=w9-seating-en-20261127';
 import {renderWeek10} from './week10-visuals.mjs?v=midterm-ink-20261203';
-import {renderWeek11} from './week11-visuals.mjs?v=gis-guest-photos-20261211';
+import {renderWeek11} from './week11-visuals.mjs?v=minard-opening-20261211';
 const $=s=>document.querySelector(s),params=new URLSearchParams(location.search),stage=$('[data-stage]'),surface=$('[data-surface]'),slide=$('[data-slide]'),viewer=$('.html-deck');
 const requestedWeek=Number(params.get('week')),week=[8,9,10,11].includes(requestedWeek)?requestedWeek:7;
 if(week===11){
@@ -17,7 +17,7 @@ if(week===11){
  };
 }
 const releaseFiles={9:'09-studio-test-improve.md',10:'10-midterm-presentations.md',11:'11-maps-spatial-thinking.md'};
-const revisions={9:'midterm-prep-20261203',10:'midterm-ink-20261203',11:'gis-guest-photos-20261211'};
+const revisions={9:'midterm-prep-20261203',10:'midterm-ink-20261203',11:'minard-opening-20261211'};
 const allowedReturn=safeDeckReturn(params.get('return'),week);
 const returnParams=new URL(allowedReturn,location.href).searchParams;
 const preview=['127.0.0.1','localhost','[::1]'].includes(location.hostname)||params.has('p')||returnParams.has('p');

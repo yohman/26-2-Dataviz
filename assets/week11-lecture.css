@@ -136,6 +136,7 @@ body.week11-viewport {
 
 .w11-detail { position: relative; height: 100%; overflow: hidden; }
 .w11-detail img { object-fit: cover; }
+.w11-detail-contain img { object-fit: contain; }
 .w11-pump {
   position: absolute;
   left: calc(50% - max(.25cqw, .4444cqh));

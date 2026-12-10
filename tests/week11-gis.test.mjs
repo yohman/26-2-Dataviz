@@ -34,9 +34,13 @@ test('Week 11 retains its release, sequence and bilingual live guide links',()=>
   assert.match(agenda, /\[Lecture slides\]\(lecture\.html\?week=11\)/);
   assert.match(agenda, /### Activity 1\ntitle: Build a map in Kepler.gl[\s\S]*### Activity 2\ntitle: A quick MapLibre tutorial/);
   assert.doesNotMatch(agenda, /### Activity 3/);
-  assert.deepEqual(deck.chapters.map(c=>c.id),['soho','guest-ak','kepler','maplibre','studio','homework','bear-project']);
-  assert.equal(deck.slides[1].image,deck.slides[2].image);
-  assert.equal(deck.slides[2].pump,true);
+  assert.deepEqual(deck.chapters.map(c=>c.id),['minard','soho','guest-ak','kepler','maplibre','studio','homework','bear-project']);
+  const [minard, soho, detail, pump] = deck.slides;
+  assert.deepEqual([minard.id, soho.id], ['minard', 'soho']);
+  assert.match(agenda, /guest_open: Minard’s campaign map → John Snow’s cholera map/);
+  assert.match(renderWeek11(minard), /class="w11-detail w11-detail-contain"/);
+  assert.equal(detail.image, pump.image);
+  assert.equal(pump.pump, true);
   assert.equal(deck.slides.find(s=>s.id==='bear-project').sources[0].href,'gallery-work.html?week=9&id=9-489');
   for(const s of deck.slides){
     if(s.image)assert.ok(existsSync(new URL('../'+s.image,import.meta.url)));
@@ -44,8 +48,8 @@ test('Week 11 retains its release, sequence and bilingual live guide links',()=>
     assert.ok(s.notes.en&&s.notes.ja,s.id);
   }
   assert.match(renderWeek11(deck.slides.find(s=>s.id==='maplibre'),{ja:true,preview:true}),/week11-gis-guide\.html\?p#maplibre/);
-  assert.deepEqual(deck.slides.slice(2,5).map(s=>s.id),['pump','broadwick-today','layers']);
-  assert.deepEqual(deck.slides.slice(5,10).map(s=>s.id),['guest-ak','guest-ryunosuke','guest-moriumi','closing-remarks','earthquakes']);
+  assert.deepEqual(deck.slides.slice(3,6).map(s=>s.id),['pump','broadwick-today','layers']);
+  assert.deepEqual(deck.slides.slice(6,11).map(s=>s.id),['guest-ak','guest-ryunosuke','guest-moriumi','closing-remarks','earthquakes']);
   assert.equal(new Set(deck.slides.map((s,i)=>s.annotationPage??i+1)).size,deck.slides.length);
   assert.deepEqual(deck.slides.filter(s=>s.kind==='gis-quakes').map(s=>s.mode),['all','demo','time']);
   const street=deck.slides.find(s=>s.id==='broadwick-today');

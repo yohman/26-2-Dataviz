@@ -7,15 +7,15 @@ date: Fri 11 Dec 2026 · P2 · 10:40–12:20
 date_ja: 2026年12月11日（金） · 2限 · 10:40–12:20
 title: Maps and Spatial Thinking
 title_ja: 地図と空間的思考
-look: John Snow’s cholera map opens a session on how GIS informs urban planning, fieldwork, and engineering.
-look_ja: ジョン・スノーのコレラ地図を出発点に、都市計画、フィールドワーク、エンジニアリングでのGIS活用を考えます。
+look: Minard and John Snow open a session on how GIS informs urban planning, fieldwork, and engineering.
+look_ja: ミナールとジョン・スノーの地図を出発点に、都市計画、フィールドワーク、エンジニアリングでのGIS活用を考えます。
 learn: Build an earthquake map in Kepler.gl, then try a short MapLibre tutorial.
 learn_ja: Kepler.glで地震地図をつくり、MapLibreの短いチュートリアルを試します。
 schedule: 11:25–12:05|Kepler.gl|Build and animate an earthquake map;12:05–12:20|MapLibre|Explore a web map and change one setting
 schedule_ja: 11:25–12:05|Kepler.gl|地震地図をつくり、時間の変化を再生する;12:05–12:20|MapLibre|Web地図を操作し、設定を一つ変える
 guest_open_time: 10:40–10:50
-guest_open: John Snow’s cholera map
-guest_open_ja: ジョン・スノーのコレラ地図
+guest_open: Minard’s campaign map → John Snow’s cholera map
+guest_open_ja: ミナールの遠征地図 → ジョン・スノーのコレラ地図
 guest_wrap_time: 11:20–11:25
 guest_wrap: How maps have informed my research since the 1990s.
 guest_wrap_ja: 1990年代から今まで、地図が私の研究にどう関わってきたか。

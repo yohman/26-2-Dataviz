@@ -1,6 +1,7 @@
 {
   "title":{"en":"Maps and Spatial Thinking","ja":"地図と空間的思考"},
   "chapters":[
+    {"id":"minard","label":{"en":"Charles Minard","ja":"シャルル・ミナール"}},
     {"id":"soho","label":{"en":"John Snow","ja":"ジョン・スノー"}},
     {"id":"guest-ak","label":{"en":"Guest talks","ja":"ゲストトーク"}},
     {"id":"kepler","label":{"en":"Kepler.gl","ja":"Kepler.gl"}},
@@ -11,25 +12,31 @@
   ],
   "slides":[
     {
-      "id":"soho","kind":"gis-archive","image":"assets/images/week11/snow.webp",
+      "id":"minard","kind":"gis-detail","fit":"contain","image":"assets/images/week11/minard.webp","annotationPage":18,
+      "title":{"en":"Minard · Napoleon’s Russian campaign","ja":"ミナール｜ナポレオンのロシア遠征"},
+      "notes":{"en":"Remember this from Week 1? Minard’s 1869 graphic is also a map. The bands trace the army’s route through actual towns and river crossings. The tan band advances toward Moscow and the black band traces the retreat. Band width shows how many troops remain, and the graph below aligns retreat temperatures with places along the way. Minard uses location to tell the story of a journey. Snow uses it to see where deaths cluster.","ja":"第1週に見たこの図を覚えていますか。ミナールが1869年に制作したこの図は、地図でもあります。帯は実際の町や川を通る軍の経路をたどります。茶色の帯はモスクワへの進軍、黒い帯は撤退を示します。帯の幅は残っている兵士の数を表し、下のグラフは撤退時の気温を経路上の地点と対応させています。ミナールは場所を手がかりに移動の経過を伝え、スノーは場所を手がかりに死者の集中を読み取ります。"},
+      "sources":[{"label":{"en":"Charles Minard’s original 1869 map · public domain","ja":"シャルル・ミナールの原図（1869年、パブリックドメイン）"},"href":"https://commons.wikimedia.org/wiki/File:Minard.png"}]
+    },
+    {
+      "id":"soho","annotationPage":1,"kind":"gis-archive","image":"assets/images/week11/snow.webp",
       "title":{"en":"Soho, 1854","ja":"ソーホー、1854年"},
       "stamp":"1854",
       "notes":{"en":"John Snow mapped deaths during the 1854 cholera outbreak in Soho, London. This map appeared in print in 1855. The black bars are deliberately left unexplained on the opening slide so the distribution can be read before the explanation. The printed sheet is shown at its original proportions.","ja":"ジョン・スノーは1854年にロンドンのソーホーで起きたコレラ流行の死者を地図に記録した。この地図は1855年に刊行された。冒頭では黒い棒の意味をまだ示さず、分布そのものを読めるようにしている。図版は元の比率で表示。"},
       "sources":[{"label":{"en":"John Snow’s map · public-domain scan","ja":"ジョン・スノーの地図（パブリックドメイン）"},"href":"https://commons.wikimedia.org/wiki/File:Snow-cholera-map-1.jpg"},{"label":{"en":"John Snow’s report · Wellcome Collection","ja":"ジョン・スノーの報告書（ウェルカム・コレクション）"},"href":"https://wellcomecollection.org/works/uxgfjt62"}]
     },
     {
-      "id":"soho-detail","kind":"gis-detail","image":"assets/images/week11/snow-detail.webp",
+      "id":"soho-detail","annotationPage":2,"kind":"gis-detail","image":"assets/images/week11/snow-detail.webp",
       "title":{"en":"Broad Street","ja":"ブロード・ストリート"},
       "notes":{"en":"The black bars represent recorded deaths stacked at addresses. This crop enlarges the area around Broad Street. The lengths do not represent time or distance. The addresses represent records associated with those buildings, not necessarily where people were exposed.","ja":"黒い棒は、住所ごとに重ねた死亡記録。ブロード・ストリート付近を拡大している。棒は時間や距離を表さない。建物の住所は記録上の地点であり、感染した場所とは限らない。"}
     },
     {
-      "id":"pump","kind":"gis-detail","image":"assets/images/week11/snow-detail.webp","pump":true,
+      "id":"pump","annotationPage":3,"kind":"gis-detail","image":"assets/images/week11/snow-detail.webp","pump":true,
       "title":{"en":"Broad Street pump","ja":"ブロード・ストリートのポンプ"},
       "notes":{"en":"The ring identifies the pump printed near the corner of Broad and Cambridge streets. Finding a cluster near it supported investigating a common water source, but the map alone did not prove the cause. Snow also examined where people obtained their water. The other pumps and exceptions matter to the argument.","ja":"丸印はブロード・ストリートとケンブリッジ・ストリートの角付近に描かれたポンプを示す。その周囲への集中は共通の水源を調べる手掛かりだが、地図だけで原因を証明したわけではない。スノーは人々がどこから水を得ていたかも調べた。他のポンプや例外も重要。"},
       "sources":[{"label":{"en":"Snow, On the Mode of Communication of Cholera (1855)","ja":"スノー『コレラの伝播様式について』（1855年）"},"href":"https://wellcomecollection.org/works/uqa27qrt"}]
     },
     {
-      "id":"broadwick-today","kind":"gis-street","image":"assets/images/week11/pump-plaque.webp",
+      "id":"broadwick-today","annotationPage":4,"kind":"gis-street","image":"assets/images/week11/pump-plaque.webp",
       "title":{"en":"Broadwick Street today","ja":"現在のブロードウィック通り"},
       "address":"39 Broadwick Street, Soho",
       "mapHref":"https://www.google.com/maps/search/?api=1&query=Dr+John+Snow+plaque%2C+39+Broadwick+Street%2C+London&query_place_id=ChIJs0filNQEdkgRtsp267WyAFo",
@@ -38,7 +45,7 @@
       "sources":[{"label":{"en":"John Snow Society · 2018 reinstatement","ja":"ジョン・スノー協会：2018年の再設置"},"href":"https://blogs.lshtm.ac.uk/johnsnowsociety/files/2020/07/broad-sheet-2018.pdf#page=3"},{"label":{"en":"Plaque photograph · Jamzze / Wikimedia Commons","ja":"銘板の写真：Jamzze / Wikimedia Commons"},"href":"https://commons.wikimedia.org/wiki/File:Pump_Handle_-_John_Snow_-_plaque.jpg"},{"label":{"en":"Photo license: CC BY-SA 4.0","ja":"写真ライセンス：CC BY-SA 4.0"},"href":"https://creativecommons.org/licenses/by-sa/4.0/"}]
     },
     {
-      "id":"layers","kind":"gis-layers","image":"assets/images/week11/snow-detail.webp",
+      "id":"layers","annotationPage":5,"kind":"gis-layers","image":"assets/images/week11/snow-detail.webp",
       "title":{"en":"What GIS connects","ja":"GISで重ねる情報"},
       "lines":{"en":["Street network","Recorded deaths","Water pumps"],"ja":["街路","死亡記録","水のポンプ"]},
       "notes":{"en":"A geographic information system links records to places so separate layers can be compared. Snow’s paper map lets us think like a GIS analyst: compare an event layer with a possible explanation and keep the street network as context. The age of a method does not limit its usefulness. Points, routes, and areas answer different questions.","ja":"GIS（地理情報システム）は記録を位置に結び付け、異なるレイヤーを比較できる。スノーの紙地図でも、出来事と原因の候補を街路の上で重ねて読める。点・経路・面はそれぞれ異なる問いに向く。"}

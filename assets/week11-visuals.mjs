@@ -21,7 +21,7 @@ export function renderWeek11(slide, {ja = false, preview = false} = {}) {
     </figure>`;
 
   if (slide.kind === 'gis-detail') return `
-    <figure class="w11-detail">
+    <figure class="w11-detail${slide.fit === 'contain' ? ' w11-detail-contain' : ''}">
       ${image()}
       ${slide.pump ? `<div class="w11-pump" aria-hidden="true"></div><figcaption>${title}</figcaption>` : ''}
     </figure>`;
