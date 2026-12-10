@@ -104,6 +104,7 @@ link_label_ja: Foliumのノートブックと見本
 ## Activity 1 Materials
 
 - [USGS earthquakes · worldwide, 30 days](data/usgs-earthquakes-30-days.csv) {data}
+- [USGS earthquakes · worldwide, 1 year](data/usgs-earthquakes-1-year.csv) {data}
 - [Kepler.gl](https://kepler.gl/demo) {reference}
 
 ## Activity 2 Materials

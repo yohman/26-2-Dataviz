@@ -5,6 +5,8 @@ window.COURSE_TRANSLATIONS = { ja: {
   'Maps and Spatial Thinking': '地図と空間的思考',
   'Cholera in London': 'ロンドンのコレラ',
   'Open Week 11 →': '第11週を開く →',
+  'USGS earthquakes · worldwide, 30 days': 'USGS 世界の地震・過去30日',
+  'USGS earthquakes · worldwide, 1 year': 'USGS 世界の地震・過去1年',
   'John Leech’s engraving of a crowded London court during the cholera era': 'コレラ流行期のロンドンの混み合う路地を描いたジョン・リーチの版画',
   'Spatial view': '空間ビュー',
   'Make and submit your own map.': '自分で地図を作り、個人で提出する。',

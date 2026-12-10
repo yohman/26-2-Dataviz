@@ -340,7 +340,7 @@
       "kind":"gis-choices",
       "annotationPage":23,
       "title":{"en":"Find data to map","ja":"地図にするデータを探す"},
-      "options":[{"label":{"en":"World earthquakes","ja":"世界の地震"},"detail":{"en":"Class file · CSV","ja":"授業データ · CSV"},"href":"data/usgs-earthquakes-30-days.csv"},{"label":{"en":"Japan earthquakes","ja":"日本周辺の地震"},"detail":{"en":"Class file · GeoJSON","ja":"授業データ · GeoJSON"},"href":"data/japan-earthquakes-week11.geojson"},{"label":{"en":"Open data","ja":"オープンデータ"},"detail":{"en":"Census · railways · terrain · more","ja":"国勢調査 · 鉄道 · 地形など"}}],
+      "options":[{"label":{"en":"World · 30 days","ja":"世界・過去30日"},"detail":{"en":"10,408 earthquakes · CSV","ja":"地震10,408件 · CSV"},"href":"data/usgs-earthquakes-30-days.csv"},{"label":{"en":"World · 1 year","ja":"世界・過去1年"},"detail":{"en":"139,454 earthquakes · CSV","ja":"地震139,454件 · CSV"},"href":"data/usgs-earthquakes-1-year.csv"},{"label":{"en":"Japan earthquakes","ja":"日本周辺の地震"},"detail":{"en":"Class file · GeoJSON","ja":"授業データ · GeoJSON"},"href":"data/japan-earthquakes-week11.geojson"}],
       "links":[{"href":"week11-map-resources.html#data","label":{"en":"Open the data directory","ja":"データリンク集を開く"}},{"href":"week11-map-prompts.html","label":{"en":"AI map prompts","ja":"AIプロンプト例"}}],
       "notes":{"en":"Start with the class files or find data that answers a project question. The directory includes e-Stat, MLIT, GSI, USGS, OpenStreetMap extracts, and Natural Earth. Record the source, dates, and geographic coverage before mapping.","ja":"授業ファイルで始めるか、自分の問いに合うデータを探す。リンク集にはe-Stat、国土数値情報、地理院タイル、USGS、OpenStreetMap、Natural Earthがある。出典・時期・対象地域を控えてから地図にする。"}
     }

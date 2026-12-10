@@ -120,7 +120,10 @@ export function renderWeek11(slide, {ja = false, preview = false} = {}) {
         ${list(slide.lines)}
         <div class="w11-actions">
           ${link(guide(slide.section), kepler ? (ja ? '見本の地図' : 'Reference maps') : (ja ? '操作ガイド' : 'Open the guide'))}
-          ${kepler ? link('data/usgs-earthquakes-30-days.csv', ja ? '地震データ CSV' : 'Earthquake CSV', ' download') : link(map, ja ? '動く地図' : 'Live map')}
+          ${kepler
+            ? link('data/usgs-earthquakes-30-days.csv', ja ? '過去30日のCSV' : '30-day CSV', ' download') +
+              link('data/usgs-earthquakes-1-year.csv', ja ? '過去1年のCSV' : '1-year CSV', ' download')
+            : link(map, ja ? '動く地図' : 'Live map')}
         </div>
       </div>`;
   }

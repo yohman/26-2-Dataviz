@@ -93,7 +93,14 @@ test('the worldwide class snapshot contains each earthquake once, and the timeli
   assert.equal(bins.reduce((a,b)=>a+b,0),rows.length);
   assert.equal(rows.filter(r=>inWindow(r,0)).length,bins[0]+bins[1]+bins[2]);
   assert.equal(rows.filter(r=>inWindow(r,27)).length,bins[27]+bins[28]+bins[29]);
-  assert.match(text('week11-gis-guide.html'),/usgs-earthquakes-30-days\.csv" download/);
+  for (const page of ['week11-gis-guide.html', 'week11-map-resources.html']) {
+    assert.match(text(page), /usgs-earthquakes-30-days\.csv" download/);
+    assert.match(text(page), /usgs-earthquakes-1-year\.csv" download/);
+  }
+  assert.match(renderWeek11(deck.slides.find(slide => slide.id === 'kepler')), /usgs-earthquakes-1-year\.csv" download/);
+  assert.match(renderWeek11(deck.slides.at(-1)), /usgs-earthquakes-1-year\.csv" download/);
+  assert.match(agenda, /usgs-earthquakes-1-year\.csv/);
+  assert.ok(existsSync(new URL('../data/usgs-earthquakes-1-year.csv', import.meta.url)));
 });
 
 test('the separate MapLibre sample distinguishes code edits from a live preview',()=>{
