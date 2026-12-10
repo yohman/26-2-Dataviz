@@ -92,6 +92,12 @@
       "notes":{"en":"A geographic information system links records to places so separate layers can be compared. Snow’s paper map lets us think like a GIS analyst: compare an event layer with a possible explanation and keep the street network as context. The age of a method does not limit its usefulness. Points, routes, and areas answer different questions.","ja":"GIS（地理情報システム）は記録を位置に結び付け、異なるレイヤーを比較できる。スノーの紙地図でも、出来事と原因の候補を街路の上で重ねて読める。点・経路・面はそれぞれ異なる問いに向く。"}
     },
     {
+      "id":"snow-overlay","kind":"gis-snow-overlay","annotationPage":31,
+      "title":{"en":"Soho · 1854 and today","ja":"ソーホー · 1854年と現在"},
+      "notes":{"en":"Both maps share geographic coordinates. Move the slider toward Today to see Esri’s satellite imagery, or toward 1854 to see Snow’s map at full opacity. The streets around Broadwick Street give a reference for comparing the two views. The historical overlay is Esri’s georeferenced edition of Snow’s map, published in 1855.","ja":"二つの地図は同じ地理座標で重ねている。スライダーを「現在」に寄せるとEsriの衛星画像が、「1854」に寄せるとスノーの地図がはっきり見える。ブロードウィック通り周辺の街路を目印に、二つの時代を比べられる。歴史地図は1855年刊行のスノーの地図を、Esriが位置合わせしたもの。"},
+      "sources":[{"label":{"en":"Georeferenced Snow map · Esri","ja":"スノーの歴史地図（位置合わせ済み） · Esri"},"href":"https://tiles.arcgis.com/tiles/j80Jz20at6Bi0thr/arcgis/rest/services/Snow_cholera_map_detailed/MapServer"},{"label":{"en":"Esri World Imagery","ja":"Esri 世界衛星画像"},"href":"https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9"}]
+    },
+    {
       "id":"guest-ak","kind":"gis-guest","accent":"red","annotationPage":14,
       "title":{"en":"AK","ja":"AK"},
       "image":"assets/images/week11/ak.webp",

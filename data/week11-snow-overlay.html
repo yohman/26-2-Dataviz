@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Soho · 1854 and today</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; color: #29251f; font: 14px/1.25 system-ui, sans-serif; }
+  #map { position: absolute; inset: 0; background: #343630; }
+  .comparison {
+    position: absolute;
+    left: 50%;
+    bottom: max(30px, calc(24px + env(safe-area-inset-bottom)));
+    transform: translateX(-50%);
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: clamp(.6rem, 2vw, 1rem);
+    align-items: center;
+    width: min(26rem, calc(100% - 2rem));
+    padding: .22rem clamp(.85rem, 3vw, 1.25rem);
+    color: #353029;
+    background: rgb(255 253 248 / 94%);
+    border-radius: 100px;
+    box-shadow: 0 4px 20px rgb(21 21 18 / 22%);
+    font-variant-numeric: tabular-nums;
+  }
+  .comparison span { white-space: nowrap; }
+  .comparison input {
+    appearance: none;
+    width: 100%;
+    height: 40px;
+    margin: 0;
+    border: 0;
+    border-radius: 24px;
+    background: transparent;
+    cursor: ew-resize;
+    touch-action: pan-y;
+  }
+  .comparison input:focus-visible { outline: 2px solid #943746; outline-offset: 2px; }
+  .comparison input::-webkit-slider-runnable-track {
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #943746 var(--blend), #c6beb1 var(--blend));
+  }
+  .comparison input::-moz-range-track {
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #943746 var(--blend), #c6beb1 var(--blend));
+  }
+  .comparison input::-webkit-slider-thumb {
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    margin-top: -7px;
+    border: 2px solid #fffdf8;
+    border-radius: 50%;
+    background: #943746;
+    box-shadow: 0 1px 4px #33282145;
+  }
+  .comparison input::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+    border: 2px solid #fffdf8;
+    border-radius: 50%;
+    background: #943746;
+    box-shadow: 0 1px 4px #33282145;
+  }
+  #status {
+    position: absolute;
+    left: 50%;
+    top: 1rem;
+    transform: translateX(-50%);
+    margin: 0;
+    padding: .5rem .75rem;
+    color: #fff;
+    background: #231f1cdd;
+  }
+  .maplibregl-ctrl-attrib { font-size: 10px; }
+</style>
+</head>
+<body>
+<div id="map" role="region" aria-label="Interactive map of Soho"></div>
+<label class="comparison" for="opacity">
+  <span id="today" aria-hidden="true">Today</span>
+  <input id="opacity" type="range" min="0" max="100" value="70" style="--blend:70%" aria-label="John Snow map opacity" disabled>
+  <span aria-hidden="true">1854</span>
+</label>
+<p id="status" role="status">Loading maps…</p>
+<script type="module">
+  const ja = new URLSearchParams(location.search).get('lang') === 'ja';
+  const text = (en, jp) => ja ? jp : en;
+  const $ = id => document.getElementById(id);
+  document.documentElement.lang = ja ? 'ja' : 'en';
+  document.title = text('Soho · 1854 and today', 'ソーホー · 1854年と現在');
+  $('today').textContent = text('Today', '現在');
+  $('map').setAttribute('aria-label', text('Interactive map of Soho', 'ソーホーのインタラクティブ地図'));
+  $('opacity').setAttribute('aria-label', text('Opacity of John Snow’s 1854 map', 'ジョン・スノーの1854年の地図の不透明度'));
+  $('status').textContent = text('Loading maps…', '地図を読み込み中…');
+
+  const imagery = 'https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer';
+  const historic = 'https://tiles.arcgis.com/tiles/j80Jz20at6Bi0thr/arcgis/rest/services/Snow_cholera_map_detailed/MapServer';
+  const slider = $('opacity');
+  const status = $('status');
+  const mapLayer = 'snow-1854';
+  try {
+    const map = new maplibregl.Map({
+      container: 'map',
+      center: [-0.13672, 51.51352],
+      zoom: 16.85,
+      minZoom: 14,
+      maxZoom: 20,
+      dragRotate: false,
+      pitchWithRotate: false,
+      renderWorldCopies: false,
+      attributionControl: false,
+      locale: {
+        'NavigationControl.ZoomIn': text('Zoom in', '拡大'),
+        'NavigationControl.ZoomOut': text('Zoom out', '縮小')
+      },
+      style: {
+        version: 8,
+        sources: {
+          satellite: {
+            type: 'raster', tileSize: 256, maxzoom: 19,
+            tiles: [`${imagery}/tile/{z}/{y}/{x}`],
+            attribution: '<a href="https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9" target="_blank" rel="noopener">Esri</a>, Vantor, Earthstar Geographics, GIS User Community'
+          },
+          snow: {
+            type: 'raster', tileSize: 256, minzoom: 14, maxzoom: 21,
+            bounds: [-0.144128, 51.509114, -0.130727, 51.516864],
+            tiles: [`${historic}/tile/{z}/{y}/{x}`],
+            attribution: '<a href="' + historic + '" target="_blank" rel="noopener">John Snow / Esri</a>'
+          }
+        },
+        layers: [
+          { id: 'satellite', type: 'raster', source: 'satellite' },
+          { id: mapLayer, type: 'raster', source: 'snow',
+            paint: { 'raster-opacity': Number(slider.value) / 100, 'raster-opacity-transition': { duration: 0 }, 'raster-fade-duration': 0 } }
+        ]
+      }
+    });
+    map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
+    map.addControl(new maplibregl.AttributionControl({ compact: false }), 'bottom-right');
+    map.touchZoomRotate.disableRotation();
+
+    map.once('load', () => {
+      status.hidden = true;
+      slider.disabled = false;
+      slider.addEventListener('input', () => {
+        const opacity = Number(slider.value);
+        slider.style.setProperty('--blend', opacity + '%');
+        map.setPaintProperty(mapLayer, 'raster-opacity', opacity / 100);
+      });
+    });
+  } catch {
+    status.textContent = text('The map could not load. Check WebGL and your connection.', '地図を読み込めません。WebGLと接続を確認してください。');
+  }
+</script>
+</body>
+</html>

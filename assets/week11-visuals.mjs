@@ -78,6 +78,11 @@ export function renderWeek11(slide, {ja = false, preview = false} = {}) {
       <div class="w11-layers-copy"><h1>${title}</h1>${list(slide.lines, 'w11-layer-list')}</div>
     </div>`;
 
+  if (slide.kind === 'gis-snow-overlay') return `
+    <div class="w11-map-art">
+      <iframe src="data/week11-snow-overlay.html?lang=${lang}" title="${title}"></iframe>
+    </div>`;
+
   if (slide.kind === 'gis-guest') {
     const caption = `<h1>${title}</h1><p>${esc(localize(slide.topic))}</p><time>${esc(slide.time)}</time>`;
     if (slide.image) return `

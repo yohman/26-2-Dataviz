@@ -51,7 +51,12 @@ test('Week 11 retains its release, sequence and bilingual live guide links',()=>
   }
   assert.match(renderWeek11(deck.slides.find(s=>s.id==='maplibre'),{ja:true,preview:true}),/week11-gis-guide\.html\?p#maplibre/);
   assert.deepEqual(deck.slides.slice(5,8).map(s=>s.id),['pump','broadwick-today','layers']);
-  assert.deepEqual(deck.slides.slice(8,12).map(s=>s.id),['guest-ak','guest-ryunosuke','guest-moriumi','closing-remarks']);
+  assert.deepEqual(deck.slides.slice(8,13).map(s=>s.id),['snow-overlay','guest-ak','guest-ryunosuke','guest-moriumi','closing-remarks']);
+  assert.match(renderWeek11(deck.slides[8],{ja:true}),/week11-snow-overlay\.html\?lang=ja/);
+  const overlay=text('data/week11-snow-overlay.html');
+  assert.match(overlay,/World_Imagery\/MapServer/);
+  assert.match(overlay,/Snow_cholera_map_detailed\/MapServer/);
+  assert.match(overlay,/map\.setPaintProperty\(mapLayer, 'raster-opacity', opacity \/ 100\)/);
   const demoIndex=deck.slides.findIndex(slide=>slide.id==='earthquakes');
   assert.deepEqual(deck.slides.slice(demoIndex-5,demoIndex).map(slide=>slide.id),
     ['gis-big-players','gis-open-players','kepler-intro','kepler-layer-gallery','kepler-cases']);
