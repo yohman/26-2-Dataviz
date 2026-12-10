@@ -7,12 +7,18 @@ date: Fri 11 Dec 2026 · P2 · 10:40–12:20
 date_ja: 2026年12月11日（金） · 2限 · 10:40–12:20
 title: Maps and Spatial Thinking
 title_ja: 地図と空間的思考
-look: From John Snow’s cholera map to the bear-sightings project. What changes when we put observations on a map?
-look_ja: ジョン・スノーのコレラ地図から、クマの目撃情報の作品へ。記録を地図にすると、何が見えてくるか。
-learn: Recreate two earthquake maps in Kepler.gl, then make a web map in MapLibre.
-learn_ja: Kepler.glで二つの地震地図を再現し、MapLibreでWeb地図をつくる。
-schedule: 10:40–11:00|GIS lecture|John Snow and the bear-sightings project;11:00–11:45|Two mapping challenges|20 minutes in Kepler.gl, then 25 minutes in MapLibre;11:45–12:20|Individual mapping studio|Draft your own map
-schedule_ja: 10:40–11:00|GIS講義|ジョン・スノーとクマの目撃情報;11:00–11:45|二つの地図チャレンジ|Kepler.gl 20分、MapLibre 25分;11:45–12:20|個人制作|自分の地図を試作する
+look: John Snow’s cholera map opens a session on how GIS informs urban planning, fieldwork, and engineering.
+look_ja: ジョン・スノーのコレラ地図を出発点に、都市計画、フィールドワーク、エンジニアリングでのGIS活用を考えます。
+learn: Build an earthquake map in Kepler.gl, then try a short MapLibre tutorial.
+learn_ja: Kepler.glで地震地図をつくり、MapLibreの短いチュートリアルを試します。
+schedule: 11:25–12:05|Kepler.gl|Build and animate an earthquake map;12:05–12:20|MapLibre|Explore a web map and change one setting
+schedule_ja: 11:25–12:05|Kepler.gl|地震地図をつくり、時間の変化を再生する;12:05–12:20|MapLibre|Web地図を操作し、設定を一つ変える
+guest_open_time: 10:40–10:50
+guest_open: John Snow’s cholera map
+guest_open_ja: ジョン・スノーのコレラ地図
+guest_wrap_time: 11:20–11:25
+guest_wrap: How maps have informed my research since the 1990s.
+guest_wrap_ja: 1990年代から今まで、地図が私の研究にどう関わってきたか。
 homework: Each student makes and submits their own map. You can map one aspect of your group project, use the class earthquake data, or choose another topic.
 homework_ja: 一人ひとりが自分で地図を作り、個人で提出します。班のプロジェクトの一面、授業の地震データ、または別のテーマを選べます。
 requirements: Submit one image of your map (a screenshot is fine) and its data-source link.;In two sentences, explain one finding and one limit. A live map link is optional.
@@ -28,45 +34,47 @@ image: assets/images/week11/snow-detail.webp
 
 - [Lecture slides](lecture.html?week=11) {slides}
 
+## Guest Talks
+
+- 10:50–11:00 | AK | AK | Urban planner | 都市計画家 | Designing urban spaces in Los Angeles | ロサンゼルスの都市空間をデザインする
+- 11:00–11:10 | Ryunosuke | リュウノスケ | Senior | 4年生 | Mapping his thesis fieldwork journey through Bangladesh | バングラデシュでの卒業研究の旅を地図にする
+- 11:10–11:20 | Moriumi | モリウミ | Student assistant | SA | Building map projects to explore engineering ideas | 地図を使ったプロジェクトづくりから技術の関心を広げる
+
 ## In Class Activities
 
 ### Activity 1
-title: Kepler.gl — Recreate the maps
-title_ja: Kepler.gl ― 地震地図を再現する
-text: 20 min · Use 30 days of worldwide USGS earthquake records to recreate the two maps on screen, including the moving time window.
-text_ja: 20分 · 世界の地震30日分のUSGSデータで、画面の二つの地図を再現する。動く時間範囲にも挑戦。
+title: Build a map in Kepler.gl
+title_ja: Kepler.glで地震地図をつくる
+tab: Kepler.gl
+text: 40 min · Use 30 days of worldwide USGS earthquake records to build your own map. Use the two example maps as a starting point.
+text_ja: 40分 · 世界の地震30日分のUSGSデータで、自分の地図をつくる。二つの見本から始めよう。
+steps:
+- Load the CSV and recreate the view that shows the whole month.
+- Add a time filter, then play a moving window to compare dates.
+- Choose one pattern and make a map that helps someone else see it.
+steps_ja:
+- CSVを読み込み、30日間の全体像を示す見本を再現する。
+- 時間フィルターを加え、再生しながら時期による違いを比べる。
+- 気づいた傾向を一つ選び、ほかの人にも伝わる地図にする。
 link: week11-gis-guide.html#kepler
 link_label: Reference maps and time demo
 link_label_ja: 見本の地図と時間フィルターのデモ
 
 ### Activity 2
-title: MapLibre — Make a web map
-title_ja: MapLibre ― Web地図をつくる
-text: 25 min · Use the Japan-region earthquake sample to make a map someone else can read.
-text_ja: 25分 · 日本周辺の地震サンプルで、他の人が読める地図をつくる。
+title: A quick MapLibre tutorial
+title_ja: MapLibreのミニチュートリアル
+tab: MapLibre
+text: 15 min · Use the Japan-region earthquake sample to see how a web map connects its data, layers, and controls.
+text_ja: 15分 · 日本周辺の地震を例に、Web地図のデータ・レイヤー・操作の関係を確認する。
 steps:
 - Open the sample and click an earthquake. Try the M5+ filter.
-- Edit the starter HTML by hand or with an AI prompt. Change one design choice so your finding reads more clearly.
-- Check the map still shows 24 events at M5+ and that the points still reveal their original values.
+- Change the point color in the live map. Find the matching setting in the starter HTML.
 steps_ja:
 - サンプルを開いて点をクリックし、M5以上に絞る。
-- 手作業またはAIでひな形を編集し、発見が伝わるようにデザインを一つ変える。
-- M5以上で24件になるか、点をクリックして元の数値が読めるか確かめる。
+- サンプルで点の色を変え、ひな形のHTMLで対応する設定を確認する。
 link: week11-gis-guide.html#maplibre
 link_label: MapLibre guide, starter, and prompts
 link_label_ja: MapLibreの手順・ひな形・プロンプト
-
-### Activity 3
-title: Individual mapping studio
-title_ja: 個人制作 ― 自分の地図
-text: 35 min · Pick one question a map could answer. Your group’s data is an option, but the map is your own.
-text_ja: 35分 · 地図で答えられる問いを一つ選ぶ。班のデータを使ってもよいが、地図は自分で作る。
-steps:
-- Work on your own map using the group project, the class earthquake data, or another topic.
-- In the final five minutes, note one finding and one limitation. Refine this map for homework.
-steps_ja:
-- 班のプロジェクト、授業の地震データ、または別のテーマから、自分の地図を試作する。
-- 最後の5分で、発見と限界を一つずつメモする。この地図を宿題で仕上げる。
 
 ## Activity 1 Materials
 

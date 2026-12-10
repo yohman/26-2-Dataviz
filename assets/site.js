@@ -51,7 +51,7 @@ function parseInClassActivities(source) {
     const activity = { number, steps: [], steps_ja: [], walkthrough: [], walkthrough_ja: [] };
     let list = '';
     lines.forEach(line => {
-      const field = line.match(/^(title|title_ja|text|text_ja|link|link_label|link_label_ja|results_link|results_label|results_label_ja):\s*(.*)$/);
+      const field = line.match(/^(title|title_ja|tab|text|text_ja|link|link_label|link_label_ja|results_link|results_label|results_label_ja):\s*(.*)$/);
       if (field) { activity[field[1]] = field[2].trim(); list = ''; return; }
       const listStart = line.match(/^(steps|steps_ja|walkthrough|walkthrough_ja):\s*$/);
       if (listStart) { list = listStart[1]; return; }
@@ -72,6 +72,16 @@ function parseMoriCorner(source) {
   return fields;
 }
 
+function parseGuestTalks(source) {
+  const section = source.match(/^## Guest Talks\s*\n([\s\S]*?)(?=^##\s+|$(?![\s\S]))/mi)?.[1] || '';
+  return section.split('\n').filter(line => line.startsWith('- ')).flatMap(line => {
+    const parts = line.slice(2).split('|').map(part => part.trim());
+    if (parts.length !== 7 || parts.some(part => !part)) return [];
+    const [time, name, nameJa, role, roleJa, topic, topicJa] = parts;
+    return [{ time, name, nameJa, role, roleJa, topic, topicJa }];
+  });
+}
+
 function parseWeek(source, file) {
   const match = source.match(/^---\s*\n([\s\S]*?)\n---\s*\n?([\s\S]*)$/);
   if (!match) throw new Error(`${file}: missing front matter`);
@@ -86,7 +96,7 @@ function parseWeek(source, file) {
   if (Boolean(meta.in_class) !== Boolean(meta.in_class_ja)) throw new Error(`${file}: in_class and in_class_ja must be provided together`);
   if (Boolean(meta.deliverables) !== Boolean(meta.deliverables_ja)) throw new Error(`${file}: deliverables and deliverables_ja must be provided together`);
   if (!acts[meta.act]) throw new Error(`${file}: unknown act ${meta.act}`);
-  return { ...meta, week: Number(meta.week), materials: parseMaterials(match[2]), lectureResources: parseMaterials(match[2], 'Lecture Resources'), lectureExamples: parseMaterials(match[2], 'Lecture Examples'), activities: parseInClassActivities(match[2]).map(activity => ({ ...activity, materials: parseMaterials(match[2], `Activity ${activity.number} Materials`) })), mori: parseMoriCorner(match[2]) };
+  return { ...meta, week: Number(meta.week), materials: parseMaterials(match[2]), lectureResources: parseMaterials(match[2], 'Lecture Resources'), lectureExamples: parseMaterials(match[2], 'Lecture Examples'), activities: parseInClassActivities(match[2]).map(activity => ({ ...activity, materials: parseMaterials(match[2], `Activity ${activity.number} Materials`) })), guestTalks: parseGuestTalks(match[2]), mori: parseMoriCorner(match[2]) };
 }
 
 function safeResourceHref(value) {
@@ -150,6 +160,38 @@ function classAgenda(week) {
   return `<ol class="class-agenda class-agenda--${items.length}" aria-label="${copy('Class timing', '授業の時間配分')}">${items.map(([time, title, description]) => `<li><time>${escapeHtml(time)}</time><strong>${escapeHtml(title)}</strong><span>${escapeHtml(description)}</span></li>`).join('')}</ol>`;
 }
 
+function guestProgram(week, slideHref) {
+  const talks = week.guestTalks.map(talk => `
+    <li class="gis-speaker">
+      <time>${escapeHtml(talk.time)}</time>
+      <h4>${escapeHtml(copy(talk.name, talk.nameJa))}</h4>
+      <p class="gis-speaker-role">${escapeHtml(copy(talk.role, talk.roleJa))}</p>
+      <p class="gis-speaker-topic">${escapeHtml(copy(talk.topic, talk.topicJa))}</p>
+    </li>`).join('');
+  return `<section class="week-lecture gis-guest-program" aria-labelledby="guest-program-${week.week}">
+    <header class="gis-program-heading">
+      <div><p class="gis-program-label">${copy('Guest talks', 'ゲストトーク')}</p>
+        <h3 id="guest-program-${week.week}">${copy('GIS in practice', '現場で使うGIS')}</h3></div>
+      <p>${copy('10 minutes per speaker', '各10分')}</p>
+    </header>
+    ${week.guest_open_time ? `<div class="gis-program-opening">
+      <time>${escapeHtml(week.guest_open_time)}</time>
+      <strong>${escapeHtml(copy(week.guest_open, week.guest_open_ja))}</strong>
+      ${slideHref ? `<a class="gis-program-reference" href="${escapeHtml(slideHref)}">${copy('Open slides', 'スライドを開く')} <span aria-hidden="true">↗</span></a>` : ''}
+    </div>` : ''}
+    <ol class="gis-speakers">${talks}</ol>
+    <div class="gis-program-wrap">
+      <time>${escapeHtml(week.guest_wrap_time)}</time>
+      <strong>${copy('Yoh · Closing remarks', 'ヨウ・まとめ')}</strong>
+      <p>${escapeHtml(copy(week.guest_wrap, week.guest_wrap_ja))}</p>
+    </div>
+    <div class="gis-program-workshop">
+      <h4>${copy('Mapping workshop', '地図づくり')}</h4>
+      ${classAgenda(week)}
+    </div>
+  </section>`;
+}
+
 function createMoriCorner(week) {
   const note = week.mori || {};
   const corner = element('aside', '', 'mori-corner');
@@ -180,7 +222,7 @@ function createMoriCorner(week) {
 
 function activityTabs(week, sharedMaterials = '', returnTo = `agenda.html#week-${week.week}`) {
   if (!week.activities?.length) return '';
-  const tabs = week.activities.map((activity, index) => `<button type="button" role="tab" id="week-${week.week}-activity-${activity.number}-tab" aria-controls="week-${week.week}-activity-${activity.number}" aria-selected="${index === 0}" tabindex="${index === 0 ? '0' : '-1'}">${copy(`Activity ${activity.number}`, `アクティビティ ${activity.number}`)}</button>`).join('');
+  const tabs = week.activities.map((activity, index) => `<button type="button" role="tab" id="week-${week.week}-activity-${activity.number}-tab" aria-controls="week-${week.week}-activity-${activity.number}" aria-selected="${index === 0}" tabindex="${index === 0 ? '0' : '-1'}">${escapeHtml(activity.tab || copy(`Activity ${activity.number}`, `アクティビティ ${activity.number}`))}</button>`).join('');
   const panels = week.activities.map((activity, index) => {
     const href = safeUrl(activity.link) || safeResourceHref(activity.link);
     const link = href ? materialLinks([{ href, label: copy(activity.link_label, activity.link_label_ja) }], { week: week.week, returnTo }) : '';
@@ -400,14 +442,14 @@ function renderAgenda() {
     html += `<details class="week" id="week-${week.week}"${week.week === focusedWeek?.week ? ' open' : ''}>
       <summary class="week-summary">${weekIndex}${weekMain}<span class="week-toggle"><span class="week-toggle-closed">${copy('Open week', '週の内容を見る')}</span><span class="week-toggle-open">${copy('Close week', '週の内容を閉じる')}</span><b aria-hidden="true">↓</b></span></summary>
       <div class="week-body">
-        <section class="week-lecture"><div class="week-section-heading"><div><p class="week-section-label">${copy('LECTURE', '講義')}</p><h3>${copy('What to expect', '今週の講義')}</h3></div></div>
+        ${week.guestTalks.length ? guestProgram(week, slideHref) : `<section class="week-lecture"><div class="week-section-heading"><div><p class="week-section-label">${copy('LECTURE', '講義')}</p><h3>${copy('What to expect', '今週の講義')}</h3></div></div>
           ${timing}
           ${week.voices_session ? `<a class="justice-voices-link" href="${escapeHtml(week.voices_session)}" target="_blank" rel="noopener"><span aria-hidden="true">!</span><div><small>VOICES FOR JUSTICE</small><strong>${copy('Does that feel fair?', 'それ、おかしくない？')}</strong><p>${copy('Share an everyday injustice. Watch our voices become visible, together.', '日常の「不公平」をひとつ。みんなの声を、リアルタイムでかたちに。')}</p></div><b aria-hidden="true">↗</b></a>` : ''}
           ${Number(week.lecture_gallery_week) > 0 ? `<p class="lecture-gallery-link"><a class="inline-resource" href="gallery.html?week=${Number(week.lecture_gallery_week)}">${copy(`Review last week's work (Week ${Number(week.lecture_gallery_week)})`, `先週の作品を見る（第${Number(week.lecture_gallery_week)}週）`)} →</a></p>` : ''}
           <div class="week-heading"><p class="lecture-summary">${escapeHtml(copy(week.look, week.look_ja))}</p><div class="week-lecture-aside">${media}${slides}</div></div>
           ${week.lectureExamples?.length ? `<div class="lecture-examples"><h4>${copy('Explore Tableau Public', 'Tableau Publicの作品を探索')}</h4><div class="lecture-examples-resources">${materialLinks(week.lectureExamples, { week: week.week })}</div></div>` : ''}
           ${week.lectureResources?.length ? `<div class="lecture-resources">${materialLinks(week.lectureResources, { week: week.week })}</div>` : ''}
-        </section>
+        </section>`}
         <section class="week-assignments" aria-label="${copy('Assignments', '課題')}">
           <div class="assignment-grid">${inClass}<article class="assignment-card assignment-card--homework"><p class="assignment-label">${copy('HOMEWORK', '宿題')}</p><h4>${escapeHtml(copy(week.challenge, week.challenge_ja))}</h4><p>${escapeHtml(copy(week.homework, week.homework_ja))}</p>${homeworkChoices}${homeworkRequirements}${homeworkGuide}<dl class="assignment-details">${requirements ? '' : `<div><dt>${copy('DELIVERABLES', '提出物')}</dt><dd>${escapeHtml(copy(week.deliverables || 'Visualization, title, concise explanation, project link, and one screenshot.', week.deliverables_ja || '可視化、タイトル、短い説明、作品リンク、スクリーンショット1枚。'))}</dd></div>`}<div><dt>${copy('SUGGESTED TOOLS', 'おすすめのツール')}</dt><dd>${escapeHtml(copy(week.tools, week.tools_ja))}</dd></div></dl>${submission}<div class="homework-gallery-link" data-homework-gallery-week="${week.week}"></div></article></div>
         </section>
@@ -422,7 +464,7 @@ function renderAgenda() {
     if (panel) panel.open = true;
   }));
   root.querySelectorAll('details.week').forEach(node => {
-    node.querySelector('.week-lecture-aside').append(createMoriCorner(weekFor(node.id.replace('week-', ''))));
+    node.querySelector('.week-lecture-aside')?.append(createMoriCorner(weekFor(node.id.replace('week-', ''))));
   });
   setupActivityTabs(root);
   startSubmissionDeadlineClock(root);

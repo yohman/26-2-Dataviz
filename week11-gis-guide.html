@@ -13,13 +13,13 @@
       <p class="gis-eyebrow">WEEK 11 / GIS</p>
       <h1><span data-course-lang="ja">地図と空間的思考</span><span data-course-lang="en" hidden>Maps and spatial thinking</span></h1>
       <p><span data-course-lang="ja">Kepler.glで世界の地震を時間で見る。MapLibreで日本周辺の地震を伝える。</span><span data-course-lang="en" hidden>Explore when earthquakes happen in Kepler.gl. Build a web map of earthquakes near Japan in MapLibre.</span></p>
-      <nav aria-label="GIS activities"><a href="#kepler">01 Kepler.gl</a><a href="#maplibre">02 MapLibre</a><a href="#studio"><span data-course-lang="ja">03 個人制作</span><span data-course-lang="en" hidden>03 Individual studio</span></a></nav>
+      <nav aria-label="GIS activities"><a href="#kepler">01 Kepler.gl</a><a href="#maplibre">02 MapLibre</a><a href="#studio"><span data-course-lang="ja">宿題</span><span data-course-lang="en" hidden>Homework</span></a></nav>
     </header>
     <section class="gis-part" id="kepler">
-      <p class="gis-eyebrow">01 / 20 MIN</p><h2>Kepler.gl</h2>
+      <p class="gis-eyebrow">11:25–12:05</p><h2>Kepler.gl</h2>
       <p class="gis-question"><span data-course-lang="ja">二つの地図を再現できる？</span><span data-course-lang="en" hidden>Can you recreate these two maps?</span></p>
-      <p data-course-lang="ja">世界の地震9,759件、30日分。見本を観察し、同じCSVを使って、データと見た目の対応をKepler.glで再現しよう。配色まで同じにする必要はありません。</p>
-      <p data-course-lang="en" hidden>9,759 reported earthquakes worldwide over 30 days. Use the same CSV to work out how to recreate the two views in Kepler.gl. You don’t need to match the colors exactly.</p>
+      <p data-course-lang="ja">世界の地震9,759件、30日分。二つの見本を再現したら、気づいた傾向を一つ選び、ほかの人にも伝わる地図をつくろう。</p>
+      <p data-course-lang="en" hidden>9,759 reported earthquakes worldwide over 30 days. Recreate the two views in Kepler.gl. Then make your own map that highlights one pattern you found.</p>
       <div class="gis-actions">
         <a class="gis-action" href="data/usgs-earthquakes-30-days.csv" download><span data-course-lang="ja">地震データをダウンロード</span><span data-course-lang="en" hidden>Download earthquake data</span> <small>CSV</small></a>
         <a class="gis-action gis-outline" href="https://kepler.gl/demo" target="_blank" rel="noopener">Kepler.gl</a>
@@ -43,15 +43,15 @@
       </details>
     </section>
     <section class="gis-part" id="maplibre">
-      <p class="gis-eyebrow">02 / 25 MIN</p><h2>MapLibre</h2>
+      <p class="gis-eyebrow">12:05–12:20</p><h2>MapLibre</h2>
       <p class="gis-question"><span data-course-lang="ja">探索した結果を、人が読める地図に。</span><span data-course-lang="en" hidden>Turn an exploration into a map someone else can read.</span></p>
       <div class="gis-actions">
         <a class="gis-action" href="data/week11-map-starter.html" data-map-example><span data-course-lang="ja">動くサンプル地図</span><span data-course-lang="en" hidden>Open the live map</span></a>
         <a class="gis-action gis-outline" href="data/week11-map-starter.html" download><span data-course-lang="ja">ひな形をダウンロード</span><span data-course-lang="en" hidden>Download the starter</span> <small>HTML</small></a>
       </div>
-      <p data-course-lang="ja">サンプルを開き、点をクリックして元の数値を読む。M5以上に絞り、円の色を変えて、どちらが伝えたいことに合うか考える。次に、手作業かAIのどちらかで自分の版をつくる。</p>
-      <p data-course-lang="en" hidden>Open the example and click a point to inspect its values. Filter to M5+, then change the circle color. Decide which settings help a reader see your finding. Make your own version by hand or with AI.</p>
-      <details open><summary><span data-course-lang="ja">手作業で直す</span><span data-course-lang="en" hidden>Edit it by hand</span></summary>
+      <p data-course-lang="ja">サンプルを開き、点をクリックして数値を読む。M5以上に絞り、円の色を変える。ひな形のHTMLを開き、色を指定している行を探そう。</p>
+      <p data-course-lang="en" hidden>Open the example and click a point to see its values. Filter to M5+ and change the circle color. Open the starter HTML and find the line that sets the color.</p>
+      <details><summary><span data-course-lang="ja">ひな形を編集する</span><span data-course-lang="en" hidden>Edit the starter</span></summary>
         <p data-course-lang="ja">HTMLをエディタで開き、<code>START_SCALE</code> を <code>5</code> に。次に <code>START_COLOR</code> を好きな色に変更。保存し、ブラウザで開いて確認する。タイトルも問いに合わせて変えよう。</p>
         <p data-course-lang="en" hidden>Open the HTML in an editor. Set <code>START_SCALE</code> to <code>5</code> and try a different <code>START_COLOR</code>. Save and open it in a browser. Give the map a title that matches your question.</p>
         <p data-course-lang="ja">別のGeoJSONを使うときは、HTMLと同じフォルダに置き、<code>DATA</code> のファイル名を変更。そのフォルダをエディタのローカルプレビューで開くか、Pythonを使えるPCならそこで <code>python3 -m http.server 8000</code> を実行し、<code>http://localhost:8000/</code> からHTMLを開く（Windowsでは <code>py -m http.server 8000</code>）。</p>
@@ -75,10 +75,10 @@ map.setFilter('quakes', ['&gt;=', ['get', 'magnitude'], 5]);</code></pre>
       <p><a href="https://maplibre.org/maplibre-gl-js/docs/examples/display-a-popup-on-click/" target="_blank" rel="noopener"><span data-course-lang="ja">MapLibre公式：クリックでポップアップ</span><span data-course-lang="en" hidden>MapLibre docs: popups on click</span></a></p>
     </section>
     <section class="gis-part" id="studio">
-      <p class="gis-eyebrow">03 / 35 MIN</p>
+      <p class="gis-eyebrow"><span data-course-lang="ja">宿題</span><span data-course-lang="en" hidden>Homework</span></p>
       <h2><span data-course-lang="ja">自分の地図</span><span data-course-lang="en" hidden>Your own map</span></h2>
-      <p data-course-lang="ja">地図で答えられる問いを一つ選び、自分の地図を試作する。班のプロジェクトの一面、授業の地震データ、または別のテーマを使ってよい。最後の5分で、発見と限界を一つずつメモする。</p>
-      <p data-course-lang="en" hidden>Pick one question a map could answer and draft your own map. Map one aspect of your group project, use the class earthquake data, or choose another topic. In the last five minutes, note one finding and one limitation.</p>
+      <p data-course-lang="ja">地図で答えられる問いを一つ選び、自分の地図をつくる。班のプロジェクトの一面、授業の地震データ、または別のテーマを使ってよい。</p>
+      <p data-course-lang="en" hidden>Pick one question a map could answer and make your own map. Map one aspect of your group project, use the class earthquake data, or choose another topic.</p>
       <p><strong><span data-course-lang="ja">宿題：</span><span data-course-lang="en" hidden>Homework:</span></strong> <span data-course-lang="ja">一人一枚、自分の地図を提出。データの出典と発見・限界を各1文添える。公開地図のリンクは任意。</span><span data-course-lang="en" hidden>Each student submits one image of their own map, its data source, one finding and one limitation. A live map link is optional.</span></p>
       <a class="gis-action" href="homework-submit.html?week=11"><span data-course-lang="ja">宿題を提出</span><span data-course-lang="en" hidden>Submit Week 11 homework</span></a>
     </section>

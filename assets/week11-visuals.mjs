@@ -47,6 +47,16 @@ export function renderWeek11(slide, {ja = false, preview = false} = {}) {
       <div class="w11-layers-copy"><h1>${title}</h1>${list(slide.lines, 'w11-layer-list')}</div>
     </div>`;
 
+  if (slide.kind === 'gis-guest') {
+    const caption = `<h1>${title}</h1><p>${esc(localize(slide.topic))}</p><time>${esc(slide.time)}</time>`;
+    if (slide.image) return `
+      <figure class="w11-guest-photo">
+        ${image(esc(localize(slide.imageAlt)))}
+        <figcaption>${caption}</figcaption>
+      </figure>`;
+    return `<div class="w11-brief w11-guest w11-guest-${esc(slide.accent)}">${caption}</div>`;
+  }
+
   if (slide.kind === 'gis-bears') return `
     <figure class="w11-bears">
       ${image(ja ? '東京都で報告されたクマの目撃情報を比較する学生作品' : 'Student maps comparing reported bear sightings around Tokyo')}
@@ -68,7 +78,7 @@ export function renderWeek11(slide, {ja = false, preview = false} = {}) {
     const kepler = slide.section === 'kepler';
     return `
       <div class="w11-brief w11-brief-${esc(slide.section)}">
-        <p class="w11-context"><span>${esc(slide.tool)}</span><time>${kepler ? '11:00–11:20' : '11:20–11:45'}</time></p>
+        <p class="w11-context"><span>${esc(slide.tool)}</span><time>${kepler ? '11:25–12:05' : '12:05–12:20'}</time></p>
         <h1>${title}</h1>
         ${list(slide.lines)}
         <div class="w11-actions">
@@ -80,10 +90,10 @@ export function renderWeek11(slide, {ja = false, preview = false} = {}) {
 
   if (slide.kind === 'gis-studio') return `
     <div class="w11-brief w11-brief-studio">
-      <p class="w11-context"><span>${ja ? '個人制作' : 'Individual studio'}</span><time>11:45–12:20</time></p>
+      <p class="w11-context">${ja ? '個人制作' : 'Individual map'}</p>
       <h1>${title}</h1>
       ${list(slide.lines)}
-      <div class="w11-actions">${link(guide('studio'), ja ? '個人制作の案内' : 'Studio instructions')}</div>
+      <div class="w11-actions">${link(guide('studio'), ja ? '宿題の案内' : 'Homework guide')}</div>
     </div>`;
 
   if (slide.kind === 'gis-homework') return `

@@ -254,6 +254,66 @@ body.week11-viewport {
 }
 .w11-context time, .w11-deadline { color: var(--w11-muted); }
 .w11-brief-maplibre .w11-context, .w11-brief-studio .w11-context { color: var(--w11-green); }
+.w11-guest { --guest-color: var(--w11-red); }
+.w11-guest-ochre { --guest-color: #896023; }
+.w11-guest-green { --guest-color: var(--w11-green); }
+.w11-guest-ink { --guest-color: var(--w11-ink); }
+.week11-viewport .w11-guest h1 {
+  color: var(--guest-color);
+  font: 500 clamp(2.8rem, 9cqw, 7.1rem)/1.04 var(--deck-serif);
+  letter-spacing: -.055em;
+  overflow-wrap: anywhere;
+}
+.w11-guest p {
+  max-width: 31ch;
+  margin: clamp(.7rem, 2.9cqh, 1.8rem) 0;
+  font-size: clamp(1.15rem, 3.35cqw, 2.55rem);
+  line-height: 1.27;
+  text-wrap: balance;
+}
+.w11-guest time {
+  color: var(--w11-muted);
+  font: 500 clamp(.73rem, 1.4cqw, .98rem)/1.5 "DM Mono", monospace;
+}
+.w11-guest-photo {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: var(--w11-ink);
+}
+.w11-guest-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.w11-guest-photo::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, #1a120fee, #1a120f80 23%, transparent 56%);
+  content: "";
+  pointer-events: none;
+}
+.w11-guest-photo figcaption {
+  position: absolute;
+  z-index: 1;
+  inset: auto var(--w11-gutter) clamp(20px, 6cqh, 64px);
+  color: #fff;
+}
+.week11-viewport .w11-guest-photo h1 {
+  font: 500 clamp(2.4rem, 7.8cqw, 6rem)/1.03 var(--deck-serif);
+  letter-spacing: -.045em;
+}
+.w11-guest-photo p {
+  margin: .45rem 0;
+  font-size: clamp(1rem, 2.35cqw, 1.75rem);
+  line-height: 1.3;
+}
+.w11-guest-photo time { font: 500 .9rem/1.5 "DM Mono", monospace; }
 .w11-lines {
   list-style: none;
   padding: 0;

@@ -1,11 +1,13 @@
 {
   "title":{"en":"Maps and Spatial Thinking","ja":"地図と空間的思考"},
   "chapters":[
-    {"id":"soho","label":{"en":"GIS lecture","ja":"GIS講義"}},
-    {"id":"kepler","label":{"en":"Kepler.gl · 20 min","ja":"Kepler.gl · 20分"}},
-    {"id":"maplibre","label":{"en":"MapLibre · 25 min","ja":"MapLibre · 25分"}},
-    {"id":"studio","label":{"en":"Individual studio · 35 min","ja":"個人制作 · 35分"}},
-    {"id":"homework","label":{"en":"Homework","ja":"宿題"}}
+    {"id":"soho","label":{"en":"John Snow","ja":"ジョン・スノー"}},
+    {"id":"guest-ak","label":{"en":"Guest talks","ja":"ゲストトーク"}},
+    {"id":"kepler","label":{"en":"Kepler.gl","ja":"Kepler.gl"}},
+    {"id":"maplibre","label":{"en":"MapLibre","ja":"MapLibre"}},
+    {"id":"studio","label":{"en":"Plan your map","ja":"自分の地図を考える"}},
+    {"id":"homework","label":{"en":"Homework","ja":"宿題"}},
+    {"id":"bear-project","label":{"en":"Student example","ja":"学生作品の例"}}
   ],
   "slides":[
     {
@@ -42,54 +44,84 @@
       "notes":{"en":"A geographic information system links records to places so separate layers can be compared. Snow’s paper map lets us think like a GIS analyst: compare an event layer with a possible explanation and keep the street network as context. The age of a method does not limit its usefulness. Points, routes, and areas answer different questions.","ja":"GIS（地理情報システム）は記録を位置に結び付け、異なるレイヤーを比較できる。スノーの紙地図でも、出来事と原因の候補を街路の上で重ねて読める。点・経路・面はそれぞれ異なる問いに向く。"}
     },
     {
-      "id":"bear-project","kind":"gis-bears","image":"assets/images/week11/bear-project.webp",
-      "title":{"en":"Where are bears being reported?","ja":"クマの目撃報告はどこに集中する？"},
-      "notes":{"en":"Group 7 mapped how the distribution of reports in Tokyo changed over time. The original student graphic is shown with its personal identifiers cropped out. An extension would compare the same year’s reports with forest cover or the urban fringe. Record a reporting pattern, not a track of individual animals. Changes can reflect reporting effort as well as where encounters take place.","ja":"第7班は東京都の目撃等報告の分布の変化を地図にした。ここでは個人を特定する表示を除いた元の作品を示す。次の一手は同じ年の報告と森林や市街地の境界を重ねてみること。個々のクマの移動経路は分からず、報告のされやすさも分布に影響する。"},
-      "sources":[{"label":{"en":"Group 7’s published project","ja":"第7班の公開作品"},"href":"gallery-work.html?week=9&id=9-489"}]
+      "id":"guest-ak","kind":"gis-guest","accent":"red","annotationPage":14,
+      "title":{"en":"AK","ja":"AK"},
+      "topic":{"en":"Designing urban spaces in Los Angeles","ja":"ロサンゼルスの都市空間をデザインする"},
+      "time":"10:50–11:00",
+      "notes":{"en":"AK is an urban planner from Los Angeles.","ja":"AKはロサンゼルスの都市計画家。"}
     },
     {
-      "id":"earthquakes","kind":"gis-quakes","mode":"all",
+      "id":"guest-ryunosuke","kind":"gis-guest","accent":"ochre","annotationPage":15,
+      "title":{"en":"Ryunosuke","ja":"リュウノスケ"},
+      "image":"assets/images/week11/ryunosuke.webp",
+      "imageAlt":{"en":"People working at laptops around a table","ja":"テーブルを囲んでノートPCで作業する人たち"},
+      "topic":{"en":"Mapping a fieldwork journey through Bangladesh","ja":"バングラデシュでの卒業研究の旅を地図にする"},
+      "time":"11:00–11:10",
+      "notes":{"en":"Ryunosuke is a senior. The mapping is part of his thesis fieldwork.","ja":"リュウノスケは4年生。地図づくりは卒業研究のフィールドワークの一環。"}
+    },
+    {
+      "id":"guest-moriumi","kind":"gis-guest","accent":"green","annotationPage":16,
+      "title":{"en":"Moriumi","ja":"モリウミ"},
+      "topic":{"en":"Building map projects to explore engineering ideas","ja":"地図を使ったプロジェクトづくりから技術の関心を広げる"},
+      "time":"11:10–11:20",
+      "notes":{"en":"Moriumi is the class student assistant and will show his own map projects.","ja":"授業のSAを務めるモリウミが、自分で制作した地図プロジェクトを紹介する。"}
+    },
+    {
+      "id":"closing-remarks","kind":"gis-guest","accent":"ink","annotationPage":17,
+      "title":{"en":"Yoh","ja":"ヨウ"},
+      "topic":{"en":"Maps in my research since the 1990s","ja":"1990年代から続く、地図と私の研究"},
+      "time":"11:20–11:25",
+      "notes":{"en":"Maps have informed my research since the 1990s and continue to do so today.","ja":"地図は1990年代から現在まで、私の研究を支えてきました。"}
+    },
+    {
+      "id":"earthquakes","kind":"gis-quakes","mode":"all","annotationPage":7,
       "title":{"en":"Map A · The whole month","ja":"地図A｜30日間の全体像"},
       "notes":{"en":"The worldwide snapshot contains every earthquake returned by the USGS catalog for the 30 days ending 4 Dec 2026 at 23:48 UTC: 9,759 events with no magnitude cutoff. One circle is one epicenter; size represents magnitude and color represents depth. Small events are not detected equally everywhere, so dots do not constitute a global hazard ranking.","ja":"USGSのカタログに2026年12月4日23:48（UTC）までの30日間に記録された世界の地震9,759件。マグニチュードの下限は設定していない。円は震央、大きさはマグニチュード、色は深さを表す。小さな地震の検知しやすさは地域で異なり、点の数は危険度の順位ではない。"},
       "sources":[{"label":{"en":"USGS 30-day catalog query","ja":"USGS地震カタログ：30日間の検索"},"href":"https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&eventtype=earthquake&starttime=2026-11-04T23%3A48%3A00Z&endtime=2026-12-04T23%3A48%3A00Z&orderby=time-asc"}]
     },
     {
-      "id":"kepler-time","kind":"gis-quakes","mode":"demo",
+      "id":"kepler-time","kind":"gis-quakes","mode":"demo","annotationPage":8,
       "title":{"en":"What changes when time moves?","ja":"時間を動かすと何が変わる？"},
       "notes":{"en":"Kepler.gl: Filters → Add Filter → time. A time histogram opens below the map. Its bars count events in time bins. Narrow the shaded selection to about three days; press play, or drag the window to another date. This embedded reference illustrates the same idea with a fixed three-day window. Events outside the window are hidden, not deleted.","ja":"Kepler.glでFilters → Add Filter → timeを選ぶと、地図の下に時間別の件数を示すヒストグラムが現れる。選択範囲を約3日間に絞り、再生するか、別の日付までドラッグする。この見本では3日間に固定。範囲外の地震は非表示になるだけで、データから消えない。"},
       "sources":[{"label":{"en":"Kepler.gl · Time Playback","ja":"Kepler.gl公式：時間フィルターの再生"},"href":"https://docs.kepler.gl/docs/user-guides/h-playback"}]
     },
     {
-      "id":"kepler","kind":"gis-tool","mark":"01","tool":"Kepler.gl",
-      "title":{"en":"Recreate these maps","ja":"見本の地図を再現する"},
-      "lines":{"en":["A · The whole month","B · Three days in motion"],"ja":["A｜30日間の全体像","B｜動く3日間"]},
+      "id":"kepler","kind":"gis-tool","mark":"01","tool":"Kepler.gl","annotationPage":9,
+      "title":{"en":"Build an earthquake map","ja":"地震地図をつくる"},
+      "lines":{"en":["Recreate the two reference views","Make a map that shows one pattern you found"],"ja":["二つの見本を再現する","気づいた傾向が伝わる地図をつくる"]},
       "section":"kepler",
-      "notes":{"en":"20 minutes, 11:00–11:20. Import the shared CSV into Kepler.gl and inspect the two references. The challenge is to work out the visual encodings, not to match the exact colors or follow a recipe. In Map B the same encodings remain, but a rolling window filters the events. No separate submission.","ja":"11:00〜11:20の20分。共通のCSVをKepler.glに読み込み、二つの見本を観察する。色を完全にそろえたり手順をなぞったりするのではなく、データと見た目の対応を自分で見つける。地図Bでも表現は同じだが、動く時間範囲に入った地震だけを表示する。個別の提出は不要。"}
+      "notes":{"en":"11:25–12:05. Import the class CSV and recreate the two reference views. In Map B, a moving time window filters the events. Then make your own map showing a pattern you found. You may refine this map for homework.","ja":"11:25〜12:05。共通のCSVを読み込み、二つの見本を再現する。地図Bでは、動く時間範囲に入った地震を表示する。そのあと、見つけた傾向が伝わる地図をつくる。この地図を宿題で仕上げてもよい。"}
     },
     {
-      "id":"kepler-map-b","kind":"gis-quakes","mode":"time",
+      "id":"kepler-map-b","kind":"gis-quakes","mode":"time","annotationPage":10,
       "title":{"en":"Map B · Three days in motion","ja":"地図B｜動く3日間"},
       "notes":{"en":"Play or scrub the reference and reconstruct it in Kepler.gl with the same CSV. Compare one three-day window with another. A cluster that looks continuous over 30 days may turn out to be concentrated in a much shorter period.","ja":"見本を再生したり時間を動かしたりし、同じCSVでKepler.glに再現する。二つの3日間を比較する。30日間では持続して見える集中も、短い期間に限られることがある。"}
     },
     {
-      "id":"maplibre","kind":"gis-tool","mark":"02","tool":"MapLibre",
+      "id":"maplibre","kind":"gis-tool","mark":"02","tool":"MapLibre","annotationPage":11,
       "title":{"en":"A map for someone else","ja":"誰かに伝える地図"},
       "lines":{"en":["GeoJSON source","Circle layer","Click for the record"],"ja":["GeoJSONのデータソース","円のレイヤー","クリックで元の数値"]},
       "section":"maplibre",
-      "notes":{"en":"25 minutes, 11:20–11:45. First open the live sample and click a circle. The source holds the records; the layer chooses how they look; an event listener shows the original record on click. The guide includes the HTML and an AI editing prompt. Change one design choice and make sure the M5+ count is still 24. It is possible to use the live controls to test the design first, before editing any code.","ja":"11:20〜11:45、25分。まず実際の地図を開いて点をクリック。ソースは記録、レイヤーは表現、イベント処理はクリックで元の値を表示する。ガイドのひな形を手作業またはAIで変更し、M5以上で24件のままか確かめる。コード編集の前にサンプルの操作で試してもよい。"}
+      "notes":{"en":"12:05–12:20. Open the live map, click a point and try the M5+ filter. Change the point color and find the matching setting in the starter HTML. The source holds the records, the layer draws them, and the controls change what readers see.","ja":"12:05〜12:20。サンプル地図を開いて点をクリックし、M5以上に絞る。点の色を変え、ひな形のHTMLで対応する設定を探す。ソースは記録を持ち、レイヤーはそれを描き、操作によって表示が変わる。"}
     },
     {
-      "id":"studio","kind":"gis-studio","mark":"35",
+      "id":"studio","kind":"gis-studio","mark":"35","annotationPage":12,
       "title":{"en":"Your own map","ja":"自分の地図"},
       "lines":{"en":["One question a map can answer","Use your group’s data or choose a new topic."],"ja":["地図で答えられる問いを一つ","班のデータでも新しいテーマでも可"]},
       "section":"studio",
-      "notes":{"en":"11:45–12:20. Use the first 30 minutes to choose a spatial question and draft your own map. You can focus on one aspect of your group project, use the class earthquake data, or choose another topic. Use the last five minutes to note what the map shows and what it cannot tell you. There is no separate submission for the two practice labs.","ja":"11:45〜12:20。最初の30分で場所に関わる問いを決め、自分の地図を試作する。班のプロジェクトの一面、授業の地震データ、または別のテーマを使ってよい。最後の5分で、地図から分かることと分からないことをメモする。前半二つの練習の提出は不要。"}
+      "notes":{"en":"Choose a question a map can answer. Focus on one aspect of your group project, use the class earthquake data, or choose another topic. Note what the map shows and what it cannot tell you.","ja":"地図で答えられる問いを一つ決める。班のプロジェクトの一面、授業の地震データ、または別のテーマを使ってよい。地図から分かることと分からないことを整理する。"}
     },
     {
-      "id":"homework","kind":"gis-homework","mark":"1",
+      "id":"homework","kind":"gis-homework","mark":"1","annotationPage":13,
       "title":{"en":"One map per student","ja":"一人一枚、自分の地図"},
       "lines":{"en":["One image and the source link","One finding. One limitation."],"ja":["図1枚とデータの出典","発見と限界を各1文"]},
       "notes":{"en":"Each student refines and submits their own map by Thursday, Dec. 17 at 23:59 JST. A screenshot is fine. Include the data source and two sentences: one finding and one limitation. A live map link is optional.","ja":"一人ひとりが自分の地図を仕上げ、12月17日（木）23:59 JSTまでに提出する。スクリーンショットでも可。データの出典と、発見・限界を各1文添える。公開地図のリンクは任意。"}
+    },
+    {
+      "id":"bear-project","kind":"gis-bears","image":"assets/images/week11/bear-project.webp","annotationPage":6,
+      "title":{"en":"Where are bears being reported?","ja":"クマの目撃報告はどこに集中する？"},
+      "notes":{"en":"Group 7 mapped how the distribution of reports in Tokyo changed over time. The original student graphic is shown with its personal identifiers cropped out. An extension would compare the same year’s reports with forest cover or the urban fringe. Record a reporting pattern, not a track of individual animals. Changes can reflect reporting effort as well as where encounters take place.","ja":"第7班は東京都の目撃等報告の分布の変化を地図にした。ここでは個人を特定する表示を除いた元の作品を示す。次の一手は同じ年の報告と森林や市街地の境界を重ねてみること。個々のクマの移動経路は分からず、報告のされやすさも分布に影響する。"},
+      "sources":[{"label":{"en":"Group 7’s published project","ja":"第7班の公開作品"},"href":"gallery-work.html?week=9&id=9-489"}]
     }
   ]
 }

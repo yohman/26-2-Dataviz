@@ -1,0 +1,120 @@
+.agenda-page .gis-guest-program {
+  --gis-ink: #30251f;
+  --gis-muted: #65594f;
+  --gis-line: #d9cdbf;
+  --gis-red: #983345;
+  --gis-ochre: #896023;
+  --gis-green: #365b4d;
+  padding: clamp(1.3rem, 4vw, 3.25rem);
+  border: 0;
+  background: #fffdfa;
+  color: var(--gis-ink);
+}
+
+.gis-program-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: .7rem 1.5rem;
+  flex-wrap: wrap;
+  margin: 0 0 clamp(1.4rem, 3vw, 2.8rem);
+}
+.gis-program-heading p,
+.gis-program-heading .gis-program-label,
+.gis-guest-program time {
+  margin: 0;
+  color: var(--gis-muted);
+  font: 500 .8rem/1.5 "DM Mono", monospace;
+}
+.gis-program-heading .gis-program-label { color: var(--gis-red); }
+.gis-program-heading h3 {
+  margin: .35rem 0 0;
+  font: 500 clamp(2.25rem, 5vw, 4.65rem)/1.08 var(--serif);
+  letter-spacing: -.055em;
+}
+
+.gis-speakers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2.65vw, 2.7rem);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.gis-speaker {
+  --speaker-accent: var(--gis-red);
+  min-width: 0;
+  padding-top: .88rem;
+  border-top: 3px solid var(--speaker-accent);
+}
+.gis-speaker:nth-child(2) { --speaker-accent: var(--gis-ochre); }
+.gis-speaker:nth-child(3) { --speaker-accent: var(--gis-green); }
+.gis-speaker time { color: var(--speaker-accent); }
+.gis-speaker h4 {
+  margin: .48rem 0 .18rem;
+  font: 500 clamp(1.65rem, 3.35vw, 3.2rem)/1.12 var(--serif);
+  letter-spacing: -.045em;
+  overflow-wrap: anywhere;
+}
+.gis-speaker-role { margin: 0; color: var(--gis-muted); font-size: .83rem; line-height: 1.45; }
+.gis-speaker-topic { margin: .9rem 0 0; font-size: clamp(1rem, 1.48vw, 1.2rem); line-height: 1.55; text-wrap: pretty; }
+
+.gis-program-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .3rem 1rem;
+  margin-top: clamp(1.35rem, 3vw, 2.7rem);
+  padding-block: .85rem;
+  border-block: 1px solid var(--gis-line);
+}
+.gis-program-opening {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .3rem 1rem;
+  margin-bottom: clamp(1.15rem, 2.75vw, 2.25rem);
+  color: var(--gis-muted);
+  font-size: .9rem;
+}
+.gis-program-opening .gis-program-reference { margin: 0 0 0 auto; }
+.gis-program-opening strong { color: var(--gis-ink); }
+.gis-program-wrap strong { font-size: .9rem; }
+.gis-program-wrap p { flex: 1 1 19rem; margin: 0; color: var(--gis-muted); font-size: .88rem; }
+
+.gis-program-workshop { margin-top: clamp(1.2rem, 2.75vw, 2.3rem); }
+.gis-program-workshop h4 { margin: 0 0 .7rem; font: 500 1.35rem/1.2 var(--serif); }
+.gis-program-workshop .class-agenda {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 2rem;
+  margin: 0;
+  background: transparent;
+}
+.gis-program-workshop .class-agenda li {
+  min-height: 0;
+  padding: .72rem 0 0;
+  gap: .23rem;
+  border-top: 1px solid var(--gis-line);
+  background: transparent;
+}
+.gis-program-reference {
+  display: inline-block;
+  margin-top: 1.25rem;
+  color: var(--gis-red);
+  font-size: .85rem;
+  text-decoration: underline;
+  text-underline-offset: .23em;
+}
+.gis-program-reference:focus-visible { outline: 2px solid var(--gis-red); outline-offset: 4px; }
+
+@media (max-width: 660px) {
+  .gis-speakers, .gis-program-workshop .class-agenda { grid-template-columns: 1fr; }
+  .gis-speakers { gap: 1.3rem; }
+  .gis-speaker {
+    padding: .1rem 0 .2rem 1rem;
+    border-top: 0;
+    border-left: 3px solid var(--speaker-accent);
+  }
+  .gis-speaker h4 { margin-top: .25rem; }
+  .gis-speaker-topic { margin-top: .45rem; }
+}

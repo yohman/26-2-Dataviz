@@ -2,6 +2,18 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const test = require('node:test');
+test('Week 11 agenda renders three guest talks and both hands-on activity tabs', () => {
+  const context = { document: { addEventListener() {} }, window: {} };
+  vm.createContext(context);
+  vm.runInContext(fs.readFileSync('assets/site.js', 'utf8'), context);
+  context.source = fs.readFileSync('content/weeks/11-maps-spatial-thinking.md', 'utf8');
+  vm.runInContext("var week = parseWeek(source, '11-maps-spatial-thinking.md')", context);
+  assert.equal(vm.runInContext("week.guestTalks.map(talk => talk.name).join(', ')", context), 'AK, Ryunosuke, Moriumi');
+  assert.equal(vm.runInContext("week.activities.map(activity => activity.tab).join(', ')", context), 'Kepler.gl, MapLibre');
+  assert.match(vm.runInContext("guestProgram(week, 'lecture.html?week=11')", context), /John Snow[\s\S]*Ryunosuke[\s\S]*Closing remarks[\s\S]*11:25–12:05/);
+  context.window.courseLanguage = 'ja';
+  assert.match(vm.runInContext("guestProgram(week, 'lecture.html?week=11')", context), /ジョン・スノー[\s\S]*リュウノスケ[\s\S]*モリウミ[\s\S]*地図づくり/);
+});
 test('Week 5 opens exactly at 9 AM JST October 23, with preview bypass', () => {
   const context = { document: { addEventListener() {} }, window: {} };
   vm.createContext(context);
