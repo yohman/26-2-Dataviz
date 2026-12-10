@@ -15,6 +15,36 @@ export function renderWeek11(slide, {ja = false, preview = false} = {}) {
     `<a class="w11-link" href="${esc(href)}"${attributes}>${esc(label)}</a>`;
   const external = ' target="_blank" rel="noopener noreferrer"';
 
+  const credit = source => source
+    ? `<a class="w11-image-credit" href="${esc(source.href)}"${external}>${esc(localize(source.label))}</a>`
+    : '';
+
+  if (slide.kind === 'gis-full-bleed') return `
+    <section class="w11-full-bleed" data-art="${esc(slide.id)}">
+      ${image(esc(localize(slide.imageAlt)))}
+      <div class="w11-full-bleed-copy">
+        <h1>${title}</h1>
+        ${slide.topic ? `<p>${esc(localize(slide.topic))}</p>` : ''}
+        ${slide.items?.length ? `<ul class="w11-hero-items">${slide.items.map(item => `
+          <li><a href="${esc(item.href)}"${external}>
+            <strong>${esc(localize(item.label))}</strong>
+            <span>${esc(localize(item.detail))}</span>
+          </a></li>`).join('')}</ul>` : ''}
+      </div>
+      ${credit(slide.credit)}
+    </section>`;
+
+  if (slide.kind === 'gis-layer-gallery') return `
+    <section class="w11-layer-wall" aria-label="${title}">
+      <h1>${title}</h1>
+      ${slide.tiles.map(tile => `
+        <a class="w11-layer-tile" href="${esc(tile.href)}"${external}>
+          <img src="${esc(tile.image)}" alt="" draggable="false">
+          <span>${esc(localize(tile.label))}</span>
+        </a>`).join('')}
+      ${credit(slide.credit)}
+    </section>`;
+
   if (slide.kind === 'gis-archive') return `
     <figure class="w11-archive">
       ${image(ja ? '1854年のソーホーを記録したジョン・スノーのコレラ地図' : 'John Snow’s map of the 1854 Soho cholera outbreak')}

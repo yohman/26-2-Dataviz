@@ -36,9 +36,9 @@ test('Week 11 retains its release, sequence and bilingual live guide links',()=>
   assert.match(agenda, /### Activity 3\ntitle: Make a map with Python/);
   assert.match(agenda, /11:25–11:55\|Kepler.gl[\s\S]*11:55–12:10\|MapLibre[\s\S]*12:10–12:20\|Folium/);
   assert.equal(deck.slides.at(-1).id, 'map-data');
-  assert.deepEqual(deck.chapters.map(c=>c.id),['minard','soho','guest-ak','kepler','maplibre','folium','studio','homework','bear-project','kepler-extra','map-tools','map-data']);
-  const [minard, soho, detail, pump] = deck.slides;
-  assert.deepEqual([minard.id, soho.id], ['minard', 'soho']);
+  assert.deepEqual(deck.chapters.map(c=>c.id),['minard','cholera-london','soho','guest-ak','gis-big-players','kepler-intro','kepler-layer-gallery','kepler-cases','kepler','maplibre','folium','studio','homework','bear-project','kepler-extra','map-tools','map-data']);
+  const [minard, cholera, question, soho, detail, pump] = deck.slides;
+  assert.deepEqual([minard.id, cholera.id, question.id, soho.id], ['minard', 'cholera-london', 'cholera-where', 'soho']);
   assert.match(agenda, /guest_open: Minard’s campaign map → John Snow’s cholera map/);
   assert.match(renderWeek11(minard), /class="w11-detail w11-detail-contain"/);
   assert.equal(detail.image, pump.image);
@@ -50,8 +50,18 @@ test('Week 11 retains its release, sequence and bilingual live guide links',()=>
     assert.ok(s.notes.en&&s.notes.ja,s.id);
   }
   assert.match(renderWeek11(deck.slides.find(s=>s.id==='maplibre'),{ja:true,preview:true}),/week11-gis-guide\.html\?p#maplibre/);
-  assert.deepEqual(deck.slides.slice(3,6).map(s=>s.id),['pump','broadwick-today','layers']);
-  assert.deepEqual(deck.slides.slice(6,11).map(s=>s.id),['guest-ak','guest-ryunosuke','guest-moriumi','closing-remarks','earthquakes']);
+  assert.deepEqual(deck.slides.slice(5,8).map(s=>s.id),['pump','broadwick-today','layers']);
+  assert.deepEqual(deck.slides.slice(8,12).map(s=>s.id),['guest-ak','guest-ryunosuke','guest-moriumi','closing-remarks']);
+  const demoIndex=deck.slides.findIndex(slide=>slide.id==='earthquakes');
+  assert.deepEqual(deck.slides.slice(demoIndex-5,demoIndex).map(slide=>slide.id),
+    ['gis-big-players','gis-open-players','kepler-intro','kepler-layer-gallery','kepler-cases']);
+  const gallery=deck.slides.find(slide=>slide.id==='kepler-layer-gallery');
+  assert.equal(gallery.tiles.length,8);
+  for(const tile of gallery.tiles){
+    assert.ok(tile.label.en&&tile.label.ja);
+    assert.ok(existsSync(new URL('../'+tile.image,import.meta.url)));
+    assert.match(tile.href,/^https:\/\/docs\.kepler\.gl\//);
+  }
   assert.equal(new Set(deck.slides.map((s,i)=>s.annotationPage??i+1)).size,deck.slides.length);
   assert.deepEqual(deck.slides.filter(s=>s.kind==='gis-quakes').map(s=>s.mode),['all','demo','time']);
   const street=deck.slides.find(s=>s.id==='broadwick-today');

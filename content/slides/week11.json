@@ -2,9 +2,14 @@
   "title":{"en":"Maps and Spatial Thinking","ja":"地図と空間的思考"},
   "chapters":[
     {"id":"minard","label":{"en":"Charles Minard","ja":"シャルル・ミナール"}},
+    {"id":"cholera-london","label":{"en":"Cholera in London","ja":"ロンドンのコレラ"}},
     {"id":"soho","label":{"en":"John Snow","ja":"ジョン・スノー"}},
     {"id":"guest-ak","label":{"en":"Guest talks","ja":"ゲストトーク"}},
-    {"id":"kepler","label":{"en":"Kepler.gl","ja":"Kepler.gl"}},
+    {"id":"gis-big-players","label":{"en":"GIS players","ja":"GISの主要プレーヤー"}},
+    {"id":"kepler-intro","label":{"en":"Kepler.gl","ja":"Kepler.gl"}},
+    {"id":"kepler-layer-gallery","label":{"en":"Layer gallery","ja":"レイヤーの一覧"}},
+    {"id":"kepler-cases","label":{"en":"Kepler.gl case studies","ja":"Kepler.glの活用例"}},
+    {"id":"kepler","label":{"en":"Kepler.gl activity","ja":"Kepler.glの実習"}},
     {"id":"maplibre","label":{"en":"MapLibre","ja":"MapLibre"}},
     {"id":"folium","label":{"en":"Folium","ja":"Folium"}},
     {"id":"studio","label":{"en":"Plan your map","ja":"自分の地図を考える"}},
@@ -22,10 +27,42 @@
       "sources":[{"label":{"en":"Charles Minard’s original 1869 map · public domain","ja":"シャルル・ミナールの原図（1869年、パブリックドメイン）"},"href":"https://commons.wikimedia.org/wiki/File:Minard.png"}]
     },
     {
+      "id":"cholera-london",
+      "kind":"gis-full-bleed",
+      "annotationPage":24,
+      "image":"assets/images/week11/cholera-1832.webp",
+      "imageAlt":{"en":"A satirical print of officials searching London for cases of cholera","ja":"ロンドンでコレラ患者を探す役人を描いた風刺画"},
+      "title":{"en":"Cholera in London","ja":"ロンドンのコレラ"},
+      "topic":{"en":"The 1832 epidemic","ja":"1832年の流行"},
+      "credit":{"label":{"en":"Wellcome Collection · CC BY 2.0","ja":"Wellcome Collection · CC BY 2.0"},"href":"https://commons.wikimedia.org/wiki/File:London_Board_of_Health_searching_the_city_for_cholera_Wellcome_V0010896.jpg"},
+      "notes":{"en":"Cholera swept through London in 1832 and returned repeatedly. Many officials and physicians associated it with foul-smelling air, or miasma. This lithograph satirizes the Board of Health’s search for cases. The image is cropped for projection. Wellcome Collection, V0010896, CC BY 2.0.","ja":"1832年にロンドンでコレラが流行し、その後も繰り返し発生した。多くの医師や当局は、悪臭を放つ空気（瘴気）が病気を広げると考えた。この石版画は患者を探す衛生委員会の風刺。画像は投影用に一部をトリミング。Wellcome Collection、V0010896、CC BY 2.0。"},
+      "sources":[
+        {"label":{"en":"London Board of Health searching the city for cholera · Wellcome Collection","ja":"コレラ患者を捜索するロンドン衛生委員会 · Wellcome Collection"},"href":"https://commons.wikimedia.org/wiki/File:London_Board_of_Health_searching_the_city_for_cholera_Wellcome_V0010896.jpg"},
+        {"label":{"en":"Image license · CC BY 2.0","ja":"画像ライセンス · CC BY 2.0"},"href":"https://creativecommons.org/licenses/by/2.0/"}
+      ]
+    },
+    {
+      "id":"cholera-where",
+      "kind":"gis-full-bleed",
+      "annotationPage":25,
+      "image":"assets/images/week11/cholera-1852.webp",
+      "imageAlt":{"en":"John Leech’s cartoon of a crowded courtyard in London","ja":"ロンドンの混み合う中庭を描いたジョン・リーチの風刺画"},
+      "title":{"en":"Where did it strike?","ja":"どこで発症したのか？"},
+      "topic":{"en":"A Court for King Cholera · Punch, 1852","ja":"『コレラ王の宮廷』 · パンチ誌、1852年"},
+      "credit":{"label":{"en":"John Leech / Wellcome Collection · CC BY 4.0","ja":"John Leech / Wellcome Collection · CC BY 4.0"},"href":"https://commons.wikimedia.org/wiki/File:A_court_for_King_Cholera_Wellcome_L0003001.jpg"},
+      "notes":{"en":"John Leech’s 1852 Punch illustration depicts overcrowded housing in London. By 1849, doctor John Snow had proposed that people could contract cholera by swallowing contaminated water. When deaths surged around Broad Street in late August 1854, he obtained records of recent deaths and asked households where they got their drinking water. Image cropped for projection. John Leech / Wellcome Collection, L0003001, CC BY 4.0.","ja":"ジョン・リーチが1852年の『パンチ』誌でロンドンの過密な住環境を描いた。医師ジョン・スノーは1849年に、汚染された水を飲むことでコレラにかかるという考えを発表していた。1854年8月末、ブロード・ストリート周辺で死者が急増すると、死亡記録を入手して各家庭の飲み水の入手先を調べた。画像は投影用に一部をトリミング。John Leech / Wellcome Collection、L0003001、CC BY 4.0。"},
+      "sources":[
+        {"label":{"en":"John Leech, A Court for King Cholera (1852) · Wellcome Collection","ja":"ジョン・リーチ『コレラ王の宮廷』（1852年）· Wellcome Collection"},"href":"https://commons.wikimedia.org/wiki/File:A_court_for_King_Cholera_Wellcome_L0003001.jpg"},
+        {"label":{"en":"John Snow and the Broad Street pump · London Museum","ja":"ジョン・スノーとブロード・ストリートのポンプ · ロンドン博物館"},"href":"https://www.londonmuseum.org.uk/collections/london-stories/john-snow-cholera-broad-street-pump/"},
+        {"label":{"en":"Snow’s investigation · UCLA John Snow Archive","ja":"スノーの調査 · UCLAジョン・スノー・アーカイブ"},"href":"https://epi-snow.ph.ucla.edu/Stream2_BSPoutbreak_d.html"},
+        {"label":{"en":"Image license · CC BY 4.0","ja":"画像ライセンス · CC BY 4.0"},"href":"https://creativecommons.org/licenses/by/4.0/"}
+      ]
+    },
+    {
       "id":"soho","annotationPage":1,"kind":"gis-archive","image":"assets/images/week11/snow.webp",
       "title":{"en":"Soho, 1854","ja":"ソーホー、1854年"},
       "stamp":"1854",
-      "notes":{"en":"John Snow mapped deaths during the 1854 cholera outbreak in Soho, London. This map appeared in print in 1855. The black bars are deliberately left unexplained on the opening slide so the distribution can be read before the explanation. The printed sheet is shown at its original proportions.","ja":"ジョン・スノーは1854年にロンドンのソーホーで起きたコレラ流行の死者を地図に記録した。この地図は1855年に刊行された。冒頭では黒い棒の意味をまだ示さず、分布そのものを読めるようにしている。図版は元の比率で表示。"},
+      "notes":{"en":"Snow’s early interviews linked many households to the Broad Street pump. His map, published in 1855, places a black bar at the address where each fatal attack occurred and locates the neighborhood’s public pumps on the same street plan. Looking at those layers together makes the concentration around Broad Street visible.","ja":"初期の聞き取りで、多くの家庭がブロード・ストリートのポンプを使っていたことが分かった。1855年に刊行された地図は、死に至った発症が起きた住所に黒い線を一人分ずつ置き、同じ街路図に公共のポンプも記している。二つを重ねると、ブロード・ストリート周辺への集中が見えてくる。"},
       "sources":[{"label":{"en":"John Snow’s map · public-domain scan","ja":"ジョン・スノーの地図（パブリックドメイン）"},"href":"https://commons.wikimedia.org/wiki/File:Snow-cholera-map-1.jpg"},{"label":{"en":"John Snow’s report · Wellcome Collection","ja":"ジョン・スノーの報告書（ウェルカム・コレクション）"},"href":"https://wellcomecollection.org/works/uxgfjt62"}]
     },
     {
@@ -36,8 +73,8 @@
     {
       "id":"pump","annotationPage":3,"kind":"gis-detail","image":"assets/images/week11/snow-detail.webp","pump":true,
       "title":{"en":"Broad Street pump","ja":"ブロード・ストリートのポンプ"},
-      "notes":{"en":"The ring identifies the pump printed near the corner of Broad and Cambridge streets. Finding a cluster near it supported investigating a common water source, but the map alone did not prove the cause. Snow also examined where people obtained their water. The other pumps and exceptions matter to the argument.","ja":"丸印はブロード・ストリートとケンブリッジ・ストリートの角付近に描かれたポンプを示す。その周囲への集中は共通の水源を調べる手掛かりだが、地図だけで原因を証明したわけではない。スノーは人々がどこから水を得ていたかも調べた。他のポンプや例外も重要。"},
-      "sources":[{"label":{"en":"Snow, On the Mode of Communication of Cholera (1855)","ja":"スノー『コレラの伝播様式について』（1855年）"},"href":"https://wellcomecollection.org/works/uqa27qrt"}]
+      "notes":{"en":"The ring marks the Broad Street pump. A nearby brewery had its own water supply and reported no cholera among its workers. This helped separate proximity from exposure. Parish officials removed the pump handle on September 8, 1854, after hearing Snow’s findings. The outbreak was already declining. The published map came later and made the geographic evidence visible.","ja":"丸印はブロード・ストリートのポンプ。近くの醸造所は独自の水源を利用しており、従業員のコレラ発症は報告されなかった。距離と実際に使った水が異なることを示す手がかりだ。教区当局はスノーの報告を受け、1854年9月8日にポンプの取っ手を外した。この時点で流行はすでに減少していた。後日刊行された地図は、地理的な証拠を目に見える形にした。"},
+      "sources":[{"label":{"en":"Snow, On the Mode of Communication of Cholera (1855)","ja":"スノー『コレラの伝播様式について』（1855年）"},"href":"https://wellcomecollection.org/works/uqa27qrt"},{"label":{"en":"Broad Street investigation chronology · The Lancet","ja":"ブロード・ストリート調査の経緯 · The Lancet"},"href":"https://www.sciencedirect.com/science/article/abs/pii/S0140673600024429"}]
     },
     {
       "id":"broadwick-today","annotationPage":4,"kind":"gis-street","image":"assets/images/week11/pump-plaque.webp",
@@ -87,6 +124,111 @@
       "topic":{"en":"Maps in my research since the 1990s","ja":"1990年代から続く、地図と私の研究"},
       "time":"11:20–11:25",
       "notes":{"en":"Maps have informed my research since the 1990s and continue to do so today.","ja":"地図は1990年代から現在まで、私の研究を支えてきました。"}
+    },
+    {
+      "id":"gis-big-players",
+      "kind":"gis-full-bleed",
+      "annotationPage":26,
+      "image":"assets/images/week11/kepler/raster.webp",
+      "title":{"en":"The big GIS players","ja":"GISの主要プレーヤー"},
+      "topic":{"en":"Data, platforms, and services","ja":"データ・プラットフォーム・サービス"},
+      "credit":{"label":{"en":"Kepler.gl layer guide","ja":"Kepler.gl レイヤーガイド"},"href":"https://docs.kepler.gl/docs/user-guides/c-types-of-layers"},
+      "notes":{"en":"The GIS ecosystem includes several different roles. Esri’s ArcGIS is a platform for managing, analyzing and publishing geographic data. OpenStreetMap is openly licensed geographic data created by contributors worldwide. Google Maps supplies maps, routes, places and Street View. Mapbox provides customizable maps and location services for applications. A map can combine open data with tools and services from several providers.","ja":"GISには異なる役割がある。EsriのArcGISは地理情報の管理・分析・公開の基盤。OpenStreetMapは世界中の協力者がつくるオープンな地理データ。Google Mapsは地図・経路・場所・ストリートビューを提供。Mapboxはアプリ向けの地図デザインや位置情報サービスを提供する。一枚の地図に複数の提供元のツールやデータを組み合わせることもできる。"},
+      "sources":[
+        {"label":{"en":"Esri · ArcGIS","ja":"Esri · ArcGIS"},"href":"https://www.esri.com/en-us/arcgis/geospatial-platform/overview"},
+        {"label":{"en":"OpenStreetMap","ja":"OpenStreetMap"},"href":"https://www.openstreetmap.org/about"},
+        {"label":{"en":"Google Maps","ja":"Google Maps"},"href":"https://developers.google.com/maps"},
+        {"label":{"en":"Mapbox","ja":"Mapbox"},"href":"https://www.mapbox.com/"},
+        {"label":{"en":"Image: Kepler.gl layer guide","ja":"画像：Kepler.gl公式レイヤーガイド"},"href":"https://docs.kepler.gl/docs/user-guides/c-types-of-layers"}
+      ],
+      "items":[
+        {"label":{"en":"Esri · ArcGIS","ja":"Esri · ArcGIS"},"detail":{"en":"GIS for organizations","ja":"組織のGIS基盤"},"href":"https://www.esri.com/en-us/arcgis/geospatial-platform/overview"},
+        {"label":{"en":"OpenStreetMap","ja":"OpenStreetMap"},"detail":{"en":"Community-built open map data","ja":"みんなで育てるオープン地図データ"},"href":"https://www.openstreetmap.org/about"},
+        {"label":{"en":"Google Maps","ja":"Google Maps"},"detail":{"en":"Places, routes, Street View","ja":"場所・経路・ストリートビュー"},"href":"https://developers.google.com/maps"},
+        {"label":{"en":"Mapbox","ja":"Mapbox"},"detail":{"en":"Custom maps and navigation","ja":"地図のカスタマイズとナビ"},"href":"https://www.mapbox.com/"}
+      ]
+    },
+    {
+      "id":"gis-open-players",
+      "kind":"gis-full-bleed",
+      "annotationPage":27,
+      "image":"assets/images/week11/kepler/arcs.webp",
+      "title":{"en":"Open GIS tools","ja":"オープンなGISツール"},
+      "topic":{"en":"Four ways to work with location data","ja":"位置データを扱う4つの方法"},
+      "credit":{"label":{"en":"Kepler.gl layer guide","ja":"Kepler.gl レイヤーガイド"},"href":"https://docs.kepler.gl/docs/user-guides/c-types-of-layers"},
+      "notes":{"en":"These are four open-source tools with different ways of working. Kepler.gl provides a browser interface for exploring large datasets. MapLibre GL JS gives developers control over how web maps look and respond. Folium builds Leaflet maps from Python. QGIS is desktop GIS for editing, analysis, projections and map layouts. Kepler.gl itself uses MapLibre GL and deck.gl.","ja":"4つは役割の異なるオープンソースのツール。Kepler.glは、大量の位置データをブラウザで探索する。MapLibre GL JSは、Web地図の見た目や動きをJavaScriptで組み立てる。FoliumはPythonでLeaflet地図をつくる。QGISは編集・分析・座標系・レイアウトに使うデスクトップGIS。Kepler.gl自体もMapLibre GLとdeck.glを使っている。"},
+      "sources":[
+        {"label":{"en":"Kepler.gl","ja":"Kepler.gl"},"href":"https://docs.kepler.gl/"},
+        {"label":{"en":"MapLibre","ja":"MapLibre"},"href":"https://maplibre.org/"},
+        {"label":{"en":"Folium","ja":"Folium"},"href":"https://python-visualization.github.io/folium/latest/"},
+        {"label":{"en":"QGIS","ja":"QGIS"},"href":"https://qgis.org/"},
+        {"label":{"en":"Image: Kepler.gl layer guide","ja":"画像：Kepler.gl公式レイヤーガイド"},"href":"https://docs.kepler.gl/docs/user-guides/c-types-of-layers"}
+      ],
+      "items":[
+        {"label":{"en":"Kepler.gl","ja":"Kepler.gl"},"detail":{"en":"Explore data in the browser","ja":"ブラウザでデータを探索"},"href":"https://docs.kepler.gl/"},
+        {"label":{"en":"MapLibre","ja":"MapLibre"},"detail":{"en":"Build web maps in JavaScript","ja":"JavaScriptでWeb地図をつくる"},"href":"https://maplibre.org/"},
+        {"label":{"en":"Folium","ja":"Folium"},"detail":{"en":"Make a web map in Python","ja":"PythonでWeb地図をつくる"},"href":"https://python-visualization.github.io/folium/latest/"},
+        {"label":{"en":"QGIS","ja":"QGIS"},"detail":{"en":"Analyze spatial data on desktop","ja":"デスクトップで空間分析"},"href":"https://qgis.org/"}
+      ]
+    },
+    {
+      "id":"kepler-intro",
+      "kind":"gis-full-bleed",
+      "annotationPage":28,
+      "image":"assets/images/week11/kepler/hexbins.webp",
+      "title":{"en":"Kepler.gl","ja":"Kepler.gl"},
+      "topic":{"en":"Location data → interactive maps","ja":"位置データ → 操作できる地図"},
+      "credit":{"label":{"en":"Kepler.gl layer guide","ja":"Kepler.gl レイヤーガイド"},"href":"https://docs.kepler.gl/docs/user-guides/c-types-of-layers"},
+      "notes":{"en":"Kepler.gl is an open-source tool for exploring geospatial data in the browser. Shan He and Uber’s visualization team released it as open source in 2018. Analysts, transport planners, researchers, and designers use it to explore patterns in location data. Load a CSV or GeoJSON, choose marks and layers, filter or aggregate, and animate time. Export a map image, interactive HTML, or JSON to reopen the map with its settings. The next slides show the range of layers and how they have been used.","ja":"Kepler.glは位置データをブラウザで探索するオープンソースのツール。Shan HeとUberの可視化チームが2018年に公開した。分析者・交通計画の実務者・研究者・デザイナーなどが使う。CSVやGeoJSONを読み込み、マークとレイヤーを選び、絞り込み・集計・時間の再生を行う。地図画像や操作できるHTML、設定ごと読み直せるJSONを書き出せる。続くスライドではレイヤーの種類と活用例を見る。"},
+      "sources":[
+        {"label":{"en":"Launch and early users · Uber Engineering","ja":"公開の経緯と利用例 · Uber Engineering"},"href":"https://www.uber.com/us/en/blog/keplergl/"},
+        {"label":{"en":"Save and Export · Kepler.gl","ja":"保存と書き出し · Kepler.gl"},"href":"https://docs.kepler.gl/docs/user-guides/k-save-and-export"},
+        {"label":{"en":"Image: Kepler.gl layer guide","ja":"画像：Kepler.gl公式レイヤーガイド"},"href":"https://docs.kepler.gl/docs/user-guides/c-types-of-layers"}
+      ]
+    },
+    {
+      "id":"kepler-layer-gallery",
+      "kind":"gis-layer-gallery",
+      "annotationPage":29,
+      "title":{"en":"What can a layer be?","ja":"レイヤーで何が描ける？"},
+      "tiles":[
+        {"image":"assets/images/week11/kepler/points.webp","label":{"en":"Points","ja":"点"},"href":"https://docs.kepler.gl/docs/user-guides/c-types-of-layers#point"},
+        {"image":"assets/images/week11/kepler/arcs.webp","label":{"en":"Arcs","ja":"弧線"},"href":"https://docs.kepler.gl/docs/user-guides/c-types-of-layers#arc"},
+        {"image":"assets/images/week11/kepler/raster.webp","label":{"en":"Raster tiles","ja":"ラスタータイル"},"href":"https://docs.kepler.gl/docs/user-guides/c-types-of-layers#raster-tile-layer-experimental"},
+        {"image":"assets/images/week11/kepler/hexbins.webp","label":{"en":"Hexbins","ja":"六角形集計"},"href":"https://docs.kepler.gl/docs/user-guides/c-types-of-layers#hexbin"},
+        {"image":"assets/images/week11/kepler/grid.webp","label":{"en":"3D grid","ja":"3Dグリッド"},"href":"https://docs.kepler.gl/docs/user-guides/c-types-of-layers#grid"},
+        {"image":"assets/images/week11/kepler/heatmap.webp","label":{"en":"Heatmap","ja":"ヒートマップ"},"href":"https://docs.kepler.gl/docs/user-guides/c-types-of-layers#heatmap"},
+        {"image":"assets/images/week11/kepler/polygons.webp","label":{"en":"Polygons","ja":"ポリゴン"},"href":"https://docs.kepler.gl/docs/user-guides/c-types-of-layers#geojson"},
+        {"image":"assets/images/week11/kepler/vector.webp","label":{"en":"Vector tiles","ja":"ベクタータイル"},"href":"https://docs.kepler.gl/docs/user-guides/c-types-of-layers#vector-tile-layer"}
+      ],
+      "credit":{"label":{"en":"Kepler.gl layer guide","ja":"Kepler.gl レイヤーガイド"},"href":"https://docs.kepler.gl/docs/user-guides/c-types-of-layers"},
+      "notes":{"en":"Points show individual records. Arcs connect origins and destinations. Heatmaps emphasize concentrations. Hexbins and grids summarize observations per cell, with 3D height available for the grid. Polygons shade areas. Raster and vector tiles bring in imagery and map features. Each image opens its official layer documentation. With the earthquake data we’ll start with points and then filter them over time.","ja":"点は一件ずつ、弧線は出発地と到着地の関係、ヒートマップは集中を示す。六角形やグリッドは区画ごとに件数などを集計し、高さでも表せる。ポリゴンは形のある領域。ラスタータイルは画像、ベクタータイルは地物を追加する。各画像はKepler.gl公式の解説にリンクしている。地震の実習では、点から始めて時間で絞り込む。"},
+      "sources":[
+        {"label":{"en":"Image: Kepler.gl layer guide","ja":"画像：Kepler.gl公式レイヤーガイド"},"href":"https://docs.kepler.gl/docs/user-guides/c-types-of-layers"}
+      ]
+    },
+    {
+      "id":"kepler-cases",
+      "kind":"gis-full-bleed",
+      "annotationPage":30,
+      "image":"assets/images/week11/kepler/lines.webp",
+      "title":{"en":"Kepler.gl in use","ja":"Kepler.glの活用例"},
+      "topic":null,
+      "credit":{"label":{"en":"Kepler.gl layer guide","ja":"Kepler.gl レイヤーガイド"},"href":"https://docs.kepler.gl/docs/user-guides/c-types-of-layers"},
+      "notes":{"en":"Uber compared speeding behavior with recorded crashes in Manhattan. Diego Crescêncio plotted open crime data for urban design research in Rio. The StEER team’s Hurricane Maria damage records were visualized in a Kepler.gl workshop in Puerto Rico. A Kepler example links home and workplace locations in England and Wales to show commuting patterns. The backdrop is an example line layer from the documentation.","ja":"Uberはマンハッタンの速度超過と事故記録を重ねた。ディエゴ・クレスセンシオはリオの都市デザイン研究で公開犯罪データを地図化した。プエルトリコでの講習では、StEERのハリケーン・マリア被害記録を可視化した。イングランドとウェールズの事例では、自宅と職場の位置を結んで通勤の流れを示した。背景は公式ガイドのラインレイヤー例。"},
+      "sources":[
+        {"label":{"en":"Manhattan · Speeding and traffic crashes","ja":"マンハッタン · 速度超過と交通事故"},"href":"https://www.uber.com/us/en/blog/urban-computing-foundation/"},
+        {"label":{"en":"Rio de Janeiro · Crime data and urban design","ja":"リオデジャネイロ · 犯罪データと都市デザイン"},"href":"https://www.uber.com/us/en/blog/keplergl/"},
+        {"label":{"en":"Puerto Rico · Hurricane Maria damage","ja":"プエルトリコ · ハリケーン・マリアの被害"},"href":"https://www.fulcrumapp.com/blog/field-data-collection-with-fulcrum-mapbox-and-nethope/"},
+        {"label":{"en":"England & Wales · Home-to-work flows","ja":"イングランドとウェールズ · 自宅から職場への移動"},"href":"https://www.uber.com/us/en/blog/keplergl/#sample-maps-created-with-keplergl"},
+        {"label":{"en":"Image: Kepler.gl layer guide","ja":"画像：Kepler.gl公式レイヤーガイド"},"href":"https://docs.kepler.gl/docs/user-guides/c-types-of-layers"}
+      ],
+      "items":[
+        {"label":{"en":"Manhattan","ja":"マンハッタン"},"detail":{"en":"Speeding and traffic crashes","ja":"速度超過と交通事故"},"href":"https://www.uber.com/us/en/blog/urban-computing-foundation/"},
+        {"label":{"en":"Rio de Janeiro","ja":"リオデジャネイロ"},"detail":{"en":"Crime data and urban design","ja":"犯罪データと都市デザイン"},"href":"https://www.uber.com/us/en/blog/keplergl/"},
+        {"label":{"en":"Puerto Rico","ja":"プエルトリコ"},"detail":{"en":"Hurricane Maria damage","ja":"ハリケーン・マリアの被害"},"href":"https://www.fulcrumapp.com/blog/field-data-collection-with-fulcrum-mapbox-and-nethope/"},
+        {"label":{"en":"England & Wales","ja":"イングランドとウェールズ"},"detail":{"en":"Home-to-work flows","ja":"自宅から職場への移動"},"href":"https://www.uber.com/us/en/blog/keplergl/#sample-maps-created-with-keplergl"}
+      ]
     },
     {
       "id":"earthquakes","kind":"gis-quakes","mode":"all","annotationPage":7,
