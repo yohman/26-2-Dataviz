@@ -382,8 +382,8 @@
 .nw-classroom [data-person] .nw-mark {animation:nw-arrive .36s ease-out}
 .nw-classroom .nw-faint path {animation:nw-arrive .45s ease-out}
 .nw-classroom .nw-first {display:none;pointer-events:none}
-.nw-classroom.nw-roll .nw-first {display:block;font-size:22px;stroke-width:7;transform:translateY(6px)}
-.nw-classroom [data-person]:is([aria-pressed=true],:hover,:focus-visible) .nw-first {display:block;font-size:28px;stroke-width:10;transform:none}
+.nw-classroom.nw-roll .nw-first {display:block;font-size:16px;font-weight:400;fill-opacity:.68;stroke-width:4;transform:translateY(6px)}
+.nw-classroom [data-person]:is([aria-pressed=true],:hover,:focus-visible) .nw-first {display:block;font-size:21px;font-weight:600;fill-opacity:1;stroke-width:6;transform:none}
 .nw-classroom .nw-faint.nw-lit path {stroke-width:3}
 @container (aspect-ratio < 1) {
  .nw-classroom [data-total] {font-size:4.5cqw}
@@ -498,7 +498,24 @@
 .nw-room [data-edge].nw-lit {opacity:1}
 .nw-room [data-edge].nw-dim {opacity:.023}
 .nw-room .nw-tag {font-weight:600;stroke-width:5;fill:var(--ink);cursor:grab}
-.nw-room [data-person]:is(:hover,:focus-visible) .nw-tag {fill:var(--red)}
+/* The Group 17 example appends the group node after its members. */
+.nw-credits [data-person]:not(:last-child) > .nw-tag,.nw-projection [data-person] > .nw-tag {
+  font-size:26px;font-weight:400;fill-opacity:.68;stroke-width:7
+}
+:is(.nw-credits,.nw-projection) [data-person]:is(:hover,:focus-visible,.nw-held,[aria-pressed=true]) > .nw-tag {
+  font-weight:600;fill-opacity:1
+}
+/* Leave membership counts and the teaching team at full contrast. */
+.nw-room [data-person]:not([data-category],[data-staff]) > .nw-tag {
+  font-size:14px;font-weight:400;fill-opacity:.65;stroke-width:3.5;
+  transform:translateY(-5px);transition:fill-opacity .14s
+}
+.nw-room [data-person]:is(:hover,:focus-visible,.nw-held,[aria-pressed=true]) > .nw-tag {
+  fill:var(--red);fill-opacity:1;font-weight:600
+}
+@container (aspect-ratio < 1){
+ .nw-room [data-person]:not([data-category],[data-staff]) > .nw-tag {font-size:16px;transform:translateY(-3px)}
+}
 .nw-room [data-sample][hidden] {display:none}
 .nw-room [data-person] > circle {r:16}
 .nw-room .nw-missing {stroke-opacity:.045;stroke-width:1}
