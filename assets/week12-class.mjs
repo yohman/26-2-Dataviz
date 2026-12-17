@@ -1,4 +1,9 @@
-import {network,mountNetwork} from './week12-force.mjs?v=cast12';
+import {network,mountNetwork} from './week12-force.mjs?v=paths12';
+import {routes} from './week12-graph.mjs?v=force12';
+
+export function toBacon(start,edges){
+  return routes(edges,start,5,false)[0];
+}
 
 // Reuse the midterm groups. The public chart mixes family-first and given-first
 // spellings. A seat, never a name, identifies a person in this graph.
@@ -72,7 +77,7 @@ export function castData(j,students,vertical=false){
 
 export function classroom(id,j){
   return `<section class="nw nw-${id} nw-classroom">
-    <header><h1></h1><span data-total></span></header>
+    <header><h1></h1><button type="button" data-total hidden aria-pressed="false" title="${j?'受講生の名前を表示':'Show student names'}"></button></header>
     <div class="nw-field"></div>
     <div class="nw-legend"><span>${j?'授業・職場':'Class or workplace'}</span><span>${j?'同じ映画に出演':'Same film'}</span></div>
     <output class="nw-reveal" aria-live="polite"></output>
@@ -88,16 +93,29 @@ export function bindClassroom(root,id,j,seating,forward,initial){
   const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
   const titles=j?['','Yohから1本','Yohから2本','Yohから3本','Yohから4本','あなたから5本']:
     ['','One link from Yoh','Two links from Yoh','Three links from Yoh','Four links from Yoh','Five links from you'];
-  function selection(n,edge,near){
+  function selection(n,edge,near,path,roll){
     root.classList.toggle('nw-selected',!!n);
-    root.classList.toggle('nw-roll',n?.id===1&&stage===5);
+    root.classList.toggle('nw-roll',!!roll);
+    count.setAttribute('aria-pressed',String(!!roll));
+    heading.textContent=titles[stage];
     caption.replaceChildren();
     if(!n)return;
+    if(path){
+      const degrees=path.length-1;
+      heading.textContent=j?`ケヴィン・ベーコンまで${degrees}本`:`${degrees} degree${degrees===1?'':'s'} from Kevin Bacon`;
+      caption.textContent=path.map(person=>person.name).join(' → ');
+      return;
+    }
     const k=near.size-1;
     const label=document.createElement('strong');
     label.textContent=n.name;
     caption.append(label,[n.el.dataset.relation,j?`${k}人と直接つながる`:`${k} direct link${k===1?'':'s'}`].filter(Boolean).join(' · '));
   }
+  count.onclick=e=>{
+    e.stopPropagation();
+    if(root.classList.contains('nw-roll'))graph?.clear();
+    else graph?.rollCall();
+  };
   function show(next,animate=true){
     cancelAnimationFrame(frame);
     stage=next;
@@ -106,6 +124,7 @@ export function bindClassroom(root,id,j,seating,forward,initial){
     root.classList.toggle('nw-class',stage===5);
     heading.textContent=titles[stage];
     count.textContent='';
+    count.hidden=stage!==5||!students.length;
     if(!graph)return;
     graph.clear();
     const base=waves.slice(0,stage).flat(),wave=waves[stage];
@@ -130,7 +149,8 @@ export function bindClassroom(root,id,j,seating,forward,initial){
     graph?.destroy();
     field.innerHTML=network(castData(j,students,vertical));
     const svg=field.querySelector('svg');
-    graph=mountNetwork(svg,d3,selection);
+    graph=mountNetwork(svg,d3,selection,(n,links)=>stage===5?
+      toBacon(n.id,links.map(l=>[l.source.id,l.target.id])):null);
     show(stage,stage===5);
   }
   show(stage);

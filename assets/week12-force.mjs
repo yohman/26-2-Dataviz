@@ -50,7 +50,7 @@ export function network({title,box,nodes,edges,layout='guided'}){
   return `<svg data-network="${layout}" viewBox="0 0 ${box}" role="group" aria-label="${xml(title)}">${links}${points}</svg>`;
 }
 
-export function mountNetwork(svg,d3,onSelect=()=>{}){
+export function mountNetwork(svg,d3,onSelect=()=>{},pathFor=null){
   const {width:w,height:h}=svg.viewBox.baseVal;
   const layout=svg.dataset.network,free=layout==='free',cast=layout==='cast';
   const lab=layout==='springs'||layout==='atlas';
@@ -243,9 +243,10 @@ export function mountNetwork(svg,d3,onSelect=()=>{}){
       n.vy=n.vy*.025+(y-n.y)*.56;
     }
   }
-  function focus(node,edge=null){
+  function focus(node,edge=null,open=false){
+    const replay=node!==selected||roll!==open;
     selected=node;
-    const open=cast&&node?.id===1&&shown.some(pupil);
+    const path=node&&!open&&pathFor?pathFor(node,active)?.map(id=>ids.get(id)):null;
     if(open!==roll){
       roll=open;
       simulation.force('roll',roll?fan:null).alpha(.75);
@@ -254,7 +255,20 @@ export function mountNetwork(svg,d3,onSelect=()=>{}){
     }
     const near=new Set(node?[node]:[]);
     for(const l of active){
-      const hit=edge?l===edge:l.source===node||l.target===node;
+      const index=path?path.indexOf(l.source):-1;
+      const other=path?path.indexOf(l.target):-1;
+      const hit=path?index>=0&&other>=0&&Math.abs(index-other)===1:
+        edge?l===edge:l.source===node||l.target===node;
+      if(pathFor){
+        if(!hit||replay)l.trace?.cancel();
+        if(path&&hit&&replay&&motion){
+          l.line.setAttribute('pathLength','1');
+          l.trace=l.line.animate([
+            {strokeDasharray:'1',strokeDashoffset:index<other?'1':'-1'},
+            {strokeDasharray:'1',strokeDashoffset:'0'}
+          ],{delay:Math.min(index,other)*220,duration:280,easing:'ease-out',fill:'backwards'});
+        }
+      }
       if(hit){near.add(l.source);near.add(l.target);}
       l.el.classList.toggle('nw-lit',hit);
       l.el.classList.toggle('nw-dim',!!(node||edge)&&!hit);
@@ -263,7 +277,7 @@ export function mountNetwork(svg,d3,onSelect=()=>{}){
       n.el.classList.toggle('nw-dim',!!(node||edge)&&!near.has(n));
       n.el.setAttribute('aria-pressed',String(n===node));
     }
-    onSelect(node,edge,near);
+    onSelect(node,edge,near,path,roll);
   }
   function point(e){
     return new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());
@@ -308,12 +322,12 @@ export function mountNetwork(svg,d3,onSelect=()=>{}){
     };
     el.onclick=e=>{
       e.stopPropagation();
-      if(!suppress||!e.detail)focus(selected===n?null:n);
+      if(!suppress||!e.detail)focus(selected===n&&!roll?null:n);
       suppress=false;
     };
     el.onkeydown=e=>{
       if(['Enter',' '].includes(e.key)){
-        e.preventDefault();e.stopPropagation();focus(selected===n?null:n);
+        e.preventDefault();e.stopPropagation();focus(selected===n&&!roll?null:n);
       }
     };
   }
@@ -362,7 +376,7 @@ export function mountNetwork(svg,d3,onSelect=()=>{}){
     simulation.force('y').y(n=>n.y0+(portrait?offset:0));
     simulation.alpha(phase===stage?Math.max(.35,simulation.alpha()):.64);
     phase=stage;
-    if(selected)focus(selected);
+    if(selected)focus(selected,null,roll);
     if(motion)simulation.restart();
     else simulation.tick(110);
     draw();
@@ -373,6 +387,7 @@ export function mountNetwork(svg,d3,onSelect=()=>{}){
   document.fonts.ready.then(refresh);
   return {
     tune,grow,
+    rollCall:()=>focus(ids.get(1),null,true),
     guides(show){
       for(const g of guides)g.line.remove();
       guides=[];

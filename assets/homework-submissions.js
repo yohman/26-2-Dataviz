@@ -71,13 +71,18 @@
     form.elements.image2.disabled=true;
   }
   if(week===12) {
-    label(document.querySelector('main h1'),'新しい図を提出する','Submit your new view');
-    label(form.elements.description.labels[0],'全2文で、1文目に問い、2文目に図から読み取れる具体的な発見を書いてください。','Write two sentences. Ask your question, then describe one finding visible in the graphic.');
+    label(document.querySelector('main h1'),'ネットワーク図を提出する','Submit your network graph');
+    const hint=document.querySelector('#homework-week-note');
+    label(hint,'テーマは自由。授業で作った図を仕上げても構いません。各自で1枚提出してください。','Choose any topic. You can finish your class graph. Submit one image individually.');
+    hint.hidden=false;
+    label(form.elements.description.labels[0],'どんな問いを立てたか、図からどんなつながりやパターンが見えたかを各1文で書いてください。','Write two sentences. What question did you ask? What connection or pattern did you find?');
     form.elements.description.rows=3;
-    form.elements.tools.placeholder='Gephi Lite, Tableau, Python…';
+    form.elements.tools.placeholder='Gephi Lite, Python…';
+    label(form.elements.projectUrl.labels[0],'データの出典または自分で集めた方法','Data source or how you collected the data');
+    label(form.elements.notebookUrl.labels[0],'ネットワーク図のリンク（任意）','Interactive network link (optional)');
     form.elements.notebookUrl.placeholder='https://…';
-    label(form.elements.image1.closest('fieldset').querySelector('legend'),'個人制作','Individual work');
-    label(form.elements.image1.labels[0],'ネットワーク図または別の切り口の図（1枚）','One network or alternative view');
+    label(form.elements.image1.closest('fieldset').querySelector('legend'),'自分のネットワーク図','Your network graph');
+    label(form.elements.image1.labels[0],'点と線の意味を明記したネットワーク図1枚（スクリーンショット可）','One network image showing what the nodes and edges mean (a screenshot is fine)');
     form.elements.image2.labels[0].hidden=true;
     form.elements.image2.disabled=true;
   }

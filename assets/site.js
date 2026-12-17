@@ -223,6 +223,22 @@ function createMoriCorner(week) {
 
 function activityTabs(week, sharedMaterials = '', returnTo = `agenda.html#week-${week.week}`) {
   if (!week.activities?.length) return '';
+  // A self-contained Gephi sample has one browser action and one file fallback.
+  const [activity] = week.activities;
+  const href = safeResourceHref(activity.link);
+  const resultsHref = safeResourceHref(activity.results_link);
+  if (week.activities.length === 1 && href.startsWith('https://lite.gephi.org/') && resultsHref === 'data/tokyo-metro.gexf') {
+    const text = field => escapeHtml(copy(activity[field], activity[field + '_ja']));
+    return `<article class="assignment-card assignment-card--in-class activity-panel metro-sample" id="week-${week.week}-activity-${activity.number}">
+      <p class="assignment-label">${copy('IN CLASS','授業内課題')}</p>
+      <h4>${text('title')}</h4><p>${text('text')}</p>
+      <div class="activity-actions"><a class="inline-resource" href="${escapeHtml(href)}" target="_blank" rel="noopener"><img src="assets/images/week12/tokyo-metro.svg" loading="lazy" alt=""><span>${text('link_label')} ↗</span></a>
+      <a class="inline-resource" href="${escapeHtml(resultsHref)}" download>${text('results_label')} ↓</a></div>
+      <details class="network-tutorial"><summary>${copy('Gephi Lite · Quick start','Gephi Lite の使い方')}</summary>
+      <ol class="activity-steps">${copy(activity.steps,activity.steps_ja).map(step=>`<li>${escapeHtml(step)}</li>`).join('')}</ol>
+      <p>${copy('Opening the download manually? In Gephi Lite, choose Open a local file → Select a local file → tokyo-metro.gexf → Open.', '手動で読み込む場合は、Gephi Lite で Open a local file → Select a local file → tokyo-metro.gexf → Open。')}</p></details>
+    </article>`;
+  }
   const tabs = week.activities.map((activity, index) => `<button type="button" role="tab" id="week-${week.week}-activity-${activity.number}-tab" aria-controls="week-${week.week}-activity-${activity.number}" aria-selected="${index === 0}" tabindex="${index === 0 ? '0' : '-1'}">${escapeHtml(activity.tab || copy(`Activity ${activity.number}`, `アクティビティ ${activity.number}`))}</button>`).join('');
   const panels = week.activities.map((activity, index) => {
     const href = safeUrl(activity.link) || safeResourceHref(activity.link);

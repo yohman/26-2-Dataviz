@@ -26,17 +26,17 @@
       }
     },
     {
-      "id": "timeline",
-      "label": {
-        "en": "March 11, 2011",
-        "ja": "2011年3月11日"
-      }
-    },
-    {
       "id": "chronicles",
       "label": {
         "en": "The 311 Twitter Chronicles",
         "ja": "3.11のTwitter記録"
+      }
+    },
+    {
+      "id": "timeline",
+      "label": {
+        "en": "March 11, 2011",
+        "ja": "2011年3月11日"
       }
     },
     {
@@ -117,6 +117,13 @@
       }
     },
     {
+      "id": "sketch",
+      "label": {
+        "en": "Network playground",
+        "ja": "ネットワークを作る"
+      }
+    },
+    {
       "id": "moriumi",
       "label": {
         "en": "Moriumi’s Corner",
@@ -133,22 +140,15 @@
     {
       "id": "studio",
       "label": {
-        "en": "What does one line mean?",
-        "ja": "その線は何を表す？"
-      }
-    },
-    {
-      "id": "sketch",
-      "label": {
-        "en": "Network playground",
-        "ja": "ネットワークを作る"
+        "en": "Make a network graph.",
+        "ja": "ネットワーク図を作ろう。"
       }
     },
     {
       "id": "homework",
       "label": {
-        "en": "One graphic. Two sentences.",
-        "ja": "図を1枚、説明を2文。"
+        "en": "One network. Two sentences.",
+        "ja": "ネットワーク図1枚、説明2文。"
       }
     }
   ],
@@ -280,8 +280,8 @@
         "ja": "あなたからは5本"
       },
       "notes": {
-        "en": "Select Yoh to reveal the class. Select a red dot to see that student’s first name and one direct link. Even students who share a name have their own node. Everyone taking this class shares the first link to Yoh. The same path now takes five steps from each student. The colors mark the change from class and workplace ties to shared film credits. Five links establish a route in this network. They cannot tell us whether a LINE message would get through. The smaller dots represent a selection of other cast members. Only the highlighted path is counted. What could connect two accounts on Twitter? In the next network, a line needs a different kind of evidence. What can a public tweet tell us about who was connected?",
-        "ja": "Yohを選ぶと全員の名前が見える。赤い点を一つ選ぶと、その学生の名前とYohへの線が浮かび上がる。同じ名前でも一人ひとりが別の点になる。この授業を受けている一人ひとりが、担当教員のYohとつながる。どの席から出発しても、この経路なら5本。赤は授業や職場での関係、青は同じ映画への出演。この図でつながっていても、実際にLINEが届くかは分からない。 小さな青い点はほかの出演者の一部。ここでは強調した経路の線を数えている。 Twitterなら、何を根拠に二つのアカウントを結べるだろう。 次のネットワークでは線を引く根拠が変わる。公開されたツイートから、誰と誰のつながりが分かるだろう。"
+        "en": "Select a student and count the links to Kevin Bacon. Try Yoh, Alan Toy and a small blue dot. The route is the shortest path in this graph. We can establish shared credits, not whether a message would reach him. Select the student count to see the names. What would count as a connection on Twitter?",
+        "ja": "学生を選び、ケヴィン・ベーコンまでの線を数えよう。Yoh、アラン、青い点でも試す。この図の中での最短経路だ。共演の記録だけで実際に連絡が届くかは分からない。受講生の人数を押すと全員の名前が見える。Twitterなら何がつながりの証拠になるだろう？"
       },
       "sources": [
         {
@@ -299,68 +299,6 @@
         {
           "label": "The Aviator · Miramax",
           "href": "https://www.miramax.com/movie/the-aviator/"
-        }
-      ]
-    },
-    {
-      "id": "timeline",
-      "kind": "net-timeline",
-      "title": {
-        "en": "March 11, 2011",
-        "ja": "2011年3月11日"
-      },
-      "notes": {
-        "en": "Let the clock run. A quake begins offshore at 14:46:18.1 JST. How long until someone posts? At 14:46:40.2, JMA detects seismic waves. Its first report goes out at 14:46:45.6. Now watch for the first two posts in this collection. The pulse marks the origin time. It is a visual cue, not a seismic measurement.",
-        "ja": "時計をそのまま進める。14時46分18.1秒、三陸沖で地震が発生。最初の投稿まで、どのくらい待つだろう？ 気象庁が地震波を検知したのは14時46分40.2秒。第1報は45.6秒。ここから、この記録に残る最初の二つの投稿を見てみよう。波紋は発生の合図で、地震波の実測値ではない。"
-      },
-      "sources": [
-        {
-          "label": "気象庁 · JMA",
-          "href": "https://ds.data.jma.go.jp/eew/data/nc/pub_hist/2011/03/20110311144640/content/content_out.html"
-        },
-        {
-          "label": "The 311 Twitter Chronicles · 13",
-          "href": "https://docs.google.com/presentation/d/1_06RmaGwvSJVuIgKgoKgqNsZZMJBK1CkIFXCVMAJwYg/edit#slide=id.g11d516a1e5_0_0"
-        }
-      ]
-    },
-    {
-      "id": "bot",
-      "kind": "net-bot",
-      "title": {
-        "en": "The first bot tweet",
-        "ja": "ボットの最初の投稿"
-      },
-      "notes": {
-        "en": "At 14:46:52, @zishin3255 posted an automated alert. The 14:46:19 in the text estimates when the earthquake started. M4.3 was a preliminary estimate in the first report. The final magnitude was 9.0. “First” refers to this collection. Select either message to inspect the original screenshot.",
-        "ja": "14時46分52秒、緊急地震速報ボットの @zishin3255 が自動投稿した。文中の14時46分19秒は推定発生時刻。第1報のM4.3は速報値で、最終的な規模はM9.0。「最初」はこの記録の範囲を指す。 投稿を押すと当時の画面が見られる。"
-      },
-      "sources": [
-        {
-          "label": "The 311 Twitter Chronicles · 13",
-          "href": "https://docs.google.com/presentation/d/1_06RmaGwvSJVuIgKgoKgqNsZZMJBK1CkIFXCVMAJwYg/edit#slide=id.g11d516a1e5_0_0"
-        },
-        {
-          "label": "気象庁 · JMA",
-          "href": "https://ds.data.jma.go.jp/eew/data/nc/pub_hist/2011/03/20110311144640/content/content_out.html"
-        }
-      ]
-    },
-    {
-      "id": "human",
-      "kind": "net-human",
-      "title": {
-        "en": "The first human tweet",
-        "ja": "人の最初の投稿"
-      },
-      "notes": {
-        "en": "Four seconds later, @tio259 wrote “おおう地震” — roughly, “Whoa, an earthquake.” The first human tweet on this timeline records a sensation in five characters. These are the first examples in the archived presentation. Twitter’s screenshots show minutes. The timeline supplies the seconds. Two witnesses to the same event, four seconds apart. What happens when the view expands to a month? Could the person have been typing before the bot posted? We have publication times, not the moment someone first felt shaking. A four-second lead here tells us nothing about who received a warning in time.",
-        "ja": "4秒後、@tio259 が「おおう地震」と投稿した。速報の数値に対して、こちらは体感を伝える5文字。この二つは元のタイムラインに最初に出てくる投稿。画面の時刻は分単位で、秒は元のタイムラインによる。 同じ地震について4秒差で記録された二つの投稿。1か月に広げると、どれほどの記録があるだろう。 ボットが投稿したとき、すでに人は文字を打っていたかもしれない。分かるのは投稿時刻。揺れを感じた瞬間や、誰にいつ速報が届いたかまでは分からない。"
-      },
-      "sources": [
-        {
-          "label": "The 311 Twitter Chronicles · 13",
-          "href": "https://docs.google.com/presentation/d/1_06RmaGwvSJVuIgKgoKgqNsZZMJBK1CkIFXCVMAJwYg/edit#slide=id.g11d516a1e5_0_0"
         }
       ]
     },
@@ -442,8 +380,8 @@
         "ja": "地震直後の1時間"
       },
       "notes": {
-        "en": "The archive contains 8,815,519 tweets for March 11. The hour from 14:47 to 15:47 accounts for 999,398 of them. The orange line marks the earthquake. A spike tells us when people posted. Who were they talking to? The next two posts are the teaching examples from the original presentation. They date from 2016 and are separate from the disaster archive.",
-        "ja": "3月11日の記録は全部で8,815,519件。14時47分から15時47分までの1時間だけで999,398件。オレンジの線は地震の発生時刻。投稿の急増は分かる。では、誰が誰に向けて書いていたのか。 続く2件は元の発表で仕組みを説明するために使った2016年の例。震災当日の記録とは別のもの。"
+        "en": "March 11 alone accounts for 8,815,519 tweets. From 14:47 to 15:47, 999,398 posts. Now go back to the orange line. In the seconds before 14:47, who posted first in this archive, a person or a bot?",
+        "ja": "3月11日だけで8,815,519件。14時47分からの1時間に999,398件。オレンジの線まで時間を戻そう。14時47分になる直前、この記録で先に投稿したのは人か、ボットか？"
       },
       "sources": [
         {
@@ -457,6 +395,68 @@
         {
           "label": "The 311 Twitter Chronicles · 7",
           "href": "https://docs.google.com/presentation/d/1_06RmaGwvSJVuIgKgoKgqNsZZMJBK1CkIFXCVMAJwYg/edit#slide=id.g11d516a1e5_0_84"
+        }
+      ]
+    },
+    {
+      "id": "timeline",
+      "kind": "net-timeline",
+      "title": {
+        "en": "March 11, 2011",
+        "ja": "2011年3月11日"
+      },
+      "notes": {
+        "en": "Let the clock run. A quake begins offshore at 14:46:18.1 JST. How long until someone posts? At 14:46:40.2, JMA detects seismic waves. Its first report goes out at 14:46:45.6. Now watch for the first two posts in this collection. The pulse marks the origin time. It is a visual cue, not a seismic measurement.",
+        "ja": "時計をそのまま進める。14時46分18.1秒、三陸沖で地震が発生。最初の投稿まで、どのくらい待つだろう？ 気象庁が地震波を検知したのは14時46分40.2秒。第1報は45.6秒。ここから、この記録に残る最初の二つの投稿を見てみよう。波紋は発生の合図で、地震波の実測値ではない。"
+      },
+      "sources": [
+        {
+          "label": "気象庁 · JMA",
+          "href": "https://ds.data.jma.go.jp/eew/data/nc/pub_hist/2011/03/20110311144640/content/content_out.html"
+        },
+        {
+          "label": "The 311 Twitter Chronicles · 13",
+          "href": "https://docs.google.com/presentation/d/1_06RmaGwvSJVuIgKgoKgqNsZZMJBK1CkIFXCVMAJwYg/edit#slide=id.g11d516a1e5_0_0"
+        }
+      ]
+    },
+    {
+      "id": "bot",
+      "kind": "net-bot",
+      "title": {
+        "en": "The first bot tweet",
+        "ja": "ボットの最初の投稿"
+      },
+      "notes": {
+        "en": "At 14:46:52, @zishin3255 posted an automated alert. The 14:46:19 in the text estimates when the earthquake started. M4.3 was a preliminary estimate in the first report. The final magnitude was 9.0. “First” refers to this collection. Select either message to inspect the original screenshot.",
+        "ja": "14時46分52秒、緊急地震速報ボットの @zishin3255 が自動投稿した。文中の14時46分19秒は推定発生時刻。第1報のM4.3は速報値で、最終的な規模はM9.0。「最初」はこの記録の範囲を指す。 投稿を押すと当時の画面が見られる。"
+      },
+      "sources": [
+        {
+          "label": "The 311 Twitter Chronicles · 13",
+          "href": "https://docs.google.com/presentation/d/1_06RmaGwvSJVuIgKgoKgqNsZZMJBK1CkIFXCVMAJwYg/edit#slide=id.g11d516a1e5_0_0"
+        },
+        {
+          "label": "気象庁 · JMA",
+          "href": "https://ds.data.jma.go.jp/eew/data/nc/pub_hist/2011/03/20110311144640/content/content_out.html"
+        }
+      ]
+    },
+    {
+      "id": "human",
+      "kind": "net-human",
+      "title": {
+        "en": "The first human tweet",
+        "ja": "人の最初の投稿"
+      },
+      "notes": {
+        "en": "Four seconds later, @tio259 wrote “おおう地震” — roughly, “Whoa, an earthquake.” The first human tweet on this timeline records a sensation in five characters. These are the first examples in the archived presentation. Twitter’s screenshots show minutes. The timeline supplies the seconds. Two witnesses to the same event, four seconds apart. What happens when the view expands to a month? Could the person have been typing before the bot posted? We have publication times, not the moment someone first felt shaking. A four-second lead here tells us nothing about who received a warning in time.",
+        "ja": "4秒後、@tio259 が「おおう地震」と投稿した。速報の数値に対して、こちらは体感を伝える5文字。この二つは元のタイムラインに最初に出てくる投稿。画面の時刻は分単位で、秒は元のタイムラインによる。 同じ地震について4秒差で記録された二つの投稿。1か月に広げると、どれほどの記録があるだろう。 ボットが投稿したとき、すでに人は文字を打っていたかもしれない。分かるのは投稿時刻。揺れを感じた瞬間や、誰にいつ速報が届いたかまでは分からない。"
+      },
+      "sources": [
+        {
+          "label": "The 311 Twitter Chronicles · 13",
+          "href": "https://docs.google.com/presentation/d/1_06RmaGwvSJVuIgKgoKgqNsZZMJBK1CkIFXCVMAJwYg/edit#slide=id.g11d516a1e5_0_0"
         }
       ]
     },
@@ -1055,60 +1055,6 @@
       "annotationPage": 47
     },
     {
-      "id": "moriumi",
-      "kind": "net-moriumi",
-      "title": {
-        "en": "Moriumi’s Corner",
-        "ja": "モリウミのコーナー"
-      },
-      "notes": {
-        "en": "Moriumi introduces his network visualization tools. The five-account example provides a common test. Which account receives mentions from two different people?",
-        "ja": "モリウミがネットワークを描くツールを紹介する。5人の例を使うと、ツールを変えても同じ問いを試せる。2人から呼びかけられたのは誰？"
-      },
-      "annotationPage": 30
-    },
-    {
-      "id": "gephi",
-      "kind": "net-gephi",
-      "title": {
-        "en": "Gephi Lite",
-        "ja": "Gephi Lite"
-      },
-      "notes": {
-        "en": "Optional browser tool. The sample GEXF contains the same five fictional accounts and five weighted arrows. Opening the file directly also works if the web link fails. Try a layout and compare the incoming edges at Mio before and after.",
-        "ja": "任意で使えるブラウザ版ツール。GEXFには授業用の5人と重み付きの矢印5本が入っている。リンクで開けない場合はファイルをダウンロードして読み込む。配置を変え、Mioに入る矢印を見比べる。"
-      },
-      "annotationPage": 31
-    },
-    {
-      "id": "studio",
-      "kind": "net-studio",
-      "title": {
-        "en": "What does one line mean?",
-        "ja": "その線は何を表す？"
-      },
-      "notes": {
-        "en": "The group starts with one unanswered question from its midterm. A network needs a documented relationship. A table of populations and rankings alone supports a scatterplot. A match log also supports a network.",
-        "ja": "中間発表で答えが残った問いを班で一つ選ぶ。ネットワークには関係を示す記録が必要。人口と順位の表なら散布図にできる。対戦記録があればネットワークにもできる。"
-      },
-      "sources": [],
-      "annotationPage": 32
-    },
-    {
-      "id": "brief",
-      "kind": "net-brief",
-      "title": {
-        "en": "Your midterm, again",
-        "ja": "中間発表の図をもう一度"
-      },
-      "notes": {
-        "en": "The sketch can start on paper. One teammate reads the new graphic without an introduction. Their first observation is a test of whether the intended relationship comes through.",
-        "ja": "紙に描くところから始められる。班の一人が説明を聞かずに新しい図を読む。最初に何が目に入ったかで、伝えたい関係が読み取れるかを確かめる。"
-      },
-      "sources": [],
-      "annotationPage": 33
-    },
-    {
       "id": "sketch",
       "kind": "net-sketch",
       "title": {
@@ -1123,15 +1069,79 @@
       "annotationPage": 34
     },
     {
+      "id": "moriumi",
+      "kind": "net-moriumi",
+      "title": {
+        "en": "Moriumi’s Corner",
+        "ja": "モリウミのコーナー"
+      },
+      "notes": {
+        "en": "Moriumi’s Corner",
+        "ja": "モリウミのコーナー"
+      },
+      "annotationPage": 30
+    },
+    {
+      "id": "gephi",
+      "kind": "net-gephi",
+      "title": {
+        "en": "Gephi Lite",
+        "ja": "Gephi Lite"
+      },
+      "notes": {
+        "en": "Open the Tokyo Metro sample. Each node is a station name. Connect consecutive stops on the nine lines and merge repeated pairs. Red marks stations on multiple lines. Larger dots have more distinct neighbors. Positions are schematic. Walking transfers between differently named stations and through services are excluded.",
+        "ja": "東京メトロの例を開く。9路線の同名駅を一つの点にまとめ、隣り合う駅を1本の線で結んだ。赤は複数路線が通る駅。隣の駅が多いほど点が大きい。位置は模式的で、駅名が異なる徒歩乗り換えや直通先は含まない。"
+      },
+      "annotationPage": 31,
+      "sources": [
+        {
+          "label": "東京メトロ · Tokyo Metro",
+          "href": "https://www.tokyometro.jp/station/"
+        },
+        {
+          "label": "Gephi Lite · GEXF",
+          "href": "https://docs.gephi.org/lite/user-manual/file-formats/"
+        }
+      ]
+    },
+    {
+      "id": "brief",
+      "kind": "net-brief",
+      "title": {
+        "en": "Gephi Lite",
+        "ja": "Gephi Lite"
+      },
+      "notes": {
+        "en": "If needed, download tokyo-metro.gexf and choose Open a local file → Select a local file → Open. Compare Otemachi’s eight neighbors before and after ForceAtlas2. The layout changes while the connections stay the same.",
+        "ja": "手動で開く場合は tokyo-metro.gexf を保存し、Open a local file → Select a local file で選び、Open を押す。ForceAtlas2の前後で大手町の隣の8駅を比べる。配置が変わっても、つながりは変わらない。"
+      },
+      "sources": [],
+      "annotationPage": 33
+    },
+    {
+      "id": "studio",
+      "kind": "net-studio",
+      "title": {
+        "en": "Make a network graph.",
+        "ja": "ネットワーク図を作ろう。"
+      },
+      "notes": {
+        "en": "Choose any topic and any tool. Use your own data or the sample. What do your nodes and edges represent?",
+        "ja": "テーマもツールも自由。自分のデータでも授業の例でもよい。点と線は何を表す？"
+      },
+      "sources": [],
+      "annotationPage": 32
+    },
+    {
       "id": "homework",
       "kind": "net-homework",
       "title": {
-        "en": "One graphic. Two sentences.",
-        "ja": "図を1枚、説明を2文。"
+        "en": "One network. Two sentences.",
+        "ja": "ネットワーク図1枚、説明2文。"
       },
       "notes": {
-        "en": "Each student submits one new graphic using the group data and links to the source. A network needs a key for dots and lines. An alternative view needs to show a new comparison. Example: Which team beat the group winner? Costa Rica finished last but beat Japan 1–0.",
-        "ja": "班のデータを使い、各自で新しい図1枚と出典リンクを提出。ネットワークなら点と線の意味を明記。別の図なら新しい比較を示す。例「首位のチームに勝ったのはどこか。最下位のコスタリカが日本に1対0で勝った。」"
+        "en": "Each student submits one network image on any topic. You may finish the graph you started in class. Label the nodes and edges, cite the data or explain how you gathered it, then give your question and one finding in two sentences.",
+        "ja": "好きなテーマで各自ネットワーク図を1枚提出する。授業で作った図を仕上げてもよい。点と線の意味を明記し、出典またはデータの集め方を添える。問いと発見を各1文で書く。"
       },
       "sources": [],
       "annotationPage": 35

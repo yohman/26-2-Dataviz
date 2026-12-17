@@ -145,6 +145,7 @@
 .nw [data-edge],.nw [data-person] {transition:opacity .25s}
 .nw .nw-dim {opacity:.1}
 .nw-metric svg,.nw-result svg,.nw-mention svg,.nw-gephi svg {min-height:0;min-width:0}
+.nw-gephi img {width:100%;height:100%;min-height:0;object-fit:contain}
 .nw-gephi a {margin:6cqh 2cqw 0 0}
 @container (aspect-ratio < 1){
   .nw-counts {align-content:center;grid-template-rows:auto 35%}
@@ -193,7 +194,7 @@
 .week11-viewport .nw-aviator img {position:relative;display:block;width:100%;height:100%;object-fit:contain}
 .nw-reveal,.nw-selected .nw-legend {display:none}
 .nw-selected .nw-reveal {display:flex;align-items:baseline;justify-content:center;gap:2cqw;font-size:min(1.9cqw,3.4cqh)}
-.nw-reveal strong {font-size:1.35em}
+.nw-reveal strong {font-size:1.35em;font-weight:400}
 @container (aspect-ratio < 1){
   .nw-selected .nw-reveal {font-size:3.6cqw;gap:3cqw}
 }
@@ -229,7 +230,7 @@
 .nw .nw-faint {opacity:.32}
 .nw .nw-faint.nw-lit {opacity:1}
 .nw .nw-faint.nw-lit path {stroke-width:6}
-.nw .nw-lit path.nw-trace {stroke-dashoffset:0!important}
+.nw:not(.nw-class) .nw-lit path.nw-trace {stroke-dashoffset:0!important}
 .nw .nw-dim {opacity:.105}
 .nw .nw-dim[data-edge] {opacity:.055}
 .nw-two {display:grid;grid-template-rows:auto minmax(0,1fr);padding:14cqh 7cqw 5cqh}
@@ -378,6 +379,14 @@
 /* The same graph stays on stage from a single portrait through the class. */
 .nw-classroom header {display:flex;align-items:baseline;gap:3cqw;justify-content:space-between;padding-right:3cqw}
 .nw-classroom [data-total] {font:500 min(2.5cqw,4.4cqh) var(--deck-serif);font-variant-numeric:tabular-nums;color:var(--red)}
+.nw-classroom [data-total][hidden] {display:none}
+.nw-classroom [data-total] {white-space:nowrap;text-decoration:none}
+.nw-classroom [data-total]:hover {text-decoration:underline}
+.week11-viewport .nw-class.nw-selected h1 {font-size:min(4.9cqw,8.5cqh)}
+.nw-class.nw-selected:not(.nw-roll) .nw-reveal {font-weight:400;text-align:center;line-height:1.4;text-wrap:balance}
+.nw-class.nw-selected:not(.nw-roll) .nw-lit path {animation:none;stroke-width:10;stroke-linecap:round}
+.nw-class.nw-selected:not(.nw-roll) .nw-dim {opacity:.07}
+.nw-class.nw-selected:not(.nw-roll) [data-edge].nw-dim {opacity:.035}
 .nw-classroom .nw-field {min-height:0;min-width:0}
 .nw-classroom[data-step="0"] .nw-legend,.nw-classroom[data-step="0"] header {visibility:hidden}
 .nw-classroom [data-person] .nw-mark {animation:nw-arrive .36s ease-out}

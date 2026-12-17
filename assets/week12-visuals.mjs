@@ -1,6 +1,6 @@
 import {bindRoom} from './week12-room.mjs?v=names12';
 import {chronicles,bindChronicles,cues} from './week12-chronicles.mjs?v=room12';
-import {classroom,bindClassroom} from './week12-class.mjs?v=faces12';
+import {classroom,bindClassroom} from './week12-class.mjs?v=paths12';
 import {streetSlide,bindStreets} from './week12-streets.mjs?v=names12';
 import {theory,bindTheory} from './week12-theory.mjs?v=names12';
 import {accounts,posts,mentions,xml} from './week12-graph.mjs?v=force12';
@@ -9,7 +9,7 @@ import {network,mountNetwork} from './week12-force.mjs?v=room12';
 import {playground,playgroundMarkup} from './week12-playground.mjs?v=room12';
 const palette=['#b62b44','#26519a','#34715b','#a36b20','#794469'];
 const artPath='assets/images/week12/';
-const gephi='https://lite.gephi.org/?file='+encodeURIComponent('https://yohman.github.io/26-2-Dataviz/data/week12-mentions.gexf');
+const gephi='https://lite.gephi.org/?file='+encodeURIComponent('https://yohman.github.io/26-2-Dataviz/data/tokyo-metro.gexf');
 const picture=(src,alt='')=>`<img src="${artPath+src}" alt="${xml(alt)}">`;
 const plate=(body,title,box='0 0 1400 700')=>`<svg viewBox="${box}" role="group" aria-label="${xml(title)}">${body}</svg>`;
 function originalTriangle(j){
@@ -117,16 +117,17 @@ export function renderWeek12(s,{ja:j=false,seating}={}){
   if(id==='nhk')return wrap(`<div>${head('@NHK_PR',t('March 11, 2011','2011年3月11日'))}
     <strong>13,366</strong><p>${t('in-degree','入次数')}</p></div>${picture('nhk-pr.png',t('Network around NHK_PR','NHK_PRを中心としたネットワーク'))}`);
   if(id==='moriumi')return photo('../week11/moriumi.webp','Moriumi','Moriumi’s Corner',t('Network visualization tools','ネットワークを描くツール'));
-  if(id==='gephi')return wrap(`<div>${head(title,t('Optional · Try a different layout.','任意のツール　配置を変えてみよう。'))}
-    <a target="_blank" rel="noopener" href="${gephi}">${t('Open the example','授業の例を開く')} ↗</a>
-    <a download href="data/week12-mentions.gexf">GEXF ↓</a></div>${example(id)}`,'nw-lab');
-  if(id==='studio')return wrap(`<div class="nw-rule"></div>${head(title,t('Start with a question your midterm left open.','中間発表の図からは答えが分からない問いを一つ。'))}`);
+  if(id==='gephi')return wrap(`<div>${head('Tokyo Metro',t('144 stations · 164 connections','144駅・164のつながり'))}
+    <a target="_blank" rel="noopener" href="${gephi}">${t('Open in Gephi Lite','Gephi Liteで開く')} ↗</a>
+    <a download href="data/tokyo-metro.gexf">GEXF ↓</a></div>
+    ${picture('tokyo-metro.svg',t('Adjacent stations on nine Tokyo Metro lines','東京メトロ9路線の隣り合う駅を結ぶネットワーク図'))}`,'nw-lab');
+  if(id==='studio')return wrap(`<div class="nw-rule"></div>${head(title,t('Any topic. Any tool.','テーマもツールも自由。'))}`);
   if(id==='brief'){
-    const steps=j?['班で問いを一つ選び、点と線の意味を決める。','実際の3組を描く。ペアがなければ、時系列など別の図を試す。','元の図と並べて仲間に見せる。何が見えた？ 1か所直す。']:['Agree on a question. Define the dots and the lines.','Sketch three real pairs. No pairs? Try a time series or another comparison.','Show both views to a teammate. What can they see now? Revise one thing.'];
-    return wrap(head(t('Your midterm,<br>again','中間発表の図を<br>もう一度'))+`<ol>${steps.map((text,i)=>`<li><b>0${i+1}</b>${text}</li>`).join('')}</ol>`);
+    const steps=j?['Layout → ForceAtlas2 → Start。駅が広がったら Stop。','大手町をクリック。隣の駅はいくつ？','Workspace → Export image で画像を保存する。']:['Layout → ForceAtlas2 → Start. Press Stop when the stations spread out.','Click 大手町. How many stations are one stop away?','Workspace → Export image.'];
+    return wrap(head(title,t('One dot per station. One line between adjacent stops.','点は駅。線は隣り合う駅どうしのつながり。'))+`<ol>${steps.map((text,i)=>`<li><b>0${i+1}</b><span>${text}</span></li>`).join('')}</ol>`);
   }
   if(id==='sketch')return wrap(playgroundMarkup(title,j));
-  if(id==='homework')return wrap(`<div class="nw-folio"><b>1</b><i></i><b>2</b></div><div>${head(j?'図を1枚、<br>説明を2文。':'One graphic.<br>Two sentences.')}<p>${t('Make your own network or a new view of the group data. Include the source.','班のデータから、各自でネットワーク図か別の視点の図を作る。出典を添える。')}</p><p>${t('What did you ask? What did the graphic reveal?','どんな問いを立てた？　図から何が分かった？')}</p><a href="homework-submit.html?week=12" target="_blank" rel="noopener">${t('Submit your graphic','作品を提出する')} ↗</a></div>`);
+  if(id==='homework')return wrap(`<div class="nw-folio"><b>1</b><i></i><b>2</b></div><div>${head(j?'ネットワーク図1枚、<br>説明2文。':'One network.<br>Two sentences.')}<p>${t('Submit your own graph on any topic. Label the nodes and edges. Credit your data source.','好きなテーマで各自1枚。点と線の意味と、データの出典や集め方を明記する。')}</p><p>${t('What did you ask? What pattern did you find?','どんな問いを立てた？　どんなつながりが見えた？')}</p><a href="homework-submit.html?week=12" target="_blank" rel="noopener">${t('Submit your network','ネットワーク図を提出する')} ↗</a></div>`);
   throw new Error('Unknown Week 12 slide: '+id);
 }
 

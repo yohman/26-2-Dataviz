@@ -24,8 +24,8 @@ test('Week 12 deck, activities, notes and return links agree',()=>{
       if(s.id==='gephi')assert.ok(agenda.includes(markup.match(/href="(https:[^"]+)"/)[1]));
     }
   }
-  assert.deepEqual(ids.slice(7,18),['timeline','bot','human','chronicles','month','day','volume','nodes','one-edge','two-edges','triangle']);
-  assert.deepEqual(ids.slice(ids.indexOf('mention'),ids.indexOf('studio')),['mention','weight','tables','degree','distance','bridge','nhk','credits','projection','springs','atlas','density','streets','hops','meters','access','bottleneck','osmnx','moriumi','gephi']);
+  assert.deepEqual(ids.slice(7,18),['chronicles','month','day','volume','timeline','bot','human','nodes','one-edge','two-edges','triangle']);
+  assert.deepEqual(ids.slice(ids.indexOf('mention'),ids.indexOf('studio')),['mention','weight','tables','degree','distance','bridge','nhk','credits','projection','springs','atlas','density','streets','hops','meters','access','bottleneck','osmnx','sketch','moriumi','gephi','brief']);
   assert.match(renderWeek12(deck.slides.at(-1)),/homework-submit.html\?week=12/);
 });
 
@@ -64,9 +64,9 @@ test('Pair sketch deduplicates, validates and escapes student input',()=>{
   assert.equal(sketch(Array.from({length:13},(_,i)=>'A,'+i).join('\n')).limit,true);
 });
 
-test('The cartoon, personal photo and network lead directly to the timeline',()=>{
+test('The cartoon, personal photo and network lead into the Twitter archive',()=>{
   const ids=deck.slides.map(s=>s.id);
-  assert.deepEqual(ids.slice(0,8),['bacon','cartoon','two','alan','aviator','yoh','class','timeline']);
+  assert.deepEqual(ids.slice(0,8),['bacon','cartoon','two','alan','aviator','yoh','class','chronicles']);
   assert.match(renderWeek12(deck.slides[1]),/six-degrees.png/);
   assert.match(renderWeek12(deck.slides[3]),/yoh-alan.png/);
   const [yoh,student]=deck.slides.slice(5,7).map(s=>renderWeek12(s));
@@ -212,4 +212,36 @@ test('Closing all station connections leaves only the origin in range',()=>{
   assert.equal(within(result,30).size,1);
   assert.ok(walk().path.includes(closure));
   assert.ok(!walk({blocked:new Set([closure])}).path.includes(closure));
+});
+
+import {toBacon} from '../assets/week12-class.mjs';
+test('Each classroom selection follows live undirected edges to Bacon',()=>{
+  const students=givenNames(JSON.parse(read('data/week09-seating.json')));
+  const {nodes,edges}=castData(false,students);
+  const pairs=edges.map(({a,b})=>[a,b]);
+  for(const {id} of nodes){
+    const path=toBacon(id,pairs);
+    assert.equal(path[0],id);
+    assert.equal(path.at(-1),5);
+    assert.equal(path.length-1,id<=5?5-id:id<=10?3:id<16?1:5);
+    for(let k=1;k<path.length;k++)assert.ok(pairs.some(p=>p.includes(path[k])&&p.includes(path[k-1])));
+  }
+  assert.equal(toBacon(1,[[1,2]]),undefined);
+  assert.deepEqual(toBacon(1,[[1,2],[2,5],[5,1]]),[1,5]);
+});
+
+test('One open-topic studio, one downloadable Metro network and individual network homework',()=>{
+  const sample=read('data/tokyo-metro.gexf');
+  const ids=new Set([...sample.matchAll(/<node id="(\d+)"/g)].map(m=>m[1]));
+  const pairs=[...sample.matchAll(/<edge id="\d+" source="(\d+)" target="(\d+)"/g)].map(m=>m.slice(1));
+  assert.equal(ids.size,144);
+  assert.equal(pairs.length,164);
+  assert.equal(new Set(pairs.map(pair=>pair.sort().join('-'))).size,164);
+  assert.ok(pairs.every(([a,b])=>ids.has(a)&&ids.has(b)&&a!==b));
+  const station=sample.match(/<node id="(\d+)" label="大手町"/)[1];
+  assert.equal(pairs.filter(pair=>pair.includes(station)).length,8);
+  assert.equal(agenda.match(/^### Activity /gm).length,1);
+  assert.match(agenda,/results_link: data\/tokyo-metro.gexf/);
+  assert.match(agenda,/Submit your own network graph/);
+  assert.doesNotMatch(agenda,/Sora|midterm|alternative view|OSMnx/);
 });
