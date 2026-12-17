@@ -52,6 +52,11 @@ results_link: data/tokyo-metro.gexf
 results_label: Download GEXF
 results_label_ja: GEXFをダウンロード
 
+## Activity 1 Materials
+
+- [Minami-Kashiwa to Reitaku University · Colab](https://colab.research.google.com/github/yohman/26-2-Dataviz/blob/main/data/week12-streets.ipynb) {reference}
+- [Minami-Kashiwa to Reitaku University · Python notebook](data/week12-streets.ipynb) {data}
+
 ## Mori's Corner
 
 title:

@@ -242,6 +242,10 @@ test('One open-topic studio, one downloadable Metro network and individual netwo
   assert.equal(pairs.filter(pair=>pair.includes(station)).length,8);
   assert.equal(agenda.match(/^### Activity /gm).length,1);
   assert.match(agenda,/results_link: data\/tokyo-metro.gexf/);
+  const file='data/week12-streets.ipynb';
+  assert.ok(agenda.includes('https://colab.research.google.com/github/yohman/26-2-Dataviz/blob/main/'+file+') {reference}'));
+  assert.ok(agenda.includes(']('+file+') {data}'));
+  assert.ok(JSON.parse(read(file)).cells.some(cell=>cell.source.join('').includes('minami-kashiwa.osm.bz2')));
   assert.match(agenda,/Submit your own network graph/);
   assert.doesNotMatch(agenda,/Sora|midterm|alternative view|OSMnx/);
 });

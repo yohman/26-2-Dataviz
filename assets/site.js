@@ -223,12 +223,14 @@ function createMoriCorner(week) {
 
 function activityTabs(week, sharedMaterials = '', returnTo = `agenda.html#week-${week.week}`) {
   if (!week.activities?.length) return '';
-  // A self-contained Gephi sample has one browser action and one file fallback.
+  // Keep both network examples in the same open-topic activity.
   const [activity] = week.activities;
   const href = safeResourceHref(activity.link);
   const resultsHref = safeResourceHref(activity.results_link);
   if (week.activities.length === 1 && href.startsWith('https://lite.gephi.org/') && resultsHref === 'data/tokyo-metro.gexf') {
     const text = field => escapeHtml(copy(activity[field], activity[field + '_ja']));
+    const colab = safeResourceHref(activity.materials?.find(m => m.href.startsWith('https://colab.research.google.com/'))?.href);
+    const notebook = safeResourceHref(activity.materials?.find(m => m.href.endsWith('.ipynb') && m.type === 'data')?.href);
     return `<article class="assignment-card assignment-card--in-class activity-panel metro-sample" id="week-${week.week}-activity-${activity.number}">
       <p class="assignment-label">${copy('IN CLASS','授業内課題')}</p>
       <h4>${text('title')}</h4><p>${text('text')}</p>
@@ -237,6 +239,14 @@ function activityTabs(week, sharedMaterials = '', returnTo = `agenda.html#week-$
       <details class="network-tutorial"><summary>${copy('Gephi Lite · Quick start','Gephi Lite の使い方')}</summary>
       <ol class="activity-steps">${copy(activity.steps,activity.steps_ja).map(step=>`<li>${escapeHtml(step)}</li>`).join('')}</ol>
       <p>${copy('Opening the download manually? In Gephi Lite, choose Open a local file → Select a local file → tokyo-metro.gexf → Open.', '手動で読み込む場合は、Gephi Lite で Open a local file → Select a local file → tokyo-metro.gexf → Open。')}</p></details>
+      ${colab && notebook ? `<section class="street-sample">
+        <strong>${copy('Minami-Kashiwa Station → Reitaku University','南柏駅 → 麗澤大学')}</strong>
+        <p>${copy('If one footpath closes, how much farther do you walk?','歩道が1本通れなくなると、何メートル遠回りになる？')}</p>
+        <div class="activity-actions">
+          <a class="inline-resource" href="${escapeHtml(colab)}" target="_blank" rel="noopener">${copy('Open in Colab','Colabで開く')} ↗</a>
+          <a class="inline-resource" href="${escapeHtml(notebook)}" download>${copy('Download .ipynb','.ipynbをダウンロード')} ↓</a>
+        </div>
+      </section>` : ''}
     </article>`;
   }
   const tabs = week.activities.map((activity, index) => `<button type="button" role="tab" id="week-${week.week}-activity-${activity.number}-tab" aria-controls="week-${week.week}-activity-${activity.number}" aria-selected="${index === 0}" tabindex="${index === 0 ? '0' : '-1'}">${escapeHtml(activity.tab || copy(`Activity ${activity.number}`, `アクティビティ ${activity.number}`))}</button>`).join('');

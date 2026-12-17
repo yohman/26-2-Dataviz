@@ -150,7 +150,7 @@
   .cholera-splash::before { background: linear-gradient(0deg, #191410fa, #191410bf 31%, #19141030 55%, transparent 80%); }
 }
 
-/* One network, with the same diagram as the Gephi Lite slide. */
+/* Network examples for the open-topic studio. */
 .metro-sample h4 {text-wrap:balance}
 .metro-sample .activity-actions {display:grid;grid-template-columns:1fr auto;align-items:center;gap:.75rem;margin:1.2rem 0}
 .metro-sample .activity-actions a:first-child {display:flex;flex-direction:column;align-items:start;gap:.6rem}
@@ -159,6 +159,9 @@
 .metro-sample details {border-top:1px solid #201d192e;padding-top:.8rem}
 .metro-sample summary {cursor:pointer;font-weight:500}
 .metro-sample details p {font-size:.85rem;opacity:.8}
+.metro-sample .street-sample {border-top:1px solid #201d192e;margin-top:1rem;padding-top:1rem}
+.metro-sample .street-sample p {margin:.35rem 0;font-size:.93rem}
+.metro-sample .street-sample .activity-actions {margin:.65rem 0 0}
 @media(max-width:660px){
  .metro-sample .activity-actions {grid-template-columns:1fr}
  .metro-sample .activity-actions a:first-child img {height:8rem}
