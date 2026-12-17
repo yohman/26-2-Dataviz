@@ -71,7 +71,6 @@
   .nw-horizontal {display:none}
   .nw-vertical {display:block}
 }
-
 /* The archive moves from seconds to a month, then down to a single post. */
 @keyframes nw-arrive {from{opacity:0}to{opacity:1}}
 @keyframes nw-wipe {from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
@@ -123,7 +122,6 @@
 .week11-viewport .nw-nhk h1 {font-size:6cqw}
 .nw-nhk strong {display:block;margin-top:12cqh}
 .nw-nhk>div>p {font-size:min(3cqw,5cqh);color:var(--red)}
-
 /* Switch from the time axis to a directed mention graph. */
 .nw-nodes,.nw-metric {display:grid;grid-template-rows:auto 1fr auto;text-align:center;padding:7cqh 5cqw}
 .nw-nodes header p,.nw-metric header p,.nw-tables p {font-size:min(2.45cqw,4cqh)}
@@ -163,7 +161,6 @@
   .nw-data {margin-block:3cqh}
   .nw-data table {font-size:3.8cqw}
 }
-
 /* Photo introductions share one full-bleed composition and type hierarchy. */
 .nw-photo {background:#111;color:white}
 .week11-viewport .nw-photo>img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -191,7 +188,6 @@
   .nw-moriumi header {top:9%}
   .nw-alan::after {background:linear-gradient(transparent 60%,rgba(0,0,0,.78))}
 }
-
 .nw-aviator {background:#090604}
 .nw-aviator::before {content:'';position:absolute;inset:-10%;background:url('images/week12/aviator-poster.png') center/cover;filter:blur(6cqw) brightness(.3)}
 .week11-viewport .nw-aviator img {position:relative;display:block;width:100%;height:100%;object-fit:contain}
@@ -202,7 +198,6 @@
   .nw-selected .nw-reveal {font-size:3.6cqw;gap:3cqw}
 }
 @keyframes nw-grow {from{transform:scaleX(0)}to{transform:scaleX(1)}}
-
 .nw-relations {display:grid;grid-template-rows:auto minmax(0,1fr);padding:10cqh 6cqw 5cqh;gap:2cqh}
 .week11-viewport .nw-relations h1 {font-size:min(5.4cqw,9cqh)}
 .nw-relations header p {font-size:min(1.9cqw,3.4cqh);margin-top:.6cqh}
@@ -216,7 +211,6 @@
  .nw-relations header p,.nw-relations figcaption {font-size:4.1cqw}
  .nw-relations figcaption b {font-size:13cqw}
 }
-
 /* The same ink follows a connection across every live diagram. */
 .nw [data-network]{min-height:0;min-width:0;user-select:none;-webkit-user-select:none}
 .nw [data-network] text {fill:currentColor}
@@ -289,12 +283,51 @@
 .html-slide .nw-map svg {overflow:hidden}
 .nw-map path {fill:none;stroke:#627286;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
 .nw-map circle {fill:#fbf6e9;cursor:pointer;transition:opacity .2s}
-.nw-map .radius {fill:#70cbf816;stroke:#8fcbe7;stroke-dasharray:5 6}
-.nw-map .route {animation:nw-trace .18s var(--lag) both;stroke-dasharray:1;stroke:#ffd05a;stroke-width:7}
-.nw-map .reached,.nw-map .adjacent {stroke:#ffd05a;stroke-width:6}
-.nw-map .in-range,.nw-map .end {fill:#ffd05a}
-.nw-map .closure {stroke:#ff5d54;stroke-width:6;pointer-events:none}
-.nw-map .scale {stroke:white;stroke-width:1.6}
+.nw-map .grounds {fill:#254b43;stroke:#406659;pointer-events:none}
+.nw-map .tracks {stroke:#637189;stroke-width:3;stroke-dasharray:11 9;pointer-events:none}
+.nw-map .scale {stroke:white;stroke-width:5;pointer-events:none}
+.nw-map .campus .units {font-size:43px;stroke-width:12}
+.nw-map .places,.nw-map :is(.baseline,.journey,.preview,.radius) {pointer-events:none}
+.nw-map .places text {text-anchor:middle;font-size:62px;stroke-width:19;stroke-linejoin:round}
+.nw-map .places circle {fill:#ffd05a;stroke:#111d2d;stroke-width:9}
+.nw-map [data-segment] {stroke-width:4;transition:opacity .18s}
+.nw-map .places .beyond circle {fill:#95a5b4;opacity:.28}
+.nw-map .places .beyond text {opacity:.55}
+.nw-map .places .cut-off circle {fill:#ff6359}
+.nw-map .adjacent {stroke-width:10}
+.nw-map .baseline {stroke:#ff8776;stroke-width:10;stroke-dasharray:14 22}
+.nw-map .journey {stroke:#ffd05a;stroke-width:17}
+@media (prefers-reduced-motion:no-preference){
+ .nw-map .journey.initial {stroke-dasharray:1;animation:nw-trace 1.3s ease-in-out both}
+}
+.nw-map .preview {stroke:#6ae4fc;stroke-width:16}
+.nw-map .blocks {cursor:pointer}
+.nw-map .blocks circle {fill:#df443b;stroke:#111d2d;stroke-width:5}
+.nw-map .blocks path {stroke:white;stroke-width:9}
+.nw-map .blocks .closed-street {stroke:#f65e56;stroke-width:18}
+.nw-access .nw-map .radius {fill:#70cbf80a;stroke:#8fcbe78c;stroke-dasharray:14 18;stroke-width:4}
+.nw-access .campus :is(.tracks,.grounds) {opacity:.28}
+.nw-access .campus [data-junction]:not(.in-range,.lost) {opacity:.08}
+.nw-access .campus [data-segment]:not(.reached) {opacity:.15}
+.nw-access .campus .reached {stroke:#d3ab59;stroke-width:4.5}
+.nw-access .campus .in-range {fill:#fff0bd}
+.nw-access .campus .lost {fill:#ff6359;r:10px;stroke:#111d2d;stroke-width:2}
+.nw-street .road-tools {margin-top:3cqh;font-size:.76em}
+.nw-street .road-tools p {font-size:1em;color:#fff9e8b8;margin:0}
+.nw-street .road-tools button {margin:1cqh 1.4em 0 0;padding:.3em 0;font-size:1em}
+.nw-street .road-tools button:disabled {opacity:.38;cursor:default}
+.nw-street .road-tools button:enabled:hover {color:white}
+.nw-street .cut {font-size:1.8em}
+.nw-access label {display:flex;align-items:center;gap:1em;white-space:nowrap}
+.nw-access input[type=range] {min-width:0;flex:1;cursor:ew-resize}
+@container (aspect-ratio >= 1){
+ .nw-street strong {font-size:min(7.5cqw,11cqh);margin-top:3cqh}
+ .nw-street [data-result] {margin-top:3cqh}
+}
+@container (aspect-ratio < 1){
+ .nw-street .road-tools {margin-top:1cqh;font-size:.84em}
+ .nw-street .road-tools button {margin-top:.3cqh}
+}
 .nw-map text {font-size:22px;font-weight:700;fill:white;stroke:#111d2d;stroke-width:5;paint-order:stroke;pointer-events:none}
 .nw-map [data-junction]:is(:hover,:focus-visible,[aria-pressed=true]) {fill:#ff695a;r:10px}
 .nw-osmnx pre {font:400 min(2cqw,3.85cqh)/1.55 'DM Mono',monospace;white-space:pre-wrap}
@@ -326,11 +359,6 @@
 .nw-missing {stroke:#201d19;stroke-opacity:.21;stroke-width:1.5;stroke-dasharray:4 6;pointer-events:none}
 [data-network]:has([aria-pressed=true]) .nw-missing {opacity:.2}
 .nw .nw-person[aria-pressed=true] .nw-mark {filter:brightness(1.15)}
-.nw-map .in-range {fill:#fff9e8;stroke:#111d2d;stroke-width:1.8}
-.nw-map .end {fill:#ffd05a;stroke:#111d2d;stroke-width:2}
-.nw-map .closure {stroke:#ff695a}
-
-.nw-map .street-names text {font-size:14px;letter-spacing:1px;fill:#acc2cf;font-weight:500}
 .nw-map [data-segment] {cursor:pointer}
 .nw-map [data-segment].adjacent,.nw-map [data-segment]:hover {stroke:#ff7d6f!important}
 .nw-bottleneck .nw-map [data-junction] {fill:#111d2d;stroke:#e4eced;stroke-width:1.6}
@@ -346,7 +374,6 @@
 .nw .nw-ranges input {width:100%}
 .nw-distance .nw-paths {font-size:.93em}
 .nw-theory .nw-paths span {color:var(--red)}
-
 /* The same graph stays on stage from a single portrait through the class. */
 .nw-classroom header {display:flex;align-items:baseline;gap:3cqw;justify-content:space-between;padding-right:3cqw}
 .nw-classroom [data-total] {font:500 min(2.5cqw,4.4cqh) var(--deck-serif);font-variant-numeric:tabular-nums;color:var(--red)}
@@ -361,12 +388,10 @@
 @container (aspect-ratio < 1) {
  .nw-classroom [data-total] {font-size:4.5cqw}
 }
-
 .nw-classroom.nw-roll .nw-dim {opacity:.033;pointer-events:none}
 .nw-classroom.nw-roll .nw-faint.nw-lit {opacity:.35}
 .nw-classroom.nw-roll .nw-faint.nw-lit path {stroke-width:1.7}
 .nw-classroom.nw-roll .nw-first {animation:nw-arrive .45s ease-out}
-
 /* One common time scale, 14:46:10 through 14:47:00 JST. */
 .nw-chronicles-clock {
   background:#050505;color:#f6f2e9;--quake:#ff654c;--bot:#70c4ef;--human:#f5c457;
@@ -440,17 +465,22 @@
  .nw .ch-human {top:71%}
  .ch-human strong {font-size:8.5cqw}
  .ch-gap {font-size:3cqw;white-space:nowrap}
-
  .week11-viewport .nw .ch-post img {max-height:21cqh}
  .nw-chronicles-clock nav button {font-size:4cqw;min-width:12cqw}
  .nw-chronicles-clock [data-replay] {font-size:6cqw}
 }
-
 /* Class laboratory. Keep people in the same color as the edge rule changes. */
 .nw-room {display:grid;grid-template-columns:39% minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;align-items:center;padding:4cqh 3cqw 3cqh 5cqw;gap:1cqh 2cqw}
 .week11-viewport .nw-room h1 {font-size:min(5cqw,8.2cqh);line-height:1.07;text-wrap:balance}
-.nw-room nav,.room-size {display:flex;flex-wrap:wrap;gap:.8cqh 1.35cqw;align-items:baseline}
-.nw-room nav {margin:4cqh 0 1.8cqh}
+.nw-room nav,.room-size,.room-modes {display:flex;flex-wrap:wrap;gap:.8cqh 1.35cqw;align-items:baseline}
+.nw-room nav {margin:3.2cqh 0 2.3cqh}
+.room-modes {margin-bottom:1.5cqh}
+.room-modes[hidden] {display:none}
+.nw-room .room-modes button {font-size:min(1.42cqw,2.53cqh)}
+.nw-room .room-modes button[aria-pressed=true] {color:var(--ink)}
+.nw-room [data-category] .nw-tag {font-weight:800}
+.nw-room [data-category] .nw-mark text {font-weight:700;fill:#fff}
+.nw-room [data-edge] {opacity:.5}
 .nw-room button,.room-size {font-size:min(1.63cqw,2.85cqh);text-decoration:none;color:#746b64;font-weight:500;margin:0}
 .nw-room button[aria-pressed=true],.nw-room button:hover {color:var(--red);text-decoration:underline;text-underline-offset:.24em}
 .nw-room button[hidden] {display:none}
@@ -465,29 +495,20 @@
 .nw-room output {grid-column:1/-1;font-size:min(1.5cqw,2.6cqh);min-height:2.8em;color:var(--blue);text-wrap:pretty}
 .nw-room strong {display:block;font:500 min(7cqw,11cqh)/1.15 var(--deck-serif);color:var(--red)}
 .nw-room [data-all] {color:var(--ink);text-decoration:underline;margin-top:1.5cqh}
-.nw-room [data-edge] {opacity:.28}
 .nw-room [data-edge].nw-lit {opacity:1}
 .nw-room [data-edge].nw-dim {opacity:.023}
-.nw-room .nw-tag {font-size:21px;stroke-width:8;pointer-events:none}
-.nw-room .room-name {display:none}
-.nw-room .room-caption {font-size:24px;fill:var(--red)}
-.nw-room [data-person]:is(:hover,:focus-visible):not([aria-pressed=true]) .room-name {display:block;font-size:24px}
+.nw-room .nw-tag {font-weight:600;stroke-width:5;fill:var(--ink);cursor:grab}
+.nw-room [data-person]:is(:hover,:focus-visible) .nw-tag {fill:var(--red)}
+.nw-room [data-sample][hidden] {display:none}
 .nw-room [data-person] > circle {r:16}
 .nw-room .nw-missing {stroke-opacity:.045;stroke-width:1}
 @container (aspect-ratio < 1) {
  .nw-room {grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) auto;padding:3cqh 5cqw}
  .week11-viewport .nw-room h1 {font-size:7.6cqw}
- .nw-room nav,.room-size {margin:1.4cqh 0;gap:.45cqh 3.4cqw}
- .nw-room button,.room-size,.nw-room [data-definition],.room-force label {font-size:min(3.7cqw,2.2cqh)}
+ .nw-room nav,.room-size,.room-modes {margin:1.4cqh 0;gap:.45cqh 3.4cqw}
+ .nw-room button,.nw-room .room-modes button,.room-size,.nw-room [data-definition],.room-force label {font-size:min(3.7cqw,2.2cqh)}
  .room-force {padding-right:7cqw}
  .room-force label {padding:.2cqh 0}
  .nw-room output {font-size:min(3.25cqw,2cqh)}
  .nw-room strong {font-size:9cqw;display:inline-block;margin-right:5cqw}
 }
-
-.nw-map path.tracks {stroke:#536077;stroke-width:1.5;stroke-dasharray:5 3;pointer-events:none}
-.nw-map .scale {stroke:#fff;stroke-width:1.6;pointer-events:none}
-.nw-map .street-names text {fill:#c6d0dc;font-size:17px;stroke-width:4}
-.nw-map .street-names {pointer-events:none}
-.nw-map path.closure {pointer-events:none}
-.nw-map [data-segment]:not(.adjacent,.reached,.route){stroke-width:2}

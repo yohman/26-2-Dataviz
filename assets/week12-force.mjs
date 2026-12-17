@@ -4,7 +4,7 @@ import iterate from './forceatlas2.mjs';
 
 // Feed Graphology a degree-weighted node matrix and an undirected edge matrix.
 // D3 supplies the clock and the final collision pass. Fit larger node masses into the same field.
-function atlasForce(nodes,links,options){
+function atlasForce(nodes,links,options,w,h){
   const unit=14*Math.min(1,Math.sqrt(5/(1+2*links.length/nodes.length)));
   const matrix=new Float32Array(nodes.length*10);
   const edges=Float32Array.from(links.flatMap(l=>[10*l.source.index,10*l.target.index,1]));
@@ -15,14 +15,14 @@ function atlasForce(nodes,links,options){
   return ()=>{
     for(const n of nodes){
       const offset=n.index*10;
-      matrix[offset]=(n.x-400)/unit;
-      matrix[offset+1]=(n.y-355)/unit;
+      matrix[offset]=(n.x-w/2)/unit;
+      matrix[offset+1]=(n.y-h/2)/unit;
       matrix[offset+9]=Number(n.fx!=null);
     }
     iterate(options,matrix,edges);
     for(const n of nodes){
-      n.vx=400+unit*matrix[10*n.index]-n.x;
-      n.vy=355+unit*matrix[10*n.index+1]-n.y;
+      n.vx=w/2+unit*matrix[10*n.index]-n.x;
+      n.vy=h/2+unit*matrix[10*n.index+1]-n.y;
     }
   };
 }
@@ -62,11 +62,12 @@ export function mountNetwork(svg,d3,onSelect=()=>{}){
     return {el,id:+el.dataset.person,name:el.dataset.name,x,y,x0:x,y0:y,r,label:el.querySelector(':scope > text:not(.nw-first)')};
   });
   const ids=new Map(nodes.map(n=>[n.id,n]));
+  const labLength=room&&room.querySelector('[data-rule="group"][aria-pressed="true"]')?83:120;
   const links=Array.from(svg.querySelectorAll('[data-edge]'),el=>{
     const source=ids.get(+el.dataset.from),target=ids.get(+el.dataset.to);
     const [line,tip]=el.querySelectorAll('path');
     const span=Math.hypot(source.x-target.x,source.y-target.y);
-    const distance=lab?105:free?Math.max(125,270-nodes.length*7):cast&&target.id<16&&el.classList.contains('nw-faint')?209:span;
+    const distance=lab?labLength:free?Math.max(125,270-nodes.length*7):cast&&target.id<16&&el.classList.contains('nw-faint')?209:span;
     return {el,source,target,line,tip,label:el.querySelector('text'),distance};
   });
   // Stabilize dense cliques by dividing the spring load across incident links.
@@ -81,7 +82,7 @@ export function mountNetwork(svg,d3,onSelect=()=>{}){
   function measure(){
     for(const n of nodes){
       const b=n.label?.getBBox();
-      const max=free?(nodes.length>8?144:218):w*.58;
+      const max=room?148:free?(nodes.length>8?144:218):w*.58;
       if(b?.width>max){
         n.label.setAttribute('textLength',max);
         n.label.setAttribute('lengthAdjust','spacingAndGlyphs');
@@ -91,33 +92,42 @@ export function mountNetwork(svg,d3,onSelect=()=>{}){
       n.bottom=Math.max(n.r+6,(b?.y||0)+(b?.height||0)+6);
     }
   }
-  // Keep the selected name above the other circles without moving keyboard focus.
-  const caption=room&&document.createElementNS(svg.namespaceURI,'text');
-  if(caption){
-    caption.setAttribute('class','nw-tag room-caption');
-    caption.setAttribute('text-anchor','middle');
-    svg.append(caption);
-  }
-  function captionPosition(){
-    if(!caption)return;
-    const n=selected;
-    const name=n?.el.classList.contains('nw-contact')?n.name:'';
-    if(caption.textContent!==name)caption.textContent=name;
-    if(!name)return;
-    const pad=caption.getComputedTextLength()/2+4;
-    caption.setAttribute('x',clamp(n.x,pad,w-pad));
-    caption.setAttribute('y',n.y<n.r+36?n.y+n.r+26:n.y-n.r-10);
+  // The room labels move with the dots. Separate their measured bounds along
+  // the shorter overlap axis, respecting the two staff anchors and any drag.
+  function spaceNames(){
+    for(let pass=0;pass<10;pass++){
+      let settled=true;
+      for(let i=0;i<shown.length;i++){
+        const a=shown[i];
+        a.x=clamp(a.x,a.rx,w-a.rx);
+        a.y=clamp(a.y,a.top,h-a.bottom);
+        for(let k=0;k<i;k++){
+          const b=shown[k],dx=a.x-b.x;
+          const ox=a.rx+b.rx-Math.abs(dx);
+          if(ox<=0)continue;
+          const dy=a.y-b.y;
+          const oy=dy>0?b.bottom+a.top-dy:a.bottom+b.top+dy;
+          if(oy<=0||a.fx!=null&&b.fx!=null)continue;
+          const axis=ox<oy?'x':'y';
+          const shift=axis==='x'?(dx>0?ox:-ox):(dy>0?oy:-oy);
+          const share=a.fx!=null?0:b.fx!=null?1:.5;
+          a[axis]+=shift*share;
+          b[axis]-=shift*(1-share);
+          if(Math.abs(shift)>.25)settled=false;
+        }
+      }
+      if(settled)break;
+    }
   }
   let guides=[];
   function draw(){
     if(!svg.isConnected){simulation.stop();return;}
+    if(room)spaceNames();
     for(const n of shown){
       n.x=clamp(n.x,n.rx,w-n.rx);
       n.y=clamp(n.y,n.top,h-n.bottom);
-      if(room&&n.id<nodes.length-2&&n.fx==null&&n.y>575&&(n.x<179||n.x>616))n.y=575;
       n.el.setAttribute('transform',`translate(${n.x} ${n.y})`);
     }
-    captionPosition();
     for(const {line,a,b} of guides)line.setAttribute('d',`M${a.x} ${a.y}L${b.x} ${b.y}`);
     for(const {source:a,target:b,line,tip,label} of active){
       const dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy)||1,ux=dx/len,uy=dy/len;
@@ -192,7 +202,7 @@ export function mountNetwork(svg,d3,onSelect=()=>{}){
       if(layout==='atlas'){
         for(const f of ['spring','charge','x','y'])simulation.force(f,null);
         const collision=simulation.force('collision');
-        simulation.force('collision',null).force('atlas',atlasForce(nodes,active,options)).force('collision',collision);
+        simulation.force('collision',null).force('atlas',atlasForce(nodes,active,options,w,h)).force('collision',collision);
       }else{
         simulation.force('x').x(w/2);
         simulation.force('y').y(h/2);
@@ -200,8 +210,8 @@ export function mountNetwork(svg,d3,onSelect=()=>{}){
       }
     }
     if(room){
-      for(const n of nodes.slice(-2)){
-        n.fx=n.id===nodes.length-2?85:710;n.fy=640;
+      for(const [i,n] of nodes.filter(n=>n.el.hasAttribute('data-staff')).entries()){
+        n.fx=i?w-85:85;n.fy=h-70;
       }
     }
     simulation.alpha(.85);
@@ -253,7 +263,6 @@ export function mountNetwork(svg,d3,onSelect=()=>{}){
       n.el.classList.toggle('nw-dim',!!(node||edge)&&!near.has(n));
       n.el.setAttribute('aria-pressed',String(n===node));
     }
-    captionPosition();
     onSelect(node,edge,near);
   }
   function point(e){

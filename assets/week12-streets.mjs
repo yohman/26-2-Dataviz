@@ -1,75 +1,91 @@
-import {streets,loadScores} from './week12-minami.mjs?v=room12';
+import {streets,loadScores} from './week12-minami.mjs?v=names12';
 import {xml} from './week12-graph.mjs?v=force12';
 
 const {nodes,edges}=streets;
-const A=9958889321,B=4151364601;
-const closure=edges.findIndex(([u,v])=>u===7268625474&&v===9923851194);
-const xy=id=>nodes.find(n=>n.id===id).xy;
+const A=9923851194,B=1436490530;
+export const closure=edges.findIndex(([u,v])=>u===1436491382&&v===7051637728);
 const ids=['streets','hops','meters','access','bottleneck','osmnx'];
-
-// Dijkstra on a small bidirectional street extract. Preserve parallel segments
-// by recording the edge index as well as the predecessor at each relaxation.
-export function walk({unit=false,closed=false,origin=A,target=B}={}){
-  const dist=new Map([[origin,0]]),prev=new Map(),open=new Set(nodes.map(n=>n.id));
-  while(open.size){
-    let u,min=Infinity;
-    for(const id of open)if(dist.get(id)<min){u=id;min=dist.get(id);}
-    if(u==null)break;
-    open.delete(u);
-    edges.forEach(([a,b,m],i)=>{
-      if(closed&&i===closure)return;
-      const v=a===u?b:b===u?a:null;
-      if(!open.has(v))return;
-      const cost=min+(unit?1:m);
-      if(cost<(dist.get(v)??Infinity)){dist.set(v,cost);prev.set(v,[u,i]);}
-    });
+const adjacency=new Map(nodes.map(n=>[n.id,[]]));
+edges.forEach(([a,b],i)=>{
+  adjacency.get(a).push([b,i]);
+  adjacency.get(b).push([a,i]);
+});
+// A step costs more than every street combined, so metres only break hop ties.
+const step=edges.reduce((total,e)=>total+e[2],1);
+export function walk({unit=false,blocked=new Set(),origin=A,target=B}={}){
+  const dist=new Map([[origin,0]]),prev=new Map(),queue=[[origin,0]];
+  while(queue.length){
+    const [u,min]=queue.pop();
+    if(min!==dist.get(u))continue;
+    for(const [v,i] of adjacency.get(u)){
+      if(blocked.has(i))continue;
+      const cost=min+edges[i][2]+(unit?step:0);
+      if(cost>=(dist.get(v)??Infinity))continue;
+      dist.set(v,cost);
+      prev.set(v,[u,i]);
+      queue.push([v,cost]);
+    }
+    queue.sort((a,b)=>b[1]-a[1]);
   }
   const path=[];
   for(let v=target;prev.has(v);){
     const [u,i]=prev.get(v);
     path.unshift(i);v=u;
   }
-  return {dist,path,length:path.reduce((sum,i)=>sum+edges[i][2],0)};
+  return {dist,path,length:dist.has(target)?path.reduce((sum,i)=>sum+edges[i][2],0):Infinity};
 }
-const nearby=(result,min)=>[...result.dist.values()].filter(m=>m<=min*80).length;
-const route=(points)=>'M'+points.join('L');
-const label=(id,text)=>{const [x,y]=xy(id);return `<text x="${id===A?x+23:x}" y="${id===A?y+6:y-17}" text-anchor="middle">${text}</text>`;};
-function map(id,j,closed=false,min=3){
-  const central=id==='bottleneck',access=id==='access',base=id==='streets'||central,hops=id==='hops';
-  const result=walk({unit:hops,closed});
-  const reached=n=>result.dist.get(n)<=min*80;
-  const drawn=new Set(result.path);
-  const paths=edges.map(([u,v,m,points],i)=>{
-    if(central){
-      const score=loadScores[i],pct=(score*100).toFixed(1);
-      const highest=score===Math.max(...loadScores);
-      const name=edges[i][4]||(j?'名称なし':'Unnamed path');
-      return `<path data-segment="${i}" d="${route(points)}" style="stroke-width:${1.35+score*23};stroke:${highest?'#ffd05a':'#91b8c9'}" >
-        <title>${xml(name)} · ${pct}%</title></path>`;
+
+export function within(result,minutes){
+  return new Set(nodes.filter(n=>result.dist.get(n.id)<=minutes*80).map(n=>n.id));
+}
+const pathD=points=>'M'+points.join('L');
+function trace(result){
+  if(!result.path.length)return '';
+  return pathD(result.path.flatMap((i,k)=>{
+    const [a,b,,line]=edges[i];
+    const points=result.dist.get(a)>result.dist.get(b)?[...line].reverse():line;
+    return k?points.slice(1):points;
+  }));
+}
+// Locate the nearest point along a polyline for mouse and touch. Short segments
+// remain selectable even when the whole neighborhood fits on a phone.
+function nearest(x,y,limit){
+  let best=null,min=limit*limit;
+  edges.forEach((edge,i)=>{
+    const line=edge[3];
+    for(let k=1;k<line.length;k++){
+      const [a,b]=line[k-1],dx=line[k][0]-a,dy=line[k][1]-b;
+      const t=Math.max(0,Math.min(1,((x-a)*dx+(y-b)*dy)/(dx*dx+dy*dy||1)));
+      const px=a+t*dx,py=b+t*dy,d=(x-px)**2+(y-py)**2;
+      if(d<min){min=d;best={i,px,py};}
     }
-    const used=!base&&!access&&drawn.has(i);
-    const reach=access&&reached(u)&&reached(v)&&!(closed&&i===closure)&&
-      Math.min(result.dist.get(u),result.dist.get(v))+m<=min*80;
-    // OSM ways can face either direction. Draw from low cost toward high cost.
-    const geometry=used&&result.dist.get(u)>result.dist.get(v)?points.slice().reverse():points;
-    return `<path data-segment="${i}" d="${route(geometry)}" class="${used?'route':reach?'reached':''}" style="--lag:${result.path.indexOf(i)*.18}s" pathLength="1"/>`;
+  });
+  return best;
+}
+function map(id,j){
+  const central=id==='bottleneck',peak=Math.max(...loadScores);
+  const [cx,cy]=nodes.find(n=>n.id===A).xy;
+  const paths=edges.map(([u,v,m,line,name],i)=>{
+    const score=loadScores[i];
+    const style=central?'style="stroke-width:'+(3+score*195)+';stroke:'+(score===peak?'#ffd05a':'#91b8c9')+'"':'';
+    return `<path data-segment="${i}" d="${pathD(line)}" ${style}><title>${xml(name||(j?'名称なし':'Unnamed path'))} · ${Math.round(m)} m${central?' · '+(score*100).toFixed(1)+'%':''}</title></path>`;
   }).join('');
-  const dots=[...nodes].sort((a,b)=>Number(a.id===A||a.id===B)-Number(b.id===A||b.id===B)).map(({id:n,xy:[x,y]})=>{
-    const role=!base&&(n===A||!access&&n===B);
-    const visible=x>=115&&x<=785&&y>=55&&y<=660;
-    return `<circle data-junction="${n}" cx="${x}" cy="${y}" r="${role?6:3.1}" class="${!base&&(n===A||!access&&n===B)?'end':access&&reached(n)?'in-range':''}"
-      ${visible?'role="button" tabindex="0" aria-pressed="false"':''} aria-label="${xml((j?'交差点・端点 ':'Junction or endpoint ')+n)}"/>`;
-  }).join('');
-  const guide=access?`<circle class="radius" cx="${xy(A)[0]}" cy="${xy(A)[1]}" r="${min*80}"/>`:'';
-  const rails=streets.rails.map(line=>`<path class="tracks" d="${route(line)}"/>`).join('');
-  const station=j?'南柏駅':'Minami-Kashiwa';
-  return `<svg viewBox="115 55 670 605" aria-label="${station}" role="group">${rails}${guide}${paths}${dots}
-    <g class="street-names"><text transform="translate(240 169) rotate(-34)">${j?'水戸街道':'Mito Kaido'}</text>
-    <text transform="translate(589 462) rotate(-48)">${j?'松戸柏線':'Matsudo–Kashiwa'}</text>
-    <text transform="translate(467 323) rotate(-33)">${station}</text></g>
-    ${base?'':label(A,'A')+(access?'':label(B,'B'))}
-    ${closed?'<path class="closure" d="M455 386l16 16m0 -16l-16 16"/>':''}
-    <path class="scale" d="M140 634v7h100v-7"/><text x="140" y="626">100 m</text></svg>`;
+  const dots=nodes.map(({id:n,xy:[x,y]})=>`<circle data-junction="${n}" cx="${x}" cy="${y}" r="5.8" ${id==='streets'?'role="button" tabindex="0" aria-pressed="false"':''} aria-label="${j?'交差点・端点 ':'Junction or endpoint '}${n}"/>`).join('');
+  const rails=streets.rails.map(line=>`<path class="tracks" d="${pathD(line)}"/>`).join('');
+  const station=j?'南柏駅':'Minami-Kashiwa Station',campus=j?'麗澤大学':'Reitaku University';
+  const marker=(n,name,offset)=>{
+    const [x,y]=nodes.find(node=>node.id===n).xy;
+    return `<g data-place="${n}" transform="translate(${x} ${y})"><circle r="23"/><text y="${offset}">${name}</text></g>`;
+  };
+  return `<svg viewBox="-760 -270 1520 2050" class="campus" aria-label="${station} → ${campus}" role="group">
+    <path class="grounds" d="${pathD(streets.campus)}Z"/>${rails}
+    ${id==='access'?`<circle class="radius" cx="${cx}" cy="${cy}"/>`:''}
+    <g>${paths}</g><g>${dots}</g>
+    <path class="baseline"/><path class="journey" pathLength="1"/>
+    <g class="places">${marker(A,station,-64)}${marker(B,campus,119)}</g>
+    <path class="scale" d="M-670 1620v20h250v-20"/><text class="units" x="-670" y="1600">250 m</text>
+    <path class="preview"/><g class="blocks"></g>
+  </svg>`;
 }
 export function streetSlide(id,title,j){
   if(!ids.includes(id))return;
@@ -78,7 +94,7 @@ export function streetSlide(id,title,j){
     streets:t('A dot marks a junction or endpoint. A line follows a street or path.','交差点や行き止まりが点。道路や歩道が線。'),
     hops:t('Count each segment as one step.','どの区間も1歩として数える。'),
     meters:t('Add the lengths of the segments.','区間ごとの長さを足す。'),
-    access:t('Walk from A at 80 m/min. Which nodes can you reach?','Aから分速80 m。どの点まで歩ける？'),
+    access:t('From the station at 80 m/min.','南柏駅から分速80 m。'),
     bottleneck:t('Thicker streets carry a larger share of shortest paths.','最短経路が集中する区間ほど太く描く。'),
     osmnx:t('From OpenStreetMap to a Python graph','OpenStreetMapからPythonのグラフへ')
   };
@@ -89,8 +105,13 @@ export function streetSlide(id,title,j){
     <div><small>${t('Minami-Kashiwa　/　Chiba','千葉県　/　南柏駅周辺')}</small>
     <header><h1>${title}</h1><p>${descriptions[id]}</p></header>
     <div data-result aria-live="polite"></div>
-    ${id==='access'?`<label><span data-time></span><input type="range" min="1" max="5" value="3" aria-label="${t('Walking minutes','徒歩の分数')}"></label>`:''}
-    ${['access','meters'].includes(id)?`<button data-close aria-pressed="false"></button>`:''}
+    ${id==='access'?`<label><span data-time></span><input type="range" min="1" max="30" value="15" aria-label="${t('Walking minutes','徒歩の分数')}"></label>`:''}
+    ${['hops','meters','access'].includes(id)?`<div class="road-tools">
+      <p>${t('Click a street to close it. Click × to reopen.','道をクリックして閉鎖。× で解除。')}</p>
+      <button data-close>${t('Add a barrier','通行止めを追加')}</button>
+      <button data-undo>${t('Undo','戻す')}</button>
+      <button data-clear>${t('Reset','リセット')}</button>
+    </div>`:''}
     ${demo?links:''}
     <output data-inspect aria-live="polite"></output></div>
     ${demo?`<pre><code><b>import</b> osmnx <b>as</b> ox
@@ -106,70 +127,130 @@ path = ox.routing.shortest_path(
     <a class="nw-attribution" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors · ODbL / OSMnx</a></section>`;
 }
 export function bindStreets(root,id,j){
-  const t=(a,b)=>j?b:a;
-  const field=root.querySelector('.nw-map'),button=root.querySelector('[data-close]'),slider=root.querySelector('input');
-  const output=root.querySelector('[data-inspect]');
-  let closed=false,minute=3;
-  function draw(){
-    const {length,path}=walk({unit:id==='hops',closed});
-    const before=nearby(walk(),minute),after=nearby(walk({closed:true}),minute);
-    const count=closed?after:before;
-    const result=root.querySelector('[data-result]');
-    if(id==='streets')result.textContent=t('Select a junction.','交差点を選んでみよう。');
-    else if(id==='bottleneck'){
+  const t=(a,b)=>j?b:a,find=q=>root.querySelector(q);
+  const field=find('.nw-map'),result=find('[data-result]'),output=find('[data-inspect]');
+  const access=id==='access',central=id==='bottleneck',unit=id==='hops';
+  field.innerHTML=map(id,j);
+  const svg=find('svg.campus'),segments=[...svg.querySelectorAll('[data-segment]')],dots=[...svg.querySelectorAll('[data-junction]')];
+  if(!find('.road-tools')){
+    if(central){
       result.innerHTML=`<strong>${(Math.max(...loadScores)*100).toFixed(1)}%</strong>${t('of shortest paths','の最短経路が通過')}`;
       output.textContent=t('Edge betweenness · both directions','エッジ媒介中心性・両方向の合計');
-    }
-    else if(id==='access'){
-      result.innerHTML=`<strong>${count}</strong> ${t('of 161 nodes','/ 161点')}`;
-      root.querySelector('[data-time]').textContent=t(`${minute} min · ${minute*80} m`,`${minute}分・${minute*80} m`);
-    }else result.innerHTML=`<strong>${Math.round(length)} m</strong> ${t(`${path.length} edges`,`${path.length}区間`)}`;
-    if(button){
-      button.setAttribute('aria-pressed',String(closed));
-      button.textContent=closed?t('Reopen the footpath','歩道を再開する'):t('Close the footpath','歩道を閉鎖する');
-    }
-    if(id!=='bottleneck')output.textContent=closed&&id==='access'?t(`${before-count} fewer nodes within reach`,`到達できる点が${before-count}個減少`):'';
-    field.innerHTML=map(id,j,closed,minute);
-    const svg=field.querySelector('svg');
+    }else result.textContent=t('Select a junction.','交差点を選んでみよう。');
     const initial=output.textContent;
-    let chosen=null;
-    function pick(el){
-      const n=el&&el!==chosen?+el.dataset.junction:null;
-      chosen=n?el:null;
-      const near=new Set([n]);
-      let degree=0;
-      for(const line of svg.querySelectorAll('[data-segment]')){
-        const i=+line.dataset.segment,[u,v]=edges[i];
-        const hit=!(closed&&i===closure)&&(u===n||v===n);
-        if(hit){near.add(u);near.add(v);degree++;}
-        line.classList.toggle('adjacent',hit);
-        line.classList.toggle('nw-dim',!!n&&!hit);
-      }
-      for(const dot of svg.querySelectorAll('[data-junction]')){
-        dot.classList.toggle('nw-dim',!!n&&!near.has(+dot.dataset.junction));
-        dot.setAttribute('aria-pressed',String(dot===chosen));
-      }
-      output.textContent=n?t(`${degree} segments · ${near.size-1} neighbors`,`接続区間 ${degree}本・隣の点 ${near.size-1}個`):initial;
+    let chosen;
+    function pick(target){
+      const dot=target.closest('[data-junction]'),line=target.closest('[data-segment]');
+      chosen=dot&&dot!==chosen?dot:null;
+      const n=chosen?+chosen.dataset.junction:null;
+      const links=adjacency.get(n)||[],neighbors=new Set(links.map(([v])=>v));
+      segments.forEach((el,i)=>{
+        const hit=links.some(([,k])=>k===i);
+        el.classList.toggle('adjacent',hit||el===line);
+        el.classList.toggle('nw-dim',!!chosen&&!hit);
+      });
+      dots.forEach(el=>{
+        el.classList.toggle('nw-dim',!!chosen&&el!==chosen&&!neighbors.has(+el.dataset.junction));
+        el.setAttribute('aria-pressed',String(el===chosen));
+      });
+      output.textContent=chosen?t(`${links.length} incident ends · ${neighbors.size} neighbors`,`接続端 ${links.length}本・隣の点 ${neighbors.size}個`):line?.textContent||initial;
     }
-    svg.onclick=e=>{
-      const line=e.target.closest('[data-segment]');
-      pick(e.target.closest('[data-junction]'));
-      if(line){
-        const i=+line.dataset.segment;
-        const [,,m,,name]=edges[i];
-        output.textContent=(name||t('Unnamed path','名称なし'))+' · '+Math.round(m)+' m'+
-          (id==='bottleneck'?' · '+(100*loadScores[i]).toFixed(1)+'%':'');
-        line.classList.add('adjacent');
-      }
-    };
+    svg.onclick=e=>pick(e.target);
     svg.onkeydown=e=>{
-      if(['Enter',' '].includes(e.key)){e.preventDefault();e.stopPropagation();pick(e.target);}
-      if(e.key==='Escape'){e.stopPropagation();pick(null);}
+      if(['Enter',' ','Escape'].includes(e.key)){e.preventDefault();e.stopPropagation();pick(e.key==='Escape'?svg:e.target);}
     };
+    return;
   }
-  if(button)button.onclick=()=>{closed=!closed;draw();};
+
+  const barriers=new Map(),history=[],baseline=walk({unit});
+  const slider=find('input'),journey=find('.journey'),preview=find('.preview');
+  let current=baseline;
+  svg.classList.add('editable');
+  const format=m=>Math.round(m).toLocaleString('en-US')+' m';
+  function draw(){
+    const blocked=new Set(barriers.keys());
+    current=blocked.size?walk({unit,blocked}):baseline;
+    const {length,path,dist}=current;
+    const reachable=Number.isFinite(length);
+    if(access){
+      const min=+slider.value,range=min*80;
+      const before=within(baseline,min),after=within(current,min);
+      find('[data-time]').textContent=t(`${min} min · ${range} m`,`${min}分・${range} m`);
+      find('.radius').setAttribute('r',range);
+      result.innerHTML=`<strong>${after.size}</strong>${t('of '+nodes.length+' nodes', '/ '+nodes.length+'点')}`;
+      dots.forEach((el,i)=>{
+        const n=nodes[i].id;
+        el.classList.toggle('in-range',after.has(n));
+        el.classList.toggle('lost',before.has(n)&&!after.has(n));
+      });
+      segments.forEach((el,i)=>{
+        const [a,b,m]=edges[i];
+        const covered=Math.max(0,range-(dist.get(a)??Infinity))+Math.max(0,range-(dist.get(b)??Infinity));
+        el.classList.toggle('reached',!blocked.has(i)&&covered>=m);
+      });
+      const destination=find(`[data-place="${B}"]`);
+      destination.classList.toggle('beyond',!after.has(B)&&!before.has(B));
+      destination.classList.toggle('cut-off',!after.has(B)&&before.has(B));
+      const loss=before.size-after.size;
+      output.textContent=t(`${loss} node${loss===1?'':'s'} lost · ${blocked.size} closure${blocked.size===1?'':'s'}`,`到達できなくなった点 ${loss}個・通行止め ${blocked.size}か所`);
+    }else{
+      const time=Math.ceil(length/80);
+      result.innerHTML=reachable?`<strong>${format(length)}</strong>${t(path.length+' edges · '+time+' min',path.length+'区間・'+time+'分')}`:
+        `<strong class="cut">${t('No route','経路なし')}</strong>${t('Reopen a street to reconnect.','通行止めを解除してみよう。')}`;
+      const delta=Math.round(length)-Math.round(baseline.length);
+      const diff=reachable?(delta>0?'+':'')+delta+' m':'';
+      output.textContent=blocked.size?[t(blocked.size+' closed',blocked.size+'か所閉鎖'),diff].filter(Boolean).join('  ·  '):t('Walking model · 80 m/min','歩行モデル・分速80 m');
+      find('.baseline').setAttribute('d',blocked.size?trace(baseline):'');
+      journey.setAttribute('d',trace(current));
+      journey.classList.toggle('initial',!history.length);
+    }
+    find('.blocks').innerHTML=[...barriers].map(([i,[x,y]])=>
+      `<g data-block="${i}" transform="translate(${x} ${y})"><path class="closed-street" d="${pathD(edges[i][3])}" transform="translate(${-x} ${-y})"/><circle r="29"/><path d="M-12 -12L12 12M12 -12L-12 12"/></g>`).join('');
+    find('[data-undo]').disabled=!history.length;
+    find('[data-clear]').disabled=!barriers.size;
+    find('[data-close]').disabled=!reachable;
+    preview.setAttribute('d','');
+  }
+  function toggle(i,x,y){
+    history.push(new Map(barriers));
+    if(!barriers.delete(i))barriers.set(i,[x,y]);
+    draw();
+  }
+  function locate(e){
+    const matrix=svg.getScreenCTM(),p=new DOMPoint(e.clientX,e.clientY).matrixTransform(matrix.inverse());
+    return nearest(p.x,p.y,(e.pointerType==='touch'?15:8)/matrix.a);
+  }
+  svg.onpointermove=e=>{
+    const hit=e.target.closest('[data-block]')?null:locate(e);
+    preview.setAttribute('d',hit?pathD(edges[hit.i][3]):'');
+  };
+  svg.onpointerleave=()=>preview.setAttribute('d','');
+  svg.onclick=e=>{
+    e.stopPropagation();
+    const block=e.target.closest('[data-block]');
+    if(block)return toggle(+block.dataset.block);
+    const hit=locate(e);
+    if(hit)toggle(hit.i,hit.px,hit.py);
+  };
+  find('[data-close]').onclick=()=>{
+    const path=current.path;
+    const i=path.includes(closure)?closure:path[Math.floor(path.length/2)];
+    if(i==null)return;
+    const points=edges[i][3],k=Math.floor(points.length/2);
+    const [x,y]=points[k-1],[u,v]=points[k];
+    toggle(i,(x+u)/2,(y+v)/2);
+  };
+  find('[data-clear]').onclick=()=>{history.push(new Map(barriers));barriers.clear();draw();};
+  find('[data-undo]').onclick=()=>{
+    const previous=history.pop();
+    if(!previous)return;
+    barriers.clear();
+    previous.forEach((point,i)=>barriers.set(i,point));
+    draw();
+  };
   if(slider){
-    slider.oninput=()=>{minute=+slider.value;draw();};
+    slider.oninput=draw;
+    slider.onpointerup=()=>slider.blur();
     for(const type of ['touchstart','pointerdown'])slider.addEventListener(type,e=>e.stopPropagation());
   }
   draw();

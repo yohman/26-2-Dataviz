@@ -123,7 +123,7 @@ test('Every reveal grows one connected graph and the last wave adds the whole cl
 });
 
 import {project,films,aggregate,routes} from '../assets/week12-graph.mjs';
-import {walk} from '../assets/week12-streets.mjs';
+import {walk,within,closure} from '../assets/week12-streets.mjs';
 test('The same data support the reveals, shortest paths and the cast projection',()=>{
   assert.deepEqual(aggregate(posts.slice(0,2)),[[0,1,2],[0,2,1]]);
   assert.deepEqual(routes(mentions,0,4),[[0,1,3,4],[0,2,3,4]]);
@@ -138,12 +138,12 @@ test('The same data support the reveals, shortest paths and the cast projection'
   assert.equal(isolated.nodes.length,3);
   assert.equal(isolated.links.length,1);
 });
-test('The Minami-Kashiwa example agrees with OSMnx routes and the three-minute catchment',()=>{
-  for(const [options,n,m] of [[{unit:true},8,400],[{},10,231],[{closed:true},10,329]]){
+test('The Minami-Kashiwa example agrees with OSMnx routes and the 15-minute catchment',()=>{
+  for(const [options,n,m] of [[{unit:true},29,2297],[{},38,1568],[{blocked:new Set([closure])},40,1707]]){
     const result=walk(options);
     assert.equal(result.path.length,n);
     assert.equal(Math.round(result.length),m);
-    if(!options.unit)assert.equal([...result.dist.values()].filter(x=>x<=240).length,options.closed?36:44);
+    if(!options.unit)assert.equal(within(result,15).size,options.blocked?671:687);
   }
 });
 
@@ -151,21 +151,23 @@ import {loadScores,streets} from '../assets/week12-minami.mjs';
 test('Betweenness is aligned with the two-way physical segments',()=>{
   assert.equal(loadScores.length,streets.edges.length);
   const peak=Math.max(...loadScores);
-  assert.equal(streets.nodes.length,161);
-  assert.equal(streets.edges.length,224);
-  assert.equal((100*peak).toFixed(1),'50.3');
+  assert.equal(streets.nodes.length,926);
+  assert.equal(streets.edges.length,1183);
+  assert.equal((100*peak).toFixed(1),'17.7');
 });
 
-import {room,ties} from '../assets/week12-room.mjs';
+import {room,ties,memberships} from '../assets/week12-room.mjs';
 test('Class rules keep identities, count each shared pair once and distinguish in from out',()=>{
   const seating=JSON.parse(read('data/week09-seating.json'));
   for(const j of [false,true]){
     const people=room(seating,j);
     assert.equal(people.length,65);
-    assert.deepEqual(people,room(null,j));
-    assert.ok(people.slice(0,63).every(p=>/^S[0-9]{2}$/.test(p.name)));
+    assert.deepEqual(people.slice(0,63).map(p=>p.name),givenNames(seating));
+    assert.equal(people.filter(p=>p.group?.[0]==='17').length,4);
     for(const [rule,total] of Object.entries({group:93,department:436,major:267,topic:261,interest:613,critique:94})){
-      const {edges,metrics,possible,directed}=ties(people,rule);
+      const population=room(seating,j,rule);
+      if(rule!=='group')assert.deepEqual(population,room(null,j,rule));
+      const {edges,metrics,possible,directed}=ties(population,rule);
       assert.equal(possible,directed?4160:2080);
       assert.equal(edges.length,total);
       assert.equal(new Set(edges.map(e=>e.a+'-'+e.b)).size,total);
@@ -178,4 +180,36 @@ test('Class rules keep identities, count each shared pair once and distinguish i
       }
     }
   }
+});
+
+test('Category nodes count distinct students in either direction',()=>{
+  for(const j of [false,true]){
+    for(const rule of ['group','department','major','interest','topic']){
+      const people=room(null,j,rule);
+      const forward=memberships(people,rule),back=memberships(people,rule,true);
+      assert.equal(forward.possible,people.length*forward.categories.length);
+      assert.deepEqual(forward.edges.map(({a,b})=>({a:b,b:a})),back.edges);
+      forward.categories.forEach((value,i)=>{
+        const n=people.filter(p=>p[rule]?.includes(value)).length;
+        assert.deepEqual(forward.metrics[people.length+i],{degree:n,in:n,out:0});
+        assert.deepEqual(back.metrics[people.length+i],{degree:n,in:0,out:n});
+      });
+      assert.equal(forward.metrics[63].degree,0);
+      assert.equal(forward.metrics[64].degree,0);
+    }
+  }
+  const example=memberships([{interest:['Maps','Maps']},{interest:['Maps','Music']}],'interest');
+  assert.equal(example.edges.length,3);
+  assert.equal(example.metrics[2].in,2);
+});
+
+test('Closing all station connections leaves only the origin in range',()=>{
+  const blocked=new Set();
+  streets.edges.forEach(([a,b],i)=>{if(a===9923851194||b===9923851194)blocked.add(i)});
+  const result=walk({blocked});
+  assert.equal(result.length,Infinity);
+  assert.deepEqual(result.path,[]);
+  assert.equal(within(result,30).size,1);
+  assert.ok(walk().path.includes(closure));
+  assert.ok(!walk({blocked:new Set([closure])}).path.includes(closure));
 });

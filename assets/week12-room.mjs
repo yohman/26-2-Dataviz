@@ -1,15 +1,15 @@
 import {givenNames} from './week12-class.mjs?v=room12';
-import {network,mountNetwork} from './week12-force.mjs?v=room12';
+import {network,mountNetwork} from './week12-force.mjs?v=names12';
 // Load the instructor's untracked file only on the local Week 12 preview.
-// The public lab creates a fictional population independently of any seating chart.
+// Public group links use the existing seating chart. Other public examples are fictional.
 let localClass=null;
 export async function prepareRoom(){
   if(['localhost','127.0.0.1','[::1]'].includes(location.hostname)){
     localClass=await import('./week12-affiliations.mjs').catch(()=>null);
   }
 }
-export function sampleLabel(j){
-  return localClass?'':j?'架空のクラス':'Simulated class';
+function simulated(seating,rule){
+  return !seating||(!localClass&&rule!=='group');
 }
 
 const majors={
@@ -47,9 +47,9 @@ function sample(j){
   return [...students,{name:'Instructor',staff:true},{name:'SA',staff:true}];
 }
 
-export function room(seating,j=false){
-  if(!localClass||!seating)return sample(j);
-  const {affiliations,topics,dictionary}=localClass;
+export function room(seating,j=false,rule='group'){
+  if(simulated(seating,rule))return sample(j);
+  const {affiliations={},topics=[],dictionary={}}=localClass||{};
   const people=[];
   for(const [group,members] of Object.entries(seating||{})){
     givenNames({group:members}).forEach((name,seat)=>{
@@ -94,6 +94,31 @@ export function ties(people,rule){
   return {directed,edges,metrics,possible:people.length*(people.length-1)/(directed?1:2)};
 }
 
+// A second kind of node represents the value itself. Only cross-set edges
+// are possible. Repeated tags in one student's work still count just once.
+export function memberships(people,rule,reverse=false){
+  const categories=[],edges=[],index=new Map();
+  const metric=()=>({degree:0,in:0,out:0});
+  const metrics=people.map(metric);
+  people.forEach((person,i)=>{
+    if(person.staff)return;
+    for(const value of new Set(person[rule])){
+      if(!value)continue;
+      if(!index.has(value)){
+        index.set(value,metrics.length);
+        categories.push(value);
+        metrics.push(metric());
+      }
+      const hub=index.get(value);
+      const [a,b]=reverse?[hub,i]:[i,hub];
+      edges.push({a,b});
+      metrics[a].degree++;metrics[a].out++;
+      metrics[b].degree++;metrics[b].in++;
+    }
+  });
+  return {categories,edges,metrics,directed:true,possible:people.length*categories.length};
+}
+
 export function roomSlide(id,title,j){
   const t=(a,b)=>j?b:a;
   const ranges=id==='atlas'?[
@@ -106,8 +131,9 @@ export function roomSlide(id,title,j){
     <button data-reset aria-label="${t('Reset forces','力を初期値に戻す')}">↺</button></div>`:
     `<strong data-density></strong><button data-all aria-pressed="false"></button>`;
   return `<section class="nw nw-room nw-${id}">
-    <div class="room-copy">${localClass?'':'<small>'+sampleLabel(j)+'</small>'}<h1>${title}</h1>
+    <div class="room-copy"><small data-sample hidden>${t('Simulated class','架空のクラス')}</small><h1>${title}</h1>
     <nav aria-label="${t('Link people by','線の意味')}">${Object.entries(rules).map(([key,words])=>`<button data-rule="${key}">${words[+j]}</button>`).join('')}</nav>
+    <div class="room-modes"><button data-mode="in"></button><button data-mode="out"></button><button data-mode="pairs">${t('Pairs','学生同士')}</button></div>
     <p data-definition></p>
     <div class="room-size"><span>${t('Size','大きさ')}</span><button data-size="equal">${t('Equal','均一')}</button><button data-size="degree">${t('Degree','次数')}</button><button data-size="in">${t('In','入次数')}</button><button data-size="out">${t('Out','出次数')}</button></div>
     ${controls}</div>
@@ -116,9 +142,9 @@ export function roomSlide(id,title,j){
   </section>`;
 }
 
-let rule='group',size='equal',selected=null,positions;
+let rule='group',mode='in',size='in',selected=null,positions,wasSample;
 export function bindRoom(root,id,j,seating){
-  const t=(a,b)=>j?b:a,people=room(seating,j);
+  const t=(a,b)=>j?b:a;
   const find=q=>root.querySelector(q),field=find('.nw-field'),info=find('[data-credit]');
   const inputs=[...root.querySelectorAll('[data-force]')];
   let graph,all=false,d3,closed=false;
@@ -126,24 +152,53 @@ export function bindRoom(root,id,j,seating){
   function draw(){
     if(!d3||closed)return;
     if(graph){positions=graph.positions();graph.destroy();}
-    const {edges,metrics,directed,possible}=ties(people,rule);
-    const missing=people.filter(p=>!p.staff&&!directed&&!p[rule].length).length;
+    const demo=simulated(seating,rule);
+    // Never carry a real student's highlight or position into fictitious data.
+    if(wasSample!==demo){positions=null;selected=null;}
+    wasSample=demo;
+    find('[data-sample]').hidden=!demo;
+    const people=room(seating,j,rule);
+    const hubs=rule!=='critique'&&mode!=='pairs';
+    const {edges,metrics,directed,possible,categories=[]}=hubs?memberships(people,rule,mode==='out'):ties(people,rule);
+    const missing=people.filter(p=>!p.staff&&rule!=='critique'&&!p[rule].length).length;
     const largest=Math.max(1,...metrics.map(m=>m[size]||0));
+    const wide=categories.length>24;
+    const w=wide?1250:900,h=wide?970:710;
+    const radius=k=>size==='equal'?12:Math.sqrt(68+(hubs?Math.min(1560,largest*98):310)*metrics[k][size]/largest);
+    const groups=[...new Set(people.filter(p=>!p.staff).map(p=>p.group[0]))];
     const nodes=people.map((p,k)=>{
-      const cluster=Math.floor(k/4),angle=2.4*cluster,d=74*Math.sqrt(cluster);
+      const cluster=p.staff?0:groups.indexOf(p.group[0]),angle=2.4*cluster,d=78*Math.sqrt(cluster);
       const local=(p.seat||0)*Math.PI/2+angle;
-      const x=positions?.[k]?.[1]??400+d*Math.cos(angle)+47*Math.cos(local);
-      const y=positions?.[k]?.[2]??355+d*Math.sin(angle)+47*Math.sin(local);
-      const r=size==='equal'?13:Math.sqrt(45+310*metrics[k][size]/largest);
-      return {id:k,name:p.name,x,y,r,color:p.staff?'#201d19':palette[(+p.group[0]-1)%palette.length],
-        minor:!p.staff,size:21,space:6};
+      const x=positions?.[k]?.[1]??w/2+d*Math.cos(angle)+47*Math.cos(local);
+      const y=positions?.[k]?.[2]??h/2+d*Math.sin(angle)+47*Math.sin(local);
+      return {id:k,name:p.name,x,y,r:radius(k),color:p.staff?'#201d19':palette[(+p.group[0]-1)%palette.length],
+        size:19,space:5};
+    });
+    categories.forEach((value,i)=>{
+      const k=people.length+i,r=radius(k),count=metrics[k].degree;
+      const name=rule==='group'?t('G'+value,value+'班'):value;
+      const angle=2.4*i,d=78*Math.sqrt(i);
+      const prior=positions?.[k]?.[0]===name?positions[k]:null;
+      const x=prior?.[1]??w/2+d*Math.cos(angle),y=prior?.[2]??h/2+d*Math.sin(angle);
+      const textSize=Math.min(26,r*(count>9 ? .98 : 1.28));
+      nodes.push({id:k,name,x,y,r,color:'#201d19',size:20,space:5,
+        art:`<circle r="${r}" fill="currentColor"/><text fill="#fff" text-anchor="middle" font-size="${textSize}" y="${textSize*.34}">${count}</text>`});
     });
     const links=edges.map(({a,b,shared})=>({a,b,arrow:directed,color:directed?'#254f96':nodes[a].color,
       width:directed?2.4:Math.min(6,1.8*shared.length)}));
-    const definition=rules[rule][2+Number(j)];
-    find('[data-definition]').textContent=definition+' · '+edges.length+t(directed?' arrows':' pairs',directed?'本':'組');
+    const category=rules[rule][+j],student=t('Student','学生');
+    find('.room-modes').hidden=rule==='critique';
+    find('[data-mode="in"]').textContent=student+' → '+category;
+    find('[data-mode="out"]').textContent=category+' → '+student;
+    for(const b of root.querySelectorAll('[data-mode]'))b.setAttribute('aria-pressed',b.dataset.mode===mode);
+    const plural={group:'groups',department:'departments',major:'majors',interest:'interests',topic:'topics'};
+    const definition=hubs?t(categories.length+' '+plural[rule],category+'のノード '+categories.length+'個'):rules[rule][2+Number(j)];
+    find('[data-definition]').textContent=definition+' · '+t(edges.length+(directed?' arrows':' pairs'),(directed?'矢印 ':'ペア ')+edges.length+(directed?'本':'組'));
     for(const b of root.querySelectorAll('[data-rule]'))b.setAttribute('aria-pressed',b.dataset.rule===rule);
-    for(const b of root.querySelectorAll('[data-size]'))b.setAttribute('aria-pressed',b.dataset.size===size);
+    for(const b of root.querySelectorAll('[data-size]')){
+      b.hidden=!directed&&['in','out'].includes(b.dataset.size);
+      b.setAttribute('aria-pressed',b.dataset.size===size);
+    }
     if(id==='density'){
       find('[data-density]').textContent=(100*edges.length/possible).toFixed(1)+'%';
       find('[data-all]').textContent=all?t('Hide guides','補助線を消す'):t('Show missing pairs','線のない組を見る');
@@ -154,29 +209,30 @@ export function bindRoom(root,id,j,seating){
       selected=n?.id??null;
       if(!n){
         const stats=id==='density'?edges.length+' / '+possible:t(people.length+' people · Color by group',people.length+'人・色は班別');
-        const hint=directed?t('Simulated feedback. Select a dot to compare in and out.','講評の仮想例。点を選んで入次数と出次数を比較。'):
-          t('Select a dot. In or Out switches to simulated critique.','点を選択。入次数・出次数を押すと仮想の講評に切り替わる。');
+        const hint=hubs?t('Black nodes count students. Select one to see who belongs.','黒い点の数字は学生数。選ぶと該当する学生が分かる。'):directed?t('Simulated feedback. Select a dot to compare in and out.','講評の仮想例。点を選んで入次数と出次数を比較。'):
+          t('Select a student to see their connections.','学生を選ぶとつながりが分かる。');
         info.textContent=stats+(missing?t(' · '+missing+' without a match','・該当データなし '+missing+'人'):'')+'　'+hint;
         return;
       }
       const p=people[n.id],m=metrics[n.id];
+      if(!p){
+        info.textContent=nodes[n.id].name+'　'+t(m.degree+' students · In '+m.in+' · Out '+m.out,m.degree+'人・入次数 '+m.in+'・出次数 '+m.out);
+        return;
+      }
       const role=p.staff?t('Teaching team','授業担当'):t('Group ','班 ')+p.group[0];
-      const tags=p.staff||directed||rule==='group'?'':p[rule].join(' · ')||t('No record','記録なし');
+      const tags=p.staff||rule==='critique'||rule==='group'?'':p[rule].join(' · ')||t('No record','記録なし');
       info.textContent=[p.name,role,tags,directed?t('In '+m.in+' · Out '+m.out,'入次数 '+m.in+'・出次数 '+m.out):t('Degree '+m.degree,'次数 '+m.degree)].filter(Boolean).join('　');
     }
-    field.innerHTML=network({nodes,edges:links,box:'800 710',layout:id==='springs'?'springs':'atlas',title:definition});
+    field.innerHTML=network({nodes,edges:links,box:w+' '+h,layout:id==='springs'?'springs':'atlas',title:definition});
     const svg=field.firstElementChild;
+    for(const el of svg.querySelectorAll('[data-person]')){
+      const k=+el.dataset.person;
+      if(k>=people.length){
+        el.dataset.category=categories[k-people.length];
+        el.setAttribute('aria-label',nodes[k].name+' · '+metrics[k].degree+t(' students','人'));
+      }else if(people[k].staff)el.dataset.staff='';
+    }
     const lineEls=svg.querySelectorAll('[data-edge]');
-    nodes.forEach(n=>{
-      const dot=svg.querySelector('[data-person="'+n.id+'"]');
-      if(!n.minor)return;
-      const label=document.createElementNS(svg.namespaceURI,'text');
-      label.textContent=n.name;
-      label.setAttribute('class','nw-tag room-name');
-      label.setAttribute('text-anchor','middle');
-      label.setAttribute('y',-n.r-10);
-      dot.append(label);
-    });
     const inspect=n=>{
       describe(n);
       if(directed)lineEls.forEach((el,i)=>el.style.color=n&&edges[i].a===n.id?'#b62b44':'#254f96');
@@ -185,17 +241,26 @@ export function bindRoom(root,id,j,seating){
     if(inputs.length)tune();
     else graph.tune({gravity:.22,scalingRatio:.55});
     if(all&&!directed)graph.guides(true);
-    if(selected!==null)graph.select(selected);
+    if(selected!==null&&nodes[selected])graph.select(selected);
     else inspect(null);
   }
+  const clearCategory=()=>{
+    if(field.querySelector('[data-category][aria-pressed="true"]'))selected=null;
+  };
   for(const b of root.querySelectorAll('[data-rule]'))b.onclick=()=>{
+    clearCategory();
     rule=b.dataset.rule;
-    if(rule!=='critique'&&['in','out'].includes(size))size='degree';
+    if(rule!=='critique'&&mode==='pairs'&&['in','out'].includes(size))size='degree';
+    all=false;draw();
+  };
+  for(const b of root.querySelectorAll('[data-mode]'))b.onclick=()=>{
+    mode=b.dataset.mode;
+    size=mode==='pairs'?'degree':mode;
+    if(mode==='pairs')clearCategory();
     all=false;draw();
   };
   for(const b of root.querySelectorAll('[data-size]'))b.onclick=()=>{
     size=b.dataset.size;
-    if(size==='in'||size==='out')rule='critique';
     all=false;draw();
   };
   for(const input of inputs){

@@ -847,8 +847,8 @@
         "ja": "この教室のつながり"
       },
       "notes": {
-        "en": "The public example uses a fictional class. Begin with the 16 midterm groups. The colors stay with each group. Switch to department, then major. Which classmates move apart? Four students have no usable department match. Missing values never count as shared ties. Both instructors are outside the student groups. Turn springs down and back up. Gravity pulls inward and repulsion separates points. The link count stays fixed until we change the rule.",
-        "ja": "公開版では架空のデータを使用。中間発表の16班から始める。色は班を示す。学科、専攻の順に切り替えると誰と誰が離れる？ 学科を確認できなかった4人はその条件では結ばない。教員とSAは班の外にいる。ばねを弱めてから戻し、重力と斥力を変える。配置を変えても、線を引く条件が同じなら本数は変わらない。"
+        "en": "The public Group view uses the seating chart. The other public views use a simulated class. Begin with the 16 midterm groups. The black nodes count distinct students. Student → Department gives each student one outgoing link if their department is known. Department → Student reverses those links. The same count now appears as out-degree. Colors stay with each group. Switch to department, then major. Which classmates move apart? Four students have no usable department match. Missing values never count as shared ties. Both instructors are outside the student groups. Turn springs down and back up. Gravity pulls inward and repulsion separates points. The link count stays fixed until we change the rule.",
+        "ja": "公開版の「班」は実際の座席表、他の表示は架空のデータを使用。中間発表の16班から始める。黒い点の数字は学生数。「学生 → 学科」では学科の入次数が人数を示し、逆向きにすると出次数が人数を示す。色は班を示す。学科、専攻の順に切り替えると誰と誰が離れる？ 学科を確認できなかった4人はその条件では結ばない。教員とSAは班の外にいる。ばねを弱めてから戻し、重力と斥力を変える。配置を変えても、線を引く条件が同じなら本数は変わらない。"
       },
       "sources": [
         {
@@ -870,8 +870,8 @@
         "ja": "ForceAtlas2"
       },
       "notes": {
-        "en": "Try Interests. Two earlier submissions sharing a keyword can connect students in different groups. A thicker link means more shared keywords. These are topics of work, not personal traits. Topics instead uses broad categories assigned to midterm projects, such as football and games. ForceAtlas2 attracts linked nodes and weights repulsion by degree plus one. Select a person before switching rules. In the simulated critique, each group’s first listed member reviews the others. They each review the second member of the next group in sequence, wrapping around. Compare In and Out. Blue arrows enter the selected node, red ones leave. Size scales by degree with a visible minimum.",
-        "ja": "「関心」は過去の作品のキーワード。共通語が多いほど線が太い。本人の属性ではない。「テーマ」は中間発表の題材をサッカーやゲームなどに分類したもの。ForceAtlas2では線が点を引き寄せ、次数に1を足した値が斥力に影響する。点を選んだまま条件を変えてみる。仮想の講評では各班の名簿の先頭が他の班員を講評し、他の班員は次の班の2人目を講評する。最後は最初の班に戻る。選んだ点に入る矢印は青、出る矢印は赤。入次数と出次数で大きさを比べよう。"
+        "en": "Try Interests. Every recurring keyword becomes a node. Switch size to Out to count distinct keywords per student. In Pairs, a thicker link means more shared keywords. These are topics of work, not personal traits. Topics instead uses broad categories assigned to midterm projects, such as football and games. ForceAtlas2 attracts linked nodes and weights repulsion by degree plus one. Select a person before switching rules. In the simulated critique, each group’s first listed member reviews the others. They each review the second member of the next group in sequence, wrapping around. Compare In and Out. Blue arrows enter the selected node, red ones leave. Size scales by degree with a visible minimum.",
+        "ja": "「関心」は過去の作品のキーワード。キーワードを点にして、出次数で学生ごとの語数を比べる。「学生同士」にすると共通語が多いほど線が太い。本人の属性ではない。「テーマ」は中間発表の題材をサッカーやゲームなどに分類したもの。ForceAtlas2では線が点を引き寄せ、次数に1を足した値が斥力に影響する。点を選んだまま条件を変えてみる。仮想の講評では各班の名簿の先頭が他の班員を講評し、他の班員は次の班の2人目を講評する。最後は最初の班に戻る。選んだ点に入る矢印は青、出る矢印は赤。入次数と出次数で大きさを比べよう。"
       },
       "sources": [
         {
@@ -898,8 +898,8 @@
         "ja": "密度はどれくらい？"
       },
       "notes": {
-        "en": "Select Group. With 63 students and two staff there are 65 × 64 ÷ 2 = 2,080 possible pairs. Fifteen groups of four plus one group of three give 93 ties, or 4.5%. Compare with Topics. All 65 people remain, but the rule changes. In the simulated critique, direction matters and 4,160 ordered pairs are possible. On a map, can we move a dot as freely?",
-        "ja": "「班」に戻す。学生63人と授業担当2人。可能な組は65 × 64 ÷ 2＝2,080組。4人班が15、3人班が1なので、線は93本で密度4.5%。「テーマ」に変えると？ 仮想の講評は向きを区別するため、可能な組は4,160。では、地図の上でも点を自由に動かせる？"
+        "en": "Choose Group, then Student → Group. Among 65 people and 16 groups there are 63 links out of 1,040 possible memberships including staff, or 6.1%. Switch to Pairs. With 63 students and two staff there are 65 × 64 ÷ 2 = 2,080 possible pairs. Fifteen groups of four plus one group of three give 93 ties, or 4.5%. Compare with Topics. All 65 people remain, but the rule changes. In the simulated critique, direction matters and 4,160 ordered pairs are possible. On a map, can we move a dot as freely?",
+        "ja": "「班」で「学生 → 班」を選ぶ。授業担当も含めた65人と16班の間で可能な1,040本のうち63本、密度6.1%。「学生同士」に切り替える。学生63人と授業担当2人。可能な組は65 × 64 ÷ 2＝2,080組。4人班が15、3人班が1なので、線は93本で密度4.5%。「テーマ」に変えると？ 仮想の講評は向きを区別するため、可能な組は4,160。では、地図の上でも点を自由に動かせる？"
       },
       "sources": [
         {
@@ -916,13 +916,13 @@
         "ja": "この点、動かせる？"
       },
       "notes": {
-        "en": "Switch from social space to Minami-Kashiwa Station. A dot is a junction or endpoint. Click one and count the neighbors. A bend in the street need not add a node. This OpenStreetMap extract contains 161 nodes and 224 physical segments. OSMnx represents each segment in both directions for this walking model.",
-        "ja": "南柏駅の周辺に移る。交差点や行き止まりが点になる。点を選んで隣の点を数えてみよう。道が曲がっていても交差点とは限らない。OpenStreetMapの道路を抽出した点161個、区間224本。歩行モデルでは各区間を双方向に通れると仮定する。"
+        "en": "Find Minami-Kashiwa Station and Reitaku University. Click a junction and count its neighbors. A bend in the street need not add a node. Our OpenStreetMap extract has 926 junctions and endpoints connected by 1,183 physical segments. OSMnx models each segment in both directions.",
+        "ja": "南柏駅と麗澤大学を探そう。交差点を選んで隣の点を数えてみよう。道が曲がっていても交差点とは限らない。OpenStreetMapから抽出した点926個、区間1,183本。歩行モデルでは各区間を双方向に通れると仮定する。"
       },
       "sources": [
         {
-          "label": "OpenStreetMap · 南柏駅 / Minami-Kashiwa",
-          "href": "https://www.openstreetmap.org/#map=17/35.84463/139.95418"
+          "label": "OpenStreetMap · 南柏駅 → 麗澤大学 / Minami-Kashiwa → Reitaku",
+          "href": "https://www.openstreetmap.org/#map=16/35.8385/139.9540"
         },
         {
           "label": "OpenStreetMap · ODbL",
@@ -939,13 +939,13 @@
         "ja": "区間が最も少ない道"
       },
       "notes": {
-        "en": "Between A and B near the station, count each segment once. Breadth-first search finds a route of eight edges. It covers 400 m. Would you walk this route? What did we leave out of the cost?",
-        "ja": "南柏駅の近くでAからBへ。1区間を1と数えると、幅優先探索では最少8区間で400 mになる。この道を歩く？ 計算に入っていないのは何？"
+        "en": "From Minami-Kashiwa Station to Reitaku University, count each segment once. The minimum is 29 edges. Of the ten routes tied at 29, the shortest covers 2,297 m. Would you walk it? What did we leave out of the cost?",
+        "ja": "南柏駅から麗澤大学まで、どの区間も1と数えると最少は29区間。同じ29区間の経路が10通りあり、一番短くても2,297 m。この道を歩く？ 計算に入っていないのは何？"
       },
       "sources": [
         {
-          "label": "OpenStreetMap · 南柏駅 / Minami-Kashiwa",
-          "href": "https://www.openstreetmap.org/#map=17/35.84463/139.95418"
+          "label": "OpenStreetMap · 南柏駅 → 麗澤大学 / Minami-Kashiwa → Reitaku",
+          "href": "https://www.openstreetmap.org/#map=16/35.8385/139.9540"
         },
         {
           "label": "OpenStreetMap · ODbL",
@@ -962,13 +962,13 @@
         "ja": "距離が最も短い道"
       },
       "notes": {
-        "en": "Use length as cost. Dijkstra finds a 231 m walk in ten segments. Close the highlighted route’s 40 m footpath in both directions and the shortest remaining walk is 329 m. The closure is hypothetical. Check steps and crossings before interpreting this as an accessible route.",
-        "ja": "距離をコストにするとダイクストラ法では10区間で231 m。経路上の約40 mの歩道を仮に両方向とも閉じると、最短距離は329 m。階段や横断箇所によっても歩ける道は変わる。"
+        "en": "Now minimize distance. Dijkstra finds a 1,568 m walk in 38 segments. Press Add a barrier. Closing just 9 m of street in both directions stretches the walk to 1,707 m. Click streets to try more closures, then reopen one with ×. These are hypothetical walks. Crossings, stairs and signal waits matter in real life.",
+        "ja": "距離をコストにするとダイクストラ法では38区間で1,568 m。「通行止めを追加」で約9 mの道を仮に両方向とも閉じると1,707 mになる。他の道をクリックして通行止めを増やし、×で解除しよう。実際には階段や横断箇所、信号待ちも影響する。"
       },
       "sources": [
         {
-          "label": "OpenStreetMap · 南柏駅 / Minami-Kashiwa",
-          "href": "https://www.openstreetmap.org/#map=17/35.84463/139.95418"
+          "label": "OpenStreetMap · 南柏駅 → 麗澤大学 / Minami-Kashiwa → Reitaku",
+          "href": "https://www.openstreetmap.org/#map=16/35.8385/139.9540"
         },
         {
           "label": "OpenStreetMap · ODbL",
@@ -985,13 +985,13 @@
         "ja": "どこまで歩ける？"
       },
       "notes": {
-        "en": "At 80 m per minute the circle has a radius of 240 m after three minutes. Gold dots count reachable network nodes, including A. Closing the footpath reduces the count from 44 to 36. Which homes, shops or facilities might lose access? Routes outside this small extract are excluded.",
-        "ja": "分速80 mで3分なら円の半径は240 m。黄色い点はAを含めて道路に沿って行ける地点。仮に歩道を閉じると44から36に減る。どの住宅や店、施設に影響がある？ 範囲外の迂回路は計算に入らない。"
+        "en": "At 80 m per minute, 15 minutes gives a straight-line radius of 1,200 m. Follow the gold streets from the station. Dim streets and dots fall outside the walking budget, even inside the circle. Add a barrier. The reachable count drops from 687 to 671. Red dots mark the 16 places that lost access. Which homes or shops might be affected? The count measures nodes, including the station. Routes beyond this map are excluded.",
+        "ja": "分速80 mで15分なら、直線距離で半径1,200 m。駅から金色の道をたどろう。円の内側でも、道路に沿って時間内に届かない道や点は暗くなる。「通行止めを追加」で到達できる点は687個から671個へ。赤い16点が新たに行けなくなった場所だ。どの家や店に影響がある？ 数えているのは駅を含む地点数。範囲外の迂回路は含まない。"
       },
       "sources": [
         {
-          "label": "OpenStreetMap · 南柏駅 / Minami-Kashiwa",
-          "href": "https://www.openstreetmap.org/#map=17/35.84463/139.95418"
+          "label": "OpenStreetMap · 南柏駅 → 麗澤大学 / Minami-Kashiwa → Reitaku",
+          "href": "https://www.openstreetmap.org/#map=16/35.8385/139.9540"
         },
         {
           "label": "OpenStreetMap · ODbL",
@@ -1009,8 +1009,8 @@
         "ja": "Mioの役割を果たす道は？"
       },
       "notes": {
-        "en": "Every pair of distinct nodes gets equal demand. Split ties among equally short routes and sum both directions of each segment. The most central segment carries 50.3% of modeled shortest paths in this extract. Is that plausible? Check railway crossings, missing links and the boundary before drawing conclusions about actual foot traffic.",
-        "ja": "全地点間の移動を同じ重みで扱い、最短経路が複数あれば均等に分ける。各区間は両方向を合計。最も集中する区間はこの範囲で50.3%。実際の人通りを論じる前に線路を渡る場所、地図の欠落、範囲の切り方を確かめよう。"
+        "en": "Every pair of distinct nodes gets equal demand. Split ties among equally short routes and sum both directions of each segment. The most central segment carries 17.7% of modeled shortest paths in this extract. Is that plausible? Check railway crossings, missing links and the boundary before drawing conclusions about actual foot traffic.",
+        "ja": "全地点間の移動を同じ重みで扱い、最短経路が複数あれば均等に分ける。各区間は両方向を合計。最も集中する区間はこの範囲で17.7%。実際の人通りを論じる前に線路を渡る場所、地図の欠落、範囲の切り方を確かめよう。"
       },
       "sources": [
         {
@@ -1018,8 +1018,8 @@
           "href": "https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.centrality.edge_betweenness_centrality.html"
         },
         {
-          "label": "OpenStreetMap · 南柏駅 / Minami-Kashiwa",
-          "href": "https://www.openstreetmap.org/#map=17/35.84463/139.95418"
+          "label": "OpenStreetMap · 南柏駅 → 麗澤大学 / Minami-Kashiwa → Reitaku",
+          "href": "https://www.openstreetmap.org/#map=16/35.8385/139.9540"
         },
         {
           "label": "OpenStreetMap · ODbL",
@@ -1035,8 +1035,8 @@
         "ja": "OSMnx"
       },
       "notes": {
-        "en": "Run the notebook on the saved Minami-Kashiwa extract. Compare hops, meters, a closure, three-minute access and edge betweenness. The optional live download expands the area to one kilometer around the station.",
-        "ja": "保存した南柏のデータで区間数、距離、仮の通行止め、徒歩3分圏、エッジ媒介中心性を比較する。最後の任意実習では駅周辺1 kmまで取得範囲を広げる。"
+        "en": "Use the saved OpenStreetMap extract to compare hops, distance, 15-minute access and edge betweenness. Choose a second closure in the notebook and compare it with the live map.",
+        "ja": "保存したOpenStreetMapのデータで区間数、距離、徒歩15分圏、エッジ媒介中心性を比較する。ノートブックで2か所目の通行止めを選び、地図と比べよう。"
       },
       "sources": [
         {
@@ -1044,8 +1044,8 @@
           "href": "https://osmnx.readthedocs.io/en/stable/getting-started.html"
         },
         {
-          "label": "OpenStreetMap · 南柏駅 / Minami-Kashiwa",
-          "href": "https://www.openstreetmap.org/#map=17/35.84463/139.95418"
+          "label": "OpenStreetMap · 南柏駅 → 麗澤大学 / Minami-Kashiwa → Reitaku",
+          "href": "https://www.openstreetmap.org/#map=16/35.8385/139.9540"
         },
         {
           "label": "OpenStreetMap · ODbL",

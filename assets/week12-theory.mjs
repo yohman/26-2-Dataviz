@@ -1,4 +1,4 @@
-import {roomSlide,room,sampleLabel} from './week12-room.mjs?v=room12';
+import {roomSlide,room} from './week12-room.mjs?v=names12';
 import {accounts,posts,aggregate,mentions,routes} from './week12-graph.mjs?v=force12';
 import {network,mountNetwork} from './week12-force.mjs?v=room12';
 
@@ -54,7 +54,7 @@ export function theory(id,title,j,seating){
     return spread(head(together?t('Link classmates who belong to the same group.','同じ班の学生同士を結ぶ。'):t('Connect each student to their project group.','一人ずつ、所属する班に結ぶ。'))+
       `<strong>${together?'4 × 3 ÷ 2':'4 + 1'}</strong>
       <p>${together?t('6 pairs in Group 17','17班の6組のペア'):t('4 students, 1 group, 4 links','学生4人、班1つ、線4本')}</p>
-      <small>${sampleLabel(j)?sampleLabel(j)+' · ':''}${together?t('One-mode projection','一モード射影'):t('Bipartite graph','二部グラフ')}</small>`,teamGraph(names,together,j));
+      <small>${seating?'':t('Simulated class · ','架空のクラス · ')}${together?t('One-mode projection','一モード射影'):t('Bipartite graph','二部グラフ')}</small>`,teamGraph(names,together,j));
   }
   if(['springs','atlas','density'].includes(id))return roomSlide(id,title,j);
 }
