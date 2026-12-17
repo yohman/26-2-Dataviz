@@ -91,8 +91,8 @@
     {
       "id": "credits",
       "label": {
-        "en": "Who was in Apollo 13?",
-        "ja": "『アポロ13』の出演者は？"
+        "en": "Who’s in Group 17?",
+        "ja": "17班は誰？"
       }
     },
     {
@@ -805,17 +805,17 @@
       "id": "credits",
       "kind": "net-credits",
       "title": {
-        "en": "Who was in Apollo 13?",
-        "ja": "『アポロ13』の出演者は？"
+        "en": "Who’s in Group 17?",
+        "ja": "17班は誰？"
       },
       "notes": {
-        "en": "Take five selected names from the credits. In this bipartite graph one type of node is an actor and the other type is a film. Each row connects unlike types. Select Kevin Bacon, then the film. How many edges would we need if the film node disappeared and we kept only co-stars?",
-        "ja": "出演者のうち5人を取り出す。俳優と映画という2種類の点があり、異なる種類の間だけに線を引く二部グラフ。ケヴィン・ベーコン、次に映画の点を選ぶ。映画の点を消して共演者同士を直接結ぶと、何本の線になる？"
+        "en": "Start with the four students in Group 17. Select a student and then Group 17. Students and groups are two kinds of nodes. Each edge records membership. If we remove the group node, how can we keep the information about who worked together?",
+        "ja": "17班の4人から始める。学生1人と17班を順に選ぶ。学生と班は2種類のノード。線は所属を表す。班の点を消したら、誰と誰が同じ班かをどう残せる？"
       },
       "sources": [
         {
-          "label": "Course sample · five films",
-          "href": "data/week12-cast.csv"
+          "label": "Week 9 · 班 / Groups",
+          "href": "lecture.html?week=9&slide=studio-seating"
         }
       ],
       "annotationPage": 39
@@ -824,17 +824,17 @@
       "id": "projection",
       "kind": "net-projection",
       "title": {
-        "en": "Who shared a film?",
-        "ja": "誰と誰が共演した？"
+        "en": "Who worked together?",
+        "ja": "誰と誰が同じ班？"
       },
       "notes": {
-        "en": "Each of the five actors has four partners. Divide by two because each unordered pair is counted twice. These ten edges form a complete subgraph, or clique, by construction. A single credit list can make a dense cluster even if the actors never met. Keep the film IDs as evidence. Imagine what a cast of 100 would do to this picture.",
-        "ja": "5人それぞれに相手が4人。同じ組を2回数えるので2で割り、共演は10組。こうして全員が結ばれた部分をクリークと呼ぶ。顔を合わせた証拠がなくても、同じ作品に出演しただけで密な塊ができる。根拠となる映画IDは残しておく。出演者が100人なら？"
+        "en": "Each of the four students has three teammates. Count each pair only once. Projecting a single group creates a clique of six links. These links describe membership. They do not establish friendship or how much each person contributed.",
+        "ja": "4人にそれぞれ3人の仲間がいる。同じペアを2回ずつ数えるため、2で割る。班を学生同士の関係に射影すると6本。全員がつながったクリークになる。分かるのは同じ班だということ。仲の良さや貢献度までは分からない。"
       },
       "sources": [
         {
-          "label": "Course sample · five films",
-          "href": "data/week12-cast.csv"
+          "label": "Week 9 · 班 / Groups",
+          "href": "lecture.html?week=9&slide=studio-seating"
         }
       ],
       "annotationPage": 40
@@ -843,12 +843,12 @@
       "id": "springs",
       "kind": "net-springs",
       "title": {
-        "en": "Why do groups form?",
-        "ja": "なぜ集まる？"
+        "en": "Our class",
+        "ja": "この教室のつながり"
       },
       "notes": {
-        "en": "Five films now supply five sets of ten edges. Each color marks one film. Red dots have two credits in this sample. Set springs to zero, then restore them. Linked pairs have a preferred distance. Repulsion pushes all nodes apart. Gravity pulls them toward the center, including disconnected nodes. Drag one point. Which neighbors follow? These are drawing forces. No film data changed.",
-        "ja": "映画5本、それぞれ共演10組。線の色は映画を示し、赤い点はこの中で2作品に出演した人。ばねをゼロにしてから戻す。つながる点の間隔を保つばね、すべての点を押し離す斥力、孤立した点も中心へ引く重力。点を引くと誰が動く？ どの操作でも出演記録は変わらない。"
+        "en": "The public example uses a fictional class. Begin with the 16 midterm groups. The colors stay with each group. Switch to department, then major. Which classmates move apart? Four students have no usable department match. Missing values never count as shared ties. Both instructors are outside the student groups. Turn springs down and back up. Gravity pulls inward and repulsion separates points. The link count stays fixed until we change the rule.",
+        "ja": "公開版では架空のデータを使用。中間発表の16班から始める。色は班を示す。学科、専攻の順に切り替えると誰と誰が離れる？ 学科を確認できなかった4人はその条件では結ばない。教員とSAは班の外にいる。ばねを弱めてから戻し、重力と斥力を変える。配置を変えても、線を引く条件が同じなら本数は変わらない。"
       },
       "sources": [
         {
@@ -856,8 +856,8 @@
           "href": "https://d3js.org/d3-force"
         },
         {
-          "label": "Course sample · five films",
-          "href": "data/week12-cast.csv"
+          "label": "Week 9 · 班 / Groups",
+          "href": "lecture.html?week=9&slide=studio-seating"
         }
       ],
       "annotationPage": 41
@@ -870,8 +870,8 @@
         "ja": "ForceAtlas2"
       },
       "notes": {
-        "en": "Compare the very same 20 actors and 50 edges. ForceAtlas2 uses attraction along edges and repulsion that grows with each endpoint’s degree plus one. Increasing scaling strengthens repulsion. Increase gravity to pull the graph together. This changes screen distance. It leaves the density at 50 of 190 possible undirected pairs, about 26%. Choose a dot to check its actual ties. A visible cluster is a hypothesis. Community detection requires a separate rule.",
-        "ja": "同じ20人、同じ50組で配置を変える。ForceAtlas2は線に沿って点を引き寄せ、両端の「次数＋1」の積に応じて反発を強める。斥力の倍率を上げ、次に重力を強める。画面上の距離が縮んでも、密度は可能な190組中50組、約26%のまま。点を選んで本当のつながりを確認する。見た目の塊は仮説。コミュニティを検出するには別の基準が必要。"
+        "en": "Try Interests. Two earlier submissions sharing a keyword can connect students in different groups. A thicker link means more shared keywords. These are topics of work, not personal traits. Topics instead uses broad categories assigned to midterm projects, such as football and games. ForceAtlas2 attracts linked nodes and weights repulsion by degree plus one. Select a person before switching rules. In the simulated critique, each group’s first listed member reviews the others. They each review the second member of the next group in sequence, wrapping around. Compare In and Out. Blue arrows enter the selected node, red ones leave. Size scales by degree with a visible minimum.",
+        "ja": "「関心」は過去の作品のキーワード。共通語が多いほど線が太い。本人の属性ではない。「テーマ」は中間発表の題材をサッカーやゲームなどに分類したもの。ForceAtlas2では線が点を引き寄せ、次数に1を足した値が斥力に影響する。点を選んだまま条件を変えてみる。仮想の講評では各班の名簿の先頭が他の班員を講評し、他の班員は次の班の2人目を講評する。最後は最初の班に戻る。選んだ点に入る矢印は青、出る矢印は赤。入次数と出次数で大きさを比べよう。"
       },
       "sources": [
         {
@@ -883,8 +883,8 @@
           "href": "https://graphology.github.io/standard-library/layout-forceatlas2.html"
         },
         {
-          "label": "Course sample · five films",
-          "href": "data/week12-cast.csv"
+          "label": "Week 9 · 班 / Groups",
+          "href": "lecture.html?week=9&slide=studio-seating"
         }
       ],
       "annotationPage": 42
@@ -898,13 +898,13 @@
         "ja": "密度はどれくらい？"
       },
       "notes": {
-        "en": "Changing gravity changed how tightly packed the graph looked. Did its density change? With 20 actors, there are 20 × 19 ÷ 2 possible unordered pairs. Fifty of those 190 pairs share a film in this sample. Toggle the missing pairs. The 140 dotted guides carry no cast evidence and exert no force. These five films are a selection. A missing edge says nothing about films outside our sample. On a street map, can we move a dot as freely?",
-        "ja": "重力を強くすると図は密集して見えた。グラフの密度も変わった？ 20人の組は20 × 19 ÷ 2＝190通り。この5作品で共演したのは50組。残りの140組を点線で表示する。点線は補助線で、力は働かない。ここに線のない2人が別の映画で共演している可能性はある。では、道路地図の点も自由に動かしてよいだろうか？"
+        "en": "Select Group. With 63 students and two staff there are 65 × 64 ÷ 2 = 2,080 possible pairs. Fifteen groups of four plus one group of three give 93 ties, or 4.5%. Compare with Topics. All 65 people remain, but the rule changes. In the simulated critique, direction matters and 4,160 ordered pairs are possible. On a map, can we move a dot as freely?",
+        "ja": "「班」に戻す。学生63人と授業担当2人。可能な組は65 × 64 ÷ 2＝2,080組。4人班が15、3人班が1なので、線は93本で密度4.5%。「テーマ」に変えると？ 仮想の講評は向きを区別するため、可能な組は4,160。では、地図の上でも点を自由に動かせる？"
       },
       "sources": [
         {
-          "label": "Cast sample",
-          "href": "data/week12-cast.csv"
+          "label": "Week 9 · 班 / Groups",
+          "href": "lecture.html?week=9&slide=studio-seating"
         }
       ]
     },
@@ -916,13 +916,13 @@
         "ja": "この点、動かせる？"
       },
       "notes": {
-        "en": "Switch from social space to geographic space. Here coordinates locate real junctions and endpoints. A segment can bend without creating a new junction. Tap a dot and count its neighbors. Parallel segments can share endpoints. This historical West Oakland extract has 47 nodes and 61 segments. For this exercise we model every segment in both directions. Real routing needs mode, access and one-way checks.",
-        "ja": "映画の図と違い、この点には緯度と経度がある。道が曲がっても、分岐がなければ一つの区間として扱える。点を選び、隣の点と接続区間を数える。同じ2点を結ぶ別の道もある。ウェストオークランドの過去の抜粋には47点、61区間があり、授業では全区間を双方向と仮定。実際には通行条件や一方通行の確認が必要。"
+        "en": "Switch from social space to Minami-Kashiwa Station. A dot is a junction or endpoint. Click one and count the neighbors. A bend in the street need not add a node. This OpenStreetMap extract contains 161 nodes and 224 physical segments. OSMnx represents each segment in both directions for this walking model.",
+        "ja": "南柏駅の周辺に移る。交差点や行き止まりが点になる。点を選んで隣の点を数えてみよう。道が曲がっていても交差点とは限らない。OpenStreetMapの道路を抽出した点161個、区間224本。歩行モデルでは各区間を双方向に通れると仮定する。"
       },
       "sources": [
         {
-          "label": "OSMnx · West Oakland sample",
-          "href": "https://github.com/gboeing/osmnx/blob/main/tests/input_data/West-Oakland.osm.bz2"
+          "label": "OpenStreetMap · 南柏駅 / Minami-Kashiwa",
+          "href": "https://www.openstreetmap.org/#map=17/35.84463/139.95418"
         },
         {
           "label": "OpenStreetMap · ODbL",
@@ -939,13 +939,13 @@
         "ja": "区間が最も少ない道"
       },
       "notes": {
-        "en": "Use the same rule we used to count links to Kevin Bacon. Every segment costs one. Breadth-first search gives five segments between A and B. Ask the class whether they would walk this route. Which column is missing from the calculation?",
-        "ja": "ケヴィン・ベーコンまでのつながりと同様、各区間を1と数える。幅優先探索でAからBへ最少5区間。自分ならこの道を歩く？ 計算に使っていない列は何だろう？"
+        "en": "Between A and B near the station, count each segment once. Breadth-first search finds a route of eight edges. It covers 400 m. Would you walk this route? What did we leave out of the cost?",
+        "ja": "南柏駅の近くでAからBへ。1区間を1と数えると、幅優先探索では最少8区間で400 mになる。この道を歩く？ 計算に入っていないのは何？"
       },
       "sources": [
         {
-          "label": "OSMnx · West Oakland sample",
-          "href": "https://github.com/gboeing/osmnx/blob/main/tests/input_data/West-Oakland.osm.bz2"
+          "label": "OpenStreetMap · 南柏駅 / Minami-Kashiwa",
+          "href": "https://www.openstreetmap.org/#map=17/35.84463/139.95418"
         },
         {
           "label": "OpenStreetMap · ODbL",
@@ -962,13 +962,13 @@
         "ja": "距離が最も短い道"
       },
       "notes": {
-        "en": "Use length in metres as the cost of each edge. Dijkstra’s algorithm accumulates nonnegative costs and expands the least costly frontier first. Eight short segments add up to 155 m, about 269 m less than the five-segment route before rounding. Close the first footpath in both directions. The best remaining route is 425 m. Would a route with steps work for everyone?",
-        "ja": "各区間の長さをコストにする。ダイクストラ法では負でないコストを足し、累積コストの小さい地点から順に確定する。短い8区間で155 m。最初の歩道を双方向とも閉じると、最短でも425 m。もし途中に階段があったら、誰にとっても最短だろうか？"
+        "en": "Use length as cost. Dijkstra finds a 231 m walk in ten segments. Close the highlighted route’s 40 m footpath in both directions and the shortest remaining walk is 329 m. The closure is hypothetical. Check steps and crossings before interpreting this as an accessible route.",
+        "ja": "距離をコストにするとダイクストラ法では10区間で231 m。経路上の約40 mの歩道を仮に両方向とも閉じると、最短距離は329 m。階段や横断箇所によっても歩ける道は変わる。"
       },
       "sources": [
         {
-          "label": "OSMnx · West Oakland sample",
-          "href": "https://github.com/gboeing/osmnx/blob/main/tests/input_data/West-Oakland.osm.bz2"
+          "label": "OpenStreetMap · 南柏駅 / Minami-Kashiwa",
+          "href": "https://www.openstreetmap.org/#map=17/35.84463/139.95418"
         },
         {
           "label": "OpenStreetMap · ODbL",
@@ -985,13 +985,13 @@
         "ja": "どこまで歩ける？"
       },
       "notes": {
-        "en": "At 80 metres per minute, three minutes buys 240 metres. The dashed circle shows straight-line reach. Gold marks reachable nodes along the network, including A. Close the footpath and watch 17 become 7. The count measures junctions and endpoints within this extract. To study equity, connect homes and services, model barriers and test walking speeds. A boundary can hide routes outside the sample.",
-        "ja": "分速80 mなら3分で240 m。破線の円は直線距離、金色の点は道に沿って到達できる地点。出発点も含む。歩道を閉じると17点から7点に減る。数えたのはこの範囲の点。人口や施設への影響を調べるには住宅や目的地、段差、歩行速度の違いを加えよう。範囲外の迂回路にも注意。"
+        "en": "At 80 m per minute the circle has a radius of 240 m after three minutes. Gold dots count reachable network nodes, including A. Closing the footpath reduces the count from 44 to 36. Which homes, shops or facilities might lose access? Routes outside this small extract are excluded.",
+        "ja": "分速80 mで3分なら円の半径は240 m。黄色い点はAを含めて道路に沿って行ける地点。仮に歩道を閉じると44から36に減る。どの住宅や店、施設に影響がある？ 範囲外の迂回路は計算に入らない。"
       },
       "sources": [
         {
-          "label": "OSMnx · West Oakland sample",
-          "href": "https://github.com/gboeing/osmnx/blob/main/tests/input_data/West-Oakland.osm.bz2"
+          "label": "OpenStreetMap · 南柏駅 / Minami-Kashiwa",
+          "href": "https://www.openstreetmap.org/#map=17/35.84463/139.95418"
         },
         {
           "label": "OpenStreetMap · ODbL",
@@ -1009,8 +1009,8 @@
         "ja": "Mioの役割を果たす道は？"
       },
       "notes": {
-        "en": "Mio lay on both shortest paths from Aki to Sora. Now count the share of shortest paths passing through each street segment across all ordered pairs of distinct nodes. Split ties equally and add the two directions of each segment. The highlighted stretch of 8th Street scores 27.8% in this small sample. Click another segment to compare. This models equal demand for every pair. Measured pedestrian flows, trip origins, street conditions and a wider study boundary could tell a different story.",
-        "ja": "AkiからSoraへの最短経路は2本ともMioを通った。今度は異なる全地点のペアで最短経路を求め、各区間を通る割合を数える。同じ長さの経路は均等に配分し、往復の値を足す。黄色の8th Streetの区間はこの範囲で27.8%。別の線を選んで比較する。全地点間の需要が同じと仮定した計算で、実際の歩行者数や道路状況、対象範囲で解釈は変わる。"
+        "en": "Every pair of distinct nodes gets equal demand. Split ties among equally short routes and sum both directions of each segment. The most central segment carries 50.3% of modeled shortest paths in this extract. Is that plausible? Check railway crossings, missing links and the boundary before drawing conclusions about actual foot traffic.",
+        "ja": "全地点間の移動を同じ重みで扱い、最短経路が複数あれば均等に分ける。各区間は両方向を合計。最も集中する区間はこの範囲で50.3%。実際の人通りを論じる前に線路を渡る場所、地図の欠落、範囲の切り方を確かめよう。"
       },
       "sources": [
         {
@@ -1018,8 +1018,8 @@
           "href": "https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.centrality.edge_betweenness_centrality.html"
         },
         {
-          "label": "OSMnx · West Oakland sample",
-          "href": "https://github.com/gboeing/osmnx/blob/main/tests/input_data/West-Oakland.osm.bz2"
+          "label": "OpenStreetMap · 南柏駅 / Minami-Kashiwa",
+          "href": "https://www.openstreetmap.org/#map=17/35.84463/139.95418"
         },
         {
           "label": "OpenStreetMap · ODbL",
@@ -1035,8 +1035,8 @@
         "ja": "OSMnx"
       },
       "notes": {
-        "en": "Open the Python notebook. Inspect a node and the u, v, key, length of an edge. Reproduce both routes and the access calculation, then rank streets by their role on shortest paths. Test a different closure. The optional last cell downloads a walking network near Minami-Kashiwa. Live requests depend on the map service. What could a school, transit agency or neighborhood group use this for?",
-        "ja": "Pythonノートを開き、点と線の表を確認する。u、v、key、lengthに注目。二つの経路と到達圏を再現し、最短経路が集中する区間を探す。別の道を閉じたら？ 最後に任意で南柏駅周辺の歩行ネットワークを取得できる。地図サービスの稼働状況に依存する。通学路やバス停の配置にどう使えるだろう？"
+        "en": "Run the notebook on the saved Minami-Kashiwa extract. Compare hops, meters, a closure, three-minute access and edge betweenness. The optional live download expands the area to one kilometer around the station.",
+        "ja": "保存した南柏のデータで区間数、距離、仮の通行止め、徒歩3分圏、エッジ媒介中心性を比較する。最後の任意実習では駅周辺1 kmまで取得範囲を広げる。"
       },
       "sources": [
         {
@@ -1044,8 +1044,8 @@
           "href": "https://osmnx.readthedocs.io/en/stable/getting-started.html"
         },
         {
-          "label": "OSMnx · West Oakland sample",
-          "href": "https://github.com/gboeing/osmnx/blob/main/tests/input_data/West-Oakland.osm.bz2"
+          "label": "OpenStreetMap · 南柏駅 / Minami-Kashiwa",
+          "href": "https://www.openstreetmap.org/#map=17/35.84463/139.95418"
         },
         {
           "label": "OpenStreetMap · ODbL",

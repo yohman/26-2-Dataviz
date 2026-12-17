@@ -1,9 +1,10 @@
-import {accounts,posts,aggregate,mentions,films,project,routes} from './week12-graph.mjs?v=force12';
-import {network,mountNetwork} from './week12-force.mjs?v=force12';
+import {roomSlide,room,sampleLabel} from './week12-room.mjs?v=room12';
+import {accounts,posts,aggregate,mentions,routes} from './week12-graph.mjs?v=force12';
+import {network,mountNetwork} from './week12-force.mjs?v=room12';
 
 const ink='#201d19',blue='#254f96',red='#b62b44',tones=[red,blue,'#34715b','#a36b20','#794469'];
 const rows=posts.map(ids=>ids.map(i=>accounts[i][0]));
-const cast=project(films);
+
 const paths=routes(mentions,0,4);
 const hop=paths[0].length-1;
 
@@ -12,29 +13,23 @@ function postsGraph(count){
   const nodes=accounts.map(([name,x,y],id)=>({id,name,x,y,above:id===1,r:37,size:42,color:tones[id]}));
   return network({title:'Aki · Ren · Yui · Mio · Sora',nodes,edges,box:'1040 610'});
 }
-function filmGraph(projected){
-  const {people,links}=project([films[2]]);
-  const nodes=people.map((name,id)=>{
-    const a=id*Math.PI*2/5-Math.PI/2;
-    return {id,name,x:450+292*Math.cos(a),y:345+264*Math.sin(a),r:32,size:33,color:ink,above:id===0};
+function teamGraph(names,projected,j){
+  const nodes=names.map((name,id)=>{
+    const a=id*Math.PI*2/names.length-Math.PI/2;
+    return {id,name,x:450+302*Math.cos(a),y:345+240*Math.sin(a),r:34,size:36,color:ink,above:id===0};
   });
-  if(!projected)nodes.push({id:5,name:'Apollo 13',x:450,y:345,r:43,size:36,color:red});
-  const edges=projected?links.map(({a,b},i)=>({a,b,width:6,color:blue,delay:i*.11})):
-    people.map((_,a)=>({a,b:5,color:red,delay:a*.12}));
-  return network({nodes,edges,title:'Apollo 13',box:'900 710'});
-}
-function castGraph(layout){
-  const nodes=cast.people.map((name,id)=>{
-    const angle=id*2.4;
-    const credits=films.filter(f=>f.includes(name));
-    return {id,name,minor:true,r:credits.length===2?23:15,color:credits.length===2?red:ink,
-      x:400+210*Math.cos(angle),y:355+210*Math.sin(angle),relation:credits.map(f=>f[0]).join(' · ')};
-  });
-  const edges=cast.links.map(({a,b,films})=>({a,b,width:4,color:tones[films[0]]}));
-  return network({nodes,edges,title:'20 actors · 50 pairs',box:'800 710',layout});
+  const edges=[];
+  for(const n of nodes){
+    if(projected){
+      for(let b=0;b<n.id;b++)edges.push({a:b,b:n.id,color:blue,width:6,delay:edges.length*.11});
+    }else edges.push({a:n.id,b:names.length,color:red,delay:n.id*.12});
+  }
+  const title=j?'17班':'Group 17';
+  if(!projected)nodes.push({id:names.length,name:title,x:450,y:345,r:42,size:33,color:red});
+  return network({nodes,edges,title,box:'900 710'});
 }
 
-export function theory(id,title,j){
+export function theory(id,title,j,seating){
   const t=(a,b)=>j?b:a;
   const head=sub=>`<header><h1>${title}</h1><p>${sub}</p></header>`;
   const spread=(copy,graph)=>`<section class="nw nw-theory nw-${id}"><div>${copy}</div><div class="nw-field">${graph}</div></section>`;
@@ -55,34 +50,13 @@ export function theory(id,title,j){
   }
   if(id==='credits'||id==='projection'){
     const together=id==='projection';
-    return spread(head(together?t('Join two actors if they share a credit.','同じ映画に出演した俳優同士を結ぶ。'):t('Connect each actor to the film.','俳優と、その出演作を結ぶ。'))+
-      `<strong>${together?'5 × 4 ÷ 2':'5 + 1'}</strong>
-      <p>${together?t('10 pairs of actors','共演した10組'):t('5 actors, 1 film, 5 credits','俳優5人、映画1本、出演記録5件')}</p>
-      <small>${together?t('One-mode projection','一モード射影'):t('Bipartite graph','二部グラフ')}</small>`,filmGraph(together));
+    const names=room(seating,j).filter(p=>p.group?.[0]==='17').map(p=>p.name);
+    return spread(head(together?t('Link classmates who belong to the same group.','同じ班の学生同士を結ぶ。'):t('Connect each student to their project group.','一人ずつ、所属する班に結ぶ。'))+
+      `<strong>${together?'4 × 3 ÷ 2':'4 + 1'}</strong>
+      <p>${together?t('6 pairs in Group 17','17班の6組のペア'):t('4 students, 1 group, 4 links','学生4人、班1つ、線4本')}</p>
+      <small>${sampleLabel(j)?sampleLabel(j)+' · ':''}${together?t('One-mode projection','一モード射影'):t('Bipartite graph','二部グラフ')}</small>`,teamGraph(names,together,j));
   }
-  if(id==='density'){
-    const possible=cast.people.length*(cast.people.length-1)/2;
-    return spread(head(t('How many pairs share a film?','共演したのは何組？'))+
-      `<strong>${cast.links.length} / ${possible}</strong>
-      <p>${t('26.3% of all possible pairs','可能な組の26.3%')}</p>
-      <button data-all aria-pressed="false"></button><output data-credit aria-live="polite">${t('Select an actor to see their co-stars.','点を選んで共演者を確認。')}</output>`,castGraph('atlas'));
-  }
-  if(id==='springs'||id==='atlas'){
-    const atlas=id==='atlas';
-    const controls=atlas?[
-      ['scalingRatio',t('Repulsion','斥力'),.5,1.65,.05,1,t('Spread the graph out','点同士を遠ざける')],
-      ['gravity',t('Gravity','重力'),0,7,.1,1,t('Pull toward the center','中心へ引き寄せる')]
-    ]:[
-      ['spring',t('Springs','ばね'),0,.65,.01,.22,t('Hold linked pairs together','つながる点の間隔を保つ')],
-      ['repulsion',t('Repulsion','斥力'),0,3000,50,1250,t('Push all nodes apart','すべての点が反発する')],
-      ['gravity',t('Gravity','重力'),0,.14,.005,.035,t('Draw nodes inward','中心へ引き寄せる')]
-    ];
-    return spread(head(atlas?t('The more neighbors a node has, the harder it pushes.','つながりの多い点ほど強く反発する。'):t('20 actors. 50 pairs. What moves?','俳優20人、共演50組。何が動く？'))+
-      `<div class="nw-ranges">${controls.map(([key,name,min,max,step,val,detail])=>`<label><em>${val}</em><b>${name}</b><span>${detail}</span>
-      <input type="range" aria-label="${name}" data-force="${key}" min="${min}" max="${max}" step="${step}" value="${val}"></label>`).join('')}</div>
-      <button data-reset>↺ ${t('Reset','初期値に戻す')}</button>
-      <output aria-live="polite" data-credit>${t('One color per film. Red dots appear in two films.','線の色は作品ごと。赤い点は2作品に出演。')}</output>`,castGraph(id));
-  }
+  if(['springs','atlas','density'].includes(id))return roomSlide(id,title,j);
 }
 
 export function bindTheory(root,id,j,d3,graphs){
@@ -121,24 +95,5 @@ export function bindTheory(root,id,j,d3,graphs){
     };
     $('[data-reverse]').onclick=()=>{forward=!forward;display();};
     display();
-  }
-  if(id==='density'){
-    const toggle=$('[data-all]');
-    const show=all=>{
-      toggle.setAttribute('aria-pressed',String(all));
-      toggle.textContent=all?t('Hide missing pairs','補助線を隠す'):t('Show missing pairs','共演のない組も表示');
-      graphs[0].guides(all);
-    };
-    toggle.onclick=()=>show(toggle.getAttribute('aria-pressed')!=='true');
-    show(false);
-  }
-  const sliders=[...root.querySelectorAll('[data-force]')];
-  if(sliders.length){
-    const tune=()=>graphs[0].tune(Object.fromEntries(sliders.map(el=>[el.dataset.force,+el.value])));
-    sliders.forEach(el=>{
-      el.oninput=()=>{el.parentNode.querySelector('em').textContent=el.value;tune();};
-      for(const type of ['touchstart','pointerdown'])el.addEventListener(type,e=>e.stopPropagation());
-    });
-    $('[data-reset]').onclick=()=>{sliders.forEach(el=>{el.value=el.defaultValue;el.parentNode.querySelector('em').textContent=el.value;});tune();};
   }
 }

@@ -138,19 +138,44 @@ test('The same data support the reveals, shortest paths and the cast projection'
   assert.equal(isolated.nodes.length,3);
   assert.equal(isolated.links.length,1);
 });
-test('The Oakland example agrees with OSMnx routes and the three-minute catchment',()=>{
-  for(const [options,n,m] of [[{unit:true},5,425],[{},8,155],[{closed:true},5,425]]){
+test('The Minami-Kashiwa example agrees with OSMnx routes and the three-minute catchment',()=>{
+  for(const [options,n,m] of [[{unit:true},8,400],[{},10,231],[{closed:true},10,329]]){
     const result=walk(options);
     assert.equal(result.path.length,n);
     assert.equal(Math.round(result.length),m);
-    if(!options.unit)assert.equal([...result.dist.values()].filter(x=>x<=240).length,options.closed?7:17);
+    if(!options.unit)assert.equal([...result.dist.values()].filter(x=>x<=240).length,options.closed?36:44);
   }
 });
 
-import {loadScores,streets} from '../assets/week12-oakland.mjs';
+import {loadScores,streets} from '../assets/week12-minami.mjs';
 test('Betweenness is aligned with the two-way physical segments',()=>{
   assert.equal(loadScores.length,streets.edges.length);
   const peak=Math.max(...loadScores);
-  assert.equal(streets.edges[loadScores.indexOf(peak)][4],'8th Street');
-  assert.equal((100*peak).toFixed(1),'27.8');
+  assert.equal(streets.nodes.length,161);
+  assert.equal(streets.edges.length,224);
+  assert.equal((100*peak).toFixed(1),'50.3');
+});
+
+import {room,ties} from '../assets/week12-room.mjs';
+test('Class rules keep identities, count each shared pair once and distinguish in from out',()=>{
+  const seating=JSON.parse(read('data/week09-seating.json'));
+  for(const j of [false,true]){
+    const people=room(seating,j);
+    assert.equal(people.length,65);
+    assert.deepEqual(people,room(null,j));
+    assert.ok(people.slice(0,63).every(p=>/^S[0-9]{2}$/.test(p.name)));
+    for(const [rule,total] of Object.entries({group:93,department:436,major:267,topic:261,interest:613,critique:94})){
+      const {edges,metrics,possible,directed}=ties(people,rule);
+      assert.equal(possible,directed?4160:2080);
+      assert.equal(edges.length,total);
+      assert.equal(new Set(edges.map(e=>e.a+'-'+e.b)).size,total);
+      assert.ok(edges.every(e=>e.a!==e.b));
+      assert.equal(metrics.slice(-2).reduce((sum,n)=>sum+n.degree,0),0);
+      assert.equal(metrics.reduce((sum,n)=>sum+n.degree,0),2*total);
+      if(directed){
+        assert.ok(metrics.some(m=>m.in!==m.out));
+        for(const k of ['in','out'])assert.equal(metrics.reduce((sum,m)=>sum+m[k],0),total);
+      }
+    }
+  }
 });

@@ -28,8 +28,10 @@ image: assets/images/week12/bacon.png
 
 - [Lecture slides](lecture.html?week=12) {slides}
 
+- [Class network · クラスのネットワーク](lecture.html?week=12&slide=springs) {reference}
 - [ForceAtlas2](lecture.html?week=12&slide=atlas) {reference}
-- [OSMnx · West Oakland](lecture.html?week=12&slide=streets) {reference}
+- [OSMnx · 南柏駅 / Minami-Kashiwa](lecture.html?week=12&slide=streets) {reference}
+- [Street data · 南柏駅周辺](data/minami-kashiwa.osm.bz2) {data}
 - [Python · OSMnx](data/week12-streets.ipynb) {data}
 
 ## In Class Activities

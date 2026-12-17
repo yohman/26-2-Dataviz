@@ -290,7 +290,7 @@
 .nw-map path {fill:none;stroke:#627286;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
 .nw-map circle {fill:#fbf6e9;cursor:pointer;transition:opacity .2s}
 .nw-map .radius {fill:#70cbf816;stroke:#8fcbe7;stroke-dasharray:5 6}
-.nw-map .route {animation:nw-trace .28s var(--lag) both;stroke-dasharray:1;stroke:#ffd05a;stroke-width:7}
+.nw-map .route {animation:nw-trace .18s var(--lag) both;stroke-dasharray:1;stroke:#ffd05a;stroke-width:7}
 .nw-map .reached,.nw-map .adjacent {stroke:#ffd05a;stroke-width:6}
 .nw-map .in-range,.nw-map .end {fill:#ffd05a}
 .nw-map .closure {stroke:#ff5d54;stroke-width:6;pointer-events:none}
@@ -445,3 +445,49 @@
  .nw-chronicles-clock nav button {font-size:4cqw;min-width:12cqw}
  .nw-chronicles-clock [data-replay] {font-size:6cqw}
 }
+
+/* Class laboratory. Keep people in the same color as the edge rule changes. */
+.nw-room {display:grid;grid-template-columns:39% minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;align-items:center;padding:4cqh 3cqw 3cqh 5cqw;gap:1cqh 2cqw}
+.week11-viewport .nw-room h1 {font-size:min(5cqw,8.2cqh);line-height:1.07;text-wrap:balance}
+.nw-room nav,.room-size {display:flex;flex-wrap:wrap;gap:.8cqh 1.35cqw;align-items:baseline}
+.nw-room nav {margin:4cqh 0 1.8cqh}
+.nw-room button,.room-size {font-size:min(1.63cqw,2.85cqh);text-decoration:none;color:#746b64;font-weight:500;margin:0}
+.nw-room button[aria-pressed=true],.nw-room button:hover {color:var(--red);text-decoration:underline;text-underline-offset:.24em}
+.nw-room button[hidden] {display:none}
+.nw-room [data-definition] {color:var(--blue);font-size:min(1.7cqw,3.2cqh);font-weight:650}
+.room-size {margin:3cqh 0}
+.room-size span {color:var(--ink);font-weight:700}
+.room-force {position:relative;padding-right:3cqw}
+.room-force label {display:grid;align-items:center;grid-template-columns:33% 1fr 20%;padding:.9cqh 0;font-size:min(1.6cqw,3cqh)}
+.room-force input {width:100%;accent-color:var(--red);cursor:ew-resize;touch-action:none}
+.room-force em {font:400 .81em "DM Mono",monospace;text-align:right}
+.room-force button {position:absolute;top:0;right:0;font-size:2cqw;color:var(--ink)}
+.nw-room output {grid-column:1/-1;font-size:min(1.5cqw,2.6cqh);min-height:2.8em;color:var(--blue);text-wrap:pretty}
+.nw-room strong {display:block;font:500 min(7cqw,11cqh)/1.15 var(--deck-serif);color:var(--red)}
+.nw-room [data-all] {color:var(--ink);text-decoration:underline;margin-top:1.5cqh}
+.nw-room [data-edge] {opacity:.28}
+.nw-room [data-edge].nw-lit {opacity:1}
+.nw-room [data-edge].nw-dim {opacity:.023}
+.nw-room .nw-tag {font-size:21px;stroke-width:8;pointer-events:none}
+.nw-room .room-name {display:none}
+.nw-room .room-caption {font-size:24px;fill:var(--red)}
+.nw-room [data-person]:is(:hover,:focus-visible):not([aria-pressed=true]) .room-name {display:block;font-size:24px}
+.nw-room [data-person] > circle {r:16}
+.nw-room .nw-missing {stroke-opacity:.045;stroke-width:1}
+@container (aspect-ratio < 1) {
+ .nw-room {grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) auto;padding:3cqh 5cqw}
+ .week11-viewport .nw-room h1 {font-size:7.6cqw}
+ .nw-room nav,.room-size {margin:1.4cqh 0;gap:.45cqh 3.4cqw}
+ .nw-room button,.room-size,.nw-room [data-definition],.room-force label {font-size:min(3.7cqw,2.2cqh)}
+ .room-force {padding-right:7cqw}
+ .room-force label {padding:.2cqh 0}
+ .nw-room output {font-size:min(3.25cqw,2cqh)}
+ .nw-room strong {font-size:9cqw;display:inline-block;margin-right:5cqw}
+}
+
+.nw-map path.tracks {stroke:#536077;stroke-width:1.5;stroke-dasharray:5 3;pointer-events:none}
+.nw-map .scale {stroke:#fff;stroke-width:1.6;pointer-events:none}
+.nw-map .street-names text {fill:#c6d0dc;font-size:17px;stroke-width:4}
+.nw-map .street-names {pointer-events:none}
+.nw-map path.closure {pointer-events:none}
+.nw-map [data-segment]:not(.adjacent,.reached,.route){stroke-width:2}

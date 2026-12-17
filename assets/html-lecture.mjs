@@ -3,7 +3,7 @@ import {renderWeek8,bindWeek8} from './week08-visuals.mjs?v=marker-20261120';
 import {renderWeek9,bindWeek9} from './week09-visuals.mjs?v=w9-seating-en-20261127';
 import {renderWeek10} from './week10-visuals.mjs?v=midterm-ink-20261203';
 import {renderWeek11} from './week11-visuals.mjs?v=w11-earthquake-downloads';
-import {renderWeek12,bindWeek12} from './week12-visuals.mjs?v=cast12';
+import {renderWeek12,bindWeek12} from './week12-visuals.mjs?v=room12';
 const $=s=>document.querySelector(s),params=new URLSearchParams(location.search),stage=$('[data-stage]'),surface=$('[data-surface]'),slide=$('[data-slide]'),viewer=$('.html-deck');
 const requestedWeek=Number(params.get('week')),week=[8,9,10,11,12].includes(requestedWeek)?requestedWeek:7;
 if(week===11||week===12){
@@ -18,7 +18,7 @@ if(week===11||week===12){
  };
 }
 const releaseFiles={9:'09-studio-test-improve.md',10:'10-midterm-presentations.md',11:'11-maps-spatial-thinking.md',12:'12-networks-multiview.md'};
-const revisions={12:'cast12',9:'midterm-prep-20261203',10:'midterm-ink-20261203',11:'snow-overlay-20261211'};
+const revisions={12:'room12',9:'midterm-prep-20261203',10:'midterm-ink-20261203',11:'snow-overlay-20261211'};
 const allowedReturn=safeDeckReturn(params.get('return'),week);
 const returnParams=new URL(allowedReturn,location.href).searchParams;
 const preview=['127.0.0.1','localhost','[::1]'].includes(location.hostname)||params.has('p')||returnParams.has('p');
@@ -56,7 +56,7 @@ function bars(){const rows=data.scatter.filter(r=>names[r.country]&&Number.isFin
 function table(headers,rows,classes=''){return `<table class="slide-table ${classes}"><thead><tr>${headers.map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map(v=>`<td${v===''?' class="missing-cell"':''}>${v===''?(ja()?'空欄':'blank'):esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;}
 const layout=html=>`<div class="slide-layout">${html}</div>`;
 function renderVisual(s){
- if(week===12)return renderWeek12(s,{ja:ja()});
+ if(week===12)return renderWeek12(s,{ja:ja(),seating});
  if(week===11)return renderWeek11(s,{ja:ja(),preview});
  if(week===10)return renderWeek10(s,{ja:ja()});
  if(week===9)return renderWeek9(s,{ja:ja(),seating});
@@ -149,6 +149,10 @@ async function start(){
   const path=`content/slides/week${String(week).padStart(2,'0')}.json`;
   const load=async url=>{const response=await fetch(url,{cache:'no-cache'});if(!response.ok)throw new Error('Unavailable');return response.json();};
   [deck,data,seating]=await Promise.all([load(revisions[week]?`${path}?v=${revisions[week]}`:path),week<9?load('data/week07-examples.json?v=20261112'):null,week===9||week===12?load('data/week09-seating.json?v=group17-20261127').catch(()=>null):null]);
+  if(week===12&&seating&&['localhost','127.0.0.1','[::1]'].includes(location.hostname)){
+    const {prepareRoom}=await import('./week12-room.mjs?v=room12');
+    await prepareRoom();
+  }
   if(week===9)for(const item of deck.slides.filter((item,i)=>item.image&&((i>0&&i<7)||item.kind==='studio-opening'))){
    const img=new Image();img.referrerPolicy='no-referrer';img.src=item.image;
   }

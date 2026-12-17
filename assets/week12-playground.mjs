@@ -1,5 +1,5 @@
 import {gexf,sketch,xml} from './week12-graph.mjs?v=force12';
-import {network,mountNetwork} from './week12-force.mjs?v=force12';
+import {network,mountNetwork} from './week12-force.mjs?v=room12';
 
 const seed='AK, Ryunosuke\nRyunosuke, Moriumi\nMoriumi, AK';
 let draft=seed;

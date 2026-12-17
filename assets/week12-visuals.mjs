@@ -1,11 +1,12 @@
-import {chronicles,bindChronicles,cues} from './week12-chronicles.mjs?v=cast12';
-import {classroom,bindClassroom} from './week12-class.mjs?v=cast12';
-import {streetSlide,bindStreets} from './week12-streets.mjs?v=force12';
-import {theory,bindTheory} from './week12-theory.mjs?v=force12';
+import {bindRoom} from './week12-room.mjs?v=room12';
+import {chronicles,bindChronicles,cues} from './week12-chronicles.mjs?v=room12';
+import {classroom,bindClassroom} from './week12-class.mjs?v=room12';
+import {streetSlide,bindStreets} from './week12-streets.mjs?v=room12';
+import {theory,bindTheory} from './week12-theory.mjs?v=room12';
 import {accounts,posts,mentions,xml} from './week12-graph.mjs?v=force12';
 
-import {network,mountNetwork} from './week12-force.mjs?v=cast12';
-import {playground,playgroundMarkup} from './week12-playground.mjs?v=force12';
+import {network,mountNetwork} from './week12-force.mjs?v=room12';
+import {playground,playgroundMarkup} from './week12-playground.mjs?v=room12';
 const palette=['#b62b44','#26519a','#34715b','#a36b20','#794469'];
 const artPath='assets/images/week12/';
 const gephi='https://lite.gephi.org/?file='+encodeURIComponent('https://yohman.github.io/26-2-Dataviz/data/week12-mentions.gexf');
@@ -51,10 +52,10 @@ const table=(head,rows,interactive=false)=>`<table><thead><tr>${head.map(h=>`<th
   `<tr ${interactive?`data-pair="${i}" tabindex="0"`:''}>${row.map(value=>`<td>${value}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 
 
-export function renderWeek12(s,{ja:j=false}={}){
+export function renderWeek12(s,{ja:j=false,seating}={}){
   const t=(en,ja)=>j?ja:en,id=s.id,title=xml(s.title[j?'ja':'en']);
   const head=(h,sub='')=>`<header><h1>${h}</h1>${sub?`<p>${sub}</p>`:''}</header>`;
-  const lesson=theory(id,title,j)||streetSlide(id,title,j);
+  const lesson=theory(id,title,j,seating)||streetSlide(id,title,j);
   if(lesson)return lesson;
   const wrap=(body,cls='')=>`<section class="nw nw-${id} ${cls}">${body}</section>`;
   const photo=(src,alt,name,sub)=>wrap(picture(src,alt)+head(name,sub),'nw-photo');
@@ -132,6 +133,7 @@ export function renderWeek12(s,{ja:j=false}={}){
 export function bindWeek12(slide,s,j=false,{seating,forward,initial,sync}={}){
   const root=slide.querySelector('.nw');
   if(root.matches('.nw-chronicles-clock'))return bindChronicles(root,s.id,j,sync,initial);
+  if(root.matches('.nw-room'))return bindRoom(root,s.id,j,seating);
   if(root.matches('.nw-classroom'))return bindClassroom(root,s.id,j,seating,forward,initial);
   if(root.querySelector('.nw-map'))return bindStreets(root,s.id,j);
   if(!root.querySelector('[data-network],.nw-draft'))return;
@@ -152,10 +154,7 @@ export function bindWeek12(slide,s,j=false,{seating,forward,initial,sync}={}){
     }
     const rows=root.querySelectorAll('[data-pair]');
     const graphs=[];
-    const credit=root.querySelector('[data-credit]');
-    const hint=credit?.textContent;
     function selection(n,edge,near){
-      if(credit)credit.textContent=n?n.name+' · '+(near.size-1)+(j?'人と共演':' co-stars')+' · '+n.el.dataset.relation:hint;
       root.querySelectorAll('.nw-unreachable,.nw-hop').forEach(el=>el.classList.remove('nw-unreachable','nw-hop'));
       for(const el of root.querySelectorAll('[data-account]'))el.classList.toggle('found',el.dataset.account===n?.name);
 

@@ -1,9 +1,9 @@
-import {streets,loadScores} from './week12-oakland.mjs';
+import {streets,loadScores} from './week12-minami.mjs?v=room12';
 import {xml} from './week12-graph.mjs?v=force12';
 
 const {nodes,edges}=streets;
-const A=53055512,B=1556168378;
-const closure=edges.findIndex(([u,v])=>u===A&&v===1556168770);
+const A=9958889321,B=4151364601;
+const closure=edges.findIndex(([u,v])=>u===7268625474&&v===9923851194);
 const xy=id=>nodes.find(n=>n.id===id).xy;
 const ids=['streets','hops','meters','access','bottleneck','osmnx'];
 
@@ -33,7 +33,7 @@ export function walk({unit=false,closed=false,origin=A,target=B}={}){
 }
 const nearby=(result,min)=>[...result.dist.values()].filter(m=>m<=min*80).length;
 const route=(points)=>'M'+points.join('L');
-const label=(id,text)=>{const [x,y]=xy(id);return `<text x="${x}" y="${y-17}" text-anchor="middle">${text}</text>`;};
+const label=(id,text)=>{const [x,y]=xy(id);return `<text x="${id===A?x+23:x}" y="${id===A?y+6:y-17}" text-anchor="middle">${text}</text>`;};
 function map(id,j,closed=false,min=3){
   const central=id==='bottleneck',access=id==='access',base=id==='streets'||central,hops=id==='hops';
   const result=walk({unit:hops,closed});
@@ -44,28 +44,32 @@ function map(id,j,closed=false,min=3){
       const score=loadScores[i],pct=(score*100).toFixed(1);
       const highest=score===Math.max(...loadScores);
       const name=edges[i][4]||(j?'名称なし':'Unnamed path');
-      return `<path data-segment="${i}" d="${route(points)}" style="stroke-width:${1.5+score*45};stroke:${highest?'#ffd05a':'#91b8c9'}" >
+      return `<path data-segment="${i}" d="${route(points)}" style="stroke-width:${1.35+score*23};stroke:${highest?'#ffd05a':'#91b8c9'}" >
         <title>${xml(name)} · ${pct}%</title></path>`;
     }
     const used=!base&&!access&&drawn.has(i);
     const reach=access&&reached(u)&&reached(v)&&!(closed&&i===closure)&&
       Math.min(result.dist.get(u),result.dist.get(v))+m<=min*80;
-    return `<path data-segment="${i}" d="${route(points)}" class="${used?'route':reach?'reached':''}" style="--lag:${result.path.indexOf(i)*.14}s" pathLength="1"/>`;
+    // OSM ways can face either direction. Draw from low cost toward high cost.
+    const geometry=used&&result.dist.get(u)>result.dist.get(v)?points.slice().reverse():points;
+    return `<path data-segment="${i}" d="${route(geometry)}" class="${used?'route':reach?'reached':''}" style="--lag:${result.path.indexOf(i)*.18}s" pathLength="1"/>`;
   }).join('');
-  const dots=nodes.map(({id:n,xy:[x,y]})=>{
-    const role=!central&&(base||n===A||!access&&n===B);
-    const visible=x>=135&&x<=775&&y>=70&&y<=635;
-    return `<circle data-junction="${n}" cx="${x}" cy="${y}" r="${role?7:4.6}" class="${!base&&(n===A||!access&&n===B)?'end':access&&reached(n)?'in-range':''}"
+  const dots=[...nodes].sort((a,b)=>Number(a.id===A||a.id===B)-Number(b.id===A||b.id===B)).map(({id:n,xy:[x,y]})=>{
+    const role=!base&&(n===A||!access&&n===B);
+    const visible=x>=115&&x<=785&&y>=55&&y<=660;
+    return `<circle data-junction="${n}" cx="${x}" cy="${y}" r="${role?6:3.1}" class="${!base&&(n===A||!access&&n===B)?'end':access&&reached(n)?'in-range':''}"
       ${visible?'role="button" tabindex="0" aria-pressed="false"':''} aria-label="${xml((j?'交差点・端点 ':'Junction or endpoint ')+n)}"/>`;
   }).join('');
-  const guide=access?`<circle class="radius" cx="${xy(A)[0]}" cy="${xy(A)[1]}" r="${min*80*1.6}"/>`:'';
-  return `<svg viewBox="125 60 660 585" aria-label="West Oakland" role="group">${guide}${paths}${dots}
-    <g class="street-names"><text transform="translate(257 405) rotate(-59)">Willow St</text>
-    <text transform="translate(566 449) rotate(-59)">Campbell St</text>
-    <text transform="translate(343 420) rotate(16)">8th St</text></g>
+  const guide=access?`<circle class="radius" cx="${xy(A)[0]}" cy="${xy(A)[1]}" r="${min*80}"/>`:'';
+  const rails=streets.rails.map(line=>`<path class="tracks" d="${route(line)}"/>`).join('');
+  const station=j?'南柏駅':'Minami-Kashiwa';
+  return `<svg viewBox="115 55 670 605" aria-label="${station}" role="group">${rails}${guide}${paths}${dots}
+    <g class="street-names"><text transform="translate(240 169) rotate(-34)">${j?'水戸街道':'Mito Kaido'}</text>
+    <text transform="translate(589 462) rotate(-48)">${j?'松戸柏線':'Matsudo–Kashiwa'}</text>
+    <text transform="translate(467 323) rotate(-33)">${station}</text></g>
     ${base?'':label(A,'A')+(access?'':label(B,'B'))}
-    ${closed?'<path class="closure" d="M437 205l18 18m0 -18l-18 18"/>':''}
-    <path class="scale" d="M155 586v7h160v-7"/><text x="155" y="578">100 m</text></svg>`;
+    ${closed?'<path class="closure" d="M455 386l16 16m0 -16l-16 16"/>':''}
+    <path class="scale" d="M140 634v7h100v-7"/><text x="140" y="626">100 m</text></svg>`;
 }
 export function streetSlide(id,title,j){
   if(!ids.includes(id))return;
@@ -80,9 +84,9 @@ export function streetSlide(id,title,j){
   };
   const demo=id==='osmnx';
   const links=`<a href="https://colab.research.google.com/github/yohman/26-2-Dataviz/blob/main/data/week12-streets.ipynb" target="_blank" rel="noopener">${t('Open in Colab','Colabで開く')} ↗</a>
-    <a href="data/week12-streets.ipynb" download>.ipynb ↓</a>`;
+    <a href="data/week12-streets.ipynb" download>.ipynb ↓</a><a href="data/minami-kashiwa.osm.bz2" download>.osm.bz2 ↓</a>`;
   return `<section class="nw nw-street nw-${id}">
-    <div><small>West Oakland　/　California</small>
+    <div><small>${t('Minami-Kashiwa　/　Chiba','千葉県　/　南柏駅周辺')}</small>
     <header><h1>${title}</h1><p>${descriptions[id]}</p></header>
     <div data-result aria-live="polite"></div>
     ${id==='access'?`<label><span data-time></span><input type="range" min="1" max="5" value="3" aria-label="${t('Walking minutes','徒歩の分数')}"></label>`:''}
@@ -92,7 +96,7 @@ export function streetSlide(id,title,j){
     ${demo?`<pre><code><b>import</b> osmnx <b>as</b> ox
 
 G = ox.graph_from_xml(
-    <em>"West-Oakland.osm.bz2"</em>,
+    <em>"minami-kashiwa.osm.bz2"</em>,
     bidirectional=<b>True</b>
 )
 
@@ -113,18 +117,18 @@ export function bindStreets(root,id,j){
     const result=root.querySelector('[data-result]');
     if(id==='streets')result.textContent=t('Select a junction.','交差点を選んでみよう。');
     else if(id==='bottleneck'){
-      result.innerHTML=`<strong>${(Math.max(...loadScores)*100).toFixed(1)}%</strong>8th Street`;
+      result.innerHTML=`<strong>${(Math.max(...loadScores)*100).toFixed(1)}%</strong>${t('of shortest paths','の最短経路が通過')}`;
       output.textContent=t('Edge betweenness · both directions','エッジ媒介中心性・両方向の合計');
     }
     else if(id==='access'){
-      result.innerHTML=`<strong>${count}</strong> ${t('of 47 nodes','/ 47点')}`;
+      result.innerHTML=`<strong>${count}</strong> ${t('of 161 nodes','/ 161点')}`;
       root.querySelector('[data-time]').textContent=t(`${minute} min · ${minute*80} m`,`${minute}分・${minute*80} m`);
     }else result.innerHTML=`<strong>${Math.round(length)} m</strong> ${t(`${path.length} edges`,`${path.length}区間`)}`;
     if(button){
       button.setAttribute('aria-pressed',String(closed));
       button.textContent=closed?t('Reopen the footpath','歩道を再開する'):t('Close the footpath','歩道を閉鎖する');
     }
-    output.textContent=closed&&id==='access'?t(`${before-count} fewer nodes within reach`,`到達できる点が${before-count}個減少`):'';
+    if(id!=='bottleneck')output.textContent=closed&&id==='access'?t(`${before-count} fewer nodes within reach`,`到達できる点が${before-count}個減少`):'';
     field.innerHTML=map(id,j,closed,minute);
     const svg=field.querySelector('svg');
     const initial=output.textContent;

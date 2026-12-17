@@ -2,3 +2,4 @@
 .wrangler/
 # Keep the original local-only classroom roster out of version control.
 /content/slides/week09-seating.local.json
+/assets/week12-affiliations.mjs
