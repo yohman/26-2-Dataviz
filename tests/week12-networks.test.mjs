@@ -1,0 +1,57 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {renderWeek12} from '../assets/week12-visuals.mjs';
+import {actors,edges,castCSV,sketch,gexf} from '../assets/week12-graph.mjs';
+import {safeDeckReturn,studioDeckOpening} from '../assets/html-lecture-model.mjs';
+
+const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+const deck=JSON.parse(read('content/slides/week12.json'));
+const agenda=read('content/weeks/12-networks-multiview.md');
+
+test('Week 12 deck, activities, notes and return links agree',()=>{
+  assert.equal(safeDeckReturn('agenda.html?p#week-12',12),'agenda.html?p#week-12');
+  assert.equal(studioDeckOpening(agenda),Date.parse('2026-12-17T00:00:00+09:00'));
+  assert.match(agenda,/lecture.html\?week=12/);
+  const ids=deck.slides.map(s=>s.id);
+  assert.equal(ids.length,new Set(ids).size);
+  for(const c of deck.chapters)assert.ok(ids.includes(c.id));
+  for(const s of deck.slides){
+    for(const lang of ['ja','en']){
+      assert.ok(s.notes[lang]&&s.title[lang]);
+      const markup=renderWeek12(s,{ja:lang==='ja'});
+      assert.doesNotMatch(markup,/undefined|NaN/);
+      if(s.id==='gephi')assert.ok(agenda.includes(markup.match(/href="(https:[^"]+)"/)[1]));
+    }
+  }
+  assert.ok(ids.indexOf('detour')<ids.indexOf('gephi')&&ids.indexOf('gephi')<ids.indexOf('answer'));
+  assert.match(renderWeek12(deck.slides.at(-1)),/homework-submit.html\?week=12/);
+});
+
+test('The two paths are shortest in their respective samples. Downloads match the projection.',()=>{
+  assert.equal(actors.length,20);
+  assert.equal(edges.length,50);
+  assert.equal(new Set(edges.map(([a,b])=>[a,b].sort().join('-'))).size,50);
+  assert.equal(read('data/week12-cast.csv'),castCSV());
+  assert.equal(read('data/week12-cast.gexf'),gexf(actors,edges));
+  for(const [omit,expected] of [[null,[0,1,2]],[1,[0,3,4,2]]]){
+    const links=edges.filter(([a,b])=>a!==omit&&b!==omit);
+    assert.equal(links.length,omit?42:50);
+    const paths=new Map([[0,[0]]]);
+    for(const [n,path] of paths){
+      for(const [a,b] of links){
+        const next=a===n?b:b===n?a:null;
+        if(next!==null&&!paths.has(next))paths.set(next,[...path,next]);
+      }
+    }
+    assert.deepEqual(paths.get(2),expected);
+  }
+});
+
+test('Pair sketch deduplicates, validates and escapes student input',()=>{
+  const {nodes,links}=sketch('A, B\nB\tA\n A、<C&> ');
+  assert.deepEqual(links,[[0,1],[0,2]]);
+  assert.match(gexf(nodes,links),/&lt;C&amp;&gt;/);
+  assert.deepEqual(sketch('A,A\nB\nC,D,E').bad,[1,2,3]);
+  assert.equal(sketch(Array.from({length:13},(_,i)=>'A,'+i).join('\n')).limit,true);
+});

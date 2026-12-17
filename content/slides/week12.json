@@ -1,0 +1,643 @@
+{
+  "title": {
+    "en": "Network visualization",
+    "ja": "ネットワークの可視化"
+  },
+  "chapters": [
+    {
+      "id": "bacon",
+      "label": {
+        "en": "Kevin Bacon",
+        "ja": "ケヴィン・ベーコン"
+      }
+    },
+    {
+      "id": "cast",
+      "label": {
+        "en": "Five films",
+        "ja": "映画5本の共演関係"
+      }
+    },
+    {
+      "id": "degrees",
+      "label": {
+        "en": "Six degrees of separation",
+        "ja": "六次の隔たり"
+      }
+    },
+    {
+      "id": "world",
+      "label": {
+        "en": "Where are the borders?",
+        "ja": "国境はどこにある？"
+      }
+    },
+    {
+      "id": "guests",
+      "label": {
+        "en": "Last Friday",
+        "ja": "先週の金曜日"
+      }
+    },
+    {
+      "id": "gephi",
+      "label": {
+        "en": "Gephi Lite",
+        "ja": "Gephi Lite"
+      }
+    },
+    {
+      "id": "standings",
+      "label": {
+        "en": "Who beat Japan?",
+        "ja": "日本に勝ったのは？"
+      }
+    },
+    {
+      "id": "studio",
+      "label": {
+        "en": "What does one line mean?",
+        "ja": "その線は何を表す？"
+      }
+    },
+    {
+      "id": "homework",
+      "label": {
+        "en": "One graphic. Two sentences.",
+        "ja": "図を1枚、説明を2文。"
+      }
+    }
+  ],
+  "slides": [
+    {
+      "id": "bacon",
+      "kind": "net-bacon",
+      "title": {
+        "en": "Kevin Bacon",
+        "ja": "ケヴィン・ベーコン"
+      },
+      "notes": {
+        "en": "Kevin Bacon. In 1994, students at Albright College turned the idea of six degrees of separation into a film game. Pick an actor. How few shared films does it take to get to Bacon?",
+        "ja": "ケヴィン・ベーコン。1994年、米国オルブライト大学の学生が「六次の隔たり」を映画のゲームにした。ある俳優から映画の共演関係を何回たどれば、ベーコンに着くのか。"
+      },
+      "sources": [
+        {
+          "label": "The Guardian · Six Degrees of Kevin Bacon",
+          "href": "https://www.theguardian.com/uk/2005/sep/11/arts.film"
+        },
+        {
+          "label": {
+            "en": "Kevin Bacon · 2025 course archive",
+            "ja": "ケヴィン・ベーコン｜昨年度の講義資料"
+          },
+          "href": "lectures/w12.pdf#page=2"
+        }
+      ]
+    },
+    {
+      "id": "pair",
+      "kind": "net-pair",
+      "title": {
+        "en": "Who connects them?",
+        "ja": "この二人をつなぐのは誰？"
+      },
+      "notes": {
+        "en": "Ken Watanabe and Kevin Bacon. The missing person has appeared in a film with each of them. A link needs a film title as evidence. The portraits are cropped for projection.",
+        "ja": "渡辺謙とケヴィン・ベーコン。二人の間に入るのは、それぞれと共演した俳優。線の根拠になるのは作品名。写真は投影用にトリミング。"
+      },
+      "sources": [
+        {
+          "label": "Ken Watanabe · Consulate-General of Japan in Los Angeles",
+          "href": "https://commons.wikimedia.org/wiki/File:Ken_Watanabe_20220615.jpg"
+        },
+        {
+          "label": "CC BY 4.0",
+          "href": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "label": {
+            "en": "Kevin Bacon · 2025 course archive",
+            "ja": "ケヴィン・ベーコン｜昨年度の講義資料"
+          },
+          "href": "lectures/w12.pdf#page=2"
+        }
+      ]
+    },
+    {
+      "id": "samurai",
+      "kind": "net-samurai",
+      "title": {
+        "en": "The Last Samurai",
+        "ja": "ラスト サムライ"
+      },
+      "notes": {
+        "en": "In 2003, Ken Watanabe played Katsumoto and Tom Cruise played Nathan Algren. That accounts for one link. Which earlier film puts Cruise and Bacon in the same cast?",
+        "ja": "2003年、渡辺謙が勝元、トム・クルーズがネイサン・オールグレンを演じた。これで線が1本。クルーズとベーコンが共演した、もっと前の映画は？"
+      },
+      "sources": [
+        {
+          "label": {
+            "en": "The Last Samurai · 2003",
+            "ja": "ラスト サムライ · 2003"
+          },
+          "href": "https://www.rottentomatoes.com/m/last_samurai/cast-and-crew"
+        },
+        {
+          "label": "Tom Cruise · Gage Skidmore",
+          "href": "https://commons.wikimedia.org/wiki/File:Tom_Cruise_by_Gage_Skidmore_2.jpg"
+        },
+        {
+          "label": "CC BY-SA 3.0",
+          "href": "https://creativecommons.org/licenses/by-sa/3.0/"
+        },
+        {
+          "label": "Ken Watanabe · Consulate-General of Japan in Los Angeles",
+          "href": "https://commons.wikimedia.org/wiki/File:Ken_Watanabe_20220615.jpg"
+        },
+        {
+          "label": "CC BY 4.0",
+          "href": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "label": {
+            "en": "Kevin Bacon · 2025 course archive",
+            "ja": "ケヴィン・ベーコン｜昨年度の講義資料"
+          },
+          "href": "lectures/w12.pdf#page=2"
+        }
+      ]
+    },
+    {
+      "id": "two",
+      "kind": "net-two",
+      "title": {
+        "en": "Two steps",
+        "ja": "2本の線"
+      },
+      "notes": {
+        "en": "In A Few Good Men (1992), Cruise played the defense lawyer and Bacon the prosecutor. The path goes backward in time because the line records a shared cast, not the order of events. One intermediate actor, two links.",
+        "ja": "『ア・フュー・グッドメン』（1992年）でクルーズは弁護側、ベーコンは検察側。映画の年代をさかのぼっても、共演という関係は変わらない。間にいる俳優は1人、線は2本。"
+      },
+      "sources": [
+        {
+          "label": {
+            "en": "The Last Samurai · 2003",
+            "ja": "ラスト サムライ · 2003"
+          },
+          "href": "https://www.rottentomatoes.com/m/last_samurai/cast-and-crew"
+        },
+        {
+          "label": {
+            "en": "A Few Good Men · 1992",
+            "ja": "ア・フュー・グッドメン · 1992"
+          },
+          "href": "https://www.rottentomatoes.com/m/few_good_men/cast-and-crew"
+        },
+        {
+          "label": "Tom Cruise · Gage Skidmore",
+          "href": "https://commons.wikimedia.org/wiki/File:Tom_Cruise_by_Gage_Skidmore_2.jpg"
+        },
+        {
+          "label": "CC BY-SA 3.0",
+          "href": "https://creativecommons.org/licenses/by-sa/3.0/"
+        },
+        {
+          "label": "Ken Watanabe · Consulate-General of Japan in Los Angeles",
+          "href": "https://commons.wikimedia.org/wiki/File:Ken_Watanabe_20220615.jpg"
+        },
+        {
+          "label": "CC BY 4.0",
+          "href": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "label": {
+            "en": "Kevin Bacon · 2025 course archive",
+            "ja": "ケヴィン・ベーコン｜昨年度の講義資料"
+          },
+          "href": "lectures/w12.pdf#page=2"
+        }
+      ]
+    },
+    {
+      "id": "notation",
+      "kind": "net-notation",
+      "title": {
+        "en": "Nodes and edges",
+        "ja": "ノードとエッジ"
+      },
+      "notes": {
+        "en": "A node stands for one actor. An undirected edge means both were credited in one selected film. Neither friendship nor a shared scene follows from that credit. Path length counts edges.",
+        "ja": "点（ノード）は俳優1人。向きのない線（エッジ）は同じ映画の出演者として記録された2人を結ぶ。同じ場面に登場したか、友人かどうかまでは分からない。経路の長さは線の本数で数える。"
+      },
+      "sources": [
+        {
+          "label": {
+            "en": "The Last Samurai · 2003",
+            "ja": "ラスト サムライ · 2003"
+          },
+          "href": "https://www.rottentomatoes.com/m/last_samurai/cast-and-crew"
+        },
+        {
+          "label": {
+            "en": "A Few Good Men · 1992",
+            "ja": "ア・フュー・グッドメン · 1992"
+          },
+          "href": "https://www.rottentomatoes.com/m/few_good_men/cast-and-crew"
+        }
+      ]
+    },
+    {
+      "id": "cast",
+      "kind": "net-cast",
+      "title": {
+        "en": "Five films",
+        "ja": "映画5本の共演関係"
+      },
+      "notes": {
+        "en": "Five actors per film give ten distinct pairs per cast. Five people appear in two of the selected casts, so there are 20 actors and 50 links. Select a person to see their direct neighbors and films. The five colors identify films. The sample leaves out other credits.",
+        "ja": "1作品につき5人を選ぶと共演の組は10通り。2作品に登場する俳優が5人いるので、合計20人、線は50本。俳優を選択すると直接の共演者と作品名が分かる。線の色は作品ごとに異なる。ここで扱うのは出演歴の一部。"
+      },
+      "sources": [
+        {
+          "label": {
+            "en": "The Last Samurai · 2003",
+            "ja": "ラスト サムライ · 2003"
+          },
+          "href": "https://www.rottentomatoes.com/m/last_samurai/cast-and-crew"
+        },
+        {
+          "label": {
+            "en": "A Few Good Men · 1992",
+            "ja": "ア・フュー・グッドメン · 1992"
+          },
+          "href": "https://www.rottentomatoes.com/m/few_good_men/cast-and-crew"
+        },
+        {
+          "label": {
+            "en": "Apollo 13 · 1995",
+            "ja": "アポロ13 · 1995"
+          },
+          "href": "https://www.rottentomatoes.com/m/apollo_13/cast-and-crew"
+        },
+        {
+          "label": {
+            "en": "Catch Me If You Can · 2002",
+            "ja": "キャッチ・ミー・イフ・ユー・キャン · 2002"
+          },
+          "href": "https://www.rottentomatoes.com/m/catch_me_if_you_can/cast-and-crew"
+        },
+        {
+          "label": {
+            "en": "Inception · 2010",
+            "ja": "インセプション · 2010"
+          },
+          "href": "https://www.rottentomatoes.com/m/inception/cast-and-crew"
+        }
+      ]
+    },
+    {
+      "id": "detour",
+      "kind": "net-detour",
+      "title": {
+        "en": "Without Tom Cruise?",
+        "ja": "トム・クルーズがいなかったら？"
+      },
+      "notes": {
+        "en": "Removing Cruise removes eight edges. A route remains via Leonardo DiCaprio and Tom Hanks. Inception, Catch Me If You Can and Apollo 13 supply the three links. This is the shortest remaining path in this sample. The reveal can wait until after the Gephi exercise.",
+        "ja": "クルーズを除くと線が8本消える。ディカプリオとトム・ハンクスを通る経路は残る。『インセプション』『キャッチ・ミー・イフ・ユー・キャン』『アポロ13』で3本。このデータに限ればこれが残った最短経路。"
+      },
+      "sources": [
+        {
+          "label": {
+            "en": "The Last Samurai · 2003",
+            "ja": "ラスト サムライ · 2003"
+          },
+          "href": "https://www.rottentomatoes.com/m/last_samurai/cast-and-crew"
+        },
+        {
+          "label": {
+            "en": "A Few Good Men · 1992",
+            "ja": "ア・フュー・グッドメン · 1992"
+          },
+          "href": "https://www.rottentomatoes.com/m/few_good_men/cast-and-crew"
+        },
+        {
+          "label": {
+            "en": "Apollo 13 · 1995",
+            "ja": "アポロ13 · 1995"
+          },
+          "href": "https://www.rottentomatoes.com/m/apollo_13/cast-and-crew"
+        },
+        {
+          "label": {
+            "en": "Catch Me If You Can · 2002",
+            "ja": "キャッチ・ミー・イフ・ユー・キャン · 2002"
+          },
+          "href": "https://www.rottentomatoes.com/m/catch_me_if_you_can/cast-and-crew"
+        },
+        {
+          "label": {
+            "en": "Inception · 2010",
+            "ja": "インセプション · 2010"
+          },
+          "href": "https://www.rottentomatoes.com/m/inception/cast-and-crew"
+        }
+      ]
+    },
+    {
+      "id": "degrees",
+      "kind": "net-degrees",
+      "title": {
+        "en": "Six degrees of separation",
+        "ja": "六次の隔たり"
+      },
+      "notes": {
+        "en": "In a small-world experiment, people in Nebraska and Boston tried to reach one person in Massachusetts through people they knew. Each step could only go to a personal acquaintance. The six links drawn here illustrate the idea. How many chains made it all the way?",
+        "ja": "スモールワールド実験では、ネブラスカ州とボストンの参加者が、知人を介してマサチューセッツ州のある人に手紙を届けようとした。次に渡せるのは自分が直接知っている人だけ。図の6本は考え方を示す模式図。何通が最後まで届いたのだろう。"
+      },
+      "sources": [
+        {
+          "label": "Travers & Milgram · An Experimental Study of the Small World Problem",
+          "href": "https://www.sciencedirect.com/science/article/abs/pii/B9780124424500500183"
+        }
+      ]
+    },
+    {
+      "id": "letters",
+      "kind": "net-letters",
+      "title": {
+        "en": "How many arrived?",
+        "ja": "何通届いた？"
+      },
+      "notes": {
+        "en": "Travers and Milgram reported 296 starters. Only 64 chains reached the target. The often quoted figure comes from those completed chains, which averaged 5.2 intermediaries, or 6.2 links. No path length was observed for the other 232. Each mark represents one starter, grouped by outcome.",
+        "ja": "トラヴァースとミルグラムの報告では、出発点となった296人のうち、相手に届いたのは64件。届いた経路に限ると、間に入った人は平均5.2人、線にすると平均6.2本。残り232件の経路の長さは分からない。点は1人を表し、結果ごとに並べた。"
+      },
+      "sources": [
+        {
+          "label": "Travers & Milgram · An Experimental Study of the Small World Problem",
+          "href": "https://www.sciencedirect.com/science/article/abs/pii/B9780124424500500183"
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "kind": "net-world",
+      "title": {
+        "en": "Where are the borders?",
+        "ja": "国境はどこにある？"
+      },
+      "notes": {
+        "en": "In 2010 Paul Butler drew links between cities using a sample of ten million Facebook friendship pairs. Coastlines emerge from the connections. A dark area can reflect low Facebook use or missing data. The image comes from last year’s lecture.",
+        "ja": "2010年、ポール・バトラーはFacebook上の友人関係1,000万組を抽出し、都市間を線で結んだ。海岸線のような形が浮かび上がる。暗い場所には、サービスの普及率やデータの偏りも影響する。昨年度の講義で使った図。"
+      },
+      "sources": [
+        {
+          "label": "Paul Butler · Visualizing Friendships, 2010",
+          "href": "https://techcrunch.com/2010/12/13/facebook-intern/"
+        }
+      ]
+    },
+    {
+      "id": "guests",
+      "kind": "net-guests",
+      "title": {
+        "en": "Last Friday",
+        "ja": "先週の金曜日"
+      },
+      "notes": {
+        "en": "AK spoke about urban planning in Los Angeles, Ryunosuke about fieldwork in Bangladesh, and Moriumi about building maps. Which relationship between the three people can the class verify?",
+        "ja": "AKはロサンゼルスの都市計画、リュウノスケはバングラデシュでの調査、モリウミは地図を使った開発について話した。この3人について、授業の記録から確かめられる関係は何だろう。"
+      },
+      "sources": [
+        {
+          "label": "Week 11",
+          "href": "lecture.html?week=11&slide=guest-ak"
+        }
+      ]
+    },
+    {
+      "id": "seminar",
+      "kind": "net-seminar",
+      "title": {
+        "en": "Did they work together?",
+        "ja": "3人は一緒に仕事をした？"
+      },
+      "notes": {
+        "en": "Each person spoke in the same class. Projecting that single event onto the speakers creates three pairs, just as a single film connects its cast. The triangle makes them look like a close team, but the attendance record says nothing about collaboration.",
+        "ja": "同じ授業で話したという一つの出来事を、登壇者同士の関係に置き換えると3組になる。映画の共演と同じ仕組み。三角形は親密なチームに見えても、登壇の記録だけで共同作業の有無は判断できない。"
+      },
+      "sources": [
+        {
+          "label": "Week 11",
+          "href": "agenda.html#week-11"
+        }
+      ]
+    },
+    {
+      "id": "gephi",
+      "kind": "net-gephi",
+      "title": {
+        "en": "Gephi Lite",
+        "ja": "Gephi Lite"
+      },
+      "notes": {
+        "en": "Gephi Lite runs in the browser. The GEXF stores the positions, names and connections. The CSV lists the same pairs with film titles and years. Both files use English actor names. The direct link loads the course copy. A local GEXF download is also available.",
+        "ja": "ブラウザで動くGephi Lite。GEXFには点の位置、名前、つながりが入っている。CSVでは同じペアの共演作と公開年を確認できる。俳優名はどちらも英語表記。直接開けないときはGEXFをダウンロードして読み込める。"
+      },
+      "sources": [
+        {
+          "label": "Gephi Lite",
+          "href": "https://lite.gephi.org/"
+        },
+        {
+          "label": "Gephi Lite · GEXF",
+          "href": "https://docs.gephi.org/lite/user-manual/file-formats/"
+        },
+        {
+          "label": "CSV",
+          "href": "data/week12-cast.csv"
+        }
+      ]
+    },
+    {
+      "id": "layout",
+      "kind": "net-layout",
+      "title": {
+        "en": "Find the other route",
+        "ja": "もう一つの道を探す"
+      },
+      "notes": {
+        "en": "The exercise is to follow edges, not the distance on screen. ForceAtlas2 moves points according to the connections. Running it changes the drawing, while the same sequence of actors and films still works. Select the layout switch here for a comparison with an alphabetical circle.",
+        "ja": "線に沿ってたどる。ForceAtlas2はつながりに応じて点の位置を動かす。配置が変わっても、同じ俳優と映画の順でたどれる。この画面ではアルファベット順の円形配置と比較できる。"
+      },
+      "sources": [
+        {
+          "label": "Gephi Lite",
+          "href": "https://lite.gephi.org/"
+        },
+        {
+          "label": "Gephi Lite · GEXF",
+          "href": "https://docs.gephi.org/lite/user-manual/file-formats/"
+        },
+        {
+          "label": "CSV",
+          "href": "data/week12-cast.csv"
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "net-answer",
+      "title": {
+        "en": "Three steps",
+        "ja": "3本の線"
+      },
+      "notes": {
+        "en": "Watanabe and DiCaprio appear in Inception. DiCaprio and Hanks appear in Catch Me If You Can. Hanks and Bacon appear in Apollo 13. This connects the same two endpoints with an extra step.",
+        "ja": "渡辺謙とディカプリオが『インセプション』、ディカプリオとハンクスが『キャッチ・ミー・イフ・ユー・キャン』、ハンクスとベーコンが『アポロ13』で共演。同じ2人を結ぶのに線が1本増えた。"
+      },
+      "sources": [
+        {
+          "label": {
+            "en": "Apollo 13 · 1995",
+            "ja": "アポロ13 · 1995"
+          },
+          "href": "https://www.rottentomatoes.com/m/apollo_13/cast-and-crew"
+        },
+        {
+          "label": {
+            "en": "Catch Me If You Can · 2002",
+            "ja": "キャッチ・ミー・イフ・ユー・キャン · 2002"
+          },
+          "href": "https://www.rottentomatoes.com/m/catch_me_if_you_can/cast-and-crew"
+        },
+        {
+          "label": {
+            "en": "Inception · 2010",
+            "ja": "インセプション · 2010"
+          },
+          "href": "https://www.rottentomatoes.com/m/inception/cast-and-crew"
+        }
+      ]
+    },
+    {
+      "id": "standings",
+      "kind": "net-standings",
+      "title": {
+        "en": "Who beat Japan?",
+        "ja": "日本に勝ったのは？"
+      },
+      "notes": {
+        "en": "The football project compared rankings and population. A different question needs match results. Japan finished first in Group E at the 2022 World Cup. The points column shows who finished ahead, but it cannot identify the opponent that beat Japan.",
+        "ja": "サッカーの班は順位と人口を比較した。ここでは別の問いに合わせて試合結果を使う。2022年W杯のE組で日本は首位だった。勝ち点の列からは、日本に勝った相手を特定できない。"
+      },
+      "sources": [
+        {
+          "label": "DFB · Qatar 2022, Group E",
+          "href": "https://datencenter.dfb.de/en/competitions/fifa-world-cup/seasons/2022-in-qatar/matchday/group-e"
+        },
+        {
+          "label": "Qatar 2022 · Match results",
+          "href": "https://www.aworldofsoccer.com/world_cups/world_cup_2022_groups.htm"
+        }
+      ]
+    },
+    {
+      "id": "played",
+      "kind": "net-played",
+      "title": {
+        "en": "Played against",
+        "ja": "対戦した"
+      },
+      "notes": {
+        "en": "Four teams, six matches. Each team has three neighbors. A line meaning “played against” makes every team look the same. The scores are still missing.",
+        "ja": "4チーム、6試合。どのチームにも対戦相手が3つある。「対戦した」という線を描くだけでは、どのチームも同じに見える。まだ得点が抜けている。"
+      },
+      "sources": [
+        {
+          "label": "DFB · Qatar 2022, Group E",
+          "href": "https://datencenter.dfb.de/en/competitions/fifa-world-cup/seasons/2022-in-qatar/matchday/group-e"
+        },
+        {
+          "label": "Qatar 2022 · Match results",
+          "href": "https://www.aworldofsoccer.com/world_cups/world_cup_2022_groups.htm"
+        }
+      ]
+    },
+    {
+      "id": "won",
+      "kind": "net-won",
+      "title": {
+        "en": "Costa Rica",
+        "ja": "コスタリカ"
+      },
+      "notes": {
+        "en": "An arrow points from winner to loser. Spain and Germany drew 1–1. Last-place Costa Rica beat first-place Japan 1–0, Japan beat Spain 2–1, and Spain beat Costa Rica 7–0. The three results form a cycle that the standings hide.",
+        "ja": "矢印は勝者から敗者へ。スペイン対ドイツは1対1の引き分け。最下位のコスタリカが首位の日本に1対0で勝ち、日本はスペインに2対1で勝ち、スペインはコスタリカに7対0で勝った。順位表では見えない循環がある。"
+      },
+      "sources": [
+        {
+          "label": "DFB · Qatar 2022, Group E",
+          "href": "https://datencenter.dfb.de/en/competitions/fifa-world-cup/seasons/2022-in-qatar/matchday/group-e"
+        },
+        {
+          "label": "Qatar 2022 · Match results",
+          "href": "https://www.aworldofsoccer.com/world_cups/world_cup_2022_groups.htm"
+        }
+      ]
+    },
+    {
+      "id": "studio",
+      "kind": "net-studio",
+      "title": {
+        "en": "What does one line mean?",
+        "ja": "その線は何を表す？"
+      },
+      "notes": {
+        "en": "The group starts with one unanswered question from its midterm. A network needs a documented relationship. A table of populations and rankings alone supports a scatterplot. A match log also supports a network.",
+        "ja": "中間発表で答えが残った問いを班で一つ選ぶ。ネットワークには関係を示す記録が必要。人口と順位の表なら散布図にできる。対戦記録があればネットワークにもできる。"
+      },
+      "sources": []
+    },
+    {
+      "id": "brief",
+      "kind": "net-brief",
+      "title": {
+        "en": "Your midterm, again",
+        "ja": "中間発表の図をもう一度"
+      },
+      "notes": {
+        "en": "The sketch can start on paper. One teammate reads the new graphic without an introduction. Their first observation is a test of whether the intended relationship comes through.",
+        "ja": "紙に描くところから始められる。班の一人が説明を聞かずに新しい図を読む。最初に何が目に入ったかで、伝えたい関係が読み取れるかを確かめる。"
+      },
+      "sources": []
+    },
+    {
+      "id": "sketch",
+      "kind": "net-sketch",
+      "title": {
+        "en": "Draw three pairs",
+        "ja": "3組を描く"
+      },
+      "notes": {
+        "en": "Each row gives two labels separated by a comma or tab. This sketch uses one undirected line per unique pair. Use up to 12 labels, keep personal details out, and save the GEXF before closing the tab. If there are no pairs, try a time series or a different comparison.",
+        "ja": "各行に二つの名前をカンマかタブで区切って入力。同じ組は向きのない1本の線にまとめる。名前は12個まで。個人情報は入力しない。タブを閉じる前にGEXFを保存できる。ペアがない場合は時系列や別の比較を試す。"
+      },
+      "sources": []
+    },
+    {
+      "id": "homework",
+      "kind": "net-homework",
+      "title": {
+        "en": "One graphic. Two sentences.",
+        "ja": "図を1枚、説明を2文。"
+      },
+      "notes": {
+        "en": "Each student submits one new graphic using the group data and links to the source. A network needs a key for dots and lines. An alternative view needs to show a new comparison. Example: Which team beat the group winner? Costa Rica finished last but beat Japan 1–0.",
+        "ja": "班のデータを使い、各自で新しい図1枚と出典リンクを提出。ネットワークなら点と線の意味を明記。別の図なら新しい比較を示す。例「首位のチームに勝ったのはどこか。最下位のコスタリカが日本に1対0で勝った。」"
+      },
+      "sources": []
+    }
+  ]
+}

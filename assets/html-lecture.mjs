@@ -1,11 +1,12 @@
-import {clampSlide,scatterMarks,lineSegments,safeDeckReturn,studioDeckOpening} from './html-lecture-model.mjs?v=gis-20261205';
+import {clampSlide,scatterMarks,lineSegments,safeDeckReturn,studioDeckOpening} from './html-lecture-model.mjs?v=networks-20261217';
 import {renderWeek8,bindWeek8} from './week08-visuals.mjs?v=marker-20261120';
 import {renderWeek9,bindWeek9} from './week09-visuals.mjs?v=w9-seating-en-20261127';
 import {renderWeek10} from './week10-visuals.mjs?v=midterm-ink-20261203';
 import {renderWeek11} from './week11-visuals.mjs?v=w11-earthquake-downloads';
+import {renderWeek12,bindWeek12} from './week12-visuals.mjs';
 const $=s=>document.querySelector(s),params=new URLSearchParams(location.search),stage=$('[data-stage]'),surface=$('[data-surface]'),slide=$('[data-slide]'),viewer=$('.html-deck');
-const requestedWeek=Number(params.get('week')),week=[8,9,10,11].includes(requestedWeek)?requestedWeek:7;
-if(week===11){
+const requestedWeek=Number(params.get('week')),week=[8,9,10,11,12].includes(requestedWeek)?requestedWeek:7;
+if(week===11||week===12){
  document.body.classList.add('week11-viewport');
  $('.site-header').prepend($('.html-deck-heading'));
  viewer.append($('[data-notes]'), $('.pdf-toolbar'));
@@ -16,7 +17,7 @@ if(week===11){
   notesToggle.setAttribute('aria-expanded',String(!notes.hidden));
  };
 }
-const releaseFiles={9:'09-studio-test-improve.md',10:'10-midterm-presentations.md',11:'11-maps-spatial-thinking.md'};
+const releaseFiles={9:'09-studio-test-improve.md',10:'10-midterm-presentations.md',11:'11-maps-spatial-thinking.md',12:'12-networks-multiview.md'};
 const revisions={9:'midterm-prep-20261203',10:'midterm-ink-20261203',11:'snow-overlay-20261211'};
 const allowedReturn=safeDeckReturn(params.get('return'),week);
 const returnParams=new URL(allowedReturn,location.href).searchParams;
@@ -55,6 +56,7 @@ function bars(){const rows=data.scatter.filter(r=>names[r.country]&&Number.isFin
 function table(headers,rows,classes=''){return `<table class="slide-table ${classes}"><thead><tr>${headers.map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map(v=>`<td${v===''?' class="missing-cell"':''}>${v===''?(ja()?'空欄':'blank'):esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;}
 const layout=html=>`<div class="slide-layout">${html}</div>`;
 function renderVisual(s){
+ if(week===12)return renderWeek12(s,{ja:ja()});
  if(week===11)return renderWeek11(s,{ja:ja(),preview});
  if(week===10)return renderWeek10(s,{ja:ja()});
  if(week===9)return renderWeek9(s,{ja:ja(),seating});
@@ -76,7 +78,7 @@ function renderVisual(s){
 let viewportControl,ink,seating,advanceBuild;
 function resize(reset=false){
  if(!deck)return;
- if(week===11){
+ if(week===11||week===12){
   viewportControl.layout(stage.clientWidth,stage.clientHeight,{reset});
   ink.rendered(deck.slides[page-1].annotationPage??page);
   return;
@@ -90,7 +92,7 @@ function resize(reset=false){
  viewportControl.layout(width*fit,height*fit,{reset});ink.rendered(current.annotationPage??page);
 }
 function render(value=page,{url=true}={}){
- if(!deck)return;const next=clampSlide(value,deck.slides.length),changed=next!==page;page=next;const s=deck.slides[page-1];ink.loading();slide.className=`html-slide slide-${s.kind}`;slide.dataset.slideId=s.id;slide.innerHTML=renderVisual(s);slide.setAttribute('aria-label',`${page}. ${tr(s.title)}`);if(week===8)bindWeek8(slide,{s,data,ja:ja()});advanceBuild=week===9?bindWeek9(slide,{s,ja:ja()}):null;surface.hidden=false;$('[data-loading]').hidden=true;resize(changed);
+ if(!deck)return;const next=clampSlide(value,deck.slides.length),changed=next!==page;page=next;const s=deck.slides[page-1];ink.loading();slide.className=`html-slide slide-${s.kind}`;slide.dataset.slideId=s.id;slide.innerHTML=renderVisual(s);slide.setAttribute('aria-label',`${page}. ${tr(s.title)}`);if(week===8)bindWeek8(slide,{s,data,ja:ja()});advanceBuild=week===9?bindWeek9(slide,{s,ja:ja()}):null;if(week===12)bindWeek12(slide,s,ja());surface.hidden=false;$('[data-loading]').hidden=true;resize(changed);
  $('[data-page-input]').value=page;$('[data-page-input]').max=deck.slides.length;$('[data-page-total]').textContent=`/ ${deck.slides.length}`;$('[data-previous]').disabled=page===1;$('[data-next]').disabled=page===deck.slides.length;
  document.documentElement.lang=lang;document.title=`Week ${week} · ${tr(deck.title)}`;$('[data-deck-title]').textContent=tr(deck.title);$('[data-back]').textContent=ja()?`← 第${week}週`:`← Week ${week}`;$('[data-back]').href=deckReturn();$('.wordmark').innerHTML=`<span>DV / 26–2</span> ${ja()?'データを見る':'Seeing Data'}`;$('[data-language-toggle]').textContent=ja()?'EN':'JP';$('[data-language-toggle]').setAttribute('aria-label',ja()?'Switch to English':'日本語に切り替える');
  const edit=$('[data-deck-edit]');
@@ -98,7 +100,7 @@ function render(value=page,{url=true}={}){
   edit.href=`http://127.0.0.1:8768/lecture-edit.html?slide=${encodeURIComponent(s.id)}`;
   edit.textContent=ja()?'スライドを編集':'Edit slides';edit.hidden=false;
  }
- if(week===11){
+ if(week===11||week===12){
   const notesToggle=$('[data-w11-notes-toggle]');
   notesToggle.hidden=false;
   notesToggle.textContent=ja()?'ノート':'Notes';
@@ -148,7 +150,7 @@ $('[data-toc-close]').onclick=()=>$('[data-toc-dialog]').close();
 $('[data-toc-list]').onclick=e=>{const a=e.target.closest('[data-go]');if(!a)return;e.preventDefault();$('[data-toc-dialog]').close();render(a.dataset.go);};
 $('[data-chapters]').onclick=e=>{const a=e.target.closest('[data-go]');if(!a)return;e.preventDefault();render(a.dataset.go);};
 document.addEventListener('fullscreenchange',()=>{fullscreen(Boolean(document.fullscreenElement));});
-if(week===11)document.addEventListener('keydown',event=>{
+if(week===11||week===12)document.addEventListener('keydown',event=>{
  if(!deck||event.key.toLowerCase()!=='n'||event.isComposing||event.metaKey||event.ctrlKey||event.altKey||
     event.target.closest('input,textarea,select,[contenteditable="true"]')||$('[data-toc-dialog]').open)return;
  $('[data-w11-notes-toggle]').click();

@@ -70,6 +70,17 @@
     form.elements.image2.labels[0].hidden=true;
     form.elements.image2.disabled=true;
   }
+  if(week===12) {
+    label(document.querySelector('main h1'),'新しい図を提出する','Submit your new view');
+    label(form.elements.description.labels[0],'全2文で、1文目に問い、2文目に図から読み取れる具体的な発見を書いてください。','Write two sentences. Ask your question, then describe one finding visible in the graphic.');
+    form.elements.description.rows=3;
+    form.elements.tools.placeholder='Gephi Lite, Tableau, Python…';
+    form.elements.notebookUrl.placeholder='https://…';
+    label(form.elements.image1.closest('fieldset').querySelector('legend'),'個人制作','Individual work');
+    label(form.elements.image1.labels[0],'ネットワーク図または別の切り口の図（1枚）','One network or alternative view');
+    form.elements.image2.labels[0].hidden=true;
+    form.elements.image2.disabled=true;
+  }
   let schedule, deadlineTimer, pending;
   const browser=localStorage.getItem('dataviz-heart-browser') || crypto.randomUUID();
   localStorage.setItem('dataviz-heart-browser',browser);
@@ -83,6 +94,7 @@
     else if(isStudioRevision) document.querySelector('#homework-week').textContent=text('第9週 · グループで一つの図、一つの問い','Week 9 · One group graphic, one question');
     else if(isMidterm) document.querySelector('#homework-week').textContent=text('第10週 · 中間グループ発表','Week 10 · Midterm group presentations');
     else if(isSpatial) document.querySelector('#homework-week').textContent=text('第11週 · 個人制作','Week 11 · Individual map');
+    else if(week===12) document.querySelector('#homework-week').textContent=text('第12週 · 個人制作','Week 12 · Individual work');
     else if(schedule) document.querySelector('#homework-week').textContent=schedule.challenge;
     if(!schedule) return;
     const open=Date.now()>=schedule.opensAt && Date.now()<schedule.deadline;
@@ -113,7 +125,7 @@
       const savedKey=`dataviz-revision-${week}-${body.studentId.toLowerCase()}`;
       body.revisionToken=form.elements.revisionCode.value.trim() || localStorage.getItem(savedKey) || crypto.randomUUID();
       localStorage.setItem(savedKey,body.revisionToken);
-      const imageInputs=isIndividualRevision||isMidterm||isSpatial?['image1']:['image1','image2'];
+      const imageInputs=week===12||isIndividualRevision||isMidterm||isSpatial?['image1']:['image1','image2'];
       const images=imageInputs.map(name=>form.elements[name].files[0]).filter(Boolean);
       if(isStudioRevision&&images.length!==2) throw new Error(text('完成版と最初の試作の画像を両方選んでください。','Choose both the final graphic and the first group draft.'));
       body.images=await Promise.all(images.map(compress));

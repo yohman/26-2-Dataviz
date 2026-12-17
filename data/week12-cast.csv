@@ -1,0 +1,51 @@
+Source,Target,Film,Year
+Ken Watanabe,Tom Cruise,The Last Samurai,2003
+Ken Watanabe,Koyuki,The Last Samurai,2003
+Ken Watanabe,Hiroyuki Sanada,The Last Samurai,2003
+Ken Watanabe,Timothy Spall,The Last Samurai,2003
+Tom Cruise,Koyuki,The Last Samurai,2003
+Tom Cruise,Hiroyuki Sanada,The Last Samurai,2003
+Tom Cruise,Timothy Spall,The Last Samurai,2003
+Koyuki,Hiroyuki Sanada,The Last Samurai,2003
+Koyuki,Timothy Spall,The Last Samurai,2003
+Hiroyuki Sanada,Timothy Spall,The Last Samurai,2003
+Tom Cruise,Kevin Bacon,A Few Good Men,1992
+Tom Cruise,Demi Moore,A Few Good Men,1992
+Tom Cruise,Jack Nicholson,A Few Good Men,1992
+Tom Cruise,Kiefer Sutherland,A Few Good Men,1992
+Kevin Bacon,Demi Moore,A Few Good Men,1992
+Kevin Bacon,Jack Nicholson,A Few Good Men,1992
+Kevin Bacon,Kiefer Sutherland,A Few Good Men,1992
+Demi Moore,Jack Nicholson,A Few Good Men,1992
+Demi Moore,Kiefer Sutherland,A Few Good Men,1992
+Jack Nicholson,Kiefer Sutherland,A Few Good Men,1992
+Kevin Bacon,Tom Hanks,Apollo 13,1995
+Kevin Bacon,Bill Paxton,Apollo 13,1995
+Kevin Bacon,Gary Sinise,Apollo 13,1995
+Kevin Bacon,Ed Harris,Apollo 13,1995
+Tom Hanks,Bill Paxton,Apollo 13,1995
+Tom Hanks,Gary Sinise,Apollo 13,1995
+Tom Hanks,Ed Harris,Apollo 13,1995
+Bill Paxton,Gary Sinise,Apollo 13,1995
+Bill Paxton,Ed Harris,Apollo 13,1995
+Gary Sinise,Ed Harris,Apollo 13,1995
+Leonardo DiCaprio,Tom Hanks,Catch Me If You Can,2002
+Leonardo DiCaprio,Amy Adams,Catch Me If You Can,2002
+Leonardo DiCaprio,Christopher Walken,Catch Me If You Can,2002
+Leonardo DiCaprio,Martin Sheen,Catch Me If You Can,2002
+Tom Hanks,Amy Adams,Catch Me If You Can,2002
+Tom Hanks,Christopher Walken,Catch Me If You Can,2002
+Tom Hanks,Martin Sheen,Catch Me If You Can,2002
+Amy Adams,Christopher Walken,Catch Me If You Can,2002
+Amy Adams,Martin Sheen,Catch Me If You Can,2002
+Christopher Walken,Martin Sheen,Catch Me If You Can,2002
+Ken Watanabe,Leonardo DiCaprio,Inception,2010
+Ken Watanabe,Tom Hardy,Inception,2010
+Ken Watanabe,Elliot Page,Inception,2010
+Ken Watanabe,Joseph Gordon-Levitt,Inception,2010
+Leonardo DiCaprio,Tom Hardy,Inception,2010
+Leonardo DiCaprio,Elliot Page,Inception,2010
+Leonardo DiCaprio,Joseph Gordon-Levitt,Inception,2010
+Tom Hardy,Elliot Page,Inception,2010
+Tom Hardy,Joseph Gordon-Levitt,Inception,2010
+Elliot Page,Joseph Gordon-Levitt,Inception,2010
