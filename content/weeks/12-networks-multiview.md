@@ -28,6 +28,10 @@ image: assets/images/week12/bacon.png
 
 - [Lecture slides](lecture.html?week=12) {slides}
 
+- [ForceAtlas2](lecture.html?week=12&slide=atlas) {reference}
+- [OSMnx · West Oakland](lecture.html?week=12&slide=streets) {reference}
+- [Python · OSMnx](data/week12-streets.ipynb) {data}
+
 ## In Class Activities
 
 ### Activity 1
@@ -66,8 +70,8 @@ steps_ja:
 - ペアの記録がなければ、別の図を試す。例えば、順位の変化を時系列で比べる。
 - 二つの図を班の仲間に見せる。新しい図から何が読めたかを聞き、1か所直す。
 link: lecture.html?week=12&slide=sketch
-link_label: Sketch a network from pairs
-link_label_ja: ペアを入力して図を描く
+link_label: Network playground
+link_label_ja: ネットワークを作る
 
 ## Activity 1 Materials
 

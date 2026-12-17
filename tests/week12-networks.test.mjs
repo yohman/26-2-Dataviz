@@ -25,7 +25,7 @@ test('Week 12 deck, activities, notes and return links agree',()=>{
     }
   }
   assert.deepEqual(ids.slice(7,18),['timeline','bot','human','chronicles','month','day','volume','nodes','one-edge','two-edges','triangle']);
-  assert.deepEqual(ids.slice(ids.indexOf('mention'),ids.indexOf('studio')),['mention','tables','degree','bridge','nhk','moriumi','gephi']);
+  assert.deepEqual(ids.slice(ids.indexOf('mention'),ids.indexOf('studio')),['mention','weight','tables','degree','distance','bridge','nhk','credits','projection','springs','atlas','density','streets','hops','meters','access','bottleneck','osmnx','moriumi','gephi']);
   assert.match(renderWeek12(deck.slides.at(-1)),/homework-submit.html\?week=12/);
 });
 
@@ -86,6 +86,39 @@ test('The film poster stands alone and every secondary dot has a name and relati
     const markup=render(id);
     assert.match(markup,/data-name="Cate Blanchett" data-relation="The Aviator"/);
     assert.match(markup,/data-name="Ed Harris" data-relation="Apollo 13"/);
-    assert.equal(markup.match(/class="nw-contact"/g).length,id==='yoh'?20:31);
+    assert.equal(markup.match(/class="nw-contact"/g).length,id==='yoh'?20:32);
   }
+});
+
+import {project,films,aggregate,routes} from '../assets/week12-graph.mjs';
+import {walk} from '../assets/week12-streets.mjs';
+test('The same data support the reveals, shortest paths and the cast projection',()=>{
+  assert.deepEqual(aggregate(posts.slice(0,2)),[[0,1,2],[0,2,1]]);
+  assert.deepEqual(routes(mentions,0,4),[[0,1,3,4],[0,2,3,4]]);
+  assert.deepEqual(routes(mentions,4,0),[]);
+  assert.equal(project([films[2]]).links.length,10);
+  const {people,links}=project(films);
+  assert.equal(people.length,20);
+  assert.equal(links.length,50);
+  assert.deepEqual(links.map(({a,b,films:[i]})=>[people[a],people[b],films[i][0]].join(',')),
+    read('data/week12-cast.csv').trim().split(/\r?\n/).slice(1).map(r=>r.slice(0,-5)));
+  const isolated=sketch('A, B\nC',true);
+  assert.equal(isolated.nodes.length,3);
+  assert.equal(isolated.links.length,1);
+});
+test('The Oakland example agrees with OSMnx routes and the three-minute catchment',()=>{
+  for(const [options,n,m] of [[{unit:true},5,425],[{},8,155],[{closed:true},5,425]]){
+    const result=walk(options);
+    assert.equal(result.path.length,n);
+    assert.equal(Math.round(result.length),m);
+    if(!options.unit)assert.equal([...result.dist.values()].filter(x=>x<=240).length,options.closed?7:17);
+  }
+});
+
+import {loadScores,streets} from '../assets/week12-oakland.mjs';
+test('Betweenness is aligned with the two-way physical segments',()=>{
+  assert.equal(loadScores.length,streets.edges.length);
+  const peak=Math.max(...loadScores);
+  assert.equal(streets.edges[loadScores.indexOf(peak)][4],'8th Street');
+  assert.equal((100*peak).toFixed(1),'27.8');
 });

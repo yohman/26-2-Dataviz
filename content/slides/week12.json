@@ -68,10 +68,17 @@
       }
     },
     {
+      "id": "roster",
+      "label": {
+        "en": "What gets a dot?",
+        "ja": "何を点にする？"
+      }
+    },
+    {
       "id": "tables",
       "label": {
-        "en": "From rows to a graph",
-        "ja": "表からグラフへ"
+        "en": "Nodes and edges",
+        "ja": "ノードとエッジ"
       }
     },
     {
@@ -79,6 +86,34 @@
       "label": {
         "en": "Back to March 11",
         "ja": "もう一度、3月11日へ"
+      }
+    },
+    {
+      "id": "credits",
+      "label": {
+        "en": "Who was in Apollo 13?",
+        "ja": "『アポロ13』の出演者は？"
+      }
+    },
+    {
+      "id": "atlas",
+      "label": {
+        "en": "ForceAtlas2",
+        "ja": "ForceAtlas2"
+      }
+    },
+    {
+      "id": "streets",
+      "label": {
+        "en": "Can we move this dot?",
+        "ja": "この点、動かせる？"
+      }
+    },
+    {
+      "id": "osmnx",
+      "label": {
+        "en": "OSMnx",
+        "ja": "OSMnx"
       }
     },
     {
@@ -105,8 +140,8 @@
     {
       "id": "sketch",
       "label": {
-        "en": "Draw three pairs",
-        "ja": "3組を描く"
+        "en": "Network playground",
+        "ja": "ネットワークを作る"
       }
     },
     {
@@ -215,8 +250,8 @@
         "ja": "Yohからは4本"
       },
       "notes": {
-        "en": "Yoh worked with Alan Toy at UCLA. Alan Toy and Leonardo DiCaprio both appear in The Aviator. DiCaprio and Tom Hanks lead Catch Me If You Can. Hanks and Kevin Bacon played astronauts in Apollo 13. One colleague link and three shared cast lists make a path of four. What happens if the starting point moves one seat into the room? The smaller dots represent a selection of other cast members. Only the highlighted path is counted.",
-        "ja": "YohとアランはUCLAの同僚。アランとディカプリオは『アビエイター』、ディカプリオとトム・ハンクスは『キャッチ・ミー・イフ・ユー・キャン』、ハンクスとケヴィン・ベーコンは『アポロ13』に出演。同僚の線が1本、同じ作品に出演した線が3本。出発点を教室の学生に変えると？ 小さな青い点はほかの出演者の一部。ここでは強調した経路の線を数えている。"
+        "en": "Yoh worked with Alan Toy at UCLA. Alan Toy and Leonardo DiCaprio both appear in The Aviator. DiCaprio and Tom Hanks lead Catch Me If You Can. Hanks and Kevin Bacon played astronauts in Apollo 13. One colleague link and three shared cast lists make a path of four. What happens if the starting point moves one seat into the room? The smaller dots represent a selection of other cast members. Only the highlighted path is counted. Select Alan. Which people directly share a line with him? Drag him. His position changes, but the set of neighbors stays the same. Select him again to restore the whole graph.",
+        "ja": "YohとアランはUCLAの同僚。アランとディカプリオは『アビエイター』、ディカプリオとトム・ハンクスは『キャッチ・ミー・イフ・ユー・キャン』、ハンクスとケヴィン・ベーコンは『アポロ13』に出演。同僚の線が1本、同じ作品に出演した線が3本。出発点を教室の学生に変えると？ 小さな青い点はほかの出演者の一部。ここでは強調した経路の線を数えている。 アランを選ぶ。直接つながっているのは誰？ ドラッグしても、位置が変わるだけで隣接する人は変わらない。もう一度選ぶと全体に戻る。"
       },
       "sources": [
         {
@@ -619,9 +654,23 @@
         "ja": "その線は何を表す？"
       },
       "notes": {
-        "en": "If two posts share #eqjp, a line can join those posts without implying that either author read the other. A public @mention gives an arrow from author to named account. A DM would be a private sender-to-recipient event. These are illustrative cases. The 3.11 slides document public posts and provide no DM records.",
-        "ja": "同じ #eqjp を使った投稿同士は、互いに読んだかどうかに関係なく結べる。公開メンションなら投稿者から相手のアカウントへ矢印を引く。DMなら送信者から受信者への非公開のやりとりを示す。ここでの例は架空。3.11の資料には公開投稿が示されており、DMの記録は含まれていない。"
+        "en": "If two posts share #eqjp, a line can join those posts without implying that either author read the other. A public @mention gives an arrow from author to named account. A DM would be a private sender-to-recipient event. These are illustrative cases. The 3.11 slides document public posts and provide no DM records. We will build one of these networks together. Start with the records. Which things deserve a dot?",
+        "ja": "同じ #eqjp を使った投稿同士は、互いに読んだかどうかに関係なく結べる。公開メンションなら投稿者から相手のアカウントへ矢印を引く。DMなら送信者から受信者への非公開のやりとりを示す。ここでの例は架空。3.11の資料には公開投稿が示されており、DMの記録は含まれていない。 この中からメンションを選び、記録から図を組み立てる。何を一つの点として数える？"
       }
+    },
+    {
+      "id": "roster",
+      "kind": "net-roster",
+      "title": {
+        "en": "What gets a dot?",
+        "ja": "何を点にする？"
+      },
+      "notes": {
+        "en": "These five fictional posts show only the author and the accounts mentioned. Ask the class to count names before drawing lines. Select Ren. Ren appears twice as a target and once as an author. One account ID becomes one node, regardless of how often or where it appears. Sora never posts here. Would an authors-only list lose someone? We use names as shorthand for stable account IDs.",
+        "ja": "架空の投稿5件から、投稿者とメンション先だけを抜き出した。線を引く前に何人いるか数えてもらう。Renを選ぶと、相手として2回、投稿者として1回登場する。同じIDなら点は一つ。Soraは一度も投稿していない。投稿者だけを数えると誰が消える？ ここでは名前をIDの代わりに使う。"
+      },
+      "sources": [],
+      "annotationPage": 36
     },
     {
       "id": "mention",
@@ -651,19 +700,35 @@
           "label": "The 311 Twitter Chronicles · 11",
           "href": "https://docs.google.com/presentation/d/1_06RmaGwvSJVuIgKgoKgqNsZZMJBK1CkIFXCVMAJwYg/edit#slide=id.g11d516a1e5_0_131"
         }
-      ]
+      ],
+      "annotationPage": 25
+    },
+    {
+      "id": "weight",
+      "kind": "net-weight",
+      "title": {
+        "en": "One more mention",
+        "ja": "もう一度、Renへ"
+      },
+      "notes": {
+        "en": "Select 01, then 02. The second post repeats Aki → Ren. We keep one directed edge and increase its weight to two. Select the remaining rows in order. Five posts yield six mention events and five distinct directed pairs. Compare with an event log. Aggregation keeps frequency and loses the order of events. When would timing matter?",
+        "ja": "01、02の順に選ぶ。2件目もAkiからRenへ。矢印は1本のまま、重みが2になる。05まで進めると、投稿5件、メンション6回、向きのある組は5組。集計すると回数は残るが順番が消える。震災時に失いたくないのはどんな情報だろう？"
+      },
+      "sources": [],
+      "annotationPage": 37
     },
     {
       "id": "tables",
       "kind": "net-tables",
       "title": {
-        "en": "From rows to a graph",
-        "ja": "表からグラフへ"
+        "en": "Nodes and edges",
+        "ja": "ノードとエッジ"
       },
       "notes": {
-        "en": "Five posts contain six mentions. The node table gives each account a stable ID and a display label. The edge table groups mentions by ordered pair. Aki names Ren twice, so that arrow has weight 2. Reversing Source and Target changes the meaning. Focus or tap a row to trace the arrow.",
-        "ja": "架空の投稿5件にはメンションが6回ある。点の表ではIDと表示名を分ける。線の表では投稿者と相手の組み合わせごとに集計する。AkiからRenへのメンションは2回なので重みは2。SourceとTargetを逆にすると意味が変わる。行を選ぶと対応する矢印が分かる。"
-      }
+        "en": "Five posts contain six mentions. The node table gives each account a stable ID and a display label. The edge table groups mentions by ordered pair. Aki names Ren twice, so that arrow has weight 2. Reversing Source and Target changes the meaning. Focus or tap a row to trace the arrow. The left table answers “who exists?” The right answers “who named whom, and how often?” Select an arrow row, then select a node to see all its rows.",
+        "ja": "架空の投稿5件にはメンションが6回ある。点の表ではIDと表示名を分ける。線の表では投稿者と相手の組み合わせごとに集計する。AkiからRenへのメンションは2回なので重みは2。SourceとTargetを逆にすると意味が変わる。行を選ぶと対応する矢印が分かる。 左の表は「誰がいるか」、右の表は「誰が誰を何回呼んだか」。線の行を選んだ後、点を選んで関係する行をすべて確かめる。"
+      },
+      "annotationPage": 26
     },
     {
       "id": "degree",
@@ -673,9 +738,24 @@
         "ja": "誰が呼びかけられた？"
       },
       "notes": {
-        "en": "Out-degree counts distinct targets here. Aki names two accounts three times in total. In-degree counts distinct authors. Mio has two, Ren and Yui. Ren has one, Aki, even though Aki called twice. Node area shows the number of distinct authors. Line width shows repetitions.",
-        "ja": "出次数は呼びかけた相手の数。Akiは2人に計3回呼びかけた。入次数は呼びかけてきた相手の数。MioはRenとYuiの2人。RenはAkiから2回呼ばれても相手は1人。円の面積は入次数、線の太さは回数。"
-      }
+        "en": "Out-degree counts distinct targets here. Aki names two accounts three times in total. In-degree counts distinct authors. Mio has two, Ren and Yui. Ren has one, Aki, even though Aki called twice. Node area shows the number of distinct authors. Line width shows repetitions. Compare Ren and Mio. Both receive two mentions. Weighted in-degree ties them at two, while ordinary in-degree distinguishes one sender from two. The small zero marker keeps Aki selectable.",
+        "ja": "出次数は呼びかけた相手の数。Akiは2人に計3回呼びかけた。入次数は呼びかけてきた相手の数。MioはRenとYuiの2人。RenはAkiから2回呼ばれても相手は1人。円の面積は入次数、線の太さは回数。 RenとMioへのメンションは合計2回ずつ。重み付き入次数は同じ2だが、入次数は1と2。Akiの小さな0は選択用の印。"
+      },
+      "annotationPage": 27
+    },
+    {
+      "id": "distance",
+      "kind": "net-distance",
+      "title": {
+        "en": "Can Sora reach Aki?",
+        "ja": "SoraからAkiへ行ける？"
+      },
+      "notes": {
+        "en": "Start at Aki. After one hop we reach Ren and Yui, after two we reach Mio, and after three we reach Sora. This is breadth-first search. Two routes tie at three hops. Switch the endpoints. Sora has no outgoing edge in this sample. A directed path can exist in just one direction. Repeated mentions measure frequency, so we still count one hop per arrow.",
+        "ja": "Akiから1歩でRenとYui、2歩でMio、3歩でSora。このように近い順にたどるのが幅優先探索。同じ3歩の最短経路が2本ある。出発点と終点を交換する。Soraには出ていく矢印がなく、逆方向には進めない。重みは回数なので、ここでは矢印1本を1歩と数える。"
+      },
+      "sources": [],
+      "annotationPage": 38
     },
     {
       "id": "bridge",
@@ -685,9 +765,10 @@
         "ja": "Soraへの道は誰を通る？"
       },
       "notes": {
-        "en": "Both shortest paths from Aki to Sora pass through Mio. Remove Mio and Sora becomes isolated. Betweenness centrality measures how often a node sits on shortest paths between other nodes, sharing credit when paths tie. Here each arrow counts as one step. The paths show possible connections. They cannot establish that a message travelled.",
-        "ja": "AkiからSoraへの最短経路は2本あり、どちらもMioを通る。Mioを外すとSoraは孤立する。媒介中心性は、ほかの点同士の最短経路にどれだけ登場するかを測る。同じ長さの最短経路が複数あれば、その割合で数える。ここでは矢印1本を1歩とする。実際に情報が伝わったかは別の問い。"
-      }
+        "en": "Both shortest paths from Aki to Sora pass through Mio. Remove Mio and Sora becomes isolated. Betweenness centrality measures how often a node sits on shortest paths between other nodes, sharing credit when paths tie. Here each arrow counts as one step. The paths show possible connections. They cannot establish that a message travelled. For this ordered pair, Mio appears on 2 of 2 shortest paths. Ren and Yui each appear on 1 of 2. Sum such fractions over other ordered pairs to get unnormalized betweenness. Removing Mio also splits the underlying undirected graph. Such a vertex is called an articulation point.",
+        "ja": "AkiからSoraへの最短経路は2本あり、どちらもMioを通る。Mioを外すとSoraは孤立する。媒介中心性は、ほかの点同士の最短経路にどれだけ登場するかを測る。同じ長さの最短経路が複数あれば、その割合で数える。ここでは矢印1本を1歩とする。実際に情報が伝わったかは別の問い。 AkiからSoraへの最短経路のうちMioは2本中2本、RenとYuiは各1本を通る。この割合をほかの始点と終点の組について足すのが正規化前の媒介中心性。矢印の向きを無視しても、Mioを外すと全体が分断される。このような点を関節点という。"
+      },
+      "annotationPage": 28
     },
     {
       "id": "nhk",
@@ -697,8 +778,8 @@
         "ja": "もう一度、3月11日へ"
       },
       "notes": {
-        "en": "This detail centers on @NHK_PR, which heads the in-degree table with a count of 13,366. An incoming mention records attention. Whether a person saw a warning or acted on it would need different evidence. How might a person and a bot play different roles in a crisis? A tool can size a circle by that count. The analyst decides whether that count answers the question.",
-        "ja": "この図は入次数の表で先頭にある @NHK_PR の周辺で、表の値は13,366。呼びかけが集まったことは分かる。警報が誰に届き、誰が行動したかを知るには別の記録が必要になる。災害時、人とボットはそれぞれどんな役割を果たせるだろう。 ツールで件数に応じた大きさの円を描ける。その数が問いに答えているかを判断するのは作り手だ。"
+        "en": "This detail centers on @NHK_PR, which heads the in-degree table with a count of 13,366. An incoming mention records attention. Whether a person saw a warning or acted on it would need different evidence. How might a person and a bot play different roles in a crisis? A tool can size a circle by that count. The analyst decides whether that count answers the question. We chose the account as the unit. What if a dataset contains two different kinds of things? Go back to the film credits.",
+        "ja": "この図は入次数の表で先頭にある @NHK_PR の周辺で、表の値は13,366。呼びかけが集まったことは分かる。警報が誰に届き、誰が行動したかを知るには別の記録が必要になる。災害時、人とボットはそれぞれどんな役割を果たせるだろう。 ツールで件数に応じた大きさの円を描ける。その数が問いに答えているかを判断するのは作り手だ。 ここまではアカウントを点にした。種類の違うものが二つある場合は？ 映画の出演記録に戻ろう。"
       },
       "sources": [
         {
@@ -717,7 +798,261 @@
           "label": "The 311 Twitter Chronicles · 42",
           "href": "https://docs.google.com/presentation/d/1_06RmaGwvSJVuIgKgoKgqNsZZMJBK1CkIFXCVMAJwYg/edit#slide=id.g11da4783ee_0_74"
         }
+      ],
+      "annotationPage": 29
+    },
+    {
+      "id": "credits",
+      "kind": "net-credits",
+      "title": {
+        "en": "Who was in Apollo 13?",
+        "ja": "『アポロ13』の出演者は？"
+      },
+      "notes": {
+        "en": "Take five selected names from the credits. In this bipartite graph one type of node is an actor and the other type is a film. Each row connects unlike types. Select Kevin Bacon, then the film. How many edges would we need if the film node disappeared and we kept only co-stars?",
+        "ja": "出演者のうち5人を取り出す。俳優と映画という2種類の点があり、異なる種類の間だけに線を引く二部グラフ。ケヴィン・ベーコン、次に映画の点を選ぶ。映画の点を消して共演者同士を直接結ぶと、何本の線になる？"
+      },
+      "sources": [
+        {
+          "label": "Course sample · five films",
+          "href": "data/week12-cast.csv"
+        }
+      ],
+      "annotationPage": 39
+    },
+    {
+      "id": "projection",
+      "kind": "net-projection",
+      "title": {
+        "en": "Who shared a film?",
+        "ja": "誰と誰が共演した？"
+      },
+      "notes": {
+        "en": "Each of the five actors has four partners. Divide by two because each unordered pair is counted twice. These ten edges form a complete subgraph, or clique, by construction. A single credit list can make a dense cluster even if the actors never met. Keep the film IDs as evidence. Imagine what a cast of 100 would do to this picture.",
+        "ja": "5人それぞれに相手が4人。同じ組を2回数えるので2で割り、共演は10組。こうして全員が結ばれた部分をクリークと呼ぶ。顔を合わせた証拠がなくても、同じ作品に出演しただけで密な塊ができる。根拠となる映画IDは残しておく。出演者が100人なら？"
+      },
+      "sources": [
+        {
+          "label": "Course sample · five films",
+          "href": "data/week12-cast.csv"
+        }
+      ],
+      "annotationPage": 40
+    },
+    {
+      "id": "springs",
+      "kind": "net-springs",
+      "title": {
+        "en": "Why do groups form?",
+        "ja": "なぜ集まる？"
+      },
+      "notes": {
+        "en": "Five films now supply five sets of ten edges. Each color marks one film. Red dots have two credits in this sample. Set springs to zero, then restore them. Linked pairs have a preferred distance. Repulsion pushes all nodes apart. Gravity pulls them toward the center, including disconnected nodes. Drag one point. Which neighbors follow? These are drawing forces. No film data changed.",
+        "ja": "映画5本、それぞれ共演10組。線の色は映画を示し、赤い点はこの中で2作品に出演した人。ばねをゼロにしてから戻す。つながる点の間隔を保つばね、すべての点を押し離す斥力、孤立した点も中心へ引く重力。点を引くと誰が動く？ どの操作でも出演記録は変わらない。"
+      },
+      "sources": [
+        {
+          "label": "D3 · force simulation",
+          "href": "https://d3js.org/d3-force"
+        },
+        {
+          "label": "Course sample · five films",
+          "href": "data/week12-cast.csv"
+        }
+      ],
+      "annotationPage": 41
+    },
+    {
+      "id": "atlas",
+      "kind": "net-atlas",
+      "title": {
+        "en": "ForceAtlas2",
+        "ja": "ForceAtlas2"
+      },
+      "notes": {
+        "en": "Compare the very same 20 actors and 50 edges. ForceAtlas2 uses attraction along edges and repulsion that grows with each endpoint’s degree plus one. Increasing scaling strengthens repulsion. Increase gravity to pull the graph together. This changes screen distance. It leaves the density at 50 of 190 possible undirected pairs, about 26%. Choose a dot to check its actual ties. A visible cluster is a hypothesis. Community detection requires a separate rule.",
+        "ja": "同じ20人、同じ50組で配置を変える。ForceAtlas2は線に沿って点を引き寄せ、両端の「次数＋1」の積に応じて反発を強める。斥力の倍率を上げ、次に重力を強める。画面上の距離が縮んでも、密度は可能な190組中50組、約26%のまま。点を選んで本当のつながりを確認する。見た目の塊は仮説。コミュニティを検出するには別の基準が必要。"
+      },
+      "sources": [
+        {
+          "label": "Jacomy et al. (2014) · ForceAtlas2",
+          "href": "https://doi.org/10.1371/journal.pone.0098679"
+        },
+        {
+          "label": "Graphology · ForceAtlas2",
+          "href": "https://graphology.github.io/standard-library/layout-forceatlas2.html"
+        },
+        {
+          "label": "Course sample · five films",
+          "href": "data/week12-cast.csv"
+        }
+      ],
+      "annotationPage": 42
+    },
+    {
+      "id": "density",
+      "kind": "net-density",
+      "annotationPage": 48,
+      "title": {
+        "en": "How dense is it?",
+        "ja": "密度はどれくらい？"
+      },
+      "notes": {
+        "en": "Changing gravity changed how tightly packed the graph looked. Did its density change? With 20 actors, there are 20 × 19 ÷ 2 possible unordered pairs. Fifty of those 190 pairs share a film in this sample. Toggle the missing pairs. The 140 dotted guides carry no cast evidence and exert no force. These five films are a selection. A missing edge says nothing about films outside our sample. On a street map, can we move a dot as freely?",
+        "ja": "重力を強くすると図は密集して見えた。グラフの密度も変わった？ 20人の組は20 × 19 ÷ 2＝190通り。この5作品で共演したのは50組。残りの140組を点線で表示する。点線は補助線で、力は働かない。ここに線のない2人が別の映画で共演している可能性はある。では、道路地図の点も自由に動かしてよいだろうか？"
+      },
+      "sources": [
+        {
+          "label": "Cast sample",
+          "href": "data/week12-cast.csv"
+        }
       ]
+    },
+    {
+      "id": "streets",
+      "kind": "net-streets",
+      "title": {
+        "en": "Can we move this dot?",
+        "ja": "この点、動かせる？"
+      },
+      "notes": {
+        "en": "Switch from social space to geographic space. Here coordinates locate real junctions and endpoints. A segment can bend without creating a new junction. Tap a dot and count its neighbors. Parallel segments can share endpoints. This historical West Oakland extract has 47 nodes and 61 segments. For this exercise we model every segment in both directions. Real routing needs mode, access and one-way checks.",
+        "ja": "映画の図と違い、この点には緯度と経度がある。道が曲がっても、分岐がなければ一つの区間として扱える。点を選び、隣の点と接続区間を数える。同じ2点を結ぶ別の道もある。ウェストオークランドの過去の抜粋には47点、61区間があり、授業では全区間を双方向と仮定。実際には通行条件や一方通行の確認が必要。"
+      },
+      "sources": [
+        {
+          "label": "OSMnx · West Oakland sample",
+          "href": "https://github.com/gboeing/osmnx/blob/main/tests/input_data/West-Oakland.osm.bz2"
+        },
+        {
+          "label": "OpenStreetMap · ODbL",
+          "href": "https://www.openstreetmap.org/copyright"
+        }
+      ],
+      "annotationPage": 43
+    },
+    {
+      "id": "hops",
+      "kind": "net-hops",
+      "title": {
+        "en": "The fewest edges",
+        "ja": "区間が最も少ない道"
+      },
+      "notes": {
+        "en": "Use the same rule we used to count links to Kevin Bacon. Every segment costs one. Breadth-first search gives five segments between A and B. Ask the class whether they would walk this route. Which column is missing from the calculation?",
+        "ja": "ケヴィン・ベーコンまでのつながりと同様、各区間を1と数える。幅優先探索でAからBへ最少5区間。自分ならこの道を歩く？ 計算に使っていない列は何だろう？"
+      },
+      "sources": [
+        {
+          "label": "OSMnx · West Oakland sample",
+          "href": "https://github.com/gboeing/osmnx/blob/main/tests/input_data/West-Oakland.osm.bz2"
+        },
+        {
+          "label": "OpenStreetMap · ODbL",
+          "href": "https://www.openstreetmap.org/copyright"
+        }
+      ],
+      "annotationPage": 44
+    },
+    {
+      "id": "meters",
+      "kind": "net-meters",
+      "title": {
+        "en": "The shortest walk",
+        "ja": "距離が最も短い道"
+      },
+      "notes": {
+        "en": "Use length in metres as the cost of each edge. Dijkstra’s algorithm accumulates nonnegative costs and expands the least costly frontier first. Eight short segments add up to 155 m, about 269 m less than the five-segment route before rounding. Close the first footpath in both directions. The best remaining route is 425 m. Would a route with steps work for everyone?",
+        "ja": "各区間の長さをコストにする。ダイクストラ法では負でないコストを足し、累積コストの小さい地点から順に確定する。短い8区間で155 m。最初の歩道を双方向とも閉じると、最短でも425 m。もし途中に階段があったら、誰にとっても最短だろうか？"
+      },
+      "sources": [
+        {
+          "label": "OSMnx · West Oakland sample",
+          "href": "https://github.com/gboeing/osmnx/blob/main/tests/input_data/West-Oakland.osm.bz2"
+        },
+        {
+          "label": "OpenStreetMap · ODbL",
+          "href": "https://www.openstreetmap.org/copyright"
+        }
+      ],
+      "annotationPage": 45
+    },
+    {
+      "id": "access",
+      "kind": "net-access",
+      "title": {
+        "en": "Who loses access?",
+        "ja": "どこまで歩ける？"
+      },
+      "notes": {
+        "en": "At 80 metres per minute, three minutes buys 240 metres. The dashed circle shows straight-line reach. Gold marks reachable nodes along the network, including A. Close the footpath and watch 17 become 7. The count measures junctions and endpoints within this extract. To study equity, connect homes and services, model barriers and test walking speeds. A boundary can hide routes outside the sample.",
+        "ja": "分速80 mなら3分で240 m。破線の円は直線距離、金色の点は道に沿って到達できる地点。出発点も含む。歩道を閉じると17点から7点に減る。数えたのはこの範囲の点。人口や施設への影響を調べるには住宅や目的地、段差、歩行速度の違いを加えよう。範囲外の迂回路にも注意。"
+      },
+      "sources": [
+        {
+          "label": "OSMnx · West Oakland sample",
+          "href": "https://github.com/gboeing/osmnx/blob/main/tests/input_data/West-Oakland.osm.bz2"
+        },
+        {
+          "label": "OpenStreetMap · ODbL",
+          "href": "https://www.openstreetmap.org/copyright"
+        }
+      ],
+      "annotationPage": 46
+    },
+    {
+      "id": "bottleneck",
+      "kind": "net-bottleneck",
+      "annotationPage": 49,
+      "title": {
+        "en": "Which street plays Mio’s role?",
+        "ja": "Mioの役割を果たす道は？"
+      },
+      "notes": {
+        "en": "Mio lay on both shortest paths from Aki to Sora. Now count the share of shortest paths passing through each street segment across all ordered pairs of distinct nodes. Split ties equally and add the two directions of each segment. The highlighted stretch of 8th Street scores 27.8% in this small sample. Click another segment to compare. This models equal demand for every pair. Measured pedestrian flows, trip origins, street conditions and a wider study boundary could tell a different story.",
+        "ja": "AkiからSoraへの最短経路は2本ともMioを通った。今度は異なる全地点のペアで最短経路を求め、各区間を通る割合を数える。同じ長さの経路は均等に配分し、往復の値を足す。黄色の8th Streetの区間はこの範囲で27.8%。別の線を選んで比較する。全地点間の需要が同じと仮定した計算で、実際の歩行者数や道路状況、対象範囲で解釈は変わる。"
+      },
+      "sources": [
+        {
+          "label": "NetworkX · edge betweenness",
+          "href": "https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.centrality.edge_betweenness_centrality.html"
+        },
+        {
+          "label": "OSMnx · West Oakland sample",
+          "href": "https://github.com/gboeing/osmnx/blob/main/tests/input_data/West-Oakland.osm.bz2"
+        },
+        {
+          "label": "OpenStreetMap · ODbL",
+          "href": "https://www.openstreetmap.org/copyright"
+        }
+      ]
+    },
+    {
+      "id": "osmnx",
+      "kind": "net-osmnx",
+      "title": {
+        "en": "OSMnx",
+        "ja": "OSMnx"
+      },
+      "notes": {
+        "en": "Open the Python notebook. Inspect a node and the u, v, key, length of an edge. Reproduce both routes and the access calculation, then rank streets by their role on shortest paths. Test a different closure. The optional last cell downloads a walking network near Minami-Kashiwa. Live requests depend on the map service. What could a school, transit agency or neighborhood group use this for?",
+        "ja": "Pythonノートを開き、点と線の表を確認する。u、v、key、lengthに注目。二つの経路と到達圏を再現し、最短経路が集中する区間を探す。別の道を閉じたら？ 最後に任意で南柏駅周辺の歩行ネットワークを取得できる。地図サービスの稼働状況に依存する。通学路やバス停の配置にどう使えるだろう？"
+      },
+      "sources": [
+        {
+          "label": "OSMnx · documentation",
+          "href": "https://osmnx.readthedocs.io/en/stable/getting-started.html"
+        },
+        {
+          "label": "OSMnx · West Oakland sample",
+          "href": "https://github.com/gboeing/osmnx/blob/main/tests/input_data/West-Oakland.osm.bz2"
+        },
+        {
+          "label": "OpenStreetMap · ODbL",
+          "href": "https://www.openstreetmap.org/copyright"
+        }
+      ],
+      "annotationPage": 47
     },
     {
       "id": "moriumi",
@@ -729,7 +1064,8 @@
       "notes": {
         "en": "Moriumi introduces his network visualization tools. The five-account example provides a common test. Which account receives mentions from two different people?",
         "ja": "モリウミがネットワークを描くツールを紹介する。5人の例を使うと、ツールを変えても同じ問いを試せる。2人から呼びかけられたのは誰？"
-      }
+      },
+      "annotationPage": 30
     },
     {
       "id": "gephi",
@@ -741,7 +1077,8 @@
       "notes": {
         "en": "Optional browser tool. The sample GEXF contains the same five fictional accounts and five weighted arrows. Opening the file directly also works if the web link fails. Try a layout and compare the incoming edges at Mio before and after.",
         "ja": "任意で使えるブラウザ版ツール。GEXFには授業用の5人と重み付きの矢印5本が入っている。リンクで開けない場合はファイルをダウンロードして読み込む。配置を変え、Mioに入る矢印を見比べる。"
-      }
+      },
+      "annotationPage": 31
     },
     {
       "id": "studio",
@@ -754,7 +1091,8 @@
         "en": "The group starts with one unanswered question from its midterm. A network needs a documented relationship. A table of populations and rankings alone supports a scatterplot. A match log also supports a network.",
         "ja": "中間発表で答えが残った問いを班で一つ選ぶ。ネットワークには関係を示す記録が必要。人口と順位の表なら散布図にできる。対戦記録があればネットワークにもできる。"
       },
-      "sources": []
+      "sources": [],
+      "annotationPage": 32
     },
     {
       "id": "brief",
@@ -767,20 +1105,22 @@
         "en": "The sketch can start on paper. One teammate reads the new graphic without an introduction. Their first observation is a test of whether the intended relationship comes through.",
         "ja": "紙に描くところから始められる。班の一人が説明を聞かずに新しい図を読む。最初に何が目に入ったかで、伝えたい関係が読み取れるかを確かめる。"
       },
-      "sources": []
+      "sources": [],
+      "annotationPage": 33
     },
     {
       "id": "sketch",
       "kind": "net-sketch",
       "title": {
-        "en": "Draw three pairs",
-        "ja": "3組を描く"
+        "en": "Network playground",
+        "ja": "ネットワークを作る"
       },
       "notes": {
-        "en": "Each row gives two labels separated by a comma or tab. This sketch uses one undirected line per unique pair. Use up to 12 labels, keep personal details out, and save the GEXF before closing the tab. If there are no pairs, try a time series or a different comparison. The initial sketch connects last week’s guests by a shared appearance in class.",
-        "ja": "各行に二つの名前をカンマかタブで区切って入力。同じ組は向きのない1本の線にまとめる。名前は12個まで。個人情報は入力しない。タブを閉じる前にGEXFを保存できる。ペアがない場合は時系列や別の比較を試す。 最初の図は前回のゲストを同じ授業への登壇で結んだ例。"
+        "en": "Add a name, choose Connect and select two endpoints. Repeat a pair to remove its undirected edge. Select a node to see its degree or delete it. Try linking two triangles with one tie, then cut that tie. You can also paste pairs, one per row. Use up to 12 fictional or public labels. Save the GEXF before closing the page.",
+        "ja": "名前を追加し、「線を引く」を選んで点を二つ選ぶ。同じ組で線を外せる。点を選んで次数を確認したり削除したりできる。三角形を二つ作り、1本の線で結んでから外してみよう。一覧にはペアを1行ずつ貼り付けられる。公開名や架空の名前を12個まで使い、閉じる前にGEXFを保存。"
       },
-      "sources": []
+      "sources": [],
+      "annotationPage": 34
     },
     {
       "id": "homework",
@@ -793,7 +1133,8 @@
         "en": "Each student submits one new graphic using the group data and links to the source. A network needs a key for dots and lines. An alternative view needs to show a new comparison. Example: Which team beat the group winner? Costa Rica finished last but beat Japan 1–0.",
         "ja": "班のデータを使い、各自で新しい図1枚と出典リンクを提出。ネットワークなら点と線の意味を明記。別の図なら新しい比較を示す。例「首位のチームに勝ったのはどこか。最下位のコスタリカが日本に1対0で勝った。」"
       },
-      "sources": []
+      "sources": [],
+      "annotationPage": 35
     }
   ]
 }
