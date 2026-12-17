@@ -12,45 +12,59 @@
       }
     },
     {
-      "id": "alan",
-      "label": {
-        "en": "Yoh and Alan Toy at UCLA",
-        "ja": "UCLA時代の同僚、アラン・トイ"
-      }
-    },
-    {
-      "id": "degrees",
+      "id": "cartoon",
       "label": {
         "en": "Six degrees of separation",
         "ja": "六次の隔たり"
       }
     },
     {
-      "id": "world",
+      "id": "alan",
       "label": {
-        "en": "Where are the borders?",
-        "ja": "国境はどこにある？"
+        "en": "Alan Toy",
+        "ja": "Alan Toy"
       }
     },
     {
-      "id": "guests",
+      "id": "timeline",
       "label": {
-        "en": "Last Friday",
-        "ja": "先週の金曜日"
+        "en": "March 11, 2011",
+        "ja": "2011年3月11日"
       }
     },
     {
-      "id": "songs",
+      "id": "neighborhoods",
       "label": {
-        "en": "Who connects YOASOBI and LiSA?",
-        "ja": "YOASOBIとLiSAをつなぐのは？"
+        "en": "Human and bot",
+        "ja": "人とボット"
       }
     },
     {
-      "id": "anime",
+      "id": "nodes",
       "label": {
-        "en": "Five anime series",
-        "ja": "アニメ5作品"
+        "en": "Two nodes. One edge?",
+        "ja": "点は二つ。線は引ける？"
+      }
+    },
+    {
+      "id": "tables",
+      "label": {
+        "en": "From rows to a graph",
+        "ja": "表からグラフへ"
+      }
+    },
+    {
+      "id": "nhk",
+      "label": {
+        "en": "Back to March 11",
+        "ja": "もう一度、3月11日へ"
+      }
+    },
+    {
+      "id": "moriumi",
+      "label": {
+        "en": "Moriumi’s Corner",
+        "ja": "モリウミのコーナー"
       }
     },
     {
@@ -61,17 +75,17 @@
       }
     },
     {
-      "id": "standings",
-      "label": {
-        "en": "Who beat Japan?",
-        "ja": "日本に勝ったのは？"
-      }
-    },
-    {
       "id": "studio",
       "label": {
         "en": "What does one line mean?",
         "ja": "その線は何を表す？"
+      }
+    },
+    {
+      "id": "sketch",
+      "label": {
+        "en": "Draw three pairs",
+        "ja": "3組を描く"
       }
     },
     {
@@ -109,6 +123,24 @@
       ]
     },
     {
+      "id": "cartoon",
+      "kind": "net-cartoon",
+      "title": {
+        "en": "Six degrees of separation",
+        "ja": "六次の隔たり"
+      },
+      "notes": {
+        "en": "The two yellow routes in the cartoon each take six steps to reach Kevin Bacon. Each step crosses one edge. The six degrees conjecture concerns short chains between people in general. The film game uses shared credits as its rule.",
+        "ja": "黄色で示した二つの経路は、どちらも線を6本たどるとケヴィン・ベーコンに着く。線1本で1ステップ。「六次の隔たり」は人と人が短いつながりで結ばれるという仮説。映画のゲームでは同じ作品への出演を線の条件にする。"
+      },
+      "sources": [
+        {
+          "label": "The Reliants Project · Six Degrees of Separation",
+          "href": "https://www.reliantsproject.com/2020/06/13/concept-7-kevin-bacon-and-six-degrees-of-separation/"
+        }
+      ]
+    },
+    {
       "id": "two",
       "kind": "net-two",
       "title": {
@@ -128,17 +160,13 @@
         "ja": "Alan Toy"
       },
       "notes": {
-        "en": "Alan Toy was a dear colleague of Yoh’s at UCLA. A 2005 interview with the Center for Neighborhood Knowledge lists them side by side. Alan was associate director and Yoh directed information technology. The photograph comes from Alan’s own account of exploring Paris by wheelchair. He also had a second career in Hollywood.",
-        "ja": "アラン・トイは、YohがUCLAで一緒に働いた大切な同僚。2005年のインタビューには、センターの副所長だったアランと、情報技術部門を率いたYohの名前が並ぶ。写真は、車いすでパリを巡ったアラン自身の旅行記から。もう一つの顔は、ハリウッド俳優。"
+        "en": "Alan Toy was a dear colleague of Yoh’s at UCLA. A 2005 interview with the Center for Neighborhood Knowledge lists them side by side. Alan was associate director and Yoh directed information technology. He also had a second career in Hollywood.",
+        "ja": "アラン・トイは、YohがUCLAで一緒に働いた大切な同僚。2005年のインタビューには、センターの副所長だったアランと、情報技術部門を率いたYohの名前が並ぶ。もう一つの顔は、ハリウッド俳優。"
       },
       "sources": [
         {
           "label": "Critical Planning · UCLA, Summer 2005, p. 27",
           "href": "https://static1.squarespace.com/static/5286e7bee4b00257d4c7ea85/t/661f8e18666a043afba6021a/1713344114706/CPJ_V12.pdf#page=33"
-        },
-        {
-          "label": "Alan Toy · Paris by Firefly · New Mobility",
-          "href": "https://newmobility.com/paris-by-firefly/"
         }
       ]
     },
@@ -172,8 +200,8 @@
         "ja": "Yohからは4本"
       },
       "notes": {
-        "en": "Yoh worked with Alan Toy at UCLA. Alan Toy and Leonardo DiCaprio both appear in The Aviator. DiCaprio and Tom Hanks lead Catch Me If You Can. Hanks and Kevin Bacon played astronauts in Apollo 13. One colleague link and three shared cast lists make a path of four. What happens if the starting point moves one seat into the room?",
-        "ja": "YohとアランはUCLAの同僚。アランとディカプリオは『アビエイター』、ディカプリオとトム・ハンクスは『キャッチ・ミー・イフ・ユー・キャン』、ハンクスとケヴィン・ベーコンは『アポロ13』に出演。同僚の線が1本、同じ作品に出演した線が3本。出発点を教室の学生に変えると？"
+        "en": "Yoh worked with Alan Toy at UCLA. Alan Toy and Leonardo DiCaprio both appear in The Aviator. DiCaprio and Tom Hanks lead Catch Me If You Can. Hanks and Kevin Bacon played astronauts in Apollo 13. One colleague link and three shared cast lists make a path of four. What happens if the starting point moves one seat into the room? The smaller dots represent a selection of other cast members. Only the highlighted path is counted.",
+        "ja": "YohとアランはUCLAの同僚。アランとディカプリオは『アビエイター』、ディカプリオとトム・ハンクスは『キャッチ・ミー・イフ・ユー・キャン』、ハンクスとケヴィン・ベーコンは『アポロ13』に出演。同僚の線が1本、同じ作品に出演した線が3本。出発点を教室の学生に変えると？ 小さな青い点はほかの出演者の一部。ここでは強調した経路の線を数えている。"
       },
       "sources": [
         {
@@ -191,6 +219,10 @@
         {
           "label": "Apollo 13 · Universal Pictures",
           "href": "https://www.universalpicturesathome.com/movies/apollo-13"
+        },
+        {
+          "label": "The Aviator · Miramax",
+          "href": "https://www.miramax.com/movie/the-aviator/"
         }
       ]
     },
@@ -202,8 +234,8 @@
         "ja": "あなたからは5本"
       },
       "notes": {
-        "en": "Everyone taking this class shares the first link to Yoh. The same path now takes five steps from each student. The colors mark the change from class and workplace ties to shared film credits. Five links establish a route in this network. They cannot tell us whether a LINE message would get through.",
-        "ja": "この授業を受けている一人ひとりが、担当教員のYohとつながる。どの席から出発しても、この経路なら5本。赤は授業や職場での関係、青は同じ映画への出演。この図でつながっていても、実際にLINEが届くかは分からない。"
+        "en": "Everyone taking this class shares the first link to Yoh. The same path now takes five steps from each student. The colors mark the change from class and workplace ties to shared film credits. Five links establish a route in this network. They cannot tell us whether a LINE message would get through. The smaller dots represent a selection of other cast members. Only the highlighted path is counted. What could connect two accounts on Twitter?",
+        "ja": "この授業を受けている一人ひとりが、担当教員のYohとつながる。どの席から出発しても、この経路なら5本。赤は授業や職場での関係、青は同じ映画への出演。この図でつながっていても、実際にLINEが届くかは分からない。 小さな青い点はほかの出演者の一部。ここでは強調した経路の線を数えている。 Twitterなら、何を根拠に二つのアカウントを結べるだろう。"
       },
       "sources": [
         {
@@ -221,388 +253,252 @@
         {
           "label": "Apollo 13 · Universal Pictures",
           "href": "https://www.universalpicturesathome.com/movies/apollo-13"
-        }
-      ]
-    },
-    {
-      "id": "shortcut",
-      "kind": "net-shortcut",
-      "title": {
-        "en": "Five becomes four",
-        "ja": "5本が4本に"
-      },
-      "notes": {
-        "en": "The shortcut is hiding in the same credits. John C. Reilly also appears in The Aviator, and both he and Kevin Bacon appear in The River Wild (1994). The class reaches Bacon in four links through Reilly. This is a shorter route in these records. A universal shortest path would require more data. What if every link had to mean “knows personally”?",
-        "ja": "近道は同じ出演者一覧の中にある。『アビエイター』に出演したジョン・C・ライリーは、1994年の『激流』にもケヴィン・ベーコンとともに出演。学生から4本でつながる。ここで確認できたのは、先ほどより短い経路があること。すべての線を「直接の知り合い」に限定したら、どうなるだろう。"
-      },
-      "sources": [
-        {
-          "label": "Critical Planning · UCLA, Summer 2005, p. 27",
-          "href": "https://static1.squarespace.com/static/5286e7bee4b00257d4c7ea85/t/661f8e18666a043afba6021a/1713344114706/CPJ_V12.pdf#page=33"
-        },
-        {
-          "label": "The Aviator · American Film Institute",
-          "href": "https://catalog.afi.com/Film/54367-THE-AVIATOR"
         },
         {
           "label": "The Aviator · Miramax",
           "href": "https://www.miramax.com/movie/the-aviator/"
-        },
-        {
-          "label": "The River Wild · Universal Pictures",
-          "href": "https://www.universalpicturesathome.com/movies/the-river-wild"
         }
       ]
     },
     {
-      "id": "degrees",
-      "kind": "net-degrees",
+      "id": "timeline",
+      "kind": "net-timeline",
       "title": {
-        "en": "Six degrees of separation",
-        "ja": "六次の隔たり"
+        "en": "March 11, 2011",
+        "ja": "2011年3月11日"
       },
       "notes": {
-        "en": "Could any two people in the world be connected in six steps? It is a hypothesis. Five people in between make six links. In the 1969 study by Travers and Milgram, participants in Nebraska and Boston tried to reach a stockbroker in Massachusetts. Each could pass the folder only to someone they knew personally. How many chains reached him?",
-        "ja": "世界中のどんな2人でも、知り合いを6回たどればつながるだろうか。これは仮説で、間に5人いれば線は6本。1969年に発表されたトラヴァースとミルグラムの研究では、ネブラスカ州とボストンの参加者が、マサチューセッツ州の証券会社員に書類を届けようとした。次に渡せるのは直接の知り合いだけ。何通届いただろう。"
+        "en": "At 14:46:18.1 Japan time, a magnitude 9.0 earthquake began off the coast of Tohoku. Who tweeted first in this archive, a person or a bot? The original slide marked 14:46:24. This timeline uses the Japan Meteorological Agency’s origin time and retains the original Twitter timestamps.",
+        "ja": "日本時間14時46分18.1秒、三陸沖でマグニチュード9.0の地震が発生した。記録に最初に登場するのは、人か、ボットか。元のスライドでは発生時刻を14時46分24秒としていた。ここでは気象庁の発生時刻を使い、投稿時刻は元の記録を残した。"
       },
       "sources": [
         {
-          "label": "Travers & Milgram · An Experimental Study of the Small World Problem",
-          "href": "https://snap.stanford.edu/class/cs224w-2010/readings/travers69smallworld.pdf"
+          "label": "気象庁 · JMA",
+          "href": "https://ds.data.jma.go.jp/eew/data/nc/pub_hist/2011/03/20110311144640/content/content_out.html"
+        },
+        {
+          "label": "The 311 Twitter Chronicles · 13",
+          "href": "https://docs.google.com/presentation/d/1_06RmaGwvSJVuIgKgoKgqNsZZMJBK1CkIFXCVMAJwYg/edit#slide=id.g11d516a1e5_0_0"
         }
       ]
     },
     {
-      "id": "letters",
-      "kind": "net-letters",
+      "id": "bot",
+      "kind": "net-bot",
       "title": {
-        "en": "How many arrived?",
-        "ja": "何通届いた？"
+        "en": "The first bot tweet",
+        "ja": "ボットの最初の投稿"
       },
       "notes": {
-        "en": "Travers and Milgram reported 296 starters. Only 64 chains reached the target. The often quoted figure comes from those completed chains, which averaged 5.2 intermediaries, or 6.2 links. No path length was observed for the other 232. Each mark represents one starter, grouped by outcome.",
-        "ja": "トラヴァースとミルグラムの報告では、出発点となった296人のうち、相手に届いたのは64件。届いた経路に限ると、間に入った人は平均5.2人、線にすると平均6.2本。残り232件の経路の長さは分からない。点は1人を表し、結果ごとに並べた。"
+        "en": "At 14:46:52, @zishin3255 posted an automated alert. The 14:46:19 in the text estimates when the earthquake started. M4.3 was a preliminary estimate in the first report. The final magnitude was 9.0. “First” refers to this collection.",
+        "ja": "14時46分52秒、緊急地震速報ボットの @zishin3255 が自動投稿した。文中の14時46分19秒は推定発生時刻。第1報のM4.3は速報値で、最終的な規模はM9.0。「最初」はこの記録の範囲を指す。"
       },
       "sources": [
         {
-          "label": "Travers & Milgram · An Experimental Study of the Small World Problem",
-          "href": "https://snap.stanford.edu/class/cs224w-2010/readings/travers69smallworld.pdf"
+          "label": "The 311 Twitter Chronicles · 13",
+          "href": "https://docs.google.com/presentation/d/1_06RmaGwvSJVuIgKgoKgqNsZZMJBK1CkIFXCVMAJwYg/edit#slide=id.g11d516a1e5_0_0"
+        },
+        {
+          "label": "気象庁 · JMA",
+          "href": "https://ds.data.jma.go.jp/eew/data/nc/pub_hist/2011/03/20110311144640/content/content_out.html"
         }
       ]
     },
     {
-      "id": "world",
-      "kind": "net-world",
+      "id": "human",
+      "kind": "net-human",
       "title": {
-        "en": "Where are the borders?",
-        "ja": "国境はどこにある？"
+        "en": "The first human tweet",
+        "ja": "人の最初の投稿"
       },
       "notes": {
-        "en": "In 2010 Paul Butler drew links between cities using a sample of ten million Facebook friendship pairs. Coastlines emerge from the connections. A dark area can reflect low Facebook use or missing data. The image comes from last year’s lecture.",
-        "ja": "2010年、ポール・バトラーはFacebook上の友人関係1,000万組を抽出し、都市間を線で結んだ。海岸線のような形が浮かび上がる。暗い場所には、サービスの普及率やデータの偏りも影響する。昨年度の講義で使った図。"
+        "en": "Four seconds later, @tio259 wrote “おおう地震” — roughly, “Whoa, an earthquake.” The first human tweet on this timeline records a sensation in five characters. These are the first examples in the archived presentation. Twitter’s screenshots show minutes. The timeline supplies the seconds.",
+        "ja": "4秒後、@tio259 が「おおう地震」と投稿した。速報の数値に対して、こちらは体感を伝える5文字。この二つは元のタイムラインに最初に出てくる投稿。画面の時刻は分単位で、秒は元のタイムラインによる。"
       },
       "sources": [
         {
-          "label": "Paul Butler · Visualizing Friendships, 2010",
-          "href": "https://techcrunch.com/2010/12/13/facebook-intern/"
+          "label": "The 311 Twitter Chronicles · 13",
+          "href": "https://docs.google.com/presentation/d/1_06RmaGwvSJVuIgKgoKgqNsZZMJBK1CkIFXCVMAJwYg/edit#slide=id.g11d516a1e5_0_0"
         }
       ]
     },
     {
-      "id": "guests",
-      "kind": "net-guests",
+      "id": "volume",
+      "kind": "net-volume",
       "title": {
-        "en": "Last Friday",
-        "ja": "先週の金曜日"
+        "en": "One hour on Twitter",
+        "ja": "地震直後の1時間"
       },
       "notes": {
-        "en": "AK spoke about urban planning in Los Angeles, Ryunosuke about fieldwork in Bangladesh, and Moriumi about building maps. Which relationship between the three people can the class verify?",
-        "ja": "AKはロサンゼルスの都市計画、リュウノスケはバングラデシュでの調査、モリウミは地図を使った開発について話した。この3人について、授業の記録から確かめられる関係は何だろう。"
+        "en": "The archive contains 8,815,519 tweets for March 11. The hour from 14:47 to 15:47 accounts for 999,398 of them. The orange line marks the earthquake. A spike tells us when people posted. Who were they talking to?",
+        "ja": "3月11日の記録は全部で8,815,519件。14時47分から15時47分までの1時間だけで999,398件。オレンジの線は地震の発生時刻。投稿の急増は分かる。では、誰が誰に向けて書いていたのか。"
       },
       "sources": [
         {
-          "label": "Week 11",
-          "href": "lecture.html?week=11&slide=guest-ak"
+          "label": "The 311 Twitter Chronicles · 4",
+          "href": "https://docs.google.com/presentation/d/1_06RmaGwvSJVuIgKgoKgqNsZZMJBK1CkIFXCVMAJwYg/edit#slide=id.g11d516a1e5_0_93"
+        },
+        {
+          "label": "The 311 Twitter Chronicles · 5",
+          "href": "https://docs.google.com/presentation/d/1_06RmaGwvSJVuIgKgoKgqNsZZMJBK1CkIFXCVMAJwYg/edit#slide=id.g11d516a1e5_0_106"
+        },
+        {
+          "label": "The 311 Twitter Chronicles · 7",
+          "href": "https://docs.google.com/presentation/d/1_06RmaGwvSJVuIgKgoKgqNsZZMJBK1CkIFXCVMAJwYg/edit#slide=id.g11d516a1e5_0_84"
         }
       ]
     },
     {
-      "id": "seminar",
-      "kind": "net-seminar",
+      "id": "neighborhoods",
+      "kind": "net-neighborhoods",
       "title": {
-        "en": "Do they know each other?",
-        "ja": "3人は知り合い？"
+        "en": "Human and bot",
+        "ja": "人とボット"
       },
       "notes": {
-        "en": "One class, three speakers. Connecting everyone who spoke in that class gives us a triangle. It looks like a tight circle of friends. Can we tell whether any two of them could message each other? All we can verify is a shared event. The next network uses a shared anime series in place of a shared class.",
-        "ja": "1回の授業に3人が登壇した。同じ授業で話した人どうしを結ぶと三角形になる。仲のいい3人組に見えるけれど、直接LINEできる間柄かどうかは分からない。記録から確かめられるのは「同じ授業で話した」こと。次は授業をアニメ作品に置き換えてみる。"
+        "en": "These are two views from the original study. The bot is the same account that issued the alert. The person here is @syuu1228, a different account from @tio259. The bot’s graph forms rings. The other graph has several clusters. Layout and sampling affect the shapes. Shape alone cannot identify a bot.",
+        "ja": "元の分析から二つのネットワークを並べた。右のボットは速報を出したアカウント。人の例は @syuu1228 で、先ほどの @tio259 とは別の人。ボットの周りには輪が、人の周りにはいくつかの塊が見える。配置や抽出条件で形は変わるため、形だけではボットかどうか判定できない。"
       },
       "sources": [
         {
-          "label": "Week 11",
-          "href": "agenda.html#week-11"
+          "label": "The 311 Twitter Chronicles · 15",
+          "href": "https://docs.google.com/presentation/d/1_06RmaGwvSJVuIgKgoKgqNsZZMJBK1CkIFXCVMAJwYg/edit#slide=id.g11d516a1e5_0_30"
+        },
+        {
+          "label": "The 311 Twitter Chronicles · 16",
+          "href": "https://docs.google.com/presentation/d/1_06RmaGwvSJVuIgKgoKgqNsZZMJBK1CkIFXCVMAJwYg/edit#slide=id.g11d516a1e5_0_25"
         }
       ]
     },
     {
-      "id": "songs",
-      "kind": "net-songs",
+      "id": "nodes",
+      "kind": "net-nodes",
       "title": {
-        "en": "Who connects YOASOBI and LiSA?",
-        "ja": "YOASOBIとLiSAをつなぐのは？"
+        "en": "Two nodes. One edge?",
+        "ja": "点は二つ。線は引ける？"
       },
       "notes": {
-        "en": "“Idol” opens Oshi no Ko. “Gurenge” opens Demon Slayer. The records link to the official music videos. The puzzle uses opening and ending credits across seasons of the same TV anime. All the clues are on the next slide.",
-        "ja": "「アイドル」は『【推しの子】』、「紅蓮華」は『鬼滅の刃』のオープニング曲。レコードから公式MVを開ける。同じアニメシリーズなら、放送時期や歌った曲が違ってもつながる。次のスライドに手がかりがそろっている。"
+        "en": "A graph consists of nodes and edges. A node here stands for one account. For a mention network, an edge runs from the author to an account named with @ in the post. Neither post mentions the other account. Four seconds give us an order in time, but no evidence that one read the other.",
+        "ja": "グラフは点（ノード）と線（エッジ）でできている。ここでは点がアカウントを表す。本文中のメンションを使う場合、投稿者から @ で指定した相手に線を引く。この2件に互いの名前はない。4秒の差から順序は分かるが、相手の投稿を読んだかどうかは分からない。"
       },
       "sources": [
         {
-          "label": "YOASOBI · アイドル",
-          "href": "https://www.youtube.com/watch?v=ZRtdQ81jPUQ"
+          "label": "The 311 Twitter Chronicles · 13",
+          "href": "https://docs.google.com/presentation/d/1_06RmaGwvSJVuIgKgoKgqNsZZMJBK1CkIFXCVMAJwYg/edit#slide=id.g11d516a1e5_0_0"
         },
         {
-          "label": "LiSA · 紅蓮華",
-          "href": "https://www.youtube.com/watch?v=x1FV6IrjZCY"
+          "label": "The 311 Twitter Chronicles · 8",
+          "href": "https://docs.google.com/presentation/d/1_06RmaGwvSJVuIgKgoKgqNsZZMJBK1CkIFXCVMAJwYg/edit#slide=id.g11d516a1e5_0_15"
         }
       ]
     },
     {
-      "id": "credits",
-      "kind": "net-credits",
+      "id": "mention",
+      "kind": "net-mention",
       "title": {
-        "en": "Which name appears twice?",
-        "ja": "両方に出てくる名前は？"
+        "en": "One tweet, two edges",
+        "ja": "1件の投稿から2本の線"
       },
       "notes": {
-        "en": "Four songs, two series. In Frieren, YOASOBI performed the opening and milet the ending. In Demon Slayer, LiSA sang “Gurenge” and MAN WITH A MISSION × milet performed “Kizuna no Kiseki” in a later arc. The shared name is milet.",
-        "ja": "『葬送のフリーレン』ではYOASOBIがオープニング、miletがエンディングを担当。『鬼滅の刃』では立志編の「紅蓮華」をLiSAが、刀鍛冶の里編の「絆ノ奇跡」をMAN WITH A MISSION × miletが担当した。両方に登場するのはmilet。"
+        "en": "The classroom example uses fictional accounts. Aki mentions Ren and Yui in one post. Each mention becomes a separate row, with the author as Source and the named account as Target. Ren and Yui share a post, but neither names the other. This is the same transformation used in the original “creating edges” slides.",
+        "ja": "ここからは授業用の架空の例。Akiの投稿にはRenとYuiの名前がある。投稿者をSource、呼びかけた相手をTargetとして、相手ごとに1行を作る。同じ投稿に登場したRenとYuiの間には線を引かない。元の研究の「creating edges」と同じ考え方。"
       },
       "sources": [
         {
-          "label": {
-            "en": "Frieren · 1",
-            "ja": "葬送のフリーレン · 1"
-          },
-          "href": "https://frieren-anime.jp/music/1st_1/"
+          "label": "The 311 Twitter Chronicles · 8",
+          "href": "https://docs.google.com/presentation/d/1_06RmaGwvSJVuIgKgoKgqNsZZMJBK1CkIFXCVMAJwYg/edit#slide=id.g11d516a1e5_0_15"
         },
         {
-          "label": {
-            "en": "Frieren · 2",
-            "ja": "葬送のフリーレン · 2"
-          },
-          "href": "https://frieren-anime.jp/music/1st_2/"
+          "label": "The 311 Twitter Chronicles · 9",
+          "href": "https://docs.google.com/presentation/d/1_06RmaGwvSJVuIgKgoKgqNsZZMJBK1CkIFXCVMAJwYg/edit#slide=id.g11d516a1e5_0_111"
         },
         {
-          "label": {
-            "en": "Demon Slayer · 1",
-            "ja": "鬼滅の刃 · 1"
-          },
-          "href": "https://kimetsu.com/anime/risshihen/music/"
+          "label": "The 311 Twitter Chronicles · 10",
+          "href": "https://docs.google.com/presentation/d/1_06RmaGwvSJVuIgKgoKgqNsZZMJBK1CkIFXCVMAJwYg/edit#slide=id.g11d516a1e5_0_119"
         },
         {
-          "label": {
-            "en": "Demon Slayer · 2",
-            "ja": "鬼滅の刃 · 2"
-          },
-          "href": "https://kimetsu.com/anime/yukakuhen/music/"
-        },
-        {
-          "label": {
-            "en": "Demon Slayer · 3",
-            "ja": "鬼滅の刃 · 3"
-          },
-          "href": "https://kimetsu.com/anime/katanakajinosatohen/music/"
+          "label": "The 311 Twitter Chronicles · 11",
+          "href": "https://docs.google.com/presentation/d/1_06RmaGwvSJVuIgKgoKgqNsZZMJBK1CkIFXCVMAJwYg/edit#slide=id.g11d516a1e5_0_131"
         }
       ]
     },
     {
-      "id": "notation",
-      "kind": "net-notation",
+      "id": "tables",
+      "kind": "net-tables",
       "title": {
-        "en": "Two links through milet",
-        "ja": "miletを通って、線は2本"
+        "en": "From rows to a graph",
+        "ja": "表からグラフへ"
       },
       "notes": {
-        "en": "A dot is a recording artist or group. A line means that both artists have an opening or ending credit for the same TV anime series. A line alone tells us nothing about whether they recorded together. A joint credit counts once for each named act.",
-        "ja": "点はアーティスト1組。線は同じテレビアニメシリーズで、それぞれがOPかEDを担当したことを表す。線だけでは一緒に歌ったかどうかは分からない。連名の曲はそれぞれのアーティストに数えている。"
+        "en": "Five posts contain six mentions. The node table gives each account a stable ID and a display label. The edge table groups mentions by ordered pair. Aki names Ren twice, so that arrow has weight 2. Reversing Source and Target changes the meaning. Focus or tap a row to trace the arrow.",
+        "ja": "架空の投稿5件にはメンションが6回ある。点の表ではIDと表示名を分ける。線の表では投稿者と相手の組み合わせごとに集計する。AkiからRenへのメンションは2回なので重みは2。SourceとTargetを逆にすると意味が変わる。行を選ぶと対応する矢印が分かる。"
+      }
+    },
+    {
+      "id": "degree",
+      "kind": "net-degree",
+      "title": {
+        "en": "Who gets mentioned?",
+        "ja": "誰が呼びかけられた？"
+      },
+      "notes": {
+        "en": "Out-degree counts distinct targets here. Aki names two accounts three times in total. In-degree counts distinct authors. Mio has two, Ren and Yui. Ren has one, Aki, even though Aki called twice. Node area shows the number of distinct authors. Line width shows repetitions.",
+        "ja": "出次数は呼びかけた相手の数。Akiは2人に計3回呼びかけた。入次数は呼びかけてきた相手の数。MioはRenとYuiの2人。RenはAkiから2回呼ばれても相手は1人。円の面積は入次数、線の太さは回数。"
+      }
+    },
+    {
+      "id": "bridge",
+      "kind": "net-bridge",
+      "title": {
+        "en": "Who connects Sora?",
+        "ja": "Soraへの道は誰を通る？"
+      },
+      "notes": {
+        "en": "Both shortest paths from Aki to Sora pass through Mio. Remove Mio and Sora becomes isolated. Betweenness centrality measures how often a node sits on shortest paths between other nodes, sharing credit when paths tie. Here each arrow counts as one step. The paths show possible connections. They cannot establish that a message travelled.",
+        "ja": "AkiからSoraへの最短経路は2本あり、どちらもMioを通る。Mioを外すとSoraは孤立する。媒介中心性は、ほかの点同士の最短経路にどれだけ登場するかを測る。同じ長さの最短経路が複数あれば、その割合で数える。ここでは矢印1本を1歩とする。実際に情報が伝わったかは別の問い。"
+      }
+    },
+    {
+      "id": "nhk",
+      "kind": "net-nhk",
+      "title": {
+        "en": "Back to March 11",
+        "ja": "もう一度、3月11日へ"
+      },
+      "notes": {
+        "en": "The original study reports 217,726 nodes and 456,561 edges for its network. This detail centers on @NHK_PR, which heads the in-degree table with a count of 13,366. An incoming mention records attention. Whether a person saw a warning or acted on it would need different evidence. How might a person and a bot play different roles in a crisis?",
+        "ja": "元の研究が報告したネットワーク全体の規模は217,726点、456,561本。この図は入次数の表で先頭にある @NHK_PR の周辺で、表の値は13,366。呼びかけが集まったことは分かる。警報が誰に届き、誰が行動したかを知るには別の記録が必要になる。災害時、人とボットはそれぞれどんな役割を果たせるだろう。"
       },
       "sources": [
         {
-          "label": {
-            "en": "Frieren · 1",
-            "ja": "葬送のフリーレン · 1"
-          },
-          "href": "https://frieren-anime.jp/music/1st_1/"
+          "label": "The 311 Twitter Chronicles · 12",
+          "href": "https://docs.google.com/presentation/d/1_06RmaGwvSJVuIgKgoKgqNsZZMJBK1CkIFXCVMAJwYg/edit#slide=id.g11d516a1e5_0_152"
         },
         {
-          "label": {
-            "en": "Frieren · 2",
-            "ja": "葬送のフリーレン · 2"
-          },
-          "href": "https://frieren-anime.jp/music/1st_2/"
+          "label": "The 311 Twitter Chronicles · 30",
+          "href": "https://docs.google.com/presentation/d/1_06RmaGwvSJVuIgKgoKgqNsZZMJBK1CkIFXCVMAJwYg/edit#slide=id.g11d516a1e5_0_71"
         },
         {
-          "label": {
-            "en": "Demon Slayer · 1",
-            "ja": "鬼滅の刃 · 1"
-          },
-          "href": "https://kimetsu.com/anime/risshihen/music/"
+          "label": "The 311 Twitter Chronicles · 31",
+          "href": "https://docs.google.com/presentation/d/1_06RmaGwvSJVuIgKgoKgqNsZZMJBK1CkIFXCVMAJwYg/edit#slide=id.g11da4783ee_0_20"
         },
         {
-          "label": {
-            "en": "Demon Slayer · 2",
-            "ja": "鬼滅の刃 · 2"
-          },
-          "href": "https://kimetsu.com/anime/yukakuhen/music/"
-        },
-        {
-          "label": {
-            "en": "Demon Slayer · 3",
-            "ja": "鬼滅の刃 · 3"
-          },
-          "href": "https://kimetsu.com/anime/katanakajinosatohen/music/"
+          "label": "The 311 Twitter Chronicles · 42",
+          "href": "https://docs.google.com/presentation/d/1_06RmaGwvSJVuIgKgoKgqNsZZMJBK1CkIFXCVMAJwYg/edit#slide=id.g11da4783ee_0_74"
         }
       ]
     },
     {
-      "id": "anime",
-      "kind": "net-anime",
+      "id": "moriumi",
+      "kind": "net-moriumi",
       "title": {
-        "en": "Five anime series",
-        "ja": "アニメ5作品"
+        "en": "Moriumi’s Corner",
+        "ja": "モリウミのコーナー"
       },
       "notes": {
-        "en": "This sample has 14 acts and 31 pairs. Color identifies the series behind each line. Select an artist to see their songs. Select a line to check both credits. Eve connects the Jujutsu Kaisen artists to Chainsaw Man in this selection.",
-        "ja": "主題歌を抜粋した例。14組のアーティストを31本の線で結んだ。線の色は作品別。点を選ぶと曲名、線を選ぶとその根拠となる両方の曲名が分かる。このデータでは、Eveが『呪術廻戦』と『チェンソーマン』の歌い手をつなぐ。"
-      },
-      "sources": [
-        {
-          "label": {
-            "en": "Frieren · 1",
-            "ja": "葬送のフリーレン · 1"
-          },
-          "href": "https://frieren-anime.jp/music/1st_1/"
-        },
-        {
-          "label": {
-            "en": "Frieren · 2",
-            "ja": "葬送のフリーレン · 2"
-          },
-          "href": "https://frieren-anime.jp/music/1st_2/"
-        },
-        {
-          "label": {
-            "en": "Demon Slayer · 1",
-            "ja": "鬼滅の刃 · 1"
-          },
-          "href": "https://kimetsu.com/anime/risshihen/music/"
-        },
-        {
-          "label": {
-            "en": "Demon Slayer · 2",
-            "ja": "鬼滅の刃 · 2"
-          },
-          "href": "https://kimetsu.com/anime/yukakuhen/music/"
-        },
-        {
-          "label": {
-            "en": "Demon Slayer · 3",
-            "ja": "鬼滅の刃 · 3"
-          },
-          "href": "https://kimetsu.com/anime/katanakajinosatohen/music/"
-        },
-        {
-          "label": {
-            "en": "Oshi no Ko",
-            "ja": "【推しの子】"
-          },
-          "href": "https://ichigoproduction.com/Season1/music/"
-        },
-        {
-          "label": {
-            "en": "Chainsaw Man",
-            "ja": "チェンソーマン"
-          },
-          "href": "https://www.chainsawman.dog/tvseries/music/"
-        },
-        {
-          "label": {
-            "en": "Jujutsu Kaisen",
-            "ja": "呪術廻戦"
-          },
-          "href": "https://jujutsukaisen.jp/news/20260320_01.php"
-        }
-      ]
-    },
-    {
-      "id": "detour",
-      "kind": "net-detour",
-      "title": {
-        "en": "Without milet?",
-        "ja": "miletを通らずに行ける？"
-      },
-      "notes": {
-        "en": "Removing milet leaves 13 acts and 26 links. Start at YOASOBI. Select an adjacent artist to extend the path. Selecting an earlier stop takes the path back to that point. A dead end can be useful evidence.",
-        "ja": "miletを外すと13組、26本。YOASOBIからスタート。線でつながる次の点を選ぶ。前に通った点を選ぶと、そこまで戻れる。ヨルシカを経由すると、このデータでは行き止まりになる。"
-      },
-      "sources": [
-        {
-          "label": {
-            "en": "Frieren · 1",
-            "ja": "葬送のフリーレン · 1"
-          },
-          "href": "https://frieren-anime.jp/music/1st_1/"
-        },
-        {
-          "label": {
-            "en": "Frieren · 2",
-            "ja": "葬送のフリーレン · 2"
-          },
-          "href": "https://frieren-anime.jp/music/1st_2/"
-        },
-        {
-          "label": {
-            "en": "Demon Slayer · 1",
-            "ja": "鬼滅の刃 · 1"
-          },
-          "href": "https://kimetsu.com/anime/risshihen/music/"
-        },
-        {
-          "label": {
-            "en": "Demon Slayer · 2",
-            "ja": "鬼滅の刃 · 2"
-          },
-          "href": "https://kimetsu.com/anime/yukakuhen/music/"
-        },
-        {
-          "label": {
-            "en": "Demon Slayer · 3",
-            "ja": "鬼滅の刃 · 3"
-          },
-          "href": "https://kimetsu.com/anime/katanakajinosatohen/music/"
-        },
-        {
-          "label": {
-            "en": "Oshi no Ko",
-            "ja": "【推しの子】"
-          },
-          "href": "https://ichigoproduction.com/Season1/music/"
-        },
-        {
-          "label": {
-            "en": "Chainsaw Man",
-            "ja": "チェンソーマン"
-          },
-          "href": "https://www.chainsawman.dog/tvseries/music/"
-        },
-        {
-          "label": {
-            "en": "Jujutsu Kaisen",
-            "ja": "呪術廻戦"
-          },
-          "href": "https://jujutsukaisen.jp/news/20260320_01.php"
-        }
-      ]
+        "en": "Moriumi introduces his network visualization tools. The five-account example provides a common test. Which account receives mentions from two different people?",
+        "ja": "モリウミがネットワークを描くツールを紹介する。5人の例を使うと、ツールを変えても同じ問いを試せる。2人から呼びかけられたのは誰？"
+      }
     },
     {
       "id": "gephi",
@@ -612,177 +508,9 @@
         "ja": "Gephi Lite"
       },
       "notes": {
-        "en": "The full network includes milet again. GEXF stores the graph. Each CSV row identifies the two artists, the series and the songs that justify the link. The credits are a selection, so a missing link is not proof that no connection exists.",
-        "ja": "Gephi Liteで開くのはmiletを含む全体図。GEXFはグラフのファイル。CSVの各行には、2組の名前、作品名、根拠となる曲名が入っている。抜粋なので、線がないことだけでは関係がないとは言い切れない。"
-      },
-      "sources": [
-        {
-          "label": "CSV · アニメ主題歌",
-          "href": "data/week12-anime.csv"
-        },
-        {
-          "label": "Gephi Lite",
-          "href": "https://lite.gephi.org/"
-        }
-      ]
-    },
-    {
-      "id": "layout",
-      "kind": "net-layout",
-      "title": {
-        "en": "Find the other route",
-        "ja": "もう一つの道を探す"
-      },
-      "notes": {
-        "en": "The layout button switches between the class drawing and a circle. In Gephi Lite, ForceAtlas2 offers a third arrangement. The artists may move farther apart on screen while the number of links along the path stays the same.",
-        "ja": "ボタンで授業の配置と円形配置を切り替えられる。Gephi LiteのForceAtlas2ではさらに別の配置になる。画面上の距離が変わっても、同じ経路で通る線の本数は変わらない。"
-      },
-      "sources": [
-        {
-          "label": "CSV · アニメ主題歌",
-          "href": "data/week12-anime.csv"
-        },
-        {
-          "label": "Gephi Lite",
-          "href": "https://lite.gephi.org/"
-        }
-      ]
-    },
-    {
-      "id": "answer",
-      "kind": "net-answer",
-      "title": {
-        "en": "Three links",
-        "ja": "線は3本"
-      },
-      "notes": {
-        "en": "YOASOBI and Queen Bee performed “Idol” and “Mephisto” for Oshi no Ko. Queen Bee and Aimer sang “Violence” and “Deep down” for Chainsaw Man. Aimer and LiSA sang “Zankyosanka” and “Gurenge” for Demon Slayer. Three is the shortest route without milet in this sample.",
-        "ja": "YOASOBI「アイドル」と女王蜂「メフィスト」は『【推しの子】』。女王蜂「バイオレンス」とAimer「Deep down」は『チェンソーマン』。Aimer「残響散歌」とLiSA「紅蓮華」は『鬼滅の刃』。このデータでmiletを通らない最短経路は3本。"
-      },
-      "sources": [
-        {
-          "label": {
-            "en": "Frieren · 1",
-            "ja": "葬送のフリーレン · 1"
-          },
-          "href": "https://frieren-anime.jp/music/1st_1/"
-        },
-        {
-          "label": {
-            "en": "Frieren · 2",
-            "ja": "葬送のフリーレン · 2"
-          },
-          "href": "https://frieren-anime.jp/music/1st_2/"
-        },
-        {
-          "label": {
-            "en": "Demon Slayer · 1",
-            "ja": "鬼滅の刃 · 1"
-          },
-          "href": "https://kimetsu.com/anime/risshihen/music/"
-        },
-        {
-          "label": {
-            "en": "Demon Slayer · 2",
-            "ja": "鬼滅の刃 · 2"
-          },
-          "href": "https://kimetsu.com/anime/yukakuhen/music/"
-        },
-        {
-          "label": {
-            "en": "Demon Slayer · 3",
-            "ja": "鬼滅の刃 · 3"
-          },
-          "href": "https://kimetsu.com/anime/katanakajinosatohen/music/"
-        },
-        {
-          "label": {
-            "en": "Oshi no Ko",
-            "ja": "【推しの子】"
-          },
-          "href": "https://ichigoproduction.com/Season1/music/"
-        },
-        {
-          "label": {
-            "en": "Chainsaw Man",
-            "ja": "チェンソーマン"
-          },
-          "href": "https://www.chainsawman.dog/tvseries/music/"
-        },
-        {
-          "label": {
-            "en": "Jujutsu Kaisen",
-            "ja": "呪術廻戦"
-          },
-          "href": "https://jujutsukaisen.jp/news/20260320_01.php"
-        }
-      ]
-    },
-    {
-      "id": "standings",
-      "kind": "net-standings",
-      "title": {
-        "en": "Who beat Japan?",
-        "ja": "日本に勝ったのは？"
-      },
-      "notes": {
-        "en": "The football project compared rankings and population. A different question needs match results. Japan finished first in Group E at the 2022 World Cup. The points column shows who finished ahead, but it cannot identify the opponent that beat Japan.",
-        "ja": "サッカーの班は順位と人口を比較した。ここでは別の問いに合わせて試合結果を使う。2022年W杯のE組で日本は首位だった。勝ち点の列からは、日本に勝った相手を特定できない。"
-      },
-      "sources": [
-        {
-          "label": "DFB · Qatar 2022, Group E",
-          "href": "https://datencenter.dfb.de/en/competitions/fifa-world-cup/seasons/2022-in-qatar/matchday/group-e"
-        },
-        {
-          "label": "Qatar 2022 · Match results",
-          "href": "https://www.aworldofsoccer.com/world_cups/world_cup_2022_groups.htm"
-        }
-      ]
-    },
-    {
-      "id": "played",
-      "kind": "net-played",
-      "title": {
-        "en": "Played against",
-        "ja": "対戦した"
-      },
-      "notes": {
-        "en": "Four teams, six matches. Each team has three neighbors. A line meaning “played against” makes every team look the same. The scores are still missing.",
-        "ja": "4チーム、6試合。どのチームにも対戦相手が3つある。「対戦した」という線を描くだけでは、どのチームも同じに見える。まだ得点が抜けている。"
-      },
-      "sources": [
-        {
-          "label": "DFB · Qatar 2022, Group E",
-          "href": "https://datencenter.dfb.de/en/competitions/fifa-world-cup/seasons/2022-in-qatar/matchday/group-e"
-        },
-        {
-          "label": "Qatar 2022 · Match results",
-          "href": "https://www.aworldofsoccer.com/world_cups/world_cup_2022_groups.htm"
-        }
-      ]
-    },
-    {
-      "id": "won",
-      "kind": "net-won",
-      "title": {
-        "en": "Costa Rica",
-        "ja": "コスタリカ"
-      },
-      "notes": {
-        "en": "An arrow points from winner to loser. Spain and Germany drew 1–1. Last-place Costa Rica beat first-place Japan 1–0, Japan beat Spain 2–1, and Spain beat Costa Rica 7–0. The three results form a cycle that the standings hide.",
-        "ja": "矢印は勝者から敗者へ。スペイン対ドイツは1対1の引き分け。最下位のコスタリカが首位の日本に1対0で勝ち、日本はスペインに2対1で勝ち、スペインはコスタリカに7対0で勝った。順位表では見えない循環がある。"
-      },
-      "sources": [
-        {
-          "label": "DFB · Qatar 2022, Group E",
-          "href": "https://datencenter.dfb.de/en/competitions/fifa-world-cup/seasons/2022-in-qatar/matchday/group-e"
-        },
-        {
-          "label": "Qatar 2022 · Match results",
-          "href": "https://www.aworldofsoccer.com/world_cups/world_cup_2022_groups.htm"
-        }
-      ]
+        "en": "Optional browser tool. The sample GEXF contains the same five fictional accounts and five weighted arrows. Opening the file directly also works if the web link fails. Try a layout and compare the incoming edges at Mio before and after.",
+        "ja": "任意で使えるブラウザ版ツール。GEXFには授業用の5人と重み付きの矢印5本が入っている。リンクで開けない場合はファイルをダウンロードして読み込む。配置を変え、Mioに入る矢印を見比べる。"
+      }
     },
     {
       "id": "studio",

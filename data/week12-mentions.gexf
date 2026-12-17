@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gexf xmlns="http://www.gexf.net/1.2draft" xmlns:viz="http://www.gexf.net/1.2draft/viz" version="1.2">
+<graph mode="static" defaultedgetype="directed">
+<nodes>
+<node id="0" label="Aki"><viz:position x="90" y="-300" z="0"/><viz:size value="10"/></node>
+<node id="1" label="Ren"><viz:position x="360" y="-115" z="0"/><viz:size value="10"/></node>
+<node id="2" label="Yui"><viz:position x="360" y="-485" z="0"/><viz:size value="10"/></node>
+<node id="3" label="Mio"><viz:position x="630" y="-300" z="0"/><viz:size value="10"/></node>
+<node id="4" label="Sora"><viz:position x="935" y="-300" z="0"/><viz:size value="10"/></node>
+</nodes>
+<edges>
+<edge id="0" source="0" target="1" weight="2"/>
+<edge id="1" source="0" target="2" weight="1"/>
+<edge id="2" source="1" target="3" weight="1"/>
+<edge id="3" source="2" target="3" weight="1"/>
+<edge id="4" source="3" target="4" weight="1"/>
+</edges>
+</graph>
+</gexf>

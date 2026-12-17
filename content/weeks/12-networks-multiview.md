@@ -9,18 +9,18 @@ title: Networks and Multi-View
 title_ja: ネットワークと複数の視点
 look: How many links connect you to Kevin Bacon through Yoh’s UCLA colleague?
 look_ja: YohのUCLA時代の同僚を通ると、あなたからケヴィン・ベーコンまで線は何本？
-learn: Trace a path through five anime series and decide what one line means in your project.
-learn_ja: アニメ5作品の主題歌をたどり、班のデータでは線1本が何を表すかを考えます。
-schedule: |Six degrees|From this classroom to Hollywood via UCLA;|Gephi Lite|Find another path to LiSA;|Studio|Sketch a new view of your project
-schedule_ja: |六次の隔たり|この教室からUCLAを経てハリウッドへ;|Gephi Lite|LiSAまでの別の経路を探す;|制作|班のデータを別の角度から描く
+learn: Trace the first tweets in the 3.11 archive and turn mentions into a network.
+learn_ja: 3.11の記録に残る最初の投稿をたどり、メンションからネットワークを描きます。
+schedule: |Connections|Kevin Bacon, 3.11 Twitter and graph theory;|Moriumi’s Corner|Network visualization tools;|Studio|Sketch a new view of your project
+schedule_ja: |つながり|ケヴィン・ベーコンから3.11のTwitter、グラフ理論へ;|モリウミのコーナー|ネットワークを描くツール;|制作|班のデータを別の角度から描く
 homework: Each student submits one new graphic using the group’s data. Choose a network or a different view that reveals something the midterm graphic missed.
 homework_ja: 班のデータを使い、一人1枚、新しい図を提出します。ネットワーク図、または中間発表の図では見えなかったことが分かる別の図を選びます。
 requirements: Upload one image and link to the data source. For a network, label what a node and a line mean.;Write two sentences. Ask your question, then name one finding visible in the graphic.
 requirements_ja: 画像1枚とデータの出典リンクを提出。ネットワーク図には点と線の意味を明記する。;説明は2文。1文目に問い、2文目に図から読み取れる具体的な発見を書く。
 challenge: A second view
 challenge_ja: 別の角度から描く
-tools: Gephi Lite, Tableau, Python
-tools_ja: Gephi Lite、Tableau、Python
+tools: Moriumi’s tools, Gephi Lite (optional)
+tools_ja: モリウミのツール、Gephi Lite（任意）
 image: assets/images/week12/bacon.png
 ---
 
@@ -31,25 +31,25 @@ image: assets/images/week12/bacon.png
 ## In Class Activities
 
 ### Activity 1
-title: From YOASOBI to LiSA without milet
-title_ja: miletを通らず、YOASOBIからLiSAへ
-tab: Gephi Lite
-text: Each dot is an artist. A line connects two artists who performed opening or ending themes for the same TV anime series, even in different seasons. All the song credits you need are in the CSV.
-text_ja: 点はアーティスト1組。同じテレビアニメシリーズでOPやEDを歌った2組を線で結びます。別のシーズンでもOK。必要な曲名と作品名はすべてCSVで確認できます。
+title: Who connects Sora?
+title_ja: Soraへの道は誰を通る？
+tab: Moriumi’s Corner
+text: Try the tools Moriumi introduces. In this fictional example, an arrow goes from the author to the account they mention. Its weight counts how many times.
+text_ja: モリウミが紹介するツールを試します。架空の例で、投稿者から呼びかけた相手へ矢印を引きます。重みは呼びかけた回数です。
 steps:
-- Open the network in Gephi Lite. If it does not load, download the GEXF below and open it in Gephi Lite.
-- Start at YOASOBI and reach LiSA without passing through milet. Write down each artist and check the anime and song titles for each link in the CSV.
-- Run ForceAtlas2 under Layout, then stop it. Trace the same path. Did the number of links change?
+- Match the IDs in the two tables. Why is the arrow from Aki to Ren thicker?
+- Trace two routes from Aki to Sora. Which account do both routes pass through?
+- Remove that account on the interactive slide. What changed? Restore it and check.
 steps_ja:
-- Gephi Liteで図を開く。表示されない場合は下のGEXFをダウンロードしてGephi Liteで開く。
-- miletを通らずにYOASOBIからLiSAまでたどる。アーティスト名を順に書き、線ごとに作品名と曲名をCSVで確かめる。
-- LayoutでForceAtlas2を実行し、停止する。もう一度同じ経路をたどる。線の本数は変わった？
-link: https://lite.gephi.org/?file=https%3A%2F%2Fyohman.github.io%2F26-2-Dataviz%2Fdata%2Fweek12-anime.gexf
-link_label: Open the anime music network in Gephi Lite
-link_label_ja: アニメ主題歌のネットワークをGephi Liteで開く
-results_link: data/week12-anime.gexf
-results_label: Anime music network
-results_label_ja: アニメ主題歌のネットワーク
+- 二つの表をIDで照合する。AkiからRenへの矢印だけ太いのはなぜ？
+- AkiからSoraへの経路を二つたどる。どちらも誰を通る？
+- スライドでその人を外す。何が変わった？ 元に戻して確かめる。
+link: lecture.html?week=12&slide=tables
+link_label: Compare the tables and graph
+link_label_ja: 表とグラフを見比べる
+results_link: lecture.html?week=12&slide=bridge
+results_label: Try removing a node
+results_label_ja: 点を一つ外してみる
 
 ### Activity 2
 title: What would one line mean?
@@ -71,7 +71,10 @@ link_label_ja: ペアを入力して図を描く
 
 ## Activity 1 Materials
 
-- [Song credits · 主題歌一覧](data/week12-anime.csv) {data}
+- [Nodes · 点](data/week12-nodes.csv) {data}
+- [Edges · 線と重み](data/week12-edges.csv) {data}
+- [Network · 授業用ネットワーク](data/week12-mentions.gexf) {data}
+- [Gephi Lite (optional) · 任意で試す](https://lite.gephi.org/?file=https%3A%2F%2Fyohman.github.io%2F26-2-Dataviz%2Fdata%2Fweek12-mentions.gexf) {reference}
 - [Gephi Lite · ガイド](https://docs.gephi.org/lite/) {reference}
 
 ## Mori's Corner
