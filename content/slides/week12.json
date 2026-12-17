@@ -847,8 +847,8 @@
         "ja": "この教室のつながり"
       },
       "notes": {
-        "en": "The public Group view uses the seating chart. The other public views use a simulated class. Begin with the 16 midterm groups. The black nodes count distinct students. Student → Department gives each student one outgoing link if their department is known. Department → Student reverses those links. The same count now appears as out-degree. Colors stay with each group. Switch to department, then major. Which classmates move apart? Four students have no usable department match. Missing values never count as shared ties. Both instructors are outside the student groups. Turn springs down and back up. Gravity pulls inward and repulsion separates points. The link count stays fixed until we change the rule.",
-        "ja": "公開版の「班」は実際の座席表、他の表示は架空のデータを使用。中間発表の16班から始める。黒い点の数字は学生数。「学生 → 学科」では学科の入次数が人数を示し、逆向きにすると出次数が人数を示す。色は班を示す。学科、専攻の順に切り替えると誰と誰が離れる？ 学科を確認できなかった4人はその条件では結ばない。教員とSAは班の外にいる。ばねを弱めてから戻し、重力と斥力を変える。配置を変えても、線を引く条件が同じなら本数は変わらない。"
+        "en": "Follow one person across the six tabs. The public version keeps everyone’s first names and actual midterm groups. Department, major, interests and topics use simulated student data on the public site. Yoh and Moriumi both belong to Engineering. The critique is hypothetical everywhere. In Department, the number on the black node counts everyone linked to it, including the teaching team. Reverse the arrows to turn in-degree into out-degree. In Pairs, two people are linked if they share a department. Missing values never count as shared ties. Turn springs down and back up. Gravity pulls inward and repulsion separates points. The link count stays fixed until we change the rule.",
+        "ja": "1人を選んで、6つのタブを切り替える。公開版でも名前と中間発表の班は実際のもの。学生の学科・専攻・関心・テーマは公開版では仮想データ。YohとMoriumiは工学に所属する。模擬講評はどの版でも仮想の例。「学科」の黒い点は授業担当を含む人数を示す。矢印を逆にすると、入次数が出次数になる。「同じ学科の人」に切り替えると、同じ学科の人同士に線が引かれる。所属が不明な人同士は結ばない。ばねを弱めてから戻してみる。重力は内側に引き、斥力は点を遠ざける。条件が変わらなければ線の数は同じ。"
       },
       "sources": [
         {
@@ -870,8 +870,8 @@
         "ja": "ForceAtlas2"
       },
       "notes": {
-        "en": "Try Interests. Every recurring keyword becomes a node. Switch size to Out to count distinct keywords per student. In Pairs, a thicker link means more shared keywords. These are topics of work, not personal traits. Topics instead uses broad categories assigned to midterm projects, such as football and games. ForceAtlas2 attracts linked nodes and weights repulsion by degree plus one. Select a person before switching rules. In the simulated critique, each group’s first listed member reviews the others. They each review the second member of the next group in sequence, wrapping around. Compare In and Out. Blue arrows enter the selected node, red ones leave. Size scales by degree with a visible minimum.",
-        "ja": "「関心」は過去の作品のキーワード。キーワードを点にして、出次数で学生ごとの語数を比べる。「学生同士」にすると共通語が多いほど線が太い。本人の属性ではない。「テーマ」は中間発表の題材をサッカーやゲームなどに分類したもの。ForceAtlas2では線が点を引き寄せ、次数に1を足した値が斥力に影響する。点を選んだまま条件を変えてみる。仮想の講評では各班の名簿の先頭が他の班員を講評し、他の班員は次の班の2人目を講評する。最後は最初の班に戻る。選んだ点に入る矢印は青、出る矢印は赤。入次数と出次数で大きさを比べよう。"
+        "en": "The public examples use simulated student interests and topics. Try Interests. Every recurring keyword becomes a node. Switch size to Out to count distinct keywords per student. In Pairs, a thicker link means more shared keywords. These are topics of work, not personal traits. Topics instead uses broad categories assigned to midterm projects, such as football and games. ForceAtlas2 attracts linked nodes and weights repulsion by degree plus one. Select a person before switching rules. In the simulated critique, each group’s first listed member reviews the others. They each review the second member of the next group in sequence, wrapping around. Compare In and Out. Blue arrows enter the selected node, red ones leave. Size scales by degree with a visible minimum.",
+        "ja": "公開版の関心とテーマは仮想データ。「関心」は作品のキーワード。キーワードを点にして、出次数で学生ごとの語数を比べる。「学生同士」にすると共通語が多いほど線が太い。本人の属性ではない。「テーマ」は中間発表の題材をサッカーやゲームなどに分類したもの。ForceAtlas2では線が点を引き寄せ、次数に1を足した値が斥力に影響する。点を選んだまま条件を変えてみる。仮想の講評では各班の名簿の先頭が他の班員を講評し、他の班員は次の班の2人目を講評する。最後は最初の班に戻る。選んだ点に入る矢印は青、出る矢印は赤。入次数と出次数で大きさを比べよう。"
       },
       "sources": [
         {

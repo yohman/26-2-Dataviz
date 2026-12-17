@@ -539,3 +539,34 @@
  .nw-room output {font-size:min(3.25cqw,2cqh)}
  .nw-room strong {font-size:9cqw;display:inline-block;margin-right:5cqw}
 }
+
+/* Expand the live network within the lecture viewer. */
+.nw-room .room-expand {
+  position:absolute;z-index:2;top:1.1cqh;right:1cqw;
+  width:clamp(36px,3.3cqw,52px);aspect-ratio:1;padding:9px;
+  border-radius:50%;color:var(--blue);background:var(--paper)
+}
+.nw-room .room-expand:hover,.nw-room .room-expand:focus-visible {background:#254f9612}
+.nw-room .room-expand[aria-pressed=false] path:last-child,
+.nw-room .room-expand[aria-pressed=true] path:first-child {display:none}
+.nw-room .room-caption {
+  position:absolute;top:1cqh;left:5cqw;pointer-events:none;color:var(--blue);
+  font-size:clamp(12px,min(1.3cqw,2.1cqh),22px)
+}
+.nw-room .room-caption small {font:inherit;letter-spacing:normal;text-transform:none}
+.nw-room:not(.graph-only) [data-rule-name] {display:none}
+.nw-room.graph-only {display:block;padding:4.3cqh 1cqw 3.7cqh}
+.nw-room.graph-only .room-copy,
+.week11-viewport .html-deck:has(.graph-only) :is(.pdf-toolbar,[data-notes]) {display:none}
+.nw-room.graph-only .room-caption {left:2cqw;background:var(--paper)}
+.nw-room.graph-only [data-rule-name] {margin-right:1em;font-weight:600}
+.nw-room.graph-only output {
+  position:absolute;left:2cqw;bottom:1cqh;min-height:0;
+  max-width:96cqw;font-size:clamp(12px,min(1.3cqw,2.1cqh),22px);
+  background:var(--paper);pointer-events:none
+}
+.nw-room.graph-only:not(:has([data-person][aria-pressed=true])) output {display:none}
+@container (aspect-ratio < 1) {
+  .nw-room:not(.graph-only) .room-caption {top:auto;bottom:.5cqh;left:5cqw}
+  .nw-room:not(.graph-only) {padding-bottom:4cqh}
+}

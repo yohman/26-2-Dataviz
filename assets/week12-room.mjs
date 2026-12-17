@@ -1,7 +1,7 @@
 import {givenNames} from './week12-class.mjs?v=room12';
-import {network,mountNetwork} from './week12-force.mjs?v=names12';
+import {network,mountNetwork} from './week12-force.mjs?v=class12';
 // Load the instructor's untracked file only on the local Week 12 preview.
-// Public group links use the existing seating chart. Other public examples are fictional.
+// Public group links use the existing seating chart. Keep those names and seats when illustrating simulated relationships.
 let localClass=null;
 export async function prepareRoom(){
   if(['localhost','127.0.0.1','[::1]'].includes(location.hostname)){
@@ -9,7 +9,7 @@ export async function prepareRoom(){
   }
 }
 function simulated(seating,rule){
-  return !seating||(!localClass&&rule!=='group');
+  return !seating||rule==='critique'||(!localClass&&rule!=='group');
 }
 
 const majors={
@@ -24,43 +24,47 @@ const rules={
   major:['Major','専攻','Same major','同じ専攻'],
   interest:['Interests','関心','Shared keyword in earlier work','過去の作品で共通するキーワード'],
   topic:['Topics','テーマ','Related midterm themes','中間発表のテーマが近い班'],
-  critique:['Critique','講評','Simulation · reviewer → recipient','仮想の講評　講評者 → 受け手']
+  critique:['Mock critique','模擬講評','Reviewer → recipient','講評する人 → 受ける人']
 };
 const palette=['#254f96','#b62b44','#327257','#a26c13','#704879','#296d79','#b45227','#4b5670'];
-function sample(j){
+function sampleAttributes(j){
   const subjects=[['Art','美術'],['Design','デザイン'],['Cities','都市'],['Climate','気候'],['Travel','旅行'],
     ['Music','音楽'],['Sport','スポーツ'],['Games','ゲーム'],['Robotics','ロボット'],['Markets','市場'],['Health','健康']];
-  const students=[];
   let seed=421;
   const pick=n=>{seed=seed*16807%2147483647;return seed%n;};
-  for(let i=0;i<16;i++){
-    const g=String(i===15?17:i+1);
-    for(let seat=0;seat<(i===14?3:4);seat++){
-      const major=Object.values(majors)[pick(6)];
-      const tags=new Set([pick(subjects.length),pick(subjects.length)]);
-      const missing=students.length%16===0;
-      students.push({name:'S'+String(students.length+1).padStart(2,'0'),group:[g],seat,
-        department:missing?[]:[departments[major[2]][+j]],major:missing?[]:[major[+j]],
-        interest:Array.from(tags,k=>subjects[k][+j]),topic:[subjects[(i*3)%7][+j]]});
-    }
-  }
-  return [...students,{name:'Instructor',staff:true},{name:'SA',staff:true}];
+  return (i,groupIndex)=>{
+    const major=Object.values(majors)[pick(6)];
+    const tags=new Set([pick(subjects.length),pick(subjects.length)]);
+    const missing=i%16===0;
+    return {department:missing?[]:[departments[major[2]][+j]],major:missing?[]:[major[+j]],
+      interest:Array.from(tags,k=>subjects[k][+j]),topic:[subjects[(groupIndex*3)%7][+j]]};
+  };
 }
 
-export function room(seating,j=false,rule='group'){
-  if(simulated(seating,rule))return sample(j);
+// Only use numbered stand-ins if the seating chart itself is unavailable.
+function fallbackSeats(){
+  let index=0;
+  return Object.fromEntries([1,2,3,4,5,6,7,8,9,10,11,12,13,15,16,17].map(group=>
+    [group,Array.from({length:group===5?3:4},()=>({en:'S'+String(++index).padStart(2,'0')}))]));
+}
+
+export function room(seating,j=false){
   const {affiliations={},topics=[],dictionary={}}=localClass||{};
-  const people=[];
-  for(const [group,members] of Object.entries(seating||{})){
+  const sample=sampleAttributes(j),people=[];
+  Object.entries(seating||fallbackSeats()).forEach(([group,members],index)=>{
+    const theme=topics.find(t=>t[2].includes(+group));
     givenNames({group:members}).forEach((name,seat)=>{
       const [key,interest]=affiliations[group+'.'+seat]||[null,[]];
       const major=majors[key],dept=departments[major?.[2]];
-      const theme=topics.find(t=>t[2].includes(+group));
-      people.push({name,seat,group:[group],department:dept?[dept[+j]]:[],major:major?[major[+j]]:[],
-        interest:interest.map(v=>j?v:dictionary[v]||v),topic:theme?[theme[+j]]:[]});
+      const attributes=seating&&localClass?{
+        department:dept?[dept[+j]]:[],major:major?[major[+j]]:[],
+        interest:interest.map(v=>j?v:dictionary[v]||v),topic:theme?[theme[+j]]:[]
+      }:sample(people.length,index);
+      people.push({name,seat,group:[group],...attributes});
     });
-  }
-  return [...people,{name:'Yoh',staff:true},{name:'Moriyumi',staff:true}];
+  });
+  for(const name of ['Yoh','Moriumi'])people.push({name,staff:true,department:[departments[0][+j]]});
+  return people;
 }
 
 // The same pair can share several keywords. Count it once for density.
@@ -84,9 +88,9 @@ export function ties(people,rule){
     });
   }else{
     people.forEach((p,a)=>{
-      if(p.staff)return;
+      if(!p[rule]?.length)return;
       for(let b=0;b<a;b++){
-        const shared=p[rule].filter(key=>people[b][rule].includes(key));
+        const shared=p[rule].filter(key=>people[b][rule]?.includes(key));
         if(shared.length)connect(b,a,shared);
       }
     });
@@ -101,7 +105,6 @@ export function memberships(people,rule,reverse=false){
   const metric=()=>({degree:0,in:0,out:0});
   const metrics=people.map(metric);
   people.forEach((person,i)=>{
-    if(person.staff)return;
     for(const value of new Set(person[rule])){
       if(!value)continue;
       if(!index.has(value)){
@@ -131,18 +134,24 @@ export function roomSlide(id,title,j){
     <button data-reset aria-label="${t('Reset forces','力を初期値に戻す')}">↺</button></div>`:
     `<strong data-density></strong><button data-all aria-pressed="false"></button>`;
   return `<section class="nw nw-room nw-${id}">
-    <div class="room-copy"><small data-sample hidden>${t('Simulated class','架空のクラス')}</small><h1>${title}</h1>
+    <button type="button" class="room-expand" data-expand-graph aria-pressed="false" aria-label="${t('Full screen graph','グラフを全画面表示')}" title="${t('Full screen graph','グラフを全画面表示')}">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/>
+        <path d="M4 9h5V4M20 9h-5V4M4 15h5v5M20 15h-5v5"/>
+      </svg></button>
+    <div class="room-copy"><h1>${title}</h1>
     <nav aria-label="${t('Link people by','線の意味')}">${Object.entries(rules).map(([key,words])=>`<button data-rule="${key}">${words[+j]}</button>`).join('')}</nav>
     <div class="room-modes"><button data-mode="in"></button><button data-mode="out"></button><button data-mode="pairs">${t('Pairs','学生同士')}</button></div>
     <p data-definition></p>
     <div class="room-size"><span>${t('Size','大きさ')}</span><button data-size="equal">${t('Equal','均一')}</button><button data-size="degree">${t('Degree','次数')}</button><button data-size="in">${t('In','入次数')}</button><button data-size="out">${t('Out','出次数')}</button></div>
     ${controls}</div>
     <div class="nw-field"></div>
+    <div class="room-caption"><span data-rule-name></span><small data-sample hidden></small></div>
     <output data-credit aria-live="polite"></output>
   </section>`;
 }
 
-let rule='group',mode='in',size='in',selected=null,positions,wasSample;
+let rule='group',mode='in',size='in',selected=null,positions;
 export function bindRoom(root,id,j,seating){
   const t=(a,b)=>j?b:a;
   const find=q=>root.querySelector(q),field=find('.nw-field'),info=find('[data-credit]');
@@ -153,17 +162,22 @@ export function bindRoom(root,id,j,seating){
     if(!d3||closed)return;
     if(graph){positions=graph.positions();graph.destroy();}
     const demo=simulated(seating,rule);
-    // Never carry a real student's highlight or position into fictitious data.
-    if(wasSample!==demo){positions=null;selected=null;}
-    wasSample=demo;
-    find('[data-sample]').hidden=!demo;
-    const people=room(seating,j,rule);
+    const badge=find('[data-sample]');
+    badge.hidden=!demo;
+    badge.textContent=!seating?t('Simulated class','架空のクラス'):rule==='critique'?
+      t('Simulated reviews','講評は仮想例'):t('Simulated student data','学生の属性は仮想データ');
+    find('[data-rule-name]').textContent=rules[rule][+j];
+    const people=room(seating,j);
     const hubs=rule!=='critique'&&mode!=='pairs';
     const {edges,metrics,directed,possible,categories=[]}=hubs?memberships(people,rule,mode==='out'):ties(people,rule);
     const missing=people.filter(p=>!p.staff&&rule!=='critique'&&!p[rule].length).length;
     const largest=Math.max(1,...metrics.map(m=>m[size]||0));
     const wide=categories.length>24;
-    const w=wide?1250:900,h=wide?970:710;
+    const full=root.classList.contains('graph-only');
+    const portrait=field.clientHeight>field.clientWidth;
+    const scale=wide?1.36:1;
+    const w=(full?(portrait?590:1090):900)*scale,h=(full?(portrait?1080:585):710)*scale;
+
     const radius=k=>size==='equal'?12:Math.sqrt(68+(hubs?Math.min(1560,largest*98):310)*metrics[k][size]/largest);
     const groups=[...new Set(people.filter(p=>!p.staff).map(p=>p.group[0]))];
     const nodes=people.map((p,k)=>{
@@ -186,7 +200,8 @@ export function bindRoom(root,id,j,seating){
     });
     const links=edges.map(({a,b,shared})=>({a,b,arrow:directed,color:directed?'#254f96':nodes[a].color,
       width:directed?2.4:Math.min(6,1.8*shared.length)}));
-    const category=rules[rule][+j],student=t('Student','学生');
+    const category=rules[rule][+j],student=rule==='department'?t('Person','人'):t('Student','学生');
+    find('[data-mode="pairs"]').textContent=t('Pairs',rule==='department'?'同じ学科の人':'学生同士');
     find('.room-modes').hidden=rule==='critique';
     find('[data-mode="in"]').textContent=student+' → '+category;
     find('[data-mode="out"]').textContent=category+' → '+student;
@@ -209,18 +224,18 @@ export function bindRoom(root,id,j,seating){
       selected=n?.id??null;
       if(!n){
         const stats=id==='density'?edges.length+' / '+possible:t(people.length+' people · Color by group',people.length+'人・色は班別');
-        const hint=hubs?t('Black nodes count students. Select one to see who belongs.','黒い点の数字は学生数。選ぶと該当する学生が分かる。'):directed?t('Simulated feedback. Select a dot to compare in and out.','講評の仮想例。点を選んで入次数と出次数を比較。'):
-          t('Select a student to see their connections.','学生を選ぶとつながりが分かる。');
+        const hint=hubs?t('Black nodes count members. Select one to see who belongs.','黒い点の数字は人数。選ぶとメンバーが分かる。'):directed?t('Simulated feedback. Select a dot to compare in and out.','講評の仮想例。点を選んで入次数と出次数を比較。'):
+          t('Select a person to see their connections.','人を選ぶとつながりが分かる。');
         info.textContent=stats+(missing?t(' · '+missing+' without a match','・該当データなし '+missing+'人'):'')+'　'+hint;
         return;
       }
       const p=people[n.id],m=metrics[n.id];
       if(!p){
-        info.textContent=nodes[n.id].name+'　'+t(m.degree+' students · In '+m.in+' · Out '+m.out,m.degree+'人・入次数 '+m.in+'・出次数 '+m.out);
+        info.textContent=nodes[n.id].name+'　'+t(m.degree+' members · In '+m.in+' · Out '+m.out,m.degree+'人・入次数 '+m.in+'・出次数 '+m.out);
         return;
       }
       const role=p.staff?t('Teaching team','授業担当'):t('Group ','班 ')+p.group[0];
-      const tags=p.staff||rule==='critique'||rule==='group'?'':p[rule].join(' · ')||t('No record','記録なし');
+      const tags=(p.staff&&rule!=='department')||rule==='critique'||rule==='group'?'':p[rule].join(' · ')||t('No record','記録なし');
       info.textContent=[p.name,role,tags,directed?t('In '+m.in+' · Out '+m.out,'入次数 '+m.in+'・出次数 '+m.out):t('Degree '+m.degree,'次数 '+m.degree)].filter(Boolean).join('　');
     }
     field.innerHTML=network({nodes,edges:links,box:w+' '+h,layout:id==='springs'?'springs':'atlas',title:definition});
@@ -229,7 +244,7 @@ export function bindRoom(root,id,j,seating){
       const k=+el.dataset.person;
       if(k>=people.length){
         el.dataset.category=categories[k-people.length];
-        el.setAttribute('aria-label',nodes[k].name+' · '+metrics[k].degree+t(' students','人'));
+        el.setAttribute('aria-label',nodes[k].name+' · '+metrics[k].degree+t(' members','人'));
       }else if(people[k].staff)el.dataset.staff='';
     }
     const lineEls=svg.querySelectorAll('[data-edge]');
@@ -274,5 +289,14 @@ export function bindRoom(root,id,j,seating){
     find('[data-all]').textContent=all?t('Hide guides','補助線を消す'):t('Show missing pairs','線のない組を見る');
   };
   import('../voices/vendor/d3.min.js').then(()=>{d3=globalThis.d3;draw();});
-  return ()=>{closed=true;if(graph){positions=graph.positions();graph.destroy();}};
+  const dispose=()=>{closed=true;if(graph){positions=graph.positions();graph.destroy();}};
+  dispose.expand=active=>{
+    root.classList.toggle('graph-only',active);
+    const button=find('[data-expand-graph]');
+    button.setAttribute('aria-pressed',String(active));
+    button.title=active?t('Restore controls','操作パネルを表示'):t('Full screen graph','グラフを全画面表示');
+    button.setAttribute('aria-label',button.title);
+    draw();
+  };
+  return dispose;
 }

@@ -1,8 +1,8 @@
-import {bindRoom} from './week12-room.mjs?v=names12';
+import {bindRoom} from './week12-room.mjs?v=class12';
 import {chronicles,bindChronicles,cues} from './week12-chronicles.mjs?v=room12';
 import {classroom,bindClassroom} from './week12-class.mjs?v=paths12';
 import {streetSlide,bindStreets} from './week12-streets.mjs?v=names12';
-import {theory,bindTheory} from './week12-theory.mjs?v=names12';
+import {theory,bindTheory} from './week12-theory.mjs?v=class12';
 import {accounts,posts,mentions,xml} from './week12-graph.mjs?v=force12';
 
 import {network,mountNetwork} from './week12-force.mjs?v=room12';

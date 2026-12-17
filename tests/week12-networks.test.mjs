@@ -164,15 +164,18 @@ test('Class rules keep identities, count each shared pair once and distinguish i
     assert.equal(people.length,65);
     assert.deepEqual(people.slice(0,63).map(p=>p.name),givenNames(seating));
     assert.equal(people.filter(p=>p.group?.[0]==='17').length,4);
-    for(const [rule,total] of Object.entries({group:93,department:436,major:267,topic:261,interest:613,critique:94})){
+    for(const [rule,total] of Object.entries({group:93,department:471,major:267,topic:265,interest:613,critique:94})){
       const population=room(seating,j,rule);
-      if(rule!=='group')assert.deepEqual(population,room(null,j,rule));
+      assert.deepEqual(population.map(p=>p.name),[...givenNames(seating),'Yoh','Moriumi']);
+      assert.deepEqual(population.map(p=>p.group),people.map(p=>p.group));
+      assert.deepEqual(population.slice(-2).map(p=>p.department),Array(2).fill([j?'工学':'Engineering']));
       const {edges,metrics,possible,directed}=ties(population,rule);
       assert.equal(possible,directed?4160:2080);
       assert.equal(edges.length,total);
       assert.equal(new Set(edges.map(e=>e.a+'-'+e.b)).size,total);
       assert.ok(edges.every(e=>e.a!==e.b));
-      assert.equal(metrics.slice(-2).reduce((sum,n)=>sum+n.degree,0),0);
+      for(const m of metrics.slice(-2))assert.equal(m.degree,rule==='department'?18:0);
+      if(rule==='department')assert.ok(edges.some(e=>e.a===63&&e.b===64));
       assert.equal(metrics.reduce((sum,n)=>sum+n.degree,0),2*total);
       if(directed){
         assert.ok(metrics.some(m=>m.in!==m.out));
@@ -182,7 +185,7 @@ test('Class rules keep identities, count each shared pair once and distinguish i
   }
 });
 
-test('Category nodes count distinct students in either direction',()=>{
+test('Category nodes count distinct members in either direction',()=>{
   for(const j of [false,true]){
     for(const rule of ['group','department','major','interest','topic']){
       const people=room(null,j,rule);
@@ -194,8 +197,10 @@ test('Category nodes count distinct students in either direction',()=>{
         assert.deepEqual(forward.metrics[people.length+i],{degree:n,in:n,out:0});
         assert.deepEqual(back.metrics[people.length+i],{degree:n,in:0,out:n});
       });
-      assert.equal(forward.metrics[63].degree,0);
-      assert.equal(forward.metrics[64].degree,0);
+      for(const k of [63,64]){
+        assert.equal(forward.metrics[k].out,rule==='department'?1:0);
+        assert.equal(back.metrics[k].in,rule==='department'?1:0);
+      }
     }
   }
   const example=memberships([{interest:['Maps','Maps']},{interest:['Maps','Music']}],'interest');

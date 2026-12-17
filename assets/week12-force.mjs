@@ -211,7 +211,8 @@ export function mountNetwork(svg,d3,onSelect=()=>{},pathFor=null){
     }
     if(room){
       for(const [i,n] of nodes.filter(n=>n.el.hasAttribute('data-staff')).entries()){
-        n.fx=i?w-85:85;n.fy=h-70;
+        // Only isolated staff belong at the margins. Department links pull them into Engineering.
+        if(!degrees.get(n)){n.fx=i?w-85:85;n.fy=h-70;}
       }
     }
     simulation.alpha(.85);
