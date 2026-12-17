@@ -1,50 +1,54 @@
-import {actors,edges,films,xml,gexf,sketch} from './week12-graph.mjs';
+import {artists,edges,series,xml,gexf,sketch} from './week12-graph.mjs?v=music';
 
 const palette=['#b62b44','#26519a','#34715b','#a36b20','#794469'];
 const art='assets/images/week12/';
-const gephi='https://lite.gephi.org/?file='+encodeURIComponent('https://yohman.github.io/26-2-Dataviz/data/week12-cast.gexf');
+const gephi='https://lite.gephi.org/?file='+encodeURIComponent('https://yohman.github.io/26-2-Dataviz/data/week12-anime.gexf');
 const picture=(src,alt='')=>`<img src="${art+src}" alt="${xml(alt)}">`;
 const plate=(body,title,box='0 0 1400 700')=>`<svg viewBox="${box}" role="group" aria-label="${xml(title)}">${body}</svg>`;
 const label=(x,y,t,size=32,color='currentColor',anchor='middle',extra='')=>`<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="${size}" style="color:${color}" ${extra}>${xml(t)}</text>`;
 const dot=(x,y,r,color)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${color}"/>`;
 const line=(d,color,width,extra='')=>`<path d="${d}" fill="none" stroke="${color}" stroke-width="${width}" ${extra}/>`;
-const actorName=(i,j)=>j?['渡辺謙','トム・クルーズ','ケヴィン・ベーコン','レオナルド・ディカプリオ','トム・ハンクス'][i]:actors[i][0];
-const names=['watanabe.jpg','cruise.jpg','bacon.png'];
-const credits=(ja)=>`<span class="nw-credit">${ja?'写真':'Photos'} · Consulate-General of Japan in Los Angeles · Gage Skidmore</span>`;
-
-function pathSlide(id,j){
-  const plain=id==='notation',first=id==='samurai';
-  const portrait=i=>`<figure>${plain?'<i></i>':picture(names[i])}<figcaption>${actorName(i,j)}</figcaption></figure>`;
-  const link=i=>`<div class="nw-film ${first&&i?'missing':''}"><span>${first&&i?'?':films[i][j?1:0]}</span><b></b><small>${first&&i?'':films[i][2]}</small></div>`;
-  return `<div class="nw-path ${plain?'plain':''}">${plain?`<div class="nw-key"><em>●</em> ${j?'ノード　俳優':'Node · Actor'} <em>━</em> ${j?'エッジ　共演':'Edge · Shared film'}</div>`:''}
-    ${portrait(0)}${link(0)}${portrait(1)}${link(1)}${portrait(2)}
-    ${first?'':`<div class="nw-count"><strong>2</strong> ${j?'本の線':'steps'}</div>`}${plain?'':credits(j)}</div>`;
+const showName=(f,j)=>series[f][j?'ja':'en'];
+const artistName=(i,j)=>j?artists[i][0]:({3:'Queen Bee',5:'Yorushika',7:'Kenshi Yonezu',12:'Tatsuya Kitani',13:'Hitsujibungaku'}[i]||artists[i][0]);
+const video=(i,url)=>`<a class="nw-single" href="${url}" target="_blank" rel="noopener"><span class="nw-disc" aria-hidden="true"></span><strong>${artists[i][0]}</strong><span>▶　${i===0?'アイドル':'紅蓮華'}　↗</span></a>`;
+function tracks(j){
+  const side=(f,ids)=>`<section><h2>${showName(f,j)}</h2>${ids.map(i=>`<p><b>${series[f].songs[i]}</b><span>${i===1&&f===1?'MAN WITH A MISSION × ':''}${artistName(i,j)}</span></p>`).join('')}</section>`;
+  return side(0,[0,1])+side(1,[1,2]);
 }
 
+function musicPath(j){
+  const node=i=>`<figure><i></i><figcaption>${artistName(i,j)}</figcaption></figure>`;
+  const link=f=>`<div class="nw-series"><span>${showName(f,j)}</span><b></b></div>`;
+  return `<div class="nw-path plain"><div class="nw-key"><em>●</em> ${j?'ノード　アーティスト':'Node · Artist'} <em>━</em> ${j?'エッジ　同じアニメの主題歌':'Edge · Themes for the same series'}</div>
+    ${node(0)}${link(0)}${node(1)}${link(1)}${node(2)}
+    <div class="nw-count"><strong>2</strong> ${j?'本の線':'steps'}</div></div>`;
+}
+const pair=(a,b)=>edges.find(([x,y])=>(x===a&&y===b)||(x===b&&y===a));
 function network(id,j,circle=false){
   const cut=id==='detour'||id==='answer',answer=id==='answer',small=id==='layout'||id==='gephi';
-  const sorted=actors.map((a,i)=>i).sort((a,b)=>actors[a][0].localeCompare(actors[b][0]));
-  const coords=actors.map(([,x,y],i)=>{
-    const t=sorted.indexOf(i)*Math.PI/10-Math.PI/2;
-    return circle?[700+545*Math.cos(t),346+305*Math.sin(t)]:[x,y];
+  const coords=artists.map(([,x,y],i)=>{
+    const t=i*2*Math.PI/artists.length-Math.PI/2;
+    return circle?[700+532*Math.cos(t),346+284*Math.sin(t)]:[x,y];
   });
   const active=edges.filter(([a,b])=>!cut||(a!==1&&b!==1));
-  const path=answer?[0,3,4,2]:cut?[]:[0,1,2];
+  const path=answer?[0,3,4,2]:cut||small?[]:[0,1,2];
   const strokes=active.map(([a,b,f])=>{
     const [x,y]=coords[a],[u,v]=coords[b];
     const selected=path.some((p,i)=>p===a&&path[i+1]===b||p===b&&path[i+1]===a);
-    return line(`M${x} ${y}L${u} ${v}`,palette[f],selected?10:4,`class="nw-edge ${selected?'route':''}" data-a="${a}" data-b="${b}"`);
+    const control=id==='anime'||answer?`tabindex="0" role="button" aria-label="${artistName(a,j)} · ${showName(f,j)} · ${artistName(b,j)}"`:'';
+    return line(`M${x} ${y}L${u} ${v}`,palette[f],selected?11:5,`class="nw-edge ${selected?'route':''}" data-a="${a}" data-b="${b}" data-f="${f}" ${control}`);
   });
-  const points=actors.map(([name],i)=>{
+  const points=artists.map((_,i)=>{
     if(cut&&i===1)return '';
     const [x,y]=coords[i],key=path.includes(i)||i===0||i===2;
-    const where=circle?(i===2?-65:60):i<3?-44:62;
-    const r=key?25:i<5?21:14;
-    const title=(id!=='gephi'&&i<5&&(!small||i<3)&&(!cut||answer||i===0||i===2))?label(x,y+where,name,small?37:30,'#211e1a','middle','class="nw-tag"'):'';
-    const contents=dot(x,y,r+6,'#fbf6e9')+dot(x,y,r,key?'#191815':palette[films.findIndex(f=>f[3].includes(i))])+title;
-    return small?`<g>${contents}</g>`:`<g data-actor="${i}" tabindex="0" role="button" aria-label="${name}">${contents}</g>`;
+    const where=circle?(y<350?-43:61):[-43,-43,-43,62,-43,-39,-38,-39,57,57,-42,-36,56,51][i];
+    const r=key?26:i<5?21:15;
+    const name=artistName(i,j);
+    const title=id!=='gephi'&&(!small||i<3)?label(x,y+where,name,small?42:i===6?22:key?35:28,'#211e1a','middle','class="nw-tag"'):'';
+    const contents=dot(x,y,r+6,'#fbf6e9')+dot(x,y,r,key?'#191815':palette[series.findIndex(f=>i in f.songs)])+title;
+    return small?`<g>${contents}</g>`:`<g data-artist="${i}" tabindex="0" role="button" aria-label="${name}">${contents}</g>`;
   });
-  return plate(strokes.join('')+points.join(''),j?'映画5本の共演ネットワーク':'Five-film co-star network',small?'0 -35 1400 755':'0 0 1400 700');
+  return plate(strokes.join('')+points.join(''),j?'アニメ主題歌のネットワーク':'Anime theme-song network','0 -20 1400 740');
 }
 const guests=['AK','Ryunosuke','Moriumi'];
 const guestName=(i,j)=>j?['AK','リュウノスケ','モリウミ'][i]:guests[i];
@@ -54,6 +58,36 @@ function seminar(j){
   ${triangle?line('M188 500L470 138L752 500Z','#b62b44',8,'class="nw-trace" pathLength="1"'):line('M188 500L470 380L752 500M470 380V138','#25519a',8)+dot(470,380,80,'#25519a')+label(470,391,'W11',34,'white')}
   ${nodes.map(([u,v],i)=>dot(u,v,30,'#1f1b19')+label(u,v+(i===1?-58:82),guestName(i,j),40)).join('')}</g>`;
   return plate(view(5,false)+view(718,true)+label(350,528,j?'第11週に登壇':'Spoke in Week 11',34,'#25519a')+label(1050,528,j?'同じ授業で登壇':'Spoke in the same class',34,'#b62b44'),j?'授業と登壇者':'Guests and event','0 0 1400 590');
+}
+
+// The final reveal uses the same coordinates, so the shortcut can be compared in place.
+function classroom(id,j,vertical=false){
+  const student=id!=='yoh',short=id==='shortcut';
+  const red='#b62b44',blue='#254f96',ink='#201d19';
+  const names=[j?'あなた':'You','Yoh','Alan Toy','Leonardo DiCaprio','Tom Hanks','Kevin Bacon','John C. Reilly'];
+  const positions=vertical?[[66,60],[66,249],[66,438],[66,627],[66,816],[66,1005],[529,720]]:[[90,280],[310,280],[530,280],[815,280],[1110,280],[1400,280],[965,565]];
+  const person=i=>{
+    const [x,y]=positions[i];
+    if(vertical&&short&&(i===3||i===4))return dot(x,y,25,ink);
+    if(vertical)return dot(x,y,32,'#fbf6e9')+dot(x,y,25,i===0?red:ink)+label(i===6?x-48:x+50,y+11,names[i],34,ink,i===6?'end':'start','class="nw-tag"');
+    const shift=i===6?76:-65;
+    return dot(x,y,37,'#fbf6e9')+dot(x,y,30,i===0?red:ink)+label(x,y+shift,names[i],i===3?29:34,ink,'middle','font-weight="700"');
+  };
+  const edge=(a,b,words,color,delay=0,dy=68)=>{
+    const [x,y]=positions[a],[u,v]=positions[b];
+    const branch=a===6||b===6;
+    const tx=vertical?(branch?450:116):(x+u)/2+(branch?(a===6?60:-60):0);
+    const ty=vertical?(y+v)/2+(branch?(a===6?62:-42):4):(y+v)/2+dy;
+    if(short&&!branch&&color===blue)words=[];
+    return line(`M${x} ${y}L${u} ${v}`,color,14,`class="nw-trace" pathLength="1" style="animation-delay:${delay}s"`)+
+      words.map((word,k)=>label(tx,ty+34*k,word,vertical?28:26,color,vertical&&!branch?'start':'middle','class="nw-tag"')).join('');
+  };
+  const shared=(a,b,words,delay=0)=>edge(a,b,words,blue,delay);
+  const aviator=j?'アビエイター':'The Aviator';
+  const first=(student?edge(0,1,[j?'この授業':'This class'],red):'')+edge(1,2,[j?'UCLAの同僚':'UCLA colleagues'],red);
+  const long=shared(2,3,[aviator],.15)+shared(3,4,j?['キャッチ・ミー・','イフ・ユー・キャン']:['Catch Me If You Can'],.55)+shared(4,5,[j?'アポロ13':'Apollo 13'],.95)+person(3)+person(4);
+  const shortcut=short?shared(2,6,[aviator])+shared(6,5,[j?'激流':'The River Wild'],.4)+person(6):'';
+  return plate(first+`<g opacity="${short ? .24 : 1}">${long}</g>`+shortcut+[0,1,2,5].filter(i=>i||student).map(person).join(''),names.slice(student?0:1,3).concat(short?[names[6]]:names.slice(3,5),names[5]).join(' → '),vertical?'0 0 670 1070':'0 135 1520 550');
 }
 
 function football(id,j){
@@ -79,17 +113,29 @@ function football(id,j){
   return plate(drawing,j?'E組の6試合':'Six Group E matches');
 }
 
-const links=(j)=>`<div class="nw-links"><a target="_blank" rel="noopener" href="${gephi}">${j?'共演図を開く':'Open in Gephi Lite'} ↗</a><a download href="data/week12-cast.gexf">GEXF ↓</a><a download href="data/week12-cast.csv">CSV ↓</a></div>`;
+const links=(j)=>`<div class="nw-links"><a target="_blank" rel="noopener" href="${gephi}">${j?'主題歌の図を開く':'Open in Gephi Lite'} ↗</a><a download href="data/week12-anime.gexf">GEXF ↓</a><a download href="data/week12-anime.csv">CSV ↓</a></div>`;
 let draft;
 export function renderWeek12(s,{ja:j=false}={}){
   const t=(en,ja)=>j?ja:en,id=s.id,title=xml(s.title[j?'ja':'en']);
   const head=(h,sub='')=>`<header><h1>${h}</h1>${sub?`<p>${sub}</p>`:''}</header>`;
   const wrap=(body,cls='')=>`<section class="nw nw-${id} ${cls}">${body}</section>`;
-  if(id==='bacon'||id==='world')return wrap(picture(id==='world'?'friendships.png':'bacon.png',title));
-  if(id==='pair')return wrap(picture('watanabe.jpg','Ken Watanabe')+picture('bacon.png','Kevin Bacon')+head(title,'Ken Watanabe　×　Kevin Bacon'));
-  if(['samurai','two','notation'].includes(id))return wrap(pathSlide(id,j));
-  if(['cast','detour','answer'].includes(id)){
-    const details=id==='cast'?t('20 actors · 50 links   /   Choose an actor','俳優20人・共演50組　／　俳優を選ぶ'):id==='detour'?t('19 actors · 42 links   /   Find another path','俳優19人・共演42組　／　別の経路を探す'):t('Inception　·　Catch Me If You Can　·　Apollo 13','インセプション　·　キャッチ・ミー・イフ・ユー・キャン　·　アポロ13');
+  if(id==='bacon')return wrap(picture('bacon.png','Kevin Bacon')+head('Six Degrees of Kevin Bacon',t('How many links from this room to him?','この教室から彼まで、何人でつながる？')));
+  if(id==='alan')return wrap(picture('alan-toy.jpg',t('Alan Toy outside the Louvre','ルーヴル美術館前のアラン・トイ'))+
+    `<div>${head(title,t('Yoh’s colleague at UCLA','UCLA時代のYohの同僚'))}
+    <a href="${s.sources[0].href}" target="_blank" rel="noopener">UCLA Center for Neighborhood Knowledge ↗</a></div>`);
+  if(id==='aviator')return wrap(picture('aviator.jpg','Leonardo DiCaprio · Miramax')+
+    head(`<a href="${s.sources[0].href}" target="_blank" rel="noopener">${title}</a>`,t('Martin Scorsese · 2004','マーティン・スコセッシ監督　2004年'))+
+    '<div class="nw-cast">Alan Toy <i></i> Leonardo DiCaprio</div>');
+  if(['yoh','class','shortcut'].includes(id))return wrap(head(title)+`<div class="nw-horizontal">${classroom(id,j)}</div><div class="nw-vertical">${classroom(id,j,true)}</div>`+
+    `<div class="nw-legend"><span>${t('Class or workplace','授業・職場')}</span><span>${t('Same film','同じ映画に出演')}</span></div>`,'nw-classroom');
+  if(id==='world')return wrap(picture('friendships.png',title));
+  if(id==='two')return wrap(head(title,t('Choose someone you know personally.','直接の知り合いを一人、思い浮かべて。'))+
+    `<div class="nw-intro"><b>${t('You','あなた')}</b><i></i><b>?</b><i></i><b>Kevin Bacon</b></div>`);
+  if(id==='songs')return wrap(head(title,t('Follow the opening and ending themes.','アニメのOPとEDをたどってみよう。'))+video(0,s.sources[0].href)+video(2,s.sources[1].href));
+  if(id==='credits')return wrap(head(title)+`<div class="nw-tracks">${tracks(j)}</div>`);
+  if(id==='notation')return wrap(musicPath(j));
+  if(['anime','detour','answer'].includes(id)){
+    const details=id==='anime'?t('14 artists · 31 links　/　Select an artist or a line','14組・31本　／　点や線を選んでみよう'):id==='detour'?t('Start at YOASOBI. Tap a neighbor to reach LiSA.','YOASOBIからLiSAへ。線でつながる次の点を選ぼう。'):[2,3,1].map(f=>showName(f,j)).join('　·　');
     return wrap(`<div class="nw-graph">${network(id,j)}</div><footer aria-live="polite"><strong>${title}</strong><span>${details}</span></footer>`,'nw-net');
   }
   if(id==='degrees'){
@@ -97,16 +143,16 @@ export function renderWeek12(s,{ja:j=false}={}){
     const colors=['#285198','#b52c42','#dfa832','#377354','#b52c42','#285198'];
     const ribbon=curves.map((d,i)=>line(d,colors[i],79,`class="nw-trace" pathLength="1" style="animation-delay:${i*.23}s"`)).join('');
     const nodes=[[855,80],[397,112],[170,551],[484,860],[768,613],[505,386],[305,556]].map(([x,y],i)=>`<g style="animation-delay:${i*.23}s">${dot(x,y,48,'#201d19')+dot(x,y,14,'#fbf6e9')}</g>`).join('');
-    return wrap(plate(ribbon+nodes,title,'70 -35 890 990')+head(title,t('One link per acquaintance.','知り合いを一人ずつたどる。')));
+    return wrap(plate(ribbon+nodes,title,'70 -35 890 990')+head(title,t('Could six introductions connect any two people on Earth?', '世界中のどんな2人も、知り合いを6回たどればつながる？')));
   }
   if(id==='letters'){
     const marks=Array.from({length:296},(_,i)=>dot(44+48*(i%16),40+48*Math.floor(i/16),18,i<64?'#b62b44':'#d7ccba')).join('');
-    return wrap(plate(marks,title,'0 0 800 960')+head(`<b>64</b> / 296`,t('Chains that reached the target','相手に届いた手紙')));
+    return wrap(plate(marks,title,'0 0 800 960')+head(`<b>64</b> / 296`,t('The 64 completed chains averaged 6.2 links.','届いた64通は平均6.2回で到着。')));
   }
   if(id==='guests')return wrap(guests.map((name,i)=>`<figure><img src="assets/images/week11/${name.toLowerCase()}.webp" alt=""><figcaption>${guestName(i,j)}</figcaption></figure>`).join('')+head(title,t('What connects these three people?','この3人をつなぐものは？')));
   if(id==='seminar')return wrap(head(title)+seminar(j),'nw-plate');
-  if(id==='gephi'||id==='layout')return wrap(`<div class="nw-copy">${head(title,id==='gephi'?t('Five films, twenty actors.','映画5本、俳優20人。'):t('Ken Watanabe → Kevin Bacon','渡辺謙 → ケヴィン・ベーコン'))}
-    ${id==='gephi'?links(j):`<ol><li>${t('Skip Tom Cruise. Record each actor and film.','トム・クルーズを通らず、俳優名と共演作を順に書く。')}</li><li>${t('Run Layout → ForceAtlas2, then stop.','Layout → ForceAtlas2 を実行し、停止する。')}</li><li>${t('Trace it again. How many steps?','もう一度たどる。線は何本？')}</li></ol><button data-layout>${t('Rearrange the dots','点を並べ替える')} ↻</button>`}</div><div class="nw-model">${network(id,j)}</div>`,'nw-lab');
+  if(id==='gephi'||id==='layout')return wrap(`<div class="nw-copy">${head(title,id==='gephi'?t('Five series, fourteen artists.','アニメ5作品、アーティスト14組。'):'YOASOBI → LiSA')}
+    ${id==='gephi'?links(j):`<ol><li>${t('Skip milet. Match each link to an anime in the CSV.','miletを通らず、線ごとに作品名をCSVで確かめる。')}</li><li>${t('Run Layout → ForceAtlas2, then stop.','Layout → ForceAtlas2 を実行し、停止する。')}</li><li>${t('Trace it again. How many steps?','もう一度たどる。線は何本？')}</li></ol><button data-layout>${t('Rearrange the dots','点を並べ替える')} ↻</button>`}</div><div class="nw-model">${network(id,j)}</div>`,'nw-lab');
   if(['standings','played','won'].includes(id))return wrap(head(id==='won'?t('Costa Rica beat Japan.','日本に勝ったのは、コスタリカ。'):title,id==='standings'?t('2022 World Cup · Group E','2022年ワールドカップ · E組'):id==='played'?t('One line per match','線1本が1試合'):t('Winner → loser　·　Dashed line = draw','勝者 → 敗者　·　破線は引き分け'))+football(id,j),'nw-plate');
   if(id==='studio')return wrap(`<div class="nw-rule"></div>${head(title,t('Start with a question your midterm left open.','中間発表の図からは答えが分からない問いを一つ。'))}`);
   if(id==='brief'){
@@ -124,33 +170,74 @@ export function bindWeek12(slide,s,j=false){
   const root=slide.querySelector('.nw');
   if(root.classList.contains('nw-net')){
     const footer=root.querySelector('footer'),defaultText=footer.innerHTML;
-    const people=[...root.querySelectorAll('[data-actor]')],lines=[...root.querySelectorAll('.nw-edge')];
-    let pinned=null;
-    function focus(i){
-      const seen=new Set([i]),credits=new Set();
-      lines.forEach(el=>{
-        const a=+el.dataset.a,b=+el.dataset.b,match=a===i||b===i;
-        if(match){
-          seen.add(a);seen.add(b);
-          credits.add(films[edges.find(([u,v])=>u===a&&v===b)[2]][j?1:0]);
+    const people=[...root.querySelectorAll('[data-artist]')],lines=[...root.querySelectorAll('.nw-edge')];
+    const onSelect=(el,fn)=>{
+      el.onclick=fn;
+      el.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();e.stopPropagation();fn();}};
+    };
+    const describe=(name,detail)=>{footer.innerHTML=`<strong>${xml(name)}</strong><span>${xml(detail)}</span>`;};
+    if(s.id==='detour'){
+      let path=[0];
+      function trace(i){
+        const last=path.at(-1);
+        if(path.includes(i))path=path.slice(0,path.indexOf(i)+1);
+        else if(last===2)return;
+        else if(pair(last,i))path.push(i);
+        else {
+          describe(artistName(last,j),j?'その点への線はありません。つながっている点を選ぼう。':'No direct link. Choose a connected artist.');
+          return;
         }
-        el.classList.toggle('muted',i!==null&&!match);
+        const end=path.at(-1),done=end===2;
+        people.forEach(el=>{
+          const n=+el.dataset.artist;
+          el.classList.toggle('picked',path.includes(n));
+          el.classList.toggle('muted',n!==2&&!path.includes(n)&&(done||!pair(end,n)));
+          el.setAttribute('aria-pressed',String(path.includes(n)));
+        });
+        lines.forEach(el=>{
+          const a=+el.dataset.a,b=+el.dataset.b;
+          const used=path.some((n,k)=>n===a&&path[k+1]===b||n===b&&path[k+1]===a);
+          el.classList.toggle('route',used);
+          el.classList.toggle('muted',!used&&(done||a!==end&&b!==end));
+        });
+        if(path.length===1){footer.innerHTML=defaultText;return;}
+        const f=pair(path.at(-2),end)[2];
+        describe(done?(j?`到着！ 線は${path.length-1}本`:`Made it! ${path.length-1} links`):showName(f,j),
+          path.map(n=>artistName(n,j)).join(' → ')+(j?'　／　前の点で戻る':'　/　Tap an earlier stop to go back'));
+      }
+      people.forEach(el=>onSelect(el,()=>trace(+el.dataset.artist)));
+      trace(0);
+      root.onclick=e=>{if(!e.target.closest('[data-artist]'))trace(0);};
+      return;
+    }
+    let pinned=null;
+    function focus(target){
+      const node=target?.dataset.artist,seen=new Set();
+      lines.forEach(el=>{
+        const a=+el.dataset.a,b=+el.dataset.b,match=target===el||a===Number(node)||b===Number(node);
+        if(match){seen.add(a);seen.add(b);}
+        el.classList.toggle('muted',!!target&&!match);
+        el.classList.toggle('picked',target===el);
       });
       people.forEach(el=>{
-        el.classList.toggle('muted',i!==null&&!seen.has(+el.dataset.actor));
-        el.classList.toggle('picked',+el.dataset.actor===i);
-        el.setAttribute('aria-pressed',String(+el.dataset.actor===pinned));
+        el.classList.toggle('muted',!!target&&!seen.has(+el.dataset.artist));
+        el.classList.toggle('picked',el===target);
       });
-      footer.innerHTML=i===null?defaultText:`<strong>${actors[i][0]}</strong><span>${seen.size-1}${j?'人と共演':' co-stars'}　·　${[...credits].join(' / ')}</span>`;
+      if(!target){footer.innerHTML=defaultText;return;}
+      if(node!=null){
+        const songs=series.filter(f=>node in f.songs).map(f=>`${f[j?'ja':'en']} · ${f.songs[node]}`);
+        describe(artistName(+node,j),songs.join('　/　'));
+      }else{
+        const {a,b,f}=target.dataset;
+        describe(showName(f,j),[a,b].map(n=>`${artistName(+n,j)} · ${series[f].songs[n]}`).join('　/　'));
+      }
     }
-    for(const el of people){
-      const i=+el.dataset.actor;
-      el.onpointermove=el.onfocus=()=>focus(i);
+    for(const el of [...people,...lines]){
+      el.onpointermove=el.onfocus=()=>focus(el);
       el.onpointerleave=el.onblur=()=>focus(pinned);
-      el.onclick=()=>{pinned=pinned===i?null:i;focus(pinned);};
-      el.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();e.stopPropagation();el.onclick();}};
+      onSelect(el,()=>{pinned=pinned===el?null:el;focus(pinned);});
     }
-    root.onclick=e=>{if(!e.target.closest('[data-actor]'))focus(pinned=null);};
+    root.onclick=e=>{if(!e.target.closest('[data-artist],.nw-edge'))focus(pinned=null);};
   }
   if(s.id==='layout'){
     let circle=false;

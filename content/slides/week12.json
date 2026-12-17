@@ -7,15 +7,15 @@
     {
       "id": "bacon",
       "label": {
-        "en": "Kevin Bacon",
-        "ja": "ケヴィン・ベーコン"
+        "en": "Six Degrees of Kevin Bacon",
+        "ja": "ケヴィン・ベーコンの六次の隔たり"
       }
     },
     {
-      "id": "cast",
+      "id": "alan",
       "label": {
-        "en": "Five films",
-        "ja": "映画5本の共演関係"
+        "en": "Yoh and Alan Toy at UCLA",
+        "ja": "UCLA時代の同僚、アラン・トイ"
       }
     },
     {
@@ -37,6 +37,20 @@
       "label": {
         "en": "Last Friday",
         "ja": "先週の金曜日"
+      }
+    },
+    {
+      "id": "songs",
+      "label": {
+        "en": "Who connects YOASOBI and LiSA?",
+        "ja": "YOASOBIとLiSAをつなぐのは？"
+      }
+    },
+    {
+      "id": "anime",
+      "label": {
+        "en": "Five anime series",
+        "ja": "アニメ5作品"
       }
     },
     {
@@ -73,90 +87,17 @@
       "id": "bacon",
       "kind": "net-bacon",
       "title": {
-        "en": "Kevin Bacon",
-        "ja": "ケヴィン・ベーコン"
+        "en": "Six Degrees of Kevin Bacon",
+        "ja": "ケヴィン・ベーコンの六次の隔たり"
       },
       "notes": {
-        "en": "Kevin Bacon. In 1994, students at Albright College turned the idea of six degrees of separation into a film game. Pick an actor. How few shared films does it take to get to Bacon?",
-        "ja": "ケヴィン・ベーコン。1994年、米国オルブライト大学の学生が「六次の隔たり」を映画のゲームにした。ある俳優から映画の共演関係を何回たどれば、ベーコンに着くのか。"
+        "en": "From Kashiwa to Kevin Bacon. Is there a path from every person in this classroom to the same stranger? The clue is someone from Yoh’s years at UCLA.",
+        "ja": "柏のこの教室にいる一人ひとりから、遠く離れたケヴィン・ベーコンまで、つながりをたどれるだろうか。手がかりは、YohのUCLA時代の同僚にある。"
       },
       "sources": [
         {
-          "label": "The Guardian · Six Degrees of Kevin Bacon",
-          "href": "https://www.theguardian.com/uk/2005/sep/11/arts.film"
-        },
-        {
-          "label": {
-            "en": "Kevin Bacon · 2025 course archive",
-            "ja": "ケヴィン・ベーコン｜昨年度の講義資料"
-          },
-          "href": "lectures/w12.pdf#page=2"
-        }
-      ]
-    },
-    {
-      "id": "pair",
-      "kind": "net-pair",
-      "title": {
-        "en": "Who connects them?",
-        "ja": "この二人をつなぐのは誰？"
-      },
-      "notes": {
-        "en": "Ken Watanabe and Kevin Bacon. The missing person has appeared in a film with each of them. A link needs a film title as evidence. The portraits are cropped for projection.",
-        "ja": "渡辺謙とケヴィン・ベーコン。二人の間に入るのは、それぞれと共演した俳優。線の根拠になるのは作品名。写真は投影用にトリミング。"
-      },
-      "sources": [
-        {
-          "label": "Ken Watanabe · Consulate-General of Japan in Los Angeles",
-          "href": "https://commons.wikimedia.org/wiki/File:Ken_Watanabe_20220615.jpg"
-        },
-        {
-          "label": "CC BY 4.0",
-          "href": "https://creativecommons.org/licenses/by/4.0/"
-        },
-        {
-          "label": {
-            "en": "Kevin Bacon · 2025 course archive",
-            "ja": "ケヴィン・ベーコン｜昨年度の講義資料"
-          },
-          "href": "lectures/w12.pdf#page=2"
-        }
-      ]
-    },
-    {
-      "id": "samurai",
-      "kind": "net-samurai",
-      "title": {
-        "en": "The Last Samurai",
-        "ja": "ラスト サムライ"
-      },
-      "notes": {
-        "en": "In 2003, Ken Watanabe played Katsumoto and Tom Cruise played Nathan Algren. That accounts for one link. Which earlier film puts Cruise and Bacon in the same cast?",
-        "ja": "2003年、渡辺謙が勝元、トム・クルーズがネイサン・オールグレンを演じた。これで線が1本。クルーズとベーコンが共演した、もっと前の映画は？"
-      },
-      "sources": [
-        {
-          "label": {
-            "en": "The Last Samurai · 2003",
-            "ja": "ラスト サムライ · 2003"
-          },
-          "href": "https://www.rottentomatoes.com/m/last_samurai/cast-and-crew"
-        },
-        {
-          "label": "Tom Cruise · Gage Skidmore",
-          "href": "https://commons.wikimedia.org/wiki/File:Tom_Cruise_by_Gage_Skidmore_2.jpg"
-        },
-        {
-          "label": "CC BY-SA 3.0",
-          "href": "https://creativecommons.org/licenses/by-sa/3.0/"
-        },
-        {
-          "label": "Ken Watanabe · Consulate-General of Japan in Los Angeles",
-          "href": "https://commons.wikimedia.org/wiki/File:Ken_Watanabe_20220615.jpg"
-        },
-        {
-          "label": "CC BY 4.0",
-          "href": "https://creativecommons.org/licenses/by/4.0/"
+          "label": "Kevin Bacon on human connection · CNN",
+          "href": "https://transcripts.cnn.com/show/ltm/date/2007-01-24/segment/04"
         },
         {
           "label": {
@@ -171,176 +112,145 @@
       "id": "two",
       "kind": "net-two",
       "title": {
-        "en": "Two steps",
-        "ja": "2本の線"
+        "en": "Who would you message first?",
+        "ja": "最初に誰にLINEする？"
       },
       "notes": {
-        "en": "In A Few Good Men (1992), Cruise played the defense lawyer and Bacon the prosecutor. The path goes backward in time because the line records a shared cast, not the order of events. One intermediate actor, two links.",
-        "ja": "『ア・フュー・グッドメン』（1992年）でクルーズは弁護側、ベーコンは検察側。映画の年代をさかのぼっても、共演という関係は変わらない。間にいる俳優は1人、線は2本。"
+        "en": "One step means passing the message to someone you know personally. A former teammate who moved abroad, a relative or a teacher might be the first link. Who could that person reach outside your own circle? The dotted stretch is unknown. No names or messages need to be shared.",
+        "ja": "知り合いにメッセージを渡すたびに、線が1本増える。海外に引っ越した部活の先輩、親戚、先生。その人なら、自分の知り合いの輪の外にいる誰に頼めそうだろう。点線の先はまだ分からない。実名を出したり、実際に送ったりする必要はない。"
+      }
+    },
+    {
+      "id": "alan",
+      "kind": "net-alan",
+      "title": {
+        "en": "Alan Toy",
+        "ja": "Alan Toy"
+      },
+      "notes": {
+        "en": "Alan Toy was a dear colleague of Yoh’s at UCLA. A 2005 interview with the Center for Neighborhood Knowledge lists them side by side. Alan was associate director and Yoh directed information technology. The photograph comes from Alan’s own account of exploring Paris by wheelchair. He also had a second career in Hollywood.",
+        "ja": "アラン・トイは、YohがUCLAで一緒に働いた大切な同僚。2005年のインタビューには、センターの副所長だったアランと、情報技術部門を率いたYohの名前が並ぶ。写真は、車いすでパリを巡ったアラン自身の旅行記から。もう一つの顔は、ハリウッド俳優。"
       },
       "sources": [
         {
-          "label": {
-            "en": "The Last Samurai · 2003",
-            "ja": "ラスト サムライ · 2003"
-          },
-          "href": "https://www.rottentomatoes.com/m/last_samurai/cast-and-crew"
+          "label": "Critical Planning · UCLA, Summer 2005, p. 27",
+          "href": "https://static1.squarespace.com/static/5286e7bee4b00257d4c7ea85/t/661f8e18666a043afba6021a/1713344114706/CPJ_V12.pdf#page=33"
         },
         {
-          "label": {
-            "en": "A Few Good Men · 1992",
-            "ja": "ア・フュー・グッドメン · 1992"
-          },
-          "href": "https://www.rottentomatoes.com/m/few_good_men/cast-and-crew"
-        },
-        {
-          "label": "Tom Cruise · Gage Skidmore",
-          "href": "https://commons.wikimedia.org/wiki/File:Tom_Cruise_by_Gage_Skidmore_2.jpg"
-        },
-        {
-          "label": "CC BY-SA 3.0",
-          "href": "https://creativecommons.org/licenses/by-sa/3.0/"
-        },
-        {
-          "label": "Ken Watanabe · Consulate-General of Japan in Los Angeles",
-          "href": "https://commons.wikimedia.org/wiki/File:Ken_Watanabe_20220615.jpg"
-        },
-        {
-          "label": "CC BY 4.0",
-          "href": "https://creativecommons.org/licenses/by/4.0/"
-        },
-        {
-          "label": {
-            "en": "Kevin Bacon · 2025 course archive",
-            "ja": "ケヴィン・ベーコン｜昨年度の講義資料"
-          },
-          "href": "lectures/w12.pdf#page=2"
+          "label": "Alan Toy · Paris by Firefly · New Mobility",
+          "href": "https://newmobility.com/paris-by-firefly/"
         }
       ]
     },
     {
-      "id": "notation",
-      "kind": "net-notation",
+      "id": "aviator",
+      "kind": "net-aviator",
       "title": {
-        "en": "Nodes and edges",
-        "ja": "ノードとエッジ"
+        "en": "The Aviator",
+        "ja": "アビエイター"
       },
       "notes": {
-        "en": "A node stands for one actor. An undirected edge means both were credited in one selected film. Neither friendship nor a shared scene follows from that credit. Path length counts edges.",
-        "ja": "点（ノード）は俳優1人。向きのない線（エッジ）は同じ映画の出演者として記録された2人を結ぶ。同じ場面に登場したか、友人かどうかまでは分からない。経路の長さは線の本数で数える。"
+        "en": "Martin Scorsese directed The Aviator in 2004. Leonardo DiCaprio played Howard Hughes. Farther down the cast list is Alan Toy, credited as “Man on crutches.” One familiar name in a long list takes the story from UCLA to Hollywood. The credit establishes a shared production. Whether two actors met on set is a different question.",
+        "ja": "2004年公開、マーティン・スコセッシ監督の『アビエイター』。主演のレオナルド・ディカプリオはハワード・ヒューズ役。出演者一覧を下までたどると、松葉づえの男性役にアラン・トイの名前がある。同じ作品に出演したことは確認できる。撮影現場で直接会ったかどうかは、別の問いになる。"
       },
       "sources": [
         {
-          "label": {
-            "en": "The Last Samurai · 2003",
-            "ja": "ラスト サムライ · 2003"
-          },
-          "href": "https://www.rottentomatoes.com/m/last_samurai/cast-and-crew"
+          "label": "The Aviator · American Film Institute",
+          "href": "https://catalog.afi.com/Film/54367-THE-AVIATOR"
         },
         {
-          "label": {
-            "en": "A Few Good Men · 1992",
-            "ja": "ア・フュー・グッドメン · 1992"
-          },
-          "href": "https://www.rottentomatoes.com/m/few_good_men/cast-and-crew"
+          "label": "The Aviator · Miramax",
+          "href": "https://www.miramax.com/movie/the-aviator/"
         }
       ]
     },
     {
-      "id": "cast",
-      "kind": "net-cast",
+      "id": "yoh",
+      "kind": "net-yoh",
       "title": {
-        "en": "Five films",
-        "ja": "映画5本の共演関係"
+        "en": "Four links from Yoh",
+        "ja": "Yohからは4本"
       },
       "notes": {
-        "en": "Five actors per film give ten distinct pairs per cast. Five people appear in two of the selected casts, so there are 20 actors and 50 links. Select a person to see their direct neighbors and films. The five colors identify films. The sample leaves out other credits.",
-        "ja": "1作品につき5人を選ぶと共演の組は10通り。2作品に登場する俳優が5人いるので、合計20人、線は50本。俳優を選択すると直接の共演者と作品名が分かる。線の色は作品ごとに異なる。ここで扱うのは出演歴の一部。"
+        "en": "Yoh worked with Alan Toy at UCLA. Alan Toy and Leonardo DiCaprio both appear in The Aviator. DiCaprio and Tom Hanks lead Catch Me If You Can. Hanks and Kevin Bacon played astronauts in Apollo 13. One colleague link and three shared cast lists make a path of four. What happens if the starting point moves one seat into the room?",
+        "ja": "YohとアランはUCLAの同僚。アランとディカプリオは『アビエイター』、ディカプリオとトム・ハンクスは『キャッチ・ミー・イフ・ユー・キャン』、ハンクスとケヴィン・ベーコンは『アポロ13』に出演。同僚の線が1本、同じ作品に出演した線が3本。出発点を教室の学生に変えると？"
       },
       "sources": [
         {
-          "label": {
-            "en": "The Last Samurai · 2003",
-            "ja": "ラスト サムライ · 2003"
-          },
-          "href": "https://www.rottentomatoes.com/m/last_samurai/cast-and-crew"
+          "label": "Critical Planning · UCLA, Summer 2005, p. 27",
+          "href": "https://static1.squarespace.com/static/5286e7bee4b00257d4c7ea85/t/661f8e18666a043afba6021a/1713344114706/CPJ_V12.pdf#page=33"
         },
         {
-          "label": {
-            "en": "A Few Good Men · 1992",
-            "ja": "ア・フュー・グッドメン · 1992"
-          },
-          "href": "https://www.rottentomatoes.com/m/few_good_men/cast-and-crew"
+          "label": "The Aviator · American Film Institute",
+          "href": "https://catalog.afi.com/Film/54367-THE-AVIATOR"
         },
         {
-          "label": {
-            "en": "Apollo 13 · 1995",
-            "ja": "アポロ13 · 1995"
-          },
-          "href": "https://www.rottentomatoes.com/m/apollo_13/cast-and-crew"
+          "label": "Catch Me If You Can · American Film Institute",
+          "href": "https://catalog.afi.com/Catalog/MovieDetails/67201"
         },
         {
-          "label": {
-            "en": "Catch Me If You Can · 2002",
-            "ja": "キャッチ・ミー・イフ・ユー・キャン · 2002"
-          },
-          "href": "https://www.rottentomatoes.com/m/catch_me_if_you_can/cast-and-crew"
-        },
-        {
-          "label": {
-            "en": "Inception · 2010",
-            "ja": "インセプション · 2010"
-          },
-          "href": "https://www.rottentomatoes.com/m/inception/cast-and-crew"
+          "label": "Apollo 13 · Universal Pictures",
+          "href": "https://www.universalpicturesathome.com/movies/apollo-13"
         }
       ]
     },
     {
-      "id": "detour",
-      "kind": "net-detour",
+      "id": "class",
+      "kind": "net-class",
       "title": {
-        "en": "Without Tom Cruise?",
-        "ja": "トム・クルーズがいなかったら？"
+        "en": "Five links from you",
+        "ja": "あなたからは5本"
       },
       "notes": {
-        "en": "Removing Cruise removes eight edges. A route remains via Leonardo DiCaprio and Tom Hanks. Inception, Catch Me If You Can and Apollo 13 supply the three links. This is the shortest remaining path in this sample. The reveal can wait until after the Gephi exercise.",
-        "ja": "クルーズを除くと線が8本消える。ディカプリオとトム・ハンクスを通る経路は残る。『インセプション』『キャッチ・ミー・イフ・ユー・キャン』『アポロ13』で3本。このデータに限ればこれが残った最短経路。"
+        "en": "Everyone taking this class shares the first link to Yoh. The same path now takes five steps from each student. The colors mark the change from class and workplace ties to shared film credits. Five links establish a route in this network. They cannot tell us whether a LINE message would get through.",
+        "ja": "この授業を受けている一人ひとりが、担当教員のYohとつながる。どの席から出発しても、この経路なら5本。赤は授業や職場での関係、青は同じ映画への出演。この図でつながっていても、実際にLINEが届くかは分からない。"
       },
       "sources": [
         {
-          "label": {
-            "en": "The Last Samurai · 2003",
-            "ja": "ラスト サムライ · 2003"
-          },
-          "href": "https://www.rottentomatoes.com/m/last_samurai/cast-and-crew"
+          "label": "Critical Planning · UCLA, Summer 2005, p. 27",
+          "href": "https://static1.squarespace.com/static/5286e7bee4b00257d4c7ea85/t/661f8e18666a043afba6021a/1713344114706/CPJ_V12.pdf#page=33"
         },
         {
-          "label": {
-            "en": "A Few Good Men · 1992",
-            "ja": "ア・フュー・グッドメン · 1992"
-          },
-          "href": "https://www.rottentomatoes.com/m/few_good_men/cast-and-crew"
+          "label": "The Aviator · American Film Institute",
+          "href": "https://catalog.afi.com/Film/54367-THE-AVIATOR"
         },
         {
-          "label": {
-            "en": "Apollo 13 · 1995",
-            "ja": "アポロ13 · 1995"
-          },
-          "href": "https://www.rottentomatoes.com/m/apollo_13/cast-and-crew"
+          "label": "Catch Me If You Can · American Film Institute",
+          "href": "https://catalog.afi.com/Catalog/MovieDetails/67201"
         },
         {
-          "label": {
-            "en": "Catch Me If You Can · 2002",
-            "ja": "キャッチ・ミー・イフ・ユー・キャン · 2002"
-          },
-          "href": "https://www.rottentomatoes.com/m/catch_me_if_you_can/cast-and-crew"
+          "label": "Apollo 13 · Universal Pictures",
+          "href": "https://www.universalpicturesathome.com/movies/apollo-13"
+        }
+      ]
+    },
+    {
+      "id": "shortcut",
+      "kind": "net-shortcut",
+      "title": {
+        "en": "Five becomes four",
+        "ja": "5本が4本に"
+      },
+      "notes": {
+        "en": "The shortcut is hiding in the same credits. John C. Reilly also appears in The Aviator, and both he and Kevin Bacon appear in The River Wild (1994). The class reaches Bacon in four links through Reilly. This is a shorter route in these records. A universal shortest path would require more data. What if every link had to mean “knows personally”?",
+        "ja": "近道は同じ出演者一覧の中にある。『アビエイター』に出演したジョン・C・ライリーは、1994年の『激流』にもケヴィン・ベーコンとともに出演。学生から4本でつながる。ここで確認できたのは、先ほどより短い経路があること。すべての線を「直接の知り合い」に限定したら、どうなるだろう。"
+      },
+      "sources": [
+        {
+          "label": "Critical Planning · UCLA, Summer 2005, p. 27",
+          "href": "https://static1.squarespace.com/static/5286e7bee4b00257d4c7ea85/t/661f8e18666a043afba6021a/1713344114706/CPJ_V12.pdf#page=33"
         },
         {
-          "label": {
-            "en": "Inception · 2010",
-            "ja": "インセプション · 2010"
-          },
-          "href": "https://www.rottentomatoes.com/m/inception/cast-and-crew"
+          "label": "The Aviator · American Film Institute",
+          "href": "https://catalog.afi.com/Film/54367-THE-AVIATOR"
+        },
+        {
+          "label": "The Aviator · Miramax",
+          "href": "https://www.miramax.com/movie/the-aviator/"
+        },
+        {
+          "label": "The River Wild · Universal Pictures",
+          "href": "https://www.universalpicturesathome.com/movies/the-river-wild"
         }
       ]
     },
@@ -352,13 +262,13 @@
         "ja": "六次の隔たり"
       },
       "notes": {
-        "en": "In a small-world experiment, people in Nebraska and Boston tried to reach one person in Massachusetts through people they knew. Each step could only go to a personal acquaintance. The six links drawn here illustrate the idea. How many chains made it all the way?",
-        "ja": "スモールワールド実験では、ネブラスカ州とボストンの参加者が、知人を介してマサチューセッツ州のある人に手紙を届けようとした。次に渡せるのは自分が直接知っている人だけ。図の6本は考え方を示す模式図。何通が最後まで届いたのだろう。"
+        "en": "Could any two people in the world be connected in six steps? It is a hypothesis. Five people in between make six links. In the 1969 study by Travers and Milgram, participants in Nebraska and Boston tried to reach a stockbroker in Massachusetts. Each could pass the folder only to someone they knew personally. How many chains reached him?",
+        "ja": "世界中のどんな2人でも、知り合いを6回たどればつながるだろうか。これは仮説で、間に5人いれば線は6本。1969年に発表されたトラヴァースとミルグラムの研究では、ネブラスカ州とボストンの参加者が、マサチューセッツ州の証券会社員に書類を届けようとした。次に渡せるのは直接の知り合いだけ。何通届いただろう。"
       },
       "sources": [
         {
           "label": "Travers & Milgram · An Experimental Study of the Small World Problem",
-          "href": "https://www.sciencedirect.com/science/article/abs/pii/B9780124424500500183"
+          "href": "https://snap.stanford.edu/class/cs224w-2010/readings/travers69smallworld.pdf"
         }
       ]
     },
@@ -376,7 +286,7 @@
       "sources": [
         {
           "label": "Travers & Milgram · An Experimental Study of the Small World Problem",
-          "href": "https://www.sciencedirect.com/science/article/abs/pii/B9780124424500500183"
+          "href": "https://snap.stanford.edu/class/cs224w-2010/readings/travers69smallworld.pdf"
         }
       ]
     },
@@ -420,17 +330,277 @@
       "id": "seminar",
       "kind": "net-seminar",
       "title": {
-        "en": "Did they work together?",
-        "ja": "3人は一緒に仕事をした？"
+        "en": "Do they know each other?",
+        "ja": "3人は知り合い？"
       },
       "notes": {
-        "en": "Each person spoke in the same class. Projecting that single event onto the speakers creates three pairs, just as a single film connects its cast. The triangle makes them look like a close team, but the attendance record says nothing about collaboration.",
-        "ja": "同じ授業で話したという一つの出来事を、登壇者同士の関係に置き換えると3組になる。映画の共演と同じ仕組み。三角形は親密なチームに見えても、登壇の記録だけで共同作業の有無は判断できない。"
+        "en": "One class, three speakers. Connecting everyone who spoke in that class gives us a triangle. It looks like a tight circle of friends. Can we tell whether any two of them could message each other? All we can verify is a shared event. The next network uses a shared anime series in place of a shared class.",
+        "ja": "1回の授業に3人が登壇した。同じ授業で話した人どうしを結ぶと三角形になる。仲のいい3人組に見えるけれど、直接LINEできる間柄かどうかは分からない。記録から確かめられるのは「同じ授業で話した」こと。次は授業をアニメ作品に置き換えてみる。"
       },
       "sources": [
         {
           "label": "Week 11",
           "href": "agenda.html#week-11"
+        }
+      ]
+    },
+    {
+      "id": "songs",
+      "kind": "net-songs",
+      "title": {
+        "en": "Who connects YOASOBI and LiSA?",
+        "ja": "YOASOBIとLiSAをつなぐのは？"
+      },
+      "notes": {
+        "en": "“Idol” opens Oshi no Ko. “Gurenge” opens Demon Slayer. The records link to the official music videos. The puzzle uses opening and ending credits across seasons of the same TV anime. All the clues are on the next slide.",
+        "ja": "「アイドル」は『【推しの子】』、「紅蓮華」は『鬼滅の刃』のオープニング曲。レコードから公式MVを開ける。同じアニメシリーズなら、放送時期や歌った曲が違ってもつながる。次のスライドに手がかりがそろっている。"
+      },
+      "sources": [
+        {
+          "label": "YOASOBI · アイドル",
+          "href": "https://www.youtube.com/watch?v=ZRtdQ81jPUQ"
+        },
+        {
+          "label": "LiSA · 紅蓮華",
+          "href": "https://www.youtube.com/watch?v=x1FV6IrjZCY"
+        }
+      ]
+    },
+    {
+      "id": "credits",
+      "kind": "net-credits",
+      "title": {
+        "en": "Which name appears twice?",
+        "ja": "両方に出てくる名前は？"
+      },
+      "notes": {
+        "en": "Four songs, two series. In Frieren, YOASOBI performed the opening and milet the ending. In Demon Slayer, LiSA sang “Gurenge” and MAN WITH A MISSION × milet performed “Kizuna no Kiseki” in a later arc. The shared name is milet.",
+        "ja": "『葬送のフリーレン』ではYOASOBIがオープニング、miletがエンディングを担当。『鬼滅の刃』では立志編の「紅蓮華」をLiSAが、刀鍛冶の里編の「絆ノ奇跡」をMAN WITH A MISSION × miletが担当した。両方に登場するのはmilet。"
+      },
+      "sources": [
+        {
+          "label": {
+            "en": "Frieren · 1",
+            "ja": "葬送のフリーレン · 1"
+          },
+          "href": "https://frieren-anime.jp/music/1st_1/"
+        },
+        {
+          "label": {
+            "en": "Frieren · 2",
+            "ja": "葬送のフリーレン · 2"
+          },
+          "href": "https://frieren-anime.jp/music/1st_2/"
+        },
+        {
+          "label": {
+            "en": "Demon Slayer · 1",
+            "ja": "鬼滅の刃 · 1"
+          },
+          "href": "https://kimetsu.com/anime/risshihen/music/"
+        },
+        {
+          "label": {
+            "en": "Demon Slayer · 2",
+            "ja": "鬼滅の刃 · 2"
+          },
+          "href": "https://kimetsu.com/anime/yukakuhen/music/"
+        },
+        {
+          "label": {
+            "en": "Demon Slayer · 3",
+            "ja": "鬼滅の刃 · 3"
+          },
+          "href": "https://kimetsu.com/anime/katanakajinosatohen/music/"
+        }
+      ]
+    },
+    {
+      "id": "notation",
+      "kind": "net-notation",
+      "title": {
+        "en": "Two links through milet",
+        "ja": "miletを通って、線は2本"
+      },
+      "notes": {
+        "en": "A dot is a recording artist or group. A line means that both artists have an opening or ending credit for the same TV anime series. A line alone tells us nothing about whether they recorded together. A joint credit counts once for each named act.",
+        "ja": "点はアーティスト1組。線は同じテレビアニメシリーズで、それぞれがOPかEDを担当したことを表す。線だけでは一緒に歌ったかどうかは分からない。連名の曲はそれぞれのアーティストに数えている。"
+      },
+      "sources": [
+        {
+          "label": {
+            "en": "Frieren · 1",
+            "ja": "葬送のフリーレン · 1"
+          },
+          "href": "https://frieren-anime.jp/music/1st_1/"
+        },
+        {
+          "label": {
+            "en": "Frieren · 2",
+            "ja": "葬送のフリーレン · 2"
+          },
+          "href": "https://frieren-anime.jp/music/1st_2/"
+        },
+        {
+          "label": {
+            "en": "Demon Slayer · 1",
+            "ja": "鬼滅の刃 · 1"
+          },
+          "href": "https://kimetsu.com/anime/risshihen/music/"
+        },
+        {
+          "label": {
+            "en": "Demon Slayer · 2",
+            "ja": "鬼滅の刃 · 2"
+          },
+          "href": "https://kimetsu.com/anime/yukakuhen/music/"
+        },
+        {
+          "label": {
+            "en": "Demon Slayer · 3",
+            "ja": "鬼滅の刃 · 3"
+          },
+          "href": "https://kimetsu.com/anime/katanakajinosatohen/music/"
+        }
+      ]
+    },
+    {
+      "id": "anime",
+      "kind": "net-anime",
+      "title": {
+        "en": "Five anime series",
+        "ja": "アニメ5作品"
+      },
+      "notes": {
+        "en": "This sample has 14 acts and 31 pairs. Color identifies the series behind each line. Select an artist to see their songs. Select a line to check both credits. Eve connects the Jujutsu Kaisen artists to Chainsaw Man in this selection.",
+        "ja": "主題歌を抜粋した例。14組のアーティストを31本の線で結んだ。線の色は作品別。点を選ぶと曲名、線を選ぶとその根拠となる両方の曲名が分かる。このデータでは、Eveが『呪術廻戦』と『チェンソーマン』の歌い手をつなぐ。"
+      },
+      "sources": [
+        {
+          "label": {
+            "en": "Frieren · 1",
+            "ja": "葬送のフリーレン · 1"
+          },
+          "href": "https://frieren-anime.jp/music/1st_1/"
+        },
+        {
+          "label": {
+            "en": "Frieren · 2",
+            "ja": "葬送のフリーレン · 2"
+          },
+          "href": "https://frieren-anime.jp/music/1st_2/"
+        },
+        {
+          "label": {
+            "en": "Demon Slayer · 1",
+            "ja": "鬼滅の刃 · 1"
+          },
+          "href": "https://kimetsu.com/anime/risshihen/music/"
+        },
+        {
+          "label": {
+            "en": "Demon Slayer · 2",
+            "ja": "鬼滅の刃 · 2"
+          },
+          "href": "https://kimetsu.com/anime/yukakuhen/music/"
+        },
+        {
+          "label": {
+            "en": "Demon Slayer · 3",
+            "ja": "鬼滅の刃 · 3"
+          },
+          "href": "https://kimetsu.com/anime/katanakajinosatohen/music/"
+        },
+        {
+          "label": {
+            "en": "Oshi no Ko",
+            "ja": "【推しの子】"
+          },
+          "href": "https://ichigoproduction.com/Season1/music/"
+        },
+        {
+          "label": {
+            "en": "Chainsaw Man",
+            "ja": "チェンソーマン"
+          },
+          "href": "https://www.chainsawman.dog/tvseries/music/"
+        },
+        {
+          "label": {
+            "en": "Jujutsu Kaisen",
+            "ja": "呪術廻戦"
+          },
+          "href": "https://jujutsukaisen.jp/news/20260320_01.php"
+        }
+      ]
+    },
+    {
+      "id": "detour",
+      "kind": "net-detour",
+      "title": {
+        "en": "Without milet?",
+        "ja": "miletを通らずに行ける？"
+      },
+      "notes": {
+        "en": "Removing milet leaves 13 acts and 26 links. Start at YOASOBI. Select an adjacent artist to extend the path. Selecting an earlier stop takes the path back to that point. A dead end can be useful evidence.",
+        "ja": "miletを外すと13組、26本。YOASOBIからスタート。線でつながる次の点を選ぶ。前に通った点を選ぶと、そこまで戻れる。ヨルシカを経由すると、このデータでは行き止まりになる。"
+      },
+      "sources": [
+        {
+          "label": {
+            "en": "Frieren · 1",
+            "ja": "葬送のフリーレン · 1"
+          },
+          "href": "https://frieren-anime.jp/music/1st_1/"
+        },
+        {
+          "label": {
+            "en": "Frieren · 2",
+            "ja": "葬送のフリーレン · 2"
+          },
+          "href": "https://frieren-anime.jp/music/1st_2/"
+        },
+        {
+          "label": {
+            "en": "Demon Slayer · 1",
+            "ja": "鬼滅の刃 · 1"
+          },
+          "href": "https://kimetsu.com/anime/risshihen/music/"
+        },
+        {
+          "label": {
+            "en": "Demon Slayer · 2",
+            "ja": "鬼滅の刃 · 2"
+          },
+          "href": "https://kimetsu.com/anime/yukakuhen/music/"
+        },
+        {
+          "label": {
+            "en": "Demon Slayer · 3",
+            "ja": "鬼滅の刃 · 3"
+          },
+          "href": "https://kimetsu.com/anime/katanakajinosatohen/music/"
+        },
+        {
+          "label": {
+            "en": "Oshi no Ko",
+            "ja": "【推しの子】"
+          },
+          "href": "https://ichigoproduction.com/Season1/music/"
+        },
+        {
+          "label": {
+            "en": "Chainsaw Man",
+            "ja": "チェンソーマン"
+          },
+          "href": "https://www.chainsawman.dog/tvseries/music/"
+        },
+        {
+          "label": {
+            "en": "Jujutsu Kaisen",
+            "ja": "呪術廻戦"
+          },
+          "href": "https://jujutsukaisen.jp/news/20260320_01.php"
         }
       ]
     },
@@ -442,21 +612,17 @@
         "ja": "Gephi Lite"
       },
       "notes": {
-        "en": "Gephi Lite runs in the browser. The GEXF stores the positions, names and connections. The CSV lists the same pairs with film titles and years. Both files use English actor names. The direct link loads the course copy. A local GEXF download is also available.",
-        "ja": "ブラウザで動くGephi Lite。GEXFには点の位置、名前、つながりが入っている。CSVでは同じペアの共演作と公開年を確認できる。俳優名はどちらも英語表記。直接開けないときはGEXFをダウンロードして読み込める。"
+        "en": "The full network includes milet again. GEXF stores the graph. Each CSV row identifies the two artists, the series and the songs that justify the link. The credits are a selection, so a missing link is not proof that no connection exists.",
+        "ja": "Gephi Liteで開くのはmiletを含む全体図。GEXFはグラフのファイル。CSVの各行には、2組の名前、作品名、根拠となる曲名が入っている。抜粋なので、線がないことだけでは関係がないとは言い切れない。"
       },
       "sources": [
         {
+          "label": "CSV · アニメ主題歌",
+          "href": "data/week12-anime.csv"
+        },
+        {
           "label": "Gephi Lite",
           "href": "https://lite.gephi.org/"
-        },
-        {
-          "label": "Gephi Lite · GEXF",
-          "href": "https://docs.gephi.org/lite/user-manual/file-formats/"
-        },
-        {
-          "label": "CSV",
-          "href": "data/week12-cast.csv"
         }
       ]
     },
@@ -468,21 +634,17 @@
         "ja": "もう一つの道を探す"
       },
       "notes": {
-        "en": "The exercise is to follow edges, not the distance on screen. ForceAtlas2 moves points according to the connections. Running it changes the drawing, while the same sequence of actors and films still works. Select the layout switch here for a comparison with an alphabetical circle.",
-        "ja": "線に沿ってたどる。ForceAtlas2はつながりに応じて点の位置を動かす。配置が変わっても、同じ俳優と映画の順でたどれる。この画面ではアルファベット順の円形配置と比較できる。"
+        "en": "The layout button switches between the class drawing and a circle. In Gephi Lite, ForceAtlas2 offers a third arrangement. The artists may move farther apart on screen while the number of links along the path stays the same.",
+        "ja": "ボタンで授業の配置と円形配置を切り替えられる。Gephi LiteのForceAtlas2ではさらに別の配置になる。画面上の距離が変わっても、同じ経路で通る線の本数は変わらない。"
       },
       "sources": [
         {
+          "label": "CSV · アニメ主題歌",
+          "href": "data/week12-anime.csv"
+        },
+        {
           "label": "Gephi Lite",
           "href": "https://lite.gephi.org/"
-        },
-        {
-          "label": "Gephi Lite · GEXF",
-          "href": "https://docs.gephi.org/lite/user-manual/file-formats/"
-        },
-        {
-          "label": "CSV",
-          "href": "data/week12-cast.csv"
         }
       ]
     },
@@ -490,34 +652,69 @@
       "id": "answer",
       "kind": "net-answer",
       "title": {
-        "en": "Three steps",
-        "ja": "3本の線"
+        "en": "Three links",
+        "ja": "線は3本"
       },
       "notes": {
-        "en": "Watanabe and DiCaprio appear in Inception. DiCaprio and Hanks appear in Catch Me If You Can. Hanks and Bacon appear in Apollo 13. This connects the same two endpoints with an extra step.",
-        "ja": "渡辺謙とディカプリオが『インセプション』、ディカプリオとハンクスが『キャッチ・ミー・イフ・ユー・キャン』、ハンクスとベーコンが『アポロ13』で共演。同じ2人を結ぶのに線が1本増えた。"
+        "en": "YOASOBI and Queen Bee performed “Idol” and “Mephisto” for Oshi no Ko. Queen Bee and Aimer sang “Violence” and “Deep down” for Chainsaw Man. Aimer and LiSA sang “Zankyosanka” and “Gurenge” for Demon Slayer. Three is the shortest route without milet in this sample.",
+        "ja": "YOASOBI「アイドル」と女王蜂「メフィスト」は『【推しの子】』。女王蜂「バイオレンス」とAimer「Deep down」は『チェンソーマン』。Aimer「残響散歌」とLiSA「紅蓮華」は『鬼滅の刃』。このデータでmiletを通らない最短経路は3本。"
       },
       "sources": [
         {
           "label": {
-            "en": "Apollo 13 · 1995",
-            "ja": "アポロ13 · 1995"
+            "en": "Frieren · 1",
+            "ja": "葬送のフリーレン · 1"
           },
-          "href": "https://www.rottentomatoes.com/m/apollo_13/cast-and-crew"
+          "href": "https://frieren-anime.jp/music/1st_1/"
         },
         {
           "label": {
-            "en": "Catch Me If You Can · 2002",
-            "ja": "キャッチ・ミー・イフ・ユー・キャン · 2002"
+            "en": "Frieren · 2",
+            "ja": "葬送のフリーレン · 2"
           },
-          "href": "https://www.rottentomatoes.com/m/catch_me_if_you_can/cast-and-crew"
+          "href": "https://frieren-anime.jp/music/1st_2/"
         },
         {
           "label": {
-            "en": "Inception · 2010",
-            "ja": "インセプション · 2010"
+            "en": "Demon Slayer · 1",
+            "ja": "鬼滅の刃 · 1"
           },
-          "href": "https://www.rottentomatoes.com/m/inception/cast-and-crew"
+          "href": "https://kimetsu.com/anime/risshihen/music/"
+        },
+        {
+          "label": {
+            "en": "Demon Slayer · 2",
+            "ja": "鬼滅の刃 · 2"
+          },
+          "href": "https://kimetsu.com/anime/yukakuhen/music/"
+        },
+        {
+          "label": {
+            "en": "Demon Slayer · 3",
+            "ja": "鬼滅の刃 · 3"
+          },
+          "href": "https://kimetsu.com/anime/katanakajinosatohen/music/"
+        },
+        {
+          "label": {
+            "en": "Oshi no Ko",
+            "ja": "【推しの子】"
+          },
+          "href": "https://ichigoproduction.com/Season1/music/"
+        },
+        {
+          "label": {
+            "en": "Chainsaw Man",
+            "ja": "チェンソーマン"
+          },
+          "href": "https://www.chainsawman.dog/tvseries/music/"
+        },
+        {
+          "label": {
+            "en": "Jujutsu Kaisen",
+            "ja": "呪術廻戦"
+          },
+          "href": "https://jujutsukaisen.jp/news/20260320_01.php"
         }
       ]
     },
