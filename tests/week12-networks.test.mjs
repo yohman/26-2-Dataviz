@@ -24,18 +24,18 @@ test('Week 12 deck, activities, notes and return links agree',()=>{
       if(s.id==='gephi')assert.ok(agenda.includes(markup.match(/href="(https:[^"]+)"/)[1]));
     }
   }
-  assert.deepEqual(ids.slice(7,12),['timeline','bot','human','volume','neighborhoods']);
-  assert.deepEqual(ids.slice(12,20),['nodes','mention','tables','degree','bridge','nhk','moriumi','gephi']);
+  assert.deepEqual(ids.slice(7,18),['timeline','bot','human','chronicles','month','day','volume','nodes','one-edge','two-edges','triangle']);
+  assert.deepEqual(ids.slice(ids.indexOf('mention'),ids.indexOf('studio')),['mention','tables','degree','bridge','nhk','moriumi','gephi']);
   assert.match(renderWeek12(deck.slides.at(-1)),/homework-submit.html\?week=12/);
 });
 
-test('The archived timeline reveals the automated post first and keeps it in view',()=>{
+test('The archived timeline reveals the bot before the human and counts the four elapsed seconds',()=>{
   const slides=Object.fromEntries(deck.slides.map(s=>[s.id,s]));
   assert.match(renderWeek12(slides.two,{ja:true}),/最初に誰にLINEする/);
   assert.match(renderWeek12(slides.timeline),/14:46:18.1/);
   assert.match(renderWeek12(slides.bot),/14:46:52.*bot-post.png/);
   assert.doesNotMatch(renderWeek12(slides.bot),/human-post.png/s);
-  assert.match(renderWeek12(slides.human),/14:46:52.*bot-post.png.*14:46:56.*human-post.png/s);
+  assert.match(renderWeek12(slides.human),/14:46:52.*14:46:53.*14:46:54.*14:46:55.*14:46:56.*human-post.png/s);
 });
 
 test('The example preserves direction and sums repeated mentions',()=>{
@@ -67,7 +67,7 @@ test('The cartoon, personal photo and network lead directly to the timeline',()=
 });
 
 test('Photo introductions share a full-bleed layout with no inline links',()=>{
-  for(const id of ['bacon','alan','aviator','moriumi']){
+  for(const id of ['bacon','alan','moriumi']){
     const slide=deck.slides.find(s=>s.id===id);
     for(const ja of [false,true]){
       const markup=renderWeek12(slide,{ja});
@@ -76,4 +76,16 @@ test('Photo introductions share a full-bleed layout with no inline links',()=>{
     }
   }
   assert.doesNotMatch(JSON.stringify(deck),/CPJ_V12/);
+});
+
+test('The film poster stands alone and every secondary dot has a name and relationship',()=>{
+  const render=id=>renderWeek12(deck.slides.find(s=>s.id===id));
+  assert.match(render('aviator'),/aviator-poster.png/);
+  assert.doesNotMatch(render('aviator'),/<header|<a /);
+  for(const id of ['yoh','class']){
+    const markup=render(id);
+    assert.match(markup,/data-name="Cate Blanchett" data-relation="The Aviator"/);
+    assert.match(markup,/data-name="Ed Harris" data-relation="Apollo 13"/);
+    assert.equal(markup.match(/class="nw-contact"/g).length,id==='yoh'?20:31);
+  }
 });

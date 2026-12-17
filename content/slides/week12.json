@@ -33,10 +33,10 @@
       }
     },
     {
-      "id": "neighborhoods",
+      "id": "chronicles",
       "label": {
-        "en": "Human and bot",
-        "ja": "人とボット"
+        "en": "The 311 Twitter Chronicles",
+        "ja": "3.11のTwitter記録"
       }
     },
     {
@@ -44,6 +44,27 @@
       "label": {
         "en": "Two nodes. One edge?",
         "ja": "点は二つ。線は引ける？"
+      }
+    },
+    {
+      "id": "triangle",
+      "label": {
+        "en": "Two tweets, three edges",
+        "ja": "投稿2件、矢印3本"
+      }
+    },
+    {
+      "id": "neighborhoods",
+      "label": {
+        "en": "Human and bot",
+        "ja": "人とボット"
+      }
+    },
+    {
+      "id": "tag-pair",
+      "label": {
+        "en": "Two hashtags, one tweet",
+        "ja": "一つの投稿に二つのタグ"
       }
     },
     {
@@ -224,8 +245,8 @@
         "ja": "あなたからは5本"
       },
       "notes": {
-        "en": "Everyone taking this class shares the first link to Yoh. The same path now takes five steps from each student. The colors mark the change from class and workplace ties to shared film credits. Five links establish a route in this network. They cannot tell us whether a LINE message would get through. The smaller dots represent a selection of other cast members. Only the highlighted path is counted. What could connect two accounts on Twitter?",
-        "ja": "この授業を受けている一人ひとりが、担当教員のYohとつながる。どの席から出発しても、この経路なら5本。赤は授業や職場での関係、青は同じ映画への出演。この図でつながっていても、実際にLINEが届くかは分からない。 小さな青い点はほかの出演者の一部。ここでは強調した経路の線を数えている。 Twitterなら、何を根拠に二つのアカウントを結べるだろう。"
+        "en": "Everyone taking this class shares the first link to Yoh. The same path now takes five steps from each student. The colors mark the change from class and workplace ties to shared film credits. Five links establish a route in this network. They cannot tell us whether a LINE message would get through. The smaller dots represent a selection of other cast members. Only the highlighted path is counted. What could connect two accounts on Twitter? In the next network, a line needs a different kind of evidence. What can a public tweet tell us about who was connected?",
+        "ja": "この授業を受けている一人ひとりが、担当教員のYohとつながる。どの席から出発しても、この経路なら5本。赤は授業や職場での関係、青は同じ映画への出演。この図でつながっていても、実際にLINEが届くかは分からない。 小さな青い点はほかの出演者の一部。ここでは強調した経路の線を数えている。 Twitterなら、何を根拠に二つのアカウントを結べるだろう。 次のネットワークでは線を引く根拠が変わる。公開されたツイートから、誰と誰のつながりが分かるだろう。"
       },
       "sources": [
         {
@@ -298,13 +319,83 @@
         "ja": "人の最初の投稿"
       },
       "notes": {
-        "en": "Four seconds later, @tio259 wrote “おおう地震” — roughly, “Whoa, an earthquake.” The first human tweet on this timeline records a sensation in five characters. These are the first examples in the archived presentation. Twitter’s screenshots show minutes. The timeline supplies the seconds.",
-        "ja": "4秒後、@tio259 が「おおう地震」と投稿した。速報の数値に対して、こちらは体感を伝える5文字。この二つは元のタイムラインに最初に出てくる投稿。画面の時刻は分単位で、秒は元のタイムラインによる。"
+        "en": "Four seconds later, @tio259 wrote “おおう地震” — roughly, “Whoa, an earthquake.” The first human tweet on this timeline records a sensation in five characters. These are the first examples in the archived presentation. Twitter’s screenshots show minutes. The timeline supplies the seconds. Two witnesses to the same event, four seconds apart. What happens when the view expands to a month?",
+        "ja": "4秒後、@tio259 が「おおう地震」と投稿した。速報の数値に対して、こちらは体感を伝える5文字。この二つは元のタイムラインに最初に出てくる投稿。画面の時刻は分単位で、秒は元のタイムラインによる。 同じ地震について4秒差で記録された二つの投稿。1か月に広げると、どれほどの記録があるだろう。"
       },
       "sources": [
         {
           "label": "The 311 Twitter Chronicles · 13",
           "href": "https://docs.google.com/presentation/d/1_06RmaGwvSJVuIgKgoKgqNsZZMJBK1CkIFXCVMAJwYg/edit#slide=id.g11d516a1e5_0_0"
+        }
+      ]
+    },
+    {
+      "id": "chronicles",
+      "kind": "net-chronicles",
+      "title": {
+        "en": "The 311 Twitter Chronicles",
+        "ja": "3.11のTwitter記録"
+      },
+      "notes": {
+        "en": "The original research presentation opens with a Twitter bird made of profile images. One million profiles appear in the study covering March 11 to April 11, 2011. The mosaic represents those accounts. A profile can belong to a person, an organization or a bot.",
+        "ja": "元の研究発表には、プロフィール画像を集めて作ったTwitterの鳥が登場する。2011年3月11日から4月11日の調査には100万件のプロフィールが登場する。アカウントには個人も組織もボットも含まれる。"
+      },
+      "sources": [
+        {
+          "label": "The 311 Twitter Chronicles · 1",
+          "href": "https://docs.google.com/presentation/d/1_06RmaGwvSJVuIgKgoKgqNsZZMJBK1CkIFXCVMAJwYg/edit#slide=id.g10a33fac34_0_0"
+        },
+        {
+          "label": "The 311 Twitter Chronicles · 2",
+          "href": "https://docs.google.com/presentation/d/1_06RmaGwvSJVuIgKgoKgqNsZZMJBK1CkIFXCVMAJwYg/edit#slide=id.g10a9ba4b4b_0_16"
+        },
+        {
+          "label": "Reitaku 2024 · Let's Make Maps! · 18",
+          "href": "https://docs.google.com/presentation/d/1vaPlgmhVfbVCEJ8cePac41SkdhDw1ajmvGmDPMUVWwY/edit#slide=id.g5e9a89c8cae73f95_0"
+        }
+      ]
+    },
+    {
+      "id": "month",
+      "kind": "net-month",
+      "title": {
+        "en": "200 million tweets",
+        "ja": "2億件のツイート"
+      },
+      "notes": {
+        "en": "The same research window contains about 200 million tweets. The unit has changed from an account to a post. A single account can contribute many posts. The original network illustration shows how profiles sit among other profiles.",
+        "ja": "同じ期間の記録は約2億件。数えているのはアカウントから投稿に変わった。一つのアカウントが何度も投稿することがある。右の図は元の発表にあるプロフィール画像のネットワーク。"
+      },
+      "sources": [
+        {
+          "label": "The 311 Twitter Chronicles · 3",
+          "href": "https://docs.google.com/presentation/d/1_06RmaGwvSJVuIgKgoKgqNsZZMJBK1CkIFXCVMAJwYg/edit#slide=id.g10a9ba4b4b_0_21"
+        }
+      ]
+    },
+    {
+      "id": "day",
+      "kind": "net-day",
+      "title": {
+        "en": "March 11 alone",
+        "ja": "3月11日だけで"
+      },
+      "notes": {
+        "en": "The archive contains 8,815,519 tweets dated March 11. The blue curve traces the day. The orange marker at 14:46 separates the earlier hours from the surge. The curve shows activity, but the records behind it also contain names.",
+        "ja": "3月11日だけで8,815,519件。青い線はこの日一日の投稿数の推移。オレンジの線が14時46分を示す。投稿が急増した時刻が分かる。一つひとつの投稿に戻ると、そこには名前も残っている。"
+      },
+      "sources": [
+        {
+          "label": "The 311 Twitter Chronicles · 4",
+          "href": "https://docs.google.com/presentation/d/1_06RmaGwvSJVuIgKgoKgqNsZZMJBK1CkIFXCVMAJwYg/edit#slide=id.g11d516a1e5_0_93"
+        },
+        {
+          "label": "The 311 Twitter Chronicles · 6",
+          "href": "https://docs.google.com/presentation/d/1_06RmaGwvSJVuIgKgoKgqNsZZMJBK1CkIFXCVMAJwYg/edit#slide=id.g11d516a1e5_0_89"
+        },
+        {
+          "label": "The 311 Twitter Chronicles · 7",
+          "href": "https://docs.google.com/presentation/d/1_06RmaGwvSJVuIgKgoKgqNsZZMJBK1CkIFXCVMAJwYg/edit#slide=id.g11d516a1e5_0_84"
         }
       ]
     },
@@ -316,8 +407,8 @@
         "ja": "地震直後の1時間"
       },
       "notes": {
-        "en": "The archive contains 8,815,519 tweets for March 11. The hour from 14:47 to 15:47 accounts for 999,398 of them. The orange line marks the earthquake. A spike tells us when people posted. Who were they talking to?",
-        "ja": "3月11日の記録は全部で8,815,519件。14時47分から15時47分までの1時間だけで999,398件。オレンジの線は地震の発生時刻。投稿の急増は分かる。では、誰が誰に向けて書いていたのか。"
+        "en": "The archive contains 8,815,519 tweets for March 11. The hour from 14:47 to 15:47 accounts for 999,398 of them. The orange line marks the earthquake. A spike tells us when people posted. Who were they talking to? The next two posts are the teaching examples from the original presentation. They date from 2016 and are separate from the disaster archive.",
+        "ja": "3月11日の記録は全部で8,815,519件。14時47分から15時47分までの1時間だけで999,398件。オレンジの線は地震の発生時刻。投稿の急増は分かる。では、誰が誰に向けて書いていたのか。 続く2件は元の発表で仕組みを説明するために使った2016年の例。震災当日の記録とは別のもの。"
       },
       "sources": [
         {
@@ -331,6 +422,112 @@
         {
           "label": "The 311 Twitter Chronicles · 7",
           "href": "https://docs.google.com/presentation/d/1_06RmaGwvSJVuIgKgoKgqNsZZMJBK1CkIFXCVMAJwYg/edit#slide=id.g11d516a1e5_0_84"
+        }
+      ]
+    },
+    {
+      "id": "nodes",
+      "kind": "net-nodes",
+      "title": {
+        "en": "Two nodes. One edge?",
+        "ja": "点は二つ。線は引ける？"
+      },
+      "notes": {
+        "en": "A graph consists of nodes and edges. A node here stands for one account. For a mention network, an edge runs from the author to an account named with @ in the post. Neither post mentions the other account. Four seconds give us an order in time, but no evidence that one read the other.",
+        "ja": "グラフは点（ノード）と線（エッジ）でできている。ここでは点がアカウントを表す。本文中のメンションを使う場合、投稿者から @ で指定した相手に線を引く。この2件に互いの名前はない。4秒の差から順序は分かるが、相手の投稿を読んだかどうかは分からない。"
+      },
+      "sources": [
+        {
+          "label": "The 311 Twitter Chronicles · 13",
+          "href": "https://docs.google.com/presentation/d/1_06RmaGwvSJVuIgKgoKgqNsZZMJBK1CkIFXCVMAJwYg/edit#slide=id.g11d516a1e5_0_0"
+        },
+        {
+          "label": "The 311 Twitter Chronicles · 8",
+          "href": "https://docs.google.com/presentation/d/1_06RmaGwvSJVuIgKgoKgqNsZZMJBK1CkIFXCVMAJwYg/edit#slide=id.g11d516a1e5_0_15"
+        }
+      ]
+    },
+    {
+      "id": "one-edge",
+      "kind": "net-one-edge",
+      "title": {
+        "en": "One mention",
+        "ja": "メンションが一つ"
+      },
+      "notes": {
+        "en": "A tweet has an author, a time and a body. In this March 2016 example, @BarackObama names @PeaceCorps. The author is the source. The account after the @ sign is the target. The hashtag names a topic.",
+        "ja": "ツイートには投稿者、時刻、本文がある。2016年3月のこの例では @BarackObama が本文で @PeaceCorps に言及した。投稿者が始点、@で指定した相手が終点。#の後にあるのは話題の名前。"
+      },
+      "sources": [
+        {
+          "label": "The 311 Twitter Chronicles · 8",
+          "href": "https://docs.google.com/presentation/d/1_06RmaGwvSJVuIgKgoKgqNsZZMJBK1CkIFXCVMAJwYg/edit#slide=id.g11d516a1e5_0_15"
+        },
+        {
+          "label": "The 311 Twitter Chronicles · 9",
+          "href": "https://docs.google.com/presentation/d/1_06RmaGwvSJVuIgKgoKgqNsZZMJBK1CkIFXCVMAJwYg/edit#slide=id.g11d516a1e5_0_111"
+        }
+      ]
+    },
+    {
+      "id": "two-edges",
+      "kind": "net-two-edges",
+      "title": {
+        "en": "Two mentions",
+        "ja": "メンションが二つ"
+      },
+      "notes": {
+        "en": "The outer post by @BernieSanders4 names both @BarackObama and @PeaceCorps. Each mention produces an arrow. The quoted post is separate. The account name ends in 4, so its display name alone cannot establish who operated it.",
+        "ja": "外側の投稿を書いた @BernieSanders4 は、@BarackObama と @PeaceCorps の両方に言及した。矢印は2本。引用された投稿は別に扱う。投稿者のIDの末尾は4。表示名だけでは本人かどうか分からない。"
+      },
+      "sources": [
+        {
+          "label": "The 311 Twitter Chronicles · 10",
+          "href": "https://docs.google.com/presentation/d/1_06RmaGwvSJVuIgKgoKgqNsZZMJBK1CkIFXCVMAJwYg/edit#slide=id.g11d516a1e5_0_119"
+        }
+      ]
+    },
+    {
+      "id": "triangle",
+      "kind": "net-triangle",
+      "title": {
+        "en": "Two tweets, three edges",
+        "ja": "投稿2件、矢印3本"
+      },
+      "notes": {
+        "en": "The three profile images and their positions come from the original demonstration. The same account keeps the same node every time it appears. Two authors mention Peace Corps, which gives it two incoming edges here. An @mention is public. A direct message (DM) is private and would require separate sender and recipient records. No DM edges are drawn here.",
+        "ja": "元の発表のプロフィール画像と配置を使っている。同じアカウントは何度現れても点を一つにまとめる。Peace Corpsには二つの投稿者から矢印が入る。ここで使ったのは公開のメンション。非公開のDMを分析するには送信者と受信者が分かる別の記録が必要で、この図には含めていない。"
+      },
+      "sources": [
+        {
+          "label": "The 311 Twitter Chronicles · 9",
+          "href": "https://docs.google.com/presentation/d/1_06RmaGwvSJVuIgKgoKgqNsZZMJBK1CkIFXCVMAJwYg/edit#slide=id.g11d516a1e5_0_111"
+        },
+        {
+          "label": "The 311 Twitter Chronicles · 10",
+          "href": "https://docs.google.com/presentation/d/1_06RmaGwvSJVuIgKgoKgqNsZZMJBK1CkIFXCVMAJwYg/edit#slide=id.g11d516a1e5_0_119"
+        },
+        {
+          "label": "The 311 Twitter Chronicles · 11",
+          "href": "https://docs.google.com/presentation/d/1_06RmaGwvSJVuIgKgoKgqNsZZMJBK1CkIFXCVMAJwYg/edit#slide=id.g11d516a1e5_0_131"
+        }
+      ]
+    },
+    {
+      "id": "scale",
+      "kind": "net-scale",
+      "title": {
+        "en": "The 3.11 network",
+        "ja": "3.11のネットワーク"
+      },
+      "notes": {
+        "en": "The original study reports 217,726 nodes and 456,561 edges. A tweet may name several accounts, repeat a previous connection or have no mentions. These totals refer to the research graph. The original slide does not specify its exact time filter.",
+        "ja": "元の研究で報告されたグラフは217,726点、456,561本。1件の投稿で複数の相手に言及することも、同じ相手に繰り返し言及することも、誰にも言及しないこともある。この図の集計時間は元スライドに明記されていない。"
+      },
+      "sources": [
+        {
+          "label": "The 311 Twitter Chronicles · 12",
+          "href": "https://docs.google.com/presentation/d/1_06RmaGwvSJVuIgKgoKgqNsZZMJBK1CkIFXCVMAJwYg/edit#slide=id.g11d516a1e5_0_152"
         }
       ]
     },
@@ -357,15 +554,15 @@
       ]
     },
     {
-      "id": "nodes",
-      "kind": "net-nodes",
+      "id": "tag-pair",
+      "kind": "net-tag-pair",
       "title": {
-        "en": "Two nodes. One edge?",
-        "ja": "点は二つ。線は引ける？"
+        "en": "Two hashtags, one tweet",
+        "ja": "一つの投稿に二つのタグ"
       },
       "notes": {
-        "en": "A graph consists of nodes and edges. A node here stands for one account. For a mention network, an edge runs from the author to an account named with @ in the post. Neither post mentions the other account. Four seconds give us an order in time, but no evidence that one read the other.",
-        "ja": "グラフは点（ノード）と線（エッジ）でできている。ここでは点がアカウントを表す。本文中のメンションを使う場合、投稿者から @ で指定した相手に線を引く。この2件に互いの名前はない。4秒の差から順序は分かるが、相手の投稿を読んだかどうかは分からない。"
+        "en": "The first bot tweet includes #earthquake and #eqjp. Changing the node from an account to a tag makes a new graph possible. A line can record that two tags appeared in one tweet. Two tweets can also share a tag without their authors communicating. This is a teaching example of co-occurrence.",
+        "ja": "最初のボットの投稿には #earthquake と #eqjp が並ぶ。点をアカウントからタグに変えると、同じ投稿に現れたタグ同士を線で結べる。別々の投稿に同じタグがあれば、投稿者同士が会話していなくても話題をたどれる。これは共起の仕組みを示す授業用の例。"
       },
       "sources": [
         {
@@ -373,10 +570,58 @@
           "href": "https://docs.google.com/presentation/d/1_06RmaGwvSJVuIgKgoKgqNsZZMJBK1CkIFXCVMAJwYg/edit#slide=id.g11d516a1e5_0_0"
         },
         {
-          "label": "The 311 Twitter Chronicles · 8",
-          "href": "https://docs.google.com/presentation/d/1_06RmaGwvSJVuIgKgoKgqNsZZMJBK1CkIFXCVMAJwYg/edit#slide=id.g11d516a1e5_0_15"
+          "label": "The 311 Twitter Chronicles · 43",
+          "href": "https://docs.google.com/presentation/d/1_06RmaGwvSJVuIgKgoKgqNsZZMJBK1CkIFXCVMAJwYg/edit#slide=id.g11d516a1e5_0_41"
         }
       ]
+    },
+    {
+      "id": "tag-time",
+      "kind": "net-tag-time",
+      "title": {
+        "en": "When did each tag appear?",
+        "ja": "いつ、どのタグが使われた？"
+      },
+      "notes": {
+        "en": "The original chart tracks six tags. #earthquake rises near the beginning. #anpi and #hinan rise later. The traces invite a comparison of timing. The time axis and scales are unlabeled in the original, so exact delays and relative totals cannot be read here.",
+        "ja": "元の図は六つのタグの推移を示す。#earthquake が早い段階で急増し、その後に #anpi（安否）や #hinan（避難）が増える。元の図には目盛りがない。立ち上がる順番は見えるが、正確な時間差や件数の大小は読み取れない。"
+      },
+      "sources": [
+        {
+          "label": "The 311 Twitter Chronicles · 44",
+          "href": "https://docs.google.com/presentation/d/1_06RmaGwvSJVuIgKgoKgqNsZZMJBK1CkIFXCVMAJwYg/edit#slide=id.g11d516a1e5_0_19"
+        }
+      ]
+    },
+    {
+      "id": "tag-map",
+      "kind": "net-tag-map",
+      "title": {
+        "en": "Which topics sit together?",
+        "ja": "どの話題が近くに集まる？"
+      },
+      "notes": {
+        "en": "In the original hashtag graphic, #jishin and #earthquake occupy different regions. The tags can refer to the same event while gathering different conversations. The source does not specify how each link was computed.",
+        "ja": "元のハッシュタグ図では #jishin と #earthquake は離れた場所にある。同じ地震を指しても、周囲の話題が異なる可能性がある。元の図には線の集計方法の詳細がない。"
+      },
+      "sources": [
+        {
+          "label": "The 311 Twitter Chronicles · 45",
+          "href": "https://docs.google.com/presentation/d/1_06RmaGwvSJVuIgKgoKgqNsZZMJBK1CkIFXCVMAJwYg/edit#slide=id.g11da4783ee_0_65"
+        }
+      ]
+    },
+    {
+      "id": "relations",
+      "kind": "net-relations",
+      "title": {
+        "en": "What does one line mean?",
+        "ja": "その線は何を表す？"
+      },
+      "notes": {
+        "en": "If two posts share #eqjp, a line can join those posts without implying that either author read the other. A public @mention gives an arrow from author to named account. A DM would be a private sender-to-recipient event. These are illustrative cases. The 3.11 slides document public posts and provide no DM records.",
+        "ja": "同じ #eqjp を使った投稿同士は、互いに読んだかどうかに関係なく結べる。公開メンションなら投稿者から相手のアカウントへ矢印を引く。DMなら送信者から受信者への非公開のやりとりを示す。ここでの例は架空。3.11の資料には公開投稿が示されており、DMの記録は含まれていない。"
+      }
     },
     {
       "id": "mention",
@@ -452,8 +697,8 @@
         "ja": "もう一度、3月11日へ"
       },
       "notes": {
-        "en": "The original study reports 217,726 nodes and 456,561 edges for its network. This detail centers on @NHK_PR, which heads the in-degree table with a count of 13,366. An incoming mention records attention. Whether a person saw a warning or acted on it would need different evidence. How might a person and a bot play different roles in a crisis?",
-        "ja": "元の研究が報告したネットワーク全体の規模は217,726点、456,561本。この図は入次数の表で先頭にある @NHK_PR の周辺で、表の値は13,366。呼びかけが集まったことは分かる。警報が誰に届き、誰が行動したかを知るには別の記録が必要になる。災害時、人とボットはそれぞれどんな役割を果たせるだろう。"
+        "en": "This detail centers on @NHK_PR, which heads the in-degree table with a count of 13,366. An incoming mention records attention. Whether a person saw a warning or acted on it would need different evidence. How might a person and a bot play different roles in a crisis? A tool can size a circle by that count. The analyst decides whether that count answers the question.",
+        "ja": "この図は入次数の表で先頭にある @NHK_PR の周辺で、表の値は13,366。呼びかけが集まったことは分かる。警報が誰に届き、誰が行動したかを知るには別の記録が必要になる。災害時、人とボットはそれぞれどんな役割を果たせるだろう。 ツールで件数に応じた大きさの円を描ける。その数が問いに答えているかを判断するのは作り手だ。"
       },
       "sources": [
         {
@@ -532,8 +777,8 @@
         "ja": "3組を描く"
       },
       "notes": {
-        "en": "Each row gives two labels separated by a comma or tab. This sketch uses one undirected line per unique pair. Use up to 12 labels, keep personal details out, and save the GEXF before closing the tab. If there are no pairs, try a time series or a different comparison.",
-        "ja": "各行に二つの名前をカンマかタブで区切って入力。同じ組は向きのない1本の線にまとめる。名前は12個まで。個人情報は入力しない。タブを閉じる前にGEXFを保存できる。ペアがない場合は時系列や別の比較を試す。"
+        "en": "Each row gives two labels separated by a comma or tab. This sketch uses one undirected line per unique pair. Use up to 12 labels, keep personal details out, and save the GEXF before closing the tab. If there are no pairs, try a time series or a different comparison. The initial sketch connects last week’s guests by a shared appearance in class.",
+        "ja": "各行に二つの名前をカンマかタブで区切って入力。同じ組は向きのない1本の線にまとめる。名前は12個まで。個人情報は入力しない。タブを閉じる前にGEXFを保存できる。ペアがない場合は時系列や別の比較を試す。 最初の図は前回のゲストを同じ授業への登壇で結んだ例。"
       },
       "sources": []
     },

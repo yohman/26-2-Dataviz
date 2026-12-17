@@ -21,19 +21,25 @@ function classroom(id,j,vertical=false){
     [75,937],[165,1082],[443,813],[577,903],[277,1009]
   ]:[
     [81,404],[285,209],[540,365],[816,149],[1080,357],[1376,202],
-    [460,146],[606,62],[716,440],[840,328],[651,255],
-    [1033,89],[1172,53],[1216,266],[1339,458],[1440,352]
+    [460,146],[606,62],[716,440],[840,328],[655,194],
+    [1033,89],[1172,53],[1184,186],[1339,458],[1440,352]
   ];
   const satellite=(a,b,color,weight=3)=>{
     const [x,y]=positions[a],[u,v]=positions[b];
     return line(`M${x} ${y}L${u} ${v}`,color,weight,'opacity=".29"');
   };
   const cast=ids=>ids.map((a,i)=>ids.slice(i+1).map(b=>satellite(a,b,blue)).join('')).join('');
-  const field=cast([2,3,6,7,8,9,10])+cast([4,5,11,12,13,14,15])+
-    positions.slice(6).map(([x,y],k)=>`<g><title>${names[k+6]}</title>${dot(x,y,14,'#7592bd')}</g>`).join('');
+  const steps=[j?'授業':'Class','UCLA',j?'アビエイター':'The Aviator',j?'キャッチ・ミー・イフ・ユー・キャン':'Catch Me If You Can',j?'アポロ13':'Apollo 13'];
+  const field=cast([2,3,6,7,8,9,10])+cast([4,5,11,12,13,14,15]);
   const [cx,cy]=positions[1];
-  const room=student?(vertical?[[315,46],[480,59],[549,180],[205,228],[478,260]]:[[130,145],[86,241],[227,81],[383,62],[244,421],[357,354]]).map(([x,y])=>
-    line(`M${cx} ${cy}L${x} ${y}`,red,3,'opacity=".45"')+dot(x,y,13,'#cc7381')).join(''):'';
+  const peers=!student?[]:vertical?[[315,46],[480,59],[549,180],[205,228],[478,260]]:[[130,145],[86,241],[227,81],[383,62],[244,421],[357,354]];
+  const room=peers.map(([x,y])=>line(`M${cx} ${cy}L${x} ${y}`,red,3,'opacity=".45"')).join('');
+  const smallNode=([x,y],name,relation,color)=>`<g class="nw-contact" transform="translate(${x} ${y})"
+    role="button" aria-label="${xml(name+' · '+relation)}" aria-pressed="false" tabindex="0"
+    data-name="${xml(name)}" data-relation="${xml(relation)}">
+    ${dot(0,0,vertical?37:31,'transparent')}${dot(0,0,14,color)}</g>`;
+  const contacts=positions.slice(6).map((p,k)=>smallNode(p,names[k+6],k<5?steps[2]:steps[4],'#7592bd')).join('')+
+    peers.map(p=>smallNode(p,j?'クラスメート':'Classmate',j?'Yohの授業':'Yoh’s class','#cc7381')).join('');
   const portraits={1:['yoh-alan.png',514,868,208],2:['yoh-alan.png',621,1076,208],5:['bacon.png',.5,.5,1]};
   const person=i=>{
     const [x,y]=positions[i],r=portraits[i]?62:35;
@@ -49,7 +55,6 @@ function classroom(id,j,vertical=false){
     return dot(x,y,r+12,'#fbf6e9')+dot(x,y,r+(photo?5:0),i<2?red:ink)+photo+
       label(x,y+(below?r+48:-r-26),names[i],vertical?30:34,ink,'middle','class="nw-tag"');
   };
-  const steps=[j?'授業':'Class','UCLA',j?'アビエイター':'The Aviator',j?'キャッチ・ミー・イフ・ユー・キャン':'Catch Me If You Can',j?'アポロ13':'Apollo 13'];
   const edges=steps.map((name,i)=>{
     if(!student&&!i)return '';
     const [x,y]=positions[i],[u,v]=positions[i+1],color=i<2?red:blue;
@@ -59,19 +64,23 @@ function classroom(id,j,vertical=false){
   }).join('');
   const path=[1,2,3,4,5];
   if(student)path.unshift(0);
-  return plate(field+room+edges+path.map(person).join(''),path.map(i=>names[i]).join(' → '),vertical?'0 -30 655 1240':'0 0 1520 520');
+  return plate(field+room+edges+path.map(person).join('')+contacts,path.map(i=>names[i]).join(' → '),vertical?'0 -30 655 1240':'0 0 1520 520');
 }
 
-function clock(id,j){
-  const step=['timeline','bot','human'].indexOf(id);
-  const tick=(sec,caption,color,dy)=>`<g class="nw-second-${sec}">${line(`M${sec*20} 82v${dy}`,color,3)}${dot(sec*20,82,10,color)}${label(sec*20,dy<0?31:153,caption,30,color)}</g>`;
-  const rail=line('M0 82H1200','currentColor',2)+
-    Array.from({length:61},(_,i)=>line(`M${20*i} 82v${i%5?8:18}`,'currentColor',2)).join('')+
-    label(0,142,'14:46:00',24,'currentColor','start')+label(1200,142,'14:47:00',24,'currentColor','end')+
-    tick(18.1,j?'地震発生':'Earthquake',step?'#af293e':'#ffca57',-39)+
-    (step?tick(52,':52','#254f96',41):'')+
-    (step===2?line('M1040 82h80','#b62b44',7,'class="nw-trace" pathLength="1"')+tick(56,':56','#b62b44',-39):'');
-  return plate(rail,j?'14時46分の60秒間':'The minute beginning at 14:46 JST','-15 0 1230 170');
+// The three original portraits and their relative positions, with one arrow per mention.
+function originalTriangle(j){
+  const people=[['obama-avatar',160,309,'@BarackObama'],['sanders-avatar',753,451,'@BernieSanders4'],['peacecorps',512,106,'@PeaceCorps']];
+  const arrows=[[0,2],[1,0],[1,2]].map(([a,b],i)=>{
+    const [,x,y]=people[a],[,u,v]=people[b];
+    const len=Math.hypot(u-x,v-y)-94;
+    return `<g transform="translate(${x} ${y}) rotate(${Math.atan2(v-y,u-x)*180/Math.PI})" style="--delay:${.45+i*.8}s">
+      ${line(`M94 0H${len-23}`,'#e3961a',7,'class="nw-trace" pathLength="1" style="animation-delay:var(--delay);animation-duration:.65s"')}
+      <path d="M${len} 0l-27 -15v30Z" fill="#e3961a" style="animation:nw-arrive .12s calc(var(--delay) + .57s) both"/></g>`;
+  }).join('');
+  return plate(arrows+people.map(([file,x,y,name],i)=>
+    `<image href="${art+file}.png" x="${x-82}" y="${y-82}" width="164" height="164"/>`+
+    label(x,i===2?y+120:y+125,name,28,'#201d19','middle','class="nw-tag"')).join(''),
+    j?'2件の投稿から3本の矢印':'Two tweets, three directed mentions','0 0 915 610');
 }
 
 function example(id,j){
@@ -105,32 +114,62 @@ export function renderWeek12(s,{ja:j=false}={}){
   const t=(en,ja)=>j?ja:en,id=s.id,title=xml(s.title[j?'ja':'en']);
   const head=(h,sub='')=>`<header><h1>${h}</h1>${sub?`<p>${sub}</p>`:''}</header>`;
   const wrap=(body,cls='')=>`<section class="nw nw-${id} ${cls}">${body}</section>`;
-  const photo=(src,alt,name,sub,extra='')=>wrap(picture(src,alt)+head(name,sub)+extra,'nw-photo');
+  const photo=(src,alt,name,sub)=>wrap(picture(src,alt)+head(name,sub),'nw-photo');
   if(id==='bacon')return photo('bacon.png','Kevin Bacon','Six Degrees of Kevin Bacon',t('How many links from this room to him?','この教室から彼まで、何人でつながる？'));
   if(id==='cartoon')return wrap(picture('six-degrees.png',title));
   if(id==='alan')return photo('yoh-alan.png',t('Yoh with Alan Toy','Yohとアラン・トイ'),title,t('Yoh’s colleague at UCLA','YohのUCLA時代の同僚'));
-  if(id==='aviator')return photo('aviator.jpg','Leonardo DiCaprio · Miramax',title,t('Martin Scorsese · 2004','マーティン・スコセッシ監督　2004年'),
-    '<div class="nw-cast">Alan Toy <i></i> Leonardo DiCaprio</div>');
+  if(id==='aviator')return wrap(picture('aviator-poster.png',t('The Aviator · Miramax poster','アビエイター　公式ポスター')));
   if(['yoh','class'].includes(id))return wrap(head(title)+`<div class="nw-horizontal">${classroom(id,j)}</div><div class="nw-vertical">${classroom(id,j,true)}</div>`+
-    `<div class="nw-legend"><span>${t('Class or workplace','授業・職場')}</span><span>${t('Same film','同じ映画に出演')}</span></div>`,'nw-classroom');
+    `<div class="nw-legend"><span>${t('Class or workplace','授業・職場')}</span><span>${t('Same film','同じ映画に出演')}</span></div><output class="nw-reveal" aria-live="polite"></output>`,'nw-classroom');
   if(id==='two')return wrap(head(title,t('Choose someone you know personally.','直接の知り合いを一人、思い浮かべて。'))+
     `<div class="nw-intro"><b>${t('You','あなた')}</b><i></i><b>?</b><i></i><b>Kevin Bacon</b></div>`);
-  if(id==='timeline')return wrap(head(title,t('Off the coast of Tohoku · JST','三陸沖　日本時間'))+
-    '<strong>14:46:18.1</strong>'+clock(id,j),'nw-minute');
+  if(id==='timeline')return wrap(`<time>14:46:18.1</time>${head(title,t('Earthquake off the coast of Tohoku · JST','東北地方太平洋沖地震　日本時間'))}`);
   if(id==='bot'||id==='human'){
-    const both=id==='human';
-    const post=(time,who,file,alt)=>`<figure><figcaption><b>14:46:${time}</b> ${who}</figcaption>${picture(file,alt)}</figure>`;
-    return wrap(`<div>${post(52,t('First bot tweet','ボットの最初の投稿'),'bot-post.png',t('@zishin3255 · Early earthquake alert, initial estimate M4.3','@zishin3255 緊急地震速報 第1報 M4.3'))}
-      ${both?post(56,t('First human tweet','人の最初の投稿'),'human-post.png','@tio259 · おおう地震'):'<span>?</span>'}</div>
-      <p>${both?t('4 seconds later','4秒後'):t('March 11, 2011 · Twitter archive','2011年3月11日　Twitterの記録')}</p>${clock(id,j)}`,'nw-minute');
+    const later=id==='human';
+    const stamps=later?[52,53,54,55,56]:[52];
+    const ticks=stamps.map((sec,i)=>`<time style="--tick:${i}s">14:46:${sec}</time>`).join('');
+    const screenshot=later?picture('human-post.png','@tio259 · おおう地震'):picture('bot-post.png',t('@zishin3255 · First estimate M4.3','@zishin3255 緊急地震速報 第1報 M4.3'));
+    return wrap(`<div class="nw-time">${ticks}</div><figure>${screenshot}
+      <figcaption>${title}　${later?t('4 seconds later · Archive','4秒後　記録より'):t('March 11, 2011 · Archive','2011年3月11日　記録より')}</figcaption></figure>`,'nw-post');
   }
-  if(id==='volume')return wrap(head('999,398',t('tweets · March 11, 14:47–15:47 JST','件の投稿　3月11日 14:47–15:47'))+
-    picture('tweet-volume.png',t('Tweet volume peaks after the earthquake.','地震直後に投稿数が急増した。')));
+  if(id==='chronicles')return wrap(picture('profile-mosaic.png',title)+
+    head('The 311 Twitter Chronicles',t('1 million profiles · March 11 – April 11, 2011','100万件のプロフィール　2011年3月11日〜4月11日')));
+  if(id==='month')return wrap(picture('tweet-network.png',title)+head(t('200 million','2億件'),t('tweets · March 11 – April 11, 2011','ツイート　2011年3月11日〜4月11日')));
+  if(id==='day'||id==='volume')return wrap((id==='day'?
+    head('8,815,519',t('tweets · March 11, 2011','件の投稿　2011年3月11日')):
+    head('999,398',t('tweets · March 11, 14:47–15:47 JST','件の投稿　3月11日 14:47–15:47')))+
+    picture('tweet-volume.png',t('Tweet volume peaks after the earthquake.','地震直後に投稿数が急増した。')),'nw-counts');
+  if(id==='one-edge'||id==='two-edges'){
+    const one=id==='one-edge';
+    const marks=one?[[388,82,165,32]]:[[21,84,189,31],[216,84,164,31]];
+    const box=one?'0 0 596 272':'0 0 602 356';
+    const post=one?'obama.png':'sanders.png';
+    const overlay=marks.map(([x,y,w,h],i)=>
+      `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="none" stroke="#db8c16" stroke-width="2.5" pathLength="1" class="nw-trace" style="animation-delay:${.6+i*.75}s"/>`).join('');
+    const author=one?'@BarackObama':'@BernieSanders4';
+    return wrap(plate(`<image href="${art+post}" width="100%" height="100%"/>${overlay}`,author+' · '+title,box)+
+      `<p>${t('Creating edges','線をつくる')}　·　${title}　·　2016</p>`,'nw-original');
+  }
+  if(id==='triangle')return wrap(originalTriangle(j),'nw-original');
+  if(id==='scale')return wrap(`<p>217,726 <span>${t('nodes','ノード')}</span></p><p>456,561 <span>${t('edges','エッジ')}</span></p>`);
+  if(id==='tag-pair')return wrap(picture('bot-post.png','@zishin3255 · #earthquake #eqjp')+
+    `<p><b>#earthquake</b><i></i><b>#eqjp</b></p>`);
+  if(id==='tag-time'||id==='tag-map')return wrap(picture(id==='tag-time'?'tag-traces.png':'tag-network.png',title),'nw-original');
   if(id==='neighborhoods')return wrap([['syuu1228',t('Human','人')],['zishin3255',t('Bot','ボット')]].map(([name,type])=>
     `<figure>${picture(name+'.png','@'+name)}<figcaption>${type} <span>@${name}</span></figcaption></figure>`).join(''));
   if(id==='nodes')return wrap(head(title,t('Node = account　 /　 Edge = @mention','ノード（点）はアカウント、エッジ（線）はメンション。'))+
     `<div class="nw-isolates"><b>@zishin3255</b><b>@tio259</b></div><p>${t('Neither tweet names the other account.','どちらの投稿にも、相手の名前はない。')}</p>`);
-  if(id==='mention')return wrap(`<div>${head(title,t('Fictional example','架空の投稿'))}
+  if(id==='relations'){
+    const examples=[
+      ['#eqjp',t('Two posts share a hashtag.','二つの投稿に同じタグ。'),t('Post A','投稿 A'),t('Post B','投稿 B')],
+      ['@Ren',t('Aki names Ren in a public post.','Aki が公開投稿で Ren に言及。'),'Aki','Ren'],
+      ['DM',t('A private message needs a separate record.','非公開のやりとりには別の記録が必要。'),'Aki','Ren']
+    ];
+    return wrap(head(title,t('Fictional examples','架空の例'))+examples.map(([key,detail,a,b],i)=>
+      `<figure style="--delay:${i*1.15}s;--tone:${palette[i]}"><figcaption><b>${key}</b>${detail}</figcaption>
+        <div><span>${a}</span><i></i><span>${b}</span></div></figure>`).join(''));
+  }
+  if(id==='mention')return wrap(`<div>${head(title,t('Back to @mentions · Fictional example','メンションに戻る　架空の例'))}
     <blockquote>Aki<br><b>@Ren @Yui</b> ${t('Are you OK?','大丈夫？')}</blockquote>
     ${table(['Source','Target'],posts[0].slice(1).map(i=>[accounts[0][0],accounts[i][0]]))}</div>${example(id,j)}`);
   if(id==='tables')return wrap(`<div>${head(title)}
@@ -160,6 +199,37 @@ export function renderWeek12(s,{ja:j=false}={}){
 
 export function bindWeek12(slide,s,j=false){
   const root=slide.querySelector('.nw');
+  if(s.id==='yoh'||s.id==='class'){
+    const caption=root.querySelector('.nw-reveal');
+    const clear=()=>{
+      root.classList.remove('nw-selected');
+      caption.replaceChildren();
+      root.querySelector('.nw-contact[aria-pressed="true"]')?.setAttribute('aria-pressed','false');
+    };
+    const reveal=node=>{
+      const pinned=node.getAttribute('aria-pressed')==='true';
+      clear();
+      if(pinned)return;
+      node.setAttribute('aria-pressed','true');
+      const name=document.createElement('strong');
+      name.textContent=node.dataset.name;
+      caption.append(name,node.dataset.relation);
+      root.classList.add('nw-selected');
+    };
+    root.addEventListener('click',event=>{
+      const node=event.target.closest('.nw-contact');
+      if(node)reveal(node);
+      else clear();
+    });
+    root.addEventListener('keydown',event=>{
+      if(event.key==='Escape')clear();
+      if(event.target.matches('.nw-contact')&&['Enter',' '].includes(event.key)){
+        event.preventDefault();
+        event.stopPropagation();
+        reveal(event.target);
+      }
+    });
+  }
   if(s.id==='tables'){
     const select=i=>{
       root.querySelectorAll('[data-edge]').forEach(g=>g.classList.toggle('nw-dim',+g.dataset.edge!==i));
