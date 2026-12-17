@@ -217,6 +217,7 @@
 .nw [data-network] text[fill=white] {fill:white}
 .nw [data-person],.nw [data-junction] {outline:none;cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent}
 .nw [data-person] *,.nw [data-network] {touch-action:none}
+.nw [data-person] > .nw-tag {font-weight:400}
 .nw [data-person].nw-held {cursor:grabbing}
 .nw .nw-mark {transition:transform .18s;transform-origin:0 0}
 .nw [data-person]:is(:hover,:focus-visible,.nw-held) .nw-mark {transform:scale(1.12)}
@@ -382,8 +383,8 @@
 .nw-classroom [data-person] .nw-mark {animation:nw-arrive .36s ease-out}
 .nw-classroom .nw-faint path {animation:nw-arrive .45s ease-out}
 .nw-classroom .nw-first {display:none;pointer-events:none}
-.nw-classroom.nw-roll .nw-first {display:block;font-size:16px;font-weight:400;fill-opacity:.68;stroke-width:4;transform:translateY(6px)}
-.nw-classroom [data-person]:is([aria-pressed=true],:hover,:focus-visible) .nw-first {display:block;font-size:21px;font-weight:600;fill-opacity:1;stroke-width:6;transform:none}
+.nw-classroom.nw-roll .nw-first {display:block;font-size:16px;fill-opacity:.68;stroke-width:4;transform:translateY(6px)}
+.nw-classroom [data-person]:is([aria-pressed=true],:hover,:focus-visible) .nw-first {display:block;font-size:21px;fill-opacity:1;stroke-width:6;transform:none}
 .nw-classroom .nw-faint.nw-lit path {stroke-width:3}
 @container (aspect-ratio < 1) {
  .nw-classroom [data-total] {font-size:4.5cqw}
@@ -478,7 +479,7 @@
 .room-modes[hidden] {display:none}
 .nw-room .room-modes button {font-size:min(1.42cqw,2.53cqh)}
 .nw-room .room-modes button[aria-pressed=true] {color:var(--ink)}
-.nw-room [data-category] .nw-tag {font-weight:800}
+.nw-room [data-category] .nw-tag {font-weight:400}
 .nw-room [data-category] .nw-mark text {font-weight:700;fill:#fff}
 .nw-room [data-edge] {opacity:.5}
 .nw-room button,.room-size {font-size:min(1.63cqw,2.85cqh);text-decoration:none;color:#746b64;font-weight:500;margin:0}
@@ -497,21 +498,21 @@
 .nw-room [data-all] {color:var(--ink);text-decoration:underline;margin-top:1.5cqh}
 .nw-room [data-edge].nw-lit {opacity:1}
 .nw-room [data-edge].nw-dim {opacity:.023}
-.nw-room .nw-tag {font-weight:600;stroke-width:5;fill:var(--ink);cursor:grab}
+.nw-room .nw-tag {stroke-width:5;fill:var(--ink);cursor:grab}
 /* The Group 17 example appends the group node after its members. */
 .nw-credits [data-person]:not(:last-child) > .nw-tag,.nw-projection [data-person] > .nw-tag {
-  font-size:26px;font-weight:400;fill-opacity:.68;stroke-width:7
+  font-size:26px;fill-opacity:.68;stroke-width:7
 }
 :is(.nw-credits,.nw-projection) [data-person]:is(:hover,:focus-visible,.nw-held,[aria-pressed=true]) > .nw-tag {
-  font-weight:600;fill-opacity:1
+  fill-opacity:1
 }
 /* Leave membership counts and the teaching team at full contrast. */
 .nw-room [data-person]:not([data-category],[data-staff]) > .nw-tag {
-  font-size:14px;font-weight:400;fill-opacity:.65;stroke-width:3.5;
+  font-size:14px;fill-opacity:.65;stroke-width:3.5;
   transform:translateY(-5px);transition:fill-opacity .14s
 }
 .nw-room [data-person]:is(:hover,:focus-visible,.nw-held,[aria-pressed=true]) > .nw-tag {
-  fill:var(--red);fill-opacity:1;font-weight:600
+  fill:var(--red);fill-opacity:1
 }
 @container (aspect-ratio < 1){
  .nw-room [data-person]:not([data-category],[data-staff]) > .nw-tag {font-size:16px;transform:translateY(-3px)}
