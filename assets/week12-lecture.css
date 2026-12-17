@@ -285,12 +285,14 @@
 .html-slide .nw-map svg {overflow:hidden}
 .nw-map path {fill:none;stroke:#627286;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
 .nw-map circle {fill:#fbf6e9;cursor:pointer;transition:opacity .2s}
-.nw-map .grounds {fill:#254b43;stroke:#406659;pointer-events:none}
 .nw-map .tracks {stroke:#637189;stroke-width:3;stroke-dasharray:11 9;pointer-events:none}
 .nw-map .scale {stroke:white;stroke-width:5;pointer-events:none}
 .nw-map .campus .units {font-size:43px;stroke-width:12}
 .nw-map .places,.nw-map :is(.baseline,.journey,.preview,.radius) {pointer-events:none}
-.nw-map .places text {text-anchor:middle;font-size:62px;stroke-width:19;stroke-linejoin:round}
+.nw-map .places text {text-anchor:middle;font-size:46px;font-weight:400;fill:#fff;fill-opacity:.76;stroke-width:12;stroke-linejoin:round}
+@container (aspect-ratio < 1) {
+ .nw-map .places text {font-size:54px}
+}
 .nw-map .places circle {fill:#ffd05a;stroke:#111d2d;stroke-width:9}
 .nw-map [data-segment] {stroke-width:4;transition:opacity .18s}
 .nw-map .places .beyond circle {fill:#95a5b4;opacity:.28}
@@ -308,7 +310,7 @@
 .nw-map .blocks path {stroke:white;stroke-width:9}
 .nw-map .blocks .closed-street {stroke:#f65e56;stroke-width:18}
 .nw-access .nw-map .radius {fill:#70cbf80a;stroke:#8fcbe78c;stroke-dasharray:14 18;stroke-width:4}
-.nw-access .campus :is(.tracks,.grounds) {opacity:.28}
+.nw-access .campus .tracks {opacity:.28}
 .nw-access .campus [data-junction]:not(.in-range,.lost) {opacity:.08}
 .nw-access .campus [data-segment]:not(.reached) {opacity:.15}
 .nw-access .campus .reached {stroke:#d3ab59;stroke-width:4.5}

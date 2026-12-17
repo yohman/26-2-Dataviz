@@ -78,11 +78,11 @@ function map(id,j){
     return `<g data-place="${n}" transform="translate(${x} ${y})"><circle r="23"/><text y="${offset}">${name}</text></g>`;
   };
   return `<svg viewBox="-760 -270 1520 2050" class="campus" aria-label="${station} → ${campus}" role="group">
-    <path class="grounds" d="${pathD(streets.campus)}Z"/>${rails}
+    ${rails}
     ${id==='access'?`<circle class="radius" cx="${cx}" cy="${cy}"/>`:''}
     <g>${paths}</g><g>${dots}</g>
     <path class="baseline"/><path class="journey" pathLength="1"/>
-    <g class="places">${marker(A,station,-64)}${marker(B,campus,119)}</g>
+    <g class="places">${marker(A,station,-52)}${marker(B,campus,87)}</g>
     <path class="scale" d="M-670 1620v20h250v-20"/><text class="units" x="-670" y="1600">250 m</text>
     <path class="preview"/><g class="blocks"></g>
   </svg>`;
