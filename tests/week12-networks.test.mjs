@@ -29,13 +29,22 @@ test('Week 12 deck, activities, notes and return links agree',()=>{
   assert.match(renderWeek12(deck.slides.at(-1)),/homework-submit.html\?week=12/);
 });
 
-test('The archived timeline reveals the bot before the human and counts the four elapsed seconds',()=>{
+import {cues,scene} from '../assets/week12-chronicles.mjs';
+test('The continuous clock marks both archive times on the same scale',()=>{
   const slides=Object.fromEntries(deck.slides.map(s=>[s.id,s]));
   assert.match(renderWeek12(slides.two,{ja:true}),/最初に誰にLINEする/);
-  assert.match(renderWeek12(slides.timeline),/14:46:18.1/);
-  assert.match(renderWeek12(slides.bot),/14:46:52.*bot-post.png/);
-  assert.doesNotMatch(renderWeek12(slides.bot),/human-post.png/s);
-  assert.match(renderWeek12(slides.human),/14:46:52.*14:46:53.*14:46:54.*14:46:55.*14:46:56.*human-post.png/s);
+  assert.deepEqual([18.1,51.99,52,55.99,56].map(scene),['timeline','timeline','bot','bot','human']);
+  assert.equal(cues.human-cues.bot,4);
+  for(const id of Object.keys(cues)){
+    const html=renderWeek12(slides[id]);
+    assert.match(html,/14:46:18.1/);
+    assert.match(html,/data-at="52" hidden.*14:46:52.*bot-post.png.*data-at="56" hidden.*14:46:56.*human-post.png/s);
+  }
+});
+test('The three meanings of an edge start with just the hashtag example',()=>{
+  const html=renderWeek12(deck.slides[23]);
+  assert.equal(html.match(/<figure hidden/g).length,2);
+  assert.match(html,/#eqjp.*<figure hidden.*@Ren.*<figure hidden.*DM/s);
 });
 
 test('The example preserves direction and sums repeated mentions',()=>{
@@ -61,9 +70,8 @@ test('The cartoon, personal photo and network lead directly to the timeline',()=
   assert.match(renderWeek12(deck.slides[1]),/six-degrees.png/);
   assert.match(renderWeek12(deck.slides[3]),/yoh-alan.png/);
   const [yoh,student]=deck.slides.slice(5,7).map(s=>renderWeek12(s));
-  assert.match(yoh,/Yoh → Alan Toy → Leonardo DiCaprio → Tom Hanks → Kevin Bacon/);
-  assert.match(student,/You → Yoh → Alan Toy → Leonardo DiCaprio → Tom Hanks → Kevin Bacon/);
-  assert.match(student,/Cate Blanchett/);
+  assert.match(yoh,/nw-yoh nw-classroom/);
+  assert.match(student,/nw-class nw-classroom/);
 });
 
 test('Photo introductions share a full-bleed layout with no inline links',()=>{
@@ -82,11 +90,35 @@ test('The film poster stands alone and every secondary dot has a name and relati
   const render=id=>renderWeek12(deck.slides.find(s=>s.id===id));
   assert.match(render('aviator'),/aviator-poster.png/);
   assert.doesNotMatch(render('aviator'),/<header|<a /);
-  for(const id of ['yoh','class']){
-    const markup=render(id);
-    assert.match(markup,/data-name="Cate Blanchett" data-relation="The Aviator"/);
-    assert.match(markup,/data-name="Ed Harris" data-relation="Apollo 13"/);
-    assert.equal(markup.match(/class="nw-contact"/g).length,id==='yoh'?20:32);
+  const {nodes}=castData(false,[]);
+  assert.deepEqual(nodes.filter(n=>n.minor).map(n=>n.relation),[...Array(5).fill('The Aviator'),...Array(5).fill('Apollo 13')]);
+  assert.ok(nodes.every(n=>n.name));
+});
+
+import {castData,givenNames,reveals} from '../assets/week12-class.mjs';
+test('Every reveal grows one connected graph and the last wave adds the whole class',()=>{
+  const roster=givenNames(JSON.parse(read('data/week09-seating.json')));
+  assert.equal(roster.length,63);
+  for(const name of ['Tim','Edwin','Soma','Sao Mai','Welhemina','Dilara','Shota'])assert.ok(roster.includes(name));
+  assert.ok(roster.every(n=>/^[a-z ]+$/i.test(n)));
+  for(const vertical of [true,false]){
+    const {nodes,edges}=castData(vertical,roster,vertical);
+    const ordered=reveals.flat();
+    assert.deepEqual(reveals[0],[1]);
+    assert.deepEqual(ordered.filter(id=>id<=5).map(id=>nodes[id-1].name),['Yoh','Alan Toy','Leonardo DiCaprio','Tom Hanks','Kevin Bacon']);
+    const pairs=edges.map(({a,b})=>[a,b]);
+    const seen=new Set();
+    for(const id of ordered){
+      if(seen.size)assert.ok(pairs.some(([a,b])=>a===id&&seen.has(b)||b===id&&seen.has(a)));
+      seen.add(id);
+    }
+    assert.equal(seen.size,15);
+    assert.equal(new Set(pairs.map(p=>p.join(','))).size,44+roster.length);
+    assert.deepEqual(nodes.slice(15).map(n=>n.name),roster);
+    for(const n of nodes.slice(15)){
+      assert.deepEqual(pairs.filter(pair=>pair.includes(n.id)),[[1,n.id]]);
+      assert.deepEqual(routes(pairs,n.id,5,false),[[n.id,1,2,3,4,5]]);
+    }
   }
 });
 

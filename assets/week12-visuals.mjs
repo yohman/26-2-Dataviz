@@ -1,60 +1,16 @@
+import {chronicles,bindChronicles,cues} from './week12-chronicles.mjs?v=cast12';
+import {classroom,bindClassroom} from './week12-class.mjs?v=cast12';
 import {streetSlide,bindStreets} from './week12-streets.mjs?v=force12';
 import {theory,bindTheory} from './week12-theory.mjs?v=force12';
 import {accounts,posts,mentions,xml} from './week12-graph.mjs?v=force12';
 
-import {network,mountNetwork} from './week12-force.mjs?v=force12';
+import {network,mountNetwork} from './week12-force.mjs?v=cast12';
 import {playground,playgroundMarkup} from './week12-playground.mjs?v=force12';
 const palette=['#b62b44','#26519a','#34715b','#a36b20','#794469'];
 const artPath='assets/images/week12/';
 const gephi='https://lite.gephi.org/?file='+encodeURIComponent('https://yohman.github.io/26-2-Dataviz/data/week12-mentions.gexf');
 const picture=(src,alt='')=>`<img src="${artPath+src}" alt="${xml(alt)}">`;
 const plate=(body,title,box='0 0 1400 700')=>`<svg viewBox="${box}" role="group" aria-label="${xml(title)}">${body}</svg>`;
-// The featured route is a subset of the graph, never a second copy of an edge.
-function classroom(id,j,vertical=false){
-  const student=id==='class',red='#b62b44',blue='#254f96',ink='#201d19';
-  const names=[j?'あなた':'You','Yoh','Alan Toy','Leonardo DiCaprio','Tom Hanks','Kevin Bacon',
-    'Cate Blanchett','Kate Beckinsale','Alec Baldwin','Ian Holm','Willem Dafoe',
-    'Ed Harris','Bill Paxton','Gary Sinise','Kathleen Quinlan','Miko Hughes'];
-  const positions=vertical?[
-    [98,85],[380,210],[160,485],[478,623],[202,914],[499,1110],
-    [60,627],[230,720],[532,400],[362,391],[95,768],
-    [62,1066],[158,1180],[434,884],[582,963],[304,1090],
-    [282,58],[490,67],[589,167],[155,273],[498,301],[65,195]
-  ]:[
-    [81,414],[285,209],[540,365],[816,149],[1080,357],[1376,202],
-    [460,146],[606,62],[716,440],[840,328],[655,194],
-    [1033,89],[1172,53],[1184,186],[1339,458],[1440,352],
-    [130,145],[86,241],[227,81],[383,62],[244,421],[357,354]
-  ];
-  const steps=[j?'授業':'Class','UCLA',j?'アビエイター':'The Aviator',j?'キャッチ・ミー・イフ・ユー・キャン':'Catch Me If You Can',j?'アポロ13':'Apollo 13'];
-  const path=student?[0,1,2,3,4,5]:[1,2,3,4,5];
-  const portraits={1:['yoh-alan.png',514,868,208],2:['yoh-alan.png',621,1076,208],5:['bacon.png',.5,.5,1]};
-  const nodes=positions.flatMap(([x,y],i)=>{
-    if(!student&&(i===0||i>=16))return [];
-    if(i>=6)return [{id:i,x,y,r:14,minor:true,color:i>=16?'#cc7381':'#7592bd',
-      name:names[i]||(j?'クラスメート':'Classmate'),
-      relation:i>=16?(j?'Yohの授業':'Yoh’s class'):steps[i<11?2:4]}];
-    let art='';
-    if(portraits[i]){
-      const [file,px,py,size]=portraits[i],scale=124/size;
-      const clip=`face-${vertical?'v':'h'}-${i}`;
-      art=`<clipPath id="${clip}"><circle r="62"/></clipPath>
-        <image href="${artPath+file}" clip-path="url(#${clip})" x="${-px*scale}" y="${-py*scale}"
-          width="${scale*(i===5?1:1084)}" height="${scale*(i===5?1:1926)}" preserveAspectRatio="xMidYMid slice"/>`;
-    }
-    return [{id:i,x,y,name:names[i],color:i<2?red:ink,art,r:art?62:35,
-      above:vertical?i===3:[1,3,5].includes(i),size:vertical?30:34}];
-  });
-  const edges=[];
-  for(const cast of [[2,3,6,7,8,9,10],[4,5,11,12,13,14,15]]){
-    for(const a of cast)for(const b of cast)if(a<b&&b>5)edges.push({a,b,faint:true,width:3,color:blue});
-  }
-  if(student)for(let b=16;b<positions.length;b++)edges.push({a:1,b,faint:true,width:3,color:red});
-  for(const a of path.slice(0,-1))edges.push({a,b:a+1,color:a<2?red:blue,width:11,delay:.2*a,
-    caption:a===3?(j?'キャッチ・ミー・\nイフ・ユー・キャン':'Catch Me\nIf You Can'):steps[a],size:j&&a===3?21:25});
-  return network({nodes,edges,layout:'cast',title:path.map(i=>names[i]).join(' → '),box:vertical?'655 1270':'1520 535'});
-}
-
 function originalTriangle(j){
   const nodes=[['obama-avatar',160,309,'@BarackObama'],['sanders-avatar',753,451,'@BernieSanders4'],['peacecorps',512,106,'@PeaceCorps']]
     .map(([file,x,y,name],id)=>({id,x,y,name,r:82,size:28,color:'#201d19',
@@ -106,19 +62,10 @@ export function renderWeek12(s,{ja:j=false}={}){
   if(id==='cartoon')return wrap(picture('six-degrees.png',title));
   if(id==='alan')return photo('yoh-alan.png',t('Yoh with Alan Toy','Yohとアラン・トイ'),title,t('Yoh’s colleague at UCLA','YohのUCLA時代の同僚'));
   if(id==='aviator')return wrap(picture('aviator-poster.png',t('The Aviator · Miramax poster','アビエイター　公式ポスター')));
-  if(['yoh','class'].includes(id))return wrap(head(title)+`<div class="nw-horizontal">${classroom(id,j)}</div><div class="nw-vertical">${classroom(id,j,true)}</div>`+
-    `<div class="nw-legend"><span>${t('Class or workplace','授業・職場')}</span><span>${t('Same film','同じ映画に出演')}</span></div><output class="nw-reveal" aria-live="polite"></output>`,'nw-classroom');
+  if(['yoh','class'].includes(id))return classroom(id,j);
   if(id==='two')return wrap(head(title,t('Choose someone you know personally.','直接の知り合いを一人、思い浮かべて。'))+
     `<div class="nw-horizontal">${question(j)}</div><div class="nw-vertical">${question(j,true)}</div>`);
-  if(id==='timeline')return wrap(`<time>14:46:18.1</time>${head(title,t('Earthquake off the coast of Tohoku · JST','東北地方太平洋沖地震　日本時間'))}`);
-  if(id==='bot'||id==='human'){
-    const later=id==='human';
-    const stamps=later?[52,53,54,55,56]:[52];
-    const ticks=stamps.map((sec,i)=>`<time style="--tick:${i}s">14:46:${sec}</time>`).join('');
-    const screenshot=later?picture('human-post.png','@tio259 · おおう地震'):picture('bot-post.png',t('@zishin3255 · First estimate M4.3','@zishin3255 緊急地震速報 第1報 M4.3'));
-    return wrap(`<div class="nw-time">${ticks}</div><figure>${screenshot}
-      <figcaption>${title}　${later?t('4 seconds later · Archive','4秒後　記録より'):t('March 11, 2011 · Archive','2011年3月11日　記録より')}</figcaption></figure>`,'nw-post');
-  }
+  if(Object.hasOwn(cues,id))return chronicles(j);
   if(id==='chronicles')return wrap(picture('profile-mosaic.png',title)+
     head('The 311 Twitter Chronicles',t('1 million profiles · March 11 – April 11, 2011','100万件のプロフィール　2011年3月11日〜4月11日')));
   if(id==='month')return wrap(picture('tweet-network.png',title)+head(t('200 million','2億件'),t('tweets · March 11 – April 11, 2011','ツイート　2011年3月11日〜4月11日')));
@@ -153,7 +100,7 @@ export function renderWeek12(s,{ja:j=false}={}){
       ['DM',t('A private message needs a separate record.','非公開のやりとりには別の記録が必要。'),'Aki','Ren']
     ];
     return wrap(head(title,t('Fictional examples','架空の例'))+examples.map(([key,detail,a,b],i)=>
-      `<figure style="--delay:${i*1.15}s;--tone:${palette[i]}"><figcaption><b>${key}</b>${detail}</figcaption>
+      `<figure ${i?'hidden':''} style="--tone:${palette[i]}"><figcaption><b>${key}</b>${detail}</figcaption>
         ${pair([a,b],{small:true,arrow:i>0,dash:i===2,color:palette[i]})}</figure>`).join(''));
   }
   if(id==='mention')return wrap(`<div>${head(title,t('A directed edge goes from author to named account.','有向エッジは投稿者から呼びかけた相手へ。'))}
@@ -182,11 +129,20 @@ export function renderWeek12(s,{ja:j=false}={}){
   throw new Error('Unknown Week 12 slide: '+id);
 }
 
-export function bindWeek12(slide,s,j=false){
+export function bindWeek12(slide,s,j=false,{seating,forward,initial,sync}={}){
   const root=slide.querySelector('.nw');
+  if(root.matches('.nw-chronicles-clock'))return bindChronicles(root,s.id,j,sync,initial);
+  if(root.matches('.nw-classroom'))return bindClassroom(root,s.id,j,seating,forward,initial);
   if(root.querySelector('.nw-map'))return bindStreets(root,s.id,j);
   if(!root.querySelector('[data-network],.nw-draft'))return;
   let dispose;
+  const examples=[...root.querySelectorAll('.nw-relations figure')];
+  let example=initial??0;
+  function showExample(index){
+    example=index;
+    examples.forEach((el,i)=>{el.hidden=i!==index;});
+  }
+  if(examples.length)showExample(example);
   import('../voices/vendor/d3.min.js').then(()=>{
     if(!root.isConnected)return;
     const d3=globalThis.d3;
@@ -194,7 +150,6 @@ export function bindWeek12(slide,s,j=false){
       dispose=playground(root,d3,j);
       return;
     }
-    const caption=root.querySelector('.nw-reveal');
     const rows=root.querySelectorAll('[data-pair]');
     const graphs=[];
     const credit=root.querySelector('[data-credit]');
@@ -204,16 +159,6 @@ export function bindWeek12(slide,s,j=false){
       root.querySelectorAll('.nw-unreachable,.nw-hop').forEach(el=>el.classList.remove('nw-unreachable','nw-hop'));
       for(const el of root.querySelectorAll('[data-account]'))el.classList.toggle('found',el.dataset.account===n?.name);
 
-      if(caption){
-        caption.replaceChildren();
-        root.classList.toggle('nw-selected',!!n);
-        if(n){
-          const name=document.createElement('strong');
-          name.textContent=n.name;
-          const k=near.size-1;
-          caption.append(name,[n.el.dataset.relation,j?`${k}人と直接つながる`:`${k} direct link${k===1?'':'s'}`].filter(Boolean).join(' · '));
-        }
-      }
       if(rows.length){
         rows.forEach((row,i)=>{
           const [a,b]=mentions[i];
@@ -241,9 +186,23 @@ export function bindWeek12(slide,s,j=false){
       button.setAttribute('aria-pressed',cut);
       button.textContent=cut?(j?'Mioを戻す':'Restore Mio'):(j?'Mioを外す':'Remove Mio');
     };
-    root.onclick=e=>{if(!e.target.closest('svg,button,[data-pair]'))graphs.forEach(g=>g.clear());};
+    root.onclick=e=>{
+      if(e.target.closest('[data-person],button,[data-pair]'))return;
+      if(examples.length)forward();
+      else if(!e.target.closest('svg'))graphs.forEach(g=>g.clear());
+    };
     bindTheory(root,s.id,j,d3,graphs);
     dispose=()=>graphs.forEach(g=>g.destroy());
   });
-  return ()=>dispose?.();
+  const cleanup=()=>dispose?.();
+  if(examples.length)return Object.assign(cleanup,{
+    current:()=>example,
+    step(direction){
+      const next=example+direction;
+      if(!examples[next])return false;
+      showExample(next);
+      return true;
+    }
+  });
+  return cleanup;
 }

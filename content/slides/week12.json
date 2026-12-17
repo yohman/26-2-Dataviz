@@ -250,8 +250,8 @@
         "ja": "Yohからは4本"
       },
       "notes": {
-        "en": "Yoh worked with Alan Toy at UCLA. Alan Toy and Leonardo DiCaprio both appear in The Aviator. DiCaprio and Tom Hanks lead Catch Me If You Can. Hanks and Kevin Bacon played astronauts in Apollo 13. One colleague link and three shared cast lists make a path of four. What happens if the starting point moves one seat into the room? The smaller dots represent a selection of other cast members. Only the highlighted path is counted. Select Alan. Which people directly share a line with him? Drag him. His position changes, but the set of neighbors stays the same. Select him again to restore the whole graph.",
-        "ja": "YohとアランはUCLAの同僚。アランとディカプリオは『アビエイター』、ディカプリオとトム・ハンクスは『キャッチ・ミー・イフ・ユー・キャン』、ハンクスとケヴィン・ベーコンは『アポロ13』に出演。同僚の線が1本、同じ作品に出演した線が3本。出発点を教室の学生に変えると？ 小さな青い点はほかの出演者の一部。ここでは強調した経路の線を数えている。 アランを選ぶ。直接つながっているのは誰？ ドラッグしても、位置が変わるだけで隣接する人は変わらない。もう一度選ぶと全体に戻る。"
+        "en": "Start with Yoh alone. Advance once for each new link. Yoh worked with Alan Toy at UCLA. Alan Toy and Leonardo DiCaprio both appear in The Aviator. DiCaprio and Tom Hanks lead Catch Me If You Can. Hanks and Kevin Bacon played astronauts in Apollo 13. One colleague link and three shared cast lists make a path of four. What happens if the starting point moves one seat into the room? The smaller dots represent a selection of other cast members. Only the highlighted path is counted. Select Alan. Which people directly share a line with him? Drag him. His position changes, but the set of neighbors stays the same. Select him again to restore the whole graph.",
+        "ja": "最初はYohが一人。1回進めるごとに、経路が1本ずつ伸びる。YohとアランはUCLAの同僚。アランとディカプリオは『アビエイター』、ディカプリオとトム・ハンクスは『キャッチ・ミー・イフ・ユー・キャン』、ハンクスとケヴィン・ベーコンは『アポロ13』に出演。同僚の線が1本、同じ作品に出演した線が3本。出発点を教室の学生に変えると？ 小さな青い点はほかの出演者の一部。ここでは強調した経路の線を数えている。 アランを選ぶ。直接つながっているのは誰？ ドラッグしても、位置が変わるだけで隣接する人は変わらない。もう一度選ぶと全体に戻る。"
       },
       "sources": [
         {
@@ -280,8 +280,8 @@
         "ja": "あなたからは5本"
       },
       "notes": {
-        "en": "Everyone taking this class shares the first link to Yoh. The same path now takes five steps from each student. The colors mark the change from class and workplace ties to shared film credits. Five links establish a route in this network. They cannot tell us whether a LINE message would get through. The smaller dots represent a selection of other cast members. Only the highlighted path is counted. What could connect two accounts on Twitter? In the next network, a line needs a different kind of evidence. What can a public tweet tell us about who was connected?",
-        "ja": "この授業を受けている一人ひとりが、担当教員のYohとつながる。どの席から出発しても、この経路なら5本。赤は授業や職場での関係、青は同じ映画への出演。この図でつながっていても、実際にLINEが届くかは分からない。 小さな青い点はほかの出演者の一部。ここでは強調した経路の線を数えている。 Twitterなら、何を根拠に二つのアカウントを結べるだろう。 次のネットワークでは線を引く根拠が変わる。公開されたツイートから、誰と誰のつながりが分かるだろう。"
+        "en": "Select Yoh to reveal the class. Select a red dot to see that student’s first name and one direct link. Even students who share a name have their own node. Everyone taking this class shares the first link to Yoh. The same path now takes five steps from each student. The colors mark the change from class and workplace ties to shared film credits. Five links establish a route in this network. They cannot tell us whether a LINE message would get through. The smaller dots represent a selection of other cast members. Only the highlighted path is counted. What could connect two accounts on Twitter? In the next network, a line needs a different kind of evidence. What can a public tweet tell us about who was connected?",
+        "ja": "Yohを選ぶと全員の名前が見える。赤い点を一つ選ぶと、その学生の名前とYohへの線が浮かび上がる。同じ名前でも一人ひとりが別の点になる。この授業を受けている一人ひとりが、担当教員のYohとつながる。どの席から出発しても、この経路なら5本。赤は授業や職場での関係、青は同じ映画への出演。この図でつながっていても、実際にLINEが届くかは分からない。 小さな青い点はほかの出演者の一部。ここでは強調した経路の線を数えている。 Twitterなら、何を根拠に二つのアカウントを結べるだろう。 次のネットワークでは線を引く根拠が変わる。公開されたツイートから、誰と誰のつながりが分かるだろう。"
       },
       "sources": [
         {
@@ -310,8 +310,8 @@
         "ja": "2011年3月11日"
       },
       "notes": {
-        "en": "At 14:46:18.1 Japan time, a magnitude 9.0 earthquake began off the coast of Tohoku. Who tweeted first in this archive, a person or a bot? The original slide marked 14:46:24. This timeline uses the Japan Meteorological Agency’s origin time and retains the original Twitter timestamps.",
-        "ja": "日本時間14時46分18.1秒、三陸沖でマグニチュード9.0の地震が発生した。記録に最初に登場するのは、人か、ボットか。元のスライドでは発生時刻を14時46分24秒としていた。ここでは気象庁の発生時刻を使い、投稿時刻は元の記録を残した。"
+        "en": "Let the clock run. A quake begins offshore at 14:46:18.1 JST. How long until someone posts? At 14:46:40.2, JMA detects seismic waves. Its first report goes out at 14:46:45.6. Now watch for the first two posts in this collection. The pulse marks the origin time. It is a visual cue, not a seismic measurement.",
+        "ja": "時計をそのまま進める。14時46分18.1秒、三陸沖で地震が発生。最初の投稿まで、どのくらい待つだろう？ 気象庁が地震波を検知したのは14時46分40.2秒。第1報は45.6秒。ここから、この記録に残る最初の二つの投稿を見てみよう。波紋は発生の合図で、地震波の実測値ではない。"
       },
       "sources": [
         {
@@ -332,8 +332,8 @@
         "ja": "ボットの最初の投稿"
       },
       "notes": {
-        "en": "At 14:46:52, @zishin3255 posted an automated alert. The 14:46:19 in the text estimates when the earthquake started. M4.3 was a preliminary estimate in the first report. The final magnitude was 9.0. “First” refers to this collection.",
-        "ja": "14時46分52秒、緊急地震速報ボットの @zishin3255 が自動投稿した。文中の14時46分19秒は推定発生時刻。第1報のM4.3は速報値で、最終的な規模はM9.0。「最初」はこの記録の範囲を指す。"
+        "en": "At 14:46:52, @zishin3255 posted an automated alert. The 14:46:19 in the text estimates when the earthquake started. M4.3 was a preliminary estimate in the first report. The final magnitude was 9.0. “First” refers to this collection. Select either message to inspect the original screenshot.",
+        "ja": "14時46分52秒、緊急地震速報ボットの @zishin3255 が自動投稿した。文中の14時46分19秒は推定発生時刻。第1報のM4.3は速報値で、最終的な規模はM9.0。「最初」はこの記録の範囲を指す。 投稿を押すと当時の画面が見られる。"
       },
       "sources": [
         {
@@ -354,8 +354,8 @@
         "ja": "人の最初の投稿"
       },
       "notes": {
-        "en": "Four seconds later, @tio259 wrote “おおう地震” — roughly, “Whoa, an earthquake.” The first human tweet on this timeline records a sensation in five characters. These are the first examples in the archived presentation. Twitter’s screenshots show minutes. The timeline supplies the seconds. Two witnesses to the same event, four seconds apart. What happens when the view expands to a month?",
-        "ja": "4秒後、@tio259 が「おおう地震」と投稿した。速報の数値に対して、こちらは体感を伝える5文字。この二つは元のタイムラインに最初に出てくる投稿。画面の時刻は分単位で、秒は元のタイムラインによる。 同じ地震について4秒差で記録された二つの投稿。1か月に広げると、どれほどの記録があるだろう。"
+        "en": "Four seconds later, @tio259 wrote “おおう地震” — roughly, “Whoa, an earthquake.” The first human tweet on this timeline records a sensation in five characters. These are the first examples in the archived presentation. Twitter’s screenshots show minutes. The timeline supplies the seconds. Two witnesses to the same event, four seconds apart. What happens when the view expands to a month? Could the person have been typing before the bot posted? We have publication times, not the moment someone first felt shaking. A four-second lead here tells us nothing about who received a warning in time.",
+        "ja": "4秒後、@tio259 が「おおう地震」と投稿した。速報の数値に対して、こちらは体感を伝える5文字。この二つは元のタイムラインに最初に出てくる投稿。画面の時刻は分単位で、秒は元のタイムラインによる。 同じ地震について4秒差で記録された二つの投稿。1か月に広げると、どれほどの記録があるだろう。 ボットが投稿したとき、すでに人は文字を打っていたかもしれない。分かるのは投稿時刻。揺れを感じた瞬間や、誰にいつ速報が届いたかまでは分からない。"
       },
       "sources": [
         {

@@ -40,10 +40,10 @@ export function network({title,box,nodes,edges,layout='guided'}){
     return `<g data-person="${id}" data-radius="${r}" class="${minor?'nw-contact':'nw-person'}" transform="translate(${x} ${y})"
         role="button" tabindex="0" aria-pressed="false" aria-label="${xml([name,relation].filter(Boolean).join(' · '))}"
         data-name="${xml(name)}" data-relation="${xml(relation)}" style="color:${color}">
-        <circle fill="transparent" r="${Math.max(25,r+7)}"/>
+        <circle fill="transparent" r="${layout==='cast'&&id>=16?18:Math.max(25,r+7)}"/>
         <g class="nw-mark">${art||`<circle r="${r}" fill="currentColor"/>`}
         ${inside!==''?`<text y="11" fill="white" text-anchor="middle" font-size="32">${inside}</text>`:''}</g>
-        ${minor?'':`<text y="${offset}" class="nw-tag" text-anchor="middle" font-size="${size}">${xml(name)}</text>`}
+        ${layout==='cast'&&id>=16?`<text class="nw-tag nw-first" text-anchor="middle" y="-21" font-size="28">${xml(name)}</text>`:minor?'':`<text y="${offset}" class="nw-tag" text-anchor="middle" font-size="${size}">${xml(name)}</text>`}
       </g>`;
   }).join('');
   return `<svg data-network="${layout}" viewBox="0 0 ${box}" role="group" aria-label="${xml(title)}">${links}${points}</svg>`;
@@ -57,18 +57,18 @@ export function mountNetwork(svg,d3,onSelect=()=>{}){
   const nodes=Array.from(svg.querySelectorAll('[data-person]'),el=>{
     const {e:x,f:y}=el.transform.baseVal.getItem(0).matrix;
     const r=+el.dataset.radius;
-    return {el,id:+el.dataset.person,name:el.dataset.name,x,y,x0:x,y0:y,r,label:el.querySelector(':scope > text')};
+    return {el,id:+el.dataset.person,name:el.dataset.name,x,y,x0:x,y0:y,r,label:el.querySelector(':scope > text:not(.nw-first)')};
   });
   const ids=new Map(nodes.map(n=>[n.id,n]));
   const links=Array.from(svg.querySelectorAll('[data-edge]'),el=>{
     const source=ids.get(+el.dataset.from),target=ids.get(+el.dataset.to);
     const [line,tip]=el.querySelectorAll('path');
     const span=Math.hypot(source.x-target.x,source.y-target.y);
-    const distance=lab?105:free?Math.max(125,270-nodes.length*7):cast&&el.classList.contains('nw-faint')?209:span;
+    const distance=lab?105:free?Math.max(125,270-nodes.length*7):cast&&target.id<16&&el.classList.contains('nw-faint')?209:span;
     return {el,source,target,line,tip,label:el.querySelector('text'),distance};
   });
   const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let selected=null,drag=null,active=links;
+  let selected=null,drag=null,active=links,shown=nodes;
   const clamp=(v,min,max)=>Math.max(min,Math.min(v,max));
   function measure(){
     for(const n of nodes){
@@ -86,7 +86,7 @@ export function mountNetwork(svg,d3,onSelect=()=>{}){
   let guides=[];
   function draw(){
     if(!svg.isConnected){simulation.stop();return;}
-    for(const n of nodes){
+    for(const n of shown){
       n.x=clamp(n.x,n.rx,w-n.rx);
       n.y=clamp(n.y,n.top,h-n.bottom);
       n.el.setAttribute('transform',`translate(${n.x} ${n.y})`);
@@ -105,24 +105,27 @@ export function mountNetwork(svg,d3,onSelect=()=>{}){
       }
     }
   }
-  const spring=d3.forceLink().distance(l=>l.distance).strength(l=>free ? .38:l.el.classList.contains('nw-faint') ? .095:.3);
-  const simulation=d3.forceSimulation().stop().velocityDecay(.31).alphaDecay(.045)
+  const pupil=n=>cast&&n.id>=16;
+  const spring=d3.forceLink().distance(l=>l.distance).strength(l=>pupil(l.target) ? .034:free ? .38:l.el.classList.contains('nw-faint') ? .095:.3);
+  const simulation=d3.forceSimulation().stop().velocityDecay(cast ? .52:.31).alphaDecay(.045)
     .force('spring',spring)
-    .force('charge',d3.forceManyBody().strength(free?-3700:cast?-680:-1100))
-    .force('x',d3.forceX(n=>free?w/2:n.x0).strength(free ? .067:.074))
-    .force('y',d3.forceY(n=>free?h/2:n.y0).strength(free ? .067:.074))
-    .force('collision',d3.forceCollide(n=>lab?n.r+7:free?Math.max(55,n.rx+3):n.r+40).iterations(3))
+    .force('charge',d3.forceManyBody().strength(free?-3700:cast?(n=>pupil(n)?-7:-510):-1100))
+    .force('x',d3.forceX(n=>free?w/2:n.x0).strength(free ? .067:cast ? .125:.074))
+    .force('y',d3.forceY(n=>free?h/2:n.y0).strength(free ? .067:cast ? .125:.074))
+    .force('collision',d3.forceCollide(n=>pupil(n)?18:lab?n.r+7:free?Math.max(55,n.rx+3):n.r+40).iterations(3))
     .on('tick',draw);
   // Keep the cast dots off the featured links, portraits and names.
   if(cast)simulation.force('clearance',()=>{
-    for(const n of nodes.filter(n=>n.r===14)){
-      for(const l of links.filter(l=>l.label)){
+    const route=active.filter(l=>l.label),named=shown.filter(n=>n.label);
+    for(const n of shown){
+      if(n.label)continue;
+      for(const l of route){
         const {source:a,target:b}=l,dx=b.x-a.x,dy=b.y-a.y;
         const t=clamp(((n.x-a.x)*dx+(n.y-a.y)*dy)/(dx*dx+dy*dy||1),0,1);
         const x=n.x-a.x-t*dx,y=n.y-a.y-t*dy,d=Math.hypot(x,y)||1;
         if(d<42){n.vx+=x*(42-d)*.3/d;n.vy+=y*(42-d)*.3/d;}
       }
-      for(const a of nodes.filter(a=>a.label)){
+      for(const a of named){
         const x=n.x-a.x,y=n.y-a.y-(a.bottom>a.top?a.bottom-22:22-a.top);
         if(Math.abs(x)<a.rx+17&&Math.abs(y)<41)n.vy+=Math.sign(y)*(41-Math.abs(y))*.35;
       }
@@ -174,8 +177,39 @@ export function mountNetwork(svg,d3,onSelect=()=>{}){
     else simulation.tick(100);
     draw();
   }
+  // In the roll call, open the fan of classmates into staggered rows. The
+  // links still follow the same nodes, including while a student is dragged.
+  let roll=false;
+  function fan(){
+    for(const n of shown){
+      if(n.id>2&&!pupil(n))continue;
+      const portrait=h>w,slot=n.id-16;
+      let x,y;
+      if(n.id<=2){
+        x=portrait?(n.id===1?158:497):w/2;
+        y=portrait?h/2:n.id===1?150:385;
+      }else if(portrait){
+        const row=Math.floor(slot/4);
+        x=83+slot%4*162+9*Math.cos(row);
+        y=46+row*61+(row>=8?266:0)+6*Math.sin(slot);
+      }else{
+        const row=slot%11,col=Math.floor(slot/11);
+        x=100+col*196+(col>=3?336:0)+24*Math.cos((row-5)*.45)*(col<3?1:-1);
+        y=41+row*46+5*Math.sin(slot);
+      }
+      n.vx=n.vx*.025+(x-n.x)*.56;
+      n.vy=n.vy*.025+(y-n.y)*.56;
+    }
+  }
   function focus(node,edge=null){
     selected=node;
+    const open=cast&&node?.id===1&&shown.some(pupil);
+    if(open!==roll){
+      roll=open;
+      simulation.force('roll',roll?fan:null).alpha(.75);
+      if(motion)simulation.restart();
+      else {simulation.tick(110);draw();}
+    }
     const near=new Set(node?[node]:[]);
     for(const l of active){
       const hit=edge?l===edge:l.source===node||l.target===node;
@@ -183,7 +217,7 @@ export function mountNetwork(svg,d3,onSelect=()=>{}){
       l.el.classList.toggle('nw-lit',hit);
       l.el.classList.toggle('nw-dim',!!(node||edge)&&!hit);
     }
-    for(const n of nodes){
+    for(const n of shown){
       n.el.classList.toggle('nw-dim',!!(node||edge)&&!near.has(n));
       n.el.setAttribute('aria-pressed',String(n===node));
     }
@@ -241,15 +275,62 @@ export function mountNetwork(svg,d3,onSelect=()=>{}){
       }
     };
   }
-  svg.onclick=()=>focus(null);
+  if(!cast)svg.onclick=()=>focus(null);
   svg.onkeydown=e=>{if(e.key==='Escape'){e.stopPropagation();focus(null);}};
-  filter();
+  // Insert a person only when their turn arrives. Retain the live objects,
+  // pointer handlers and momentum for everyone already on screen.
+  if(cast){
+    for(const item of [...nodes,...links])item.el.remove();
+    shown=[];active=[];
+  }else filter();
+  let phase=-1;
+  function grow(order,stage){
+    const next=order.map(id=>ids.get(id));
+    const keep=new Set(next);
+    const entering=next.filter(n=>!n.el.isConnected);
+    const portrait=h>w;
+    const offset=(portrait?[h/2-236,247,158,48,0,0]:[w/2-233,246,195,76,0,0])[stage];
+    if(drag&&!keep.has(drag.n)){
+      drag.n.fx=drag.n.fy=null;
+      drag.n.el.classList.remove('nw-held');
+      drag=null;
+      simulation.alphaTarget(0);
+    }
+    for(const n of shown)if(!keep.has(n))n.el.remove();
+    shown=next;
+    for(const n of entering){
+      const parent=ids.get(pupil(n)?1:n.id>10?4:n.id>=6?2:n.id-1);
+      const tx=n.x0+(portrait?0:offset),ty=n.y0+(portrait?offset:0);
+      const from=motion&&parent&&parent.el.isConnected&&phase>=0;
+      n.x=from?parent.x+(tx-parent.x)*.32:tx;
+      n.y=from?parent.y+(ty-parent.y)*.32:ty;
+      n.vx=n.vy=0;
+      svg.append(n.el);
+    }
+    active=links.filter(l=>keep.has(l.source)&&keep.has(l.target));
+    for(const l of links){
+      if(!keep.has(l.source)||!keep.has(l.target))l.el.remove();
+      else if(!l.el.isConnected)svg.insertBefore(l.el,svg.querySelector('[data-person]'));
+    }
+    if(phase!==stage)measure();
+    spring.links([]);
+    simulation.nodes(shown);
+    spring.links(active);
+    simulation.force('x').x(n=>n.x0+(portrait?0:offset));
+    simulation.force('y').y(n=>n.y0+(portrait?offset:0));
+    simulation.alpha(phase===stage?Math.max(.35,simulation.alpha()):.64);
+    phase=stage;
+    if(selected)focus(selected);
+    if(motion)simulation.restart();
+    else simulation.tick(110);
+    draw();
+  }
   // The portrait and landscape versions can swap during a presentation.
   const observer=new ResizeObserver(refresh);
   observer.observe(svg);
   document.fonts.ready.then(refresh);
   return {
-    tune,
+    tune,grow,
     guides(show){
       for(const g of guides)g.line.remove();
       guides=[];
