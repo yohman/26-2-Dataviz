@@ -65,3 +65,15 @@ test('The cartoon, personal photo and network lead directly to the timeline',()=
   assert.match(student,/You → Yoh → Alan Toy → Leonardo DiCaprio → Tom Hanks → Kevin Bacon/);
   assert.match(student,/Cate Blanchett/);
 });
+
+test('Photo introductions share a full-bleed layout with no inline links',()=>{
+  for(const id of ['bacon','alan','aviator','moriumi']){
+    const slide=deck.slides.find(s=>s.id===id);
+    for(const ja of [false,true]){
+      const markup=renderWeek12(slide,{ja});
+      assert.match(markup,/nw-photo"><img [^>]+><header><h1>.+<\/h1><p>.+<\/p><\/header>/);
+      assert.doesNotMatch(markup,/<a /);
+    }
+  }
+  assert.doesNotMatch(JSON.stringify(deck),/CPJ_V12/);
+});

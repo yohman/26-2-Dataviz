@@ -105,13 +105,11 @@ export function renderWeek12(s,{ja:j=false}={}){
   const t=(en,ja)=>j?ja:en,id=s.id,title=xml(s.title[j?'ja':'en']);
   const head=(h,sub='')=>`<header><h1>${h}</h1>${sub?`<p>${sub}</p>`:''}</header>`;
   const wrap=(body,cls='')=>`<section class="nw nw-${id} ${cls}">${body}</section>`;
-  if(id==='bacon')return wrap(picture('bacon.png','Kevin Bacon')+head('Six Degrees of Kevin Bacon',t('How many links from this room to him?','この教室から彼まで、何人でつながる？')));
+  const photo=(src,alt,name,sub,extra='')=>wrap(picture(src,alt)+head(name,sub)+extra,'nw-photo');
+  if(id==='bacon')return photo('bacon.png','Kevin Bacon','Six Degrees of Kevin Bacon',t('How many links from this room to him?','この教室から彼まで、何人でつながる？'));
   if(id==='cartoon')return wrap(picture('six-degrees.png',title));
-  if(id==='alan')return wrap(picture('yoh-alan.png',t('Yoh with Alan Toy','Yohとアラン・トイ'))+
-    `<div>${head(title,t('Yoh’s colleague at UCLA','UCLA時代のYohの同僚'))}
-    <a href="${s.sources[0].href}" target="_blank" rel="noopener">UCLA Center for Neighborhood Knowledge ↗</a></div>`);
-  if(id==='aviator')return wrap(picture('aviator.jpg','Leonardo DiCaprio · Miramax')+
-    head(`<a href="${s.sources[0].href}" target="_blank" rel="noopener">${title}</a>`,t('Martin Scorsese · 2004','マーティン・スコセッシ監督　2004年'))+
+  if(id==='alan')return photo('yoh-alan.png',t('Yoh with Alan Toy','Yohとアラン・トイ'),title,t('Yoh’s colleague at UCLA','YohのUCLA時代の同僚'));
+  if(id==='aviator')return photo('aviator.jpg','Leonardo DiCaprio · Miramax',title,t('Martin Scorsese · 2004','マーティン・スコセッシ監督　2004年'),
     '<div class="nw-cast">Alan Toy <i></i> Leonardo DiCaprio</div>');
   if(['yoh','class'].includes(id))return wrap(head(title)+`<div class="nw-horizontal">${classroom(id,j)}</div><div class="nw-vertical">${classroom(id,j,true)}</div>`+
     `<div class="nw-legend"><span>${t('Class or workplace','授業・職場')}</span><span>${t('Same film','同じ映画に出演')}</span></div>`,'nw-classroom');
@@ -144,7 +142,7 @@ export function renderWeek12(s,{ja:j=false}={}){
     `<p>${t('Aki · out-degree 2　 /　 Mio · in-degree 2','Aki の出次数 2　 /　 Mio の入次数 2')}</p>`),'nw-metric');
   if(id==='nhk')return wrap(`<div>${head('@NHK_PR',t('March 11, 2011','2011年3月11日'))}
     <strong>13,366</strong><p>${t('in-degree','入次数')}</p></div>${picture('nhk-pr.png',t('Network around NHK_PR','NHK_PRを中心としたネットワーク'))}`);
-  if(id==='moriumi')return wrap('<img src="assets/images/week11/moriumi.webp" alt="">'+head('Moriumi’s Corner',t('Network visualization tools','ネットワークを描くツール')));
+  if(id==='moriumi')return photo('../week11/moriumi.webp','Moriumi','Moriumi’s Corner',t('Network visualization tools','ネットワークを描くツール'));
   if(id==='gephi')return wrap(`<div>${head(title,t('Optional · Try a different layout.','任意のツール　配置を変えてみよう。'))}
     <a target="_blank" rel="noopener" href="${gephi}">${t('Open the example','授業の例を開く')} ↗</a>
     <a download href="data/week12-mentions.gexf">GEXF ↓</a></div>${example(id,j)}`,'nw-lab');

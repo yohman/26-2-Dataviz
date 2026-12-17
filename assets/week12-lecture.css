@@ -10,10 +10,6 @@
 .nw header p {font:400 min(3cqw,5.2cqh)/1.35 var(--deck-sans);margin-top:2cqh;opacity:.7;text-wrap:balance}
 .nw img {object-fit:cover}
 .html-slide .nw svg {width:100%;height:100%;overflow:visible}
-.nw-bacon {color:white}
-.week11-viewport .nw-bacon h1 {font-size:min(6.2cqw,10cqh)}
-.nw-bacon img {object-position:50% 41%}
-.nw-bacon header {position:absolute;inset:auto 0 0;padding:28cqh 5cqw 7cqh;background:linear-gradient(transparent,#0c0a09e8)}
 .nw-two {display:grid;align-content:center;gap:18cqh;padding:0 7cqw 8cqh}
 .nw-intro {display:grid;grid-template-columns:auto 20% auto 1fr auto;align-items:center;padding:0 8cqw}
 .nw-intro b {display:grid;justify-items:center;position:relative;font-size:2.6cqw;white-space:nowrap;width:5cqw;text-indent:0;justify-content:center}
@@ -79,17 +75,6 @@
 }
 .nw-cartoon {background:white}
 .week11-viewport .nw-cartoon img {object-fit:contain}
-.nw-alan {background:#142644;color:white;display:grid;grid-template-columns:44% 1fr;align-items:center}
-.nw-alan img {min-height:0;object-position:50% 72%}
-.nw-alan>div {padding:5cqw}
-.week11-viewport .nw-alan h1 {font-size:min(10cqw,17cqh);font-family:var(--deck-serif);font-weight:500}
-.nw-alan header p {font-size:min(2.5cqw,4cqh)}
-.nw-alan a {margin-top:10cqh;color:var(--yellow);font-size:1.65cqw;font-weight:400}
-.nw-aviator {background:#1c1710;color:white}
-.nw-aviator img {object-position:44% 50%}
-.nw-aviator header {position:absolute;inset:auto 0 0;padding:25cqh 6cqw 18cqh;background:linear-gradient(transparent,#140d05eb)}
-.nw-aviator h1 a {color:inherit;font:inherit;text-decoration:none}
-.nw-aviator header p {font-size:min(2.4cqw,4.4cqh)}
 .nw-cast {position:absolute;left:6cqw;bottom:6cqh;display:flex;align-items:center;gap:1.4cqw;font-size:min(2.4cqw,4.6cqh)}
 .nw-cast i {height:.35cqw;width:10cqw;background:var(--yellow);transform-origin:left;animation:nw-grow .8s both}
 .nw-classroom {display:grid;grid-template-rows:22% minmax(0,1fr) 11%;padding:0 3cqw}
@@ -102,11 +87,6 @@
 .nw-legend span:before {content:'';display:inline-block;width:3cqw;height:.42cqw;margin:0 .8cqw .28em 0;background:var(--red)}
 .nw-legend span+span:before {background:var(--blue)}
 @container (aspect-ratio < 1){
-  .nw-alan {grid-template-columns:1fr;grid-template-rows:65% 35%}
-  .nw-alan img {object-position:50% 61%}
-  .week11-viewport .nw-alan h1 {font-size:min(13cqw,9cqh)}
-  .nw-alan header p,.nw-cast,.nw-aviator header p {font-size:4.4cqw}
-  .nw-alan a {font-size:3.45cqw;margin-top:3cqh}
   .nw-legend {font-size:3.6cqw}
   .nw-classroom {grid-template-rows:12% minmax(0,1fr) 9%}
   .week11-viewport .nw-classroom h1 {font-size:min(7cqw,6cqh)}
@@ -176,9 +156,6 @@
 .nw .nw-dim {opacity:.1}
 .nw-metric svg,.nw-result svg,.nw-mention svg,.nw-gephi svg {min-height:0;min-width:0}
 .nw-cut :is([data-person="3"],[data-edge="2"],[data-edge="3"],[data-edge="4"]) {opacity:0}
-.nw-moriumi {background:#111;color:#fff}
-.nw-moriumi img {object-position:61% center}
-.nw-moriumi header {position:absolute;top:14%;left:6cqw}
 .nw-gephi a {margin:6cqh 2cqw 0 0}
 @container (aspect-ratio < 1){
   .nw-minute {grid-template-rows:1fr 8% 10%;padding:4cqh 4cqw}
@@ -205,6 +182,32 @@
   .nw-mention table {font-size:4cqw}
   .nw-data {margin-block:3cqh}
   .nw-data table {font-size:3.8cqw}
-  .nw-moriumi header {top:9%;width:70%}
-  .week11-viewport .nw-moriumi h1 {font-size:13cqw}
+}
+
+/* Photo introductions share one full-bleed composition and type hierarchy. */
+.nw-photo {background:#111;color:white}
+.week11-viewport .nw-photo>img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.nw-photo::after {content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(transparent 42%,rgb(0 0 0 / .76))}
+.nw-photo header,.nw-photo .nw-cast {position:absolute;z-index:1;left:5cqw}
+.nw-photo header {bottom:8cqh;max-width:90cqw}
+.week11-viewport .nw-photo h1 {font-size:min(11.4cqw,21cqh);line-height:.98;letter-spacing:-.065em;text-wrap:balance}
+.nw-photo header p {margin-top:1.65cqh;font-size:min(1.9cqw,3.5cqh);font-weight:400;opacity:.65}
+.nw-alan img {object-position:50% 52%}
+.nw-alan::after {background:radial-gradient(ellipse 64% 75% at left bottom,rgba(0,0,0,.85) 0%,rgba(0,0,0,.44) 54%,transparent 100%)}
+.nw-bacon img {object-position:50% 41%}
+.week11-viewport .nw-bacon h1 {font-size:min(7.1cqw,13cqh)}
+.nw-aviator img {object-position:44% 50%}
+.nw-aviator header {bottom:18cqh}
+.nw-moriumi img {object-position:61% center}
+.nw-moriumi header {top:13%;bottom:auto}
+.nw-moriumi::after {background:none}
+.week11-viewport .nw-moriumi h1 {font-size:min(9cqw,16cqh)}
+@container (aspect-ratio < 1) {
+  .nw-photo header,.nw-photo .nw-cast {left:6cqw;max-width:88cqw}
+  .week11-viewport .nw-photo h1 {font-size:15cqw}
+  .week11-viewport .nw-alan h1 {font-size:20cqw}
+  .nw-photo header p {font-size:4cqw;margin-top:1.2cqh}
+  .nw-cast {font-size:4.4cqw}
+  .nw-moriumi header {top:9%}
+  .nw-alan::after {background:linear-gradient(transparent 60%,rgba(0,0,0,.78))}
 }
