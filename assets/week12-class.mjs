@@ -26,20 +26,30 @@ export function castData(j,students,vertical=false){
     [1033,89],[1172,53],[1184,186],[1339,458],[1440,352]
   ];
   const steps=['','UCLA',j?'アビエイター':'The Aviator',j?'キャッチ・ミー・\nイフ・ユー・キャン':'Catch Me\nIf You Can',j?'アポロ13':'Apollo 13'];
-  const portraits={1:['yoh-alan.png',514,868,208],2:['yoh-alan.png',621,1076,208],5:['bacon.png',.5,.5,1]};
+  // Image, focal point, crop diameter and source dimensions. Both actor
+  // portraits are public-domain U.S. Department of State photos from 2014.
+  // https://commons.wikimedia.org/wiki/File:Leonardo_DiCaprio_2014_(cropped).jpg
+  // https://commons.wikimedia.org/wiki/File:Tom_Hanks_2014.jpg
+  const portraits={
+    1:['yoh-alan.png',514,868,208,1084,1926],
+    2:['yoh-alan.png',621,1076,208,1084,1926],
+    3:['dicaprio.jpg',304,304,608,608,980],
+    4:['hanks.jpg',326,272,544,660,833],
+    5:['bacon.png',.5,.5,1,1,1]
+  };
   const nodes=positions.slice(1).map(([x,y],k)=>{
     const id=k+1;
     if(id>=6)return {id,x,y,r:14,minor:true,color:'#7592bd',name:names[id],relation:steps[id<11?2:4]};
     let art='';
     if(portraits[id]){
-      const [file,px,py,size]=portraits[id],scale=124/size;
+      const [file,px,py,size,width,height]=portraits[id],scale=124/size;
       const clip='face-'+id;
       art=`<clipPath id="${clip}"><circle r="62"/></clipPath>
         <image href="assets/images/week12/${file}" clip-path="url(#${clip})" x="${-px*scale}" y="${-py*scale}"
-          width="${scale*(id===5?1:1084)}" height="${scale*(id===5?1:1926)}" preserveAspectRatio="xMidYMid slice"/>`;
+          width="${scale*width}" height="${scale*height}" preserveAspectRatio="xMidYMid slice"/>`;
     }
     return {id,x,y,name:names[id],color:id===1?red:ink,art,r:art?62:35,
-      above:vertical?id===3||id===1:[1,3,5].includes(id),size:vertical?30:34};
+      above:vertical?id===1:[1,3,5].includes(id),size:vertical?30:34};
   });
   const edges=[];
   for(let a=1;a<5;a++)edges.push({a,b:a+1,color:a===1?red:blue,width:11,
