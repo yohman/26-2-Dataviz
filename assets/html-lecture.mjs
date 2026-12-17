@@ -3,7 +3,7 @@ import {renderWeek8,bindWeek8} from './week08-visuals.mjs?v=marker-20261120';
 import {renderWeek9,bindWeek9} from './week09-visuals.mjs?v=w9-seating-en-20261127';
 import {renderWeek10} from './week10-visuals.mjs?v=midterm-ink-20261203';
 import {renderWeek11} from './week11-visuals.mjs?v=w11-earthquake-downloads';
-import {renderWeek12,bindWeek12} from './week12-visuals.mjs?v=route12';
+import {renderWeek12,bindWeek12} from './week12-visuals.mjs?v=pace12';
 const $=s=>document.querySelector(s),params=new URLSearchParams(location.search),stage=$('[data-stage]'),surface=$('[data-surface]'),slide=$('[data-slide]'),viewer=$('.html-deck');
 const requestedWeek=Number(params.get('week')),week=[8,9,10,11,12].includes(requestedWeek)?requestedWeek:7;
 if(week===11||week===12){

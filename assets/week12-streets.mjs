@@ -35,8 +35,10 @@ export function walk({unit=false,blocked=new Set(),origin=A,target=B}={}){
   return {dist,path,length:dist.has(target)?path.reduce((sum,i)=>sum+edges[i][2],0):Infinity};
 }
 
-export function within(result,minutes){
-  return new Set(nodes.filter(n=>result.dist.get(n.id)<=minutes*80).map(n=>n.id));
+const defaultSpeed=80;
+let walkingSpeed=defaultSpeed;
+export function within(result,minutes,speed=defaultSpeed){
+  return new Set(nodes.filter(n=>result.dist.get(n.id)<=minutes*speed).map(n=>n.id));
 }
 const pathD=points=>'M'+points.join('L');
 function trace(result){
@@ -94,7 +96,7 @@ export function streetSlide(id,title,j){
     streets:t('A dot marks a junction or endpoint. A line follows a street or path.','交差点や行き止まりが点。道路や歩道が線。'),
     hops:t('Count each segment as one step.','どの区間も1歩として数える。'),
     meters:t('Add the lengths of the segments.','区間ごとの長さを足す。'),
-    access:t('From the station at 80 m/min.','南柏駅から分速80 m。'),
+    access:t('Walking from the station.','南柏駅から歩いて行ける範囲。'),
     bottleneck:t('Thicker streets carry a larger share of shortest paths.','最短経路が集中する区間ほど太く描く。'),
     osmnx:t('From OpenStreetMap to a Python graph','OpenStreetMapからPythonのグラフへ')
   };
@@ -105,8 +107,11 @@ export function streetSlide(id,title,j){
     <div><small>${t('Minami-Kashiwa　/　Chiba','千葉県　/　南柏駅周辺')}</small>
     <header><h1>${title}</h1><p>${descriptions[id]}</p></header>
     <div data-result aria-live="polite"></div>
-    ${id==='access'?`<label><span data-time></span><input type="range" min="1" max="30" value="15" aria-label="${t('Walking minutes','徒歩の分数')}"></label>`:''}
-    ${['hops','meters','access'].includes(id)?`<div class="road-tools">
+    ${['hops','meters','access'].includes(id)?`<div class="walk-settings">
+      <label><span>${t('Walking speed','歩く速さ')}</span><input data-speed type="range" min="30" max="120" step="5" value="${walkingSpeed}" aria-label="${t('Walking speed','歩く速さ')}"><span data-pace></span></label>
+      ${id==='access'?`<label><span data-time></span><input data-minutes type="range" min="1" max="30" value="15" aria-label="${t('Walking minutes','徒歩の分数')}"><span data-range></span></label>`:''}
+    </div>
+    <div class="road-tools">
       <p>${t('Click a street to close it. Click × to reopen.','道をクリックして閉鎖。× で解除。')}</p>
       <button data-close>${t('Add a barrier','通行止めを追加')}</button>
       <button data-undo>${t('Undo','戻す')}</button>
@@ -163,19 +168,26 @@ export function bindStreets(root,id,j){
   }
 
   const barriers=new Map(),history=[],baseline=walk({unit});
-  const slider=find('input'),journey=find('.journey'),preview=find('.preview');
+  const speed=find('[data-speed]'),minutes=find('[data-minutes]'),journey=find('.journey'),preview=find('.preview');
   let current=baseline;
   svg.classList.add('editable');
   const format=m=>Math.round(m).toLocaleString('en-US')+' m';
-  function draw(){
+  function draw(recompute=true){
     const blocked=new Set(barriers.keys());
-    current=blocked.size?walk({unit,blocked}):baseline;
+    // A uniform change of pace changes time and reach, not the route.
+    if(recompute)current=blocked.size?walk({unit,blocked}):baseline;
+    const pace=t(walkingSpeed+' m/min','分速'+walkingSpeed+' m');
+    find('[data-pace]').textContent=pace;
+    speed.setAttribute('aria-valuetext',pace);
     const {length,path,dist}=current;
     const reachable=Number.isFinite(length);
     if(access){
-      const min=+slider.value,range=min*80;
-      const before=within(baseline,min),after=within(current,min);
-      find('[data-time]').textContent=t(`${min} min · ${range} m`,`${min}分・${range} m`);
+      const min=+minutes.value,range=min*walkingSpeed;
+      const before=within(baseline,min,walkingSpeed),after=within(current,min,walkingSpeed);
+      const duration=t(min+' min',min+'分');
+      find('[data-time]').textContent=duration;
+      find('[data-range]').textContent=format(range);
+      minutes.setAttribute('aria-valuetext',duration);
       find('.radius').setAttribute('r',range);
       result.innerHTML=`<strong>${after.size}</strong>${t('of '+nodes.length+' nodes', '/ '+nodes.length+'点')}`;
       dots.forEach((el,i)=>{
@@ -194,12 +206,12 @@ export function bindStreets(root,id,j){
       const loss=before.size-after.size;
       output.textContent=t(`${loss} node${loss===1?'':'s'} lost · ${blocked.size} closure${blocked.size===1?'':'s'}`,`到達できなくなった点 ${loss}個・通行止め ${blocked.size}か所`);
     }else{
-      const time=Math.ceil(length/80);
+      const time=Math.ceil(length/walkingSpeed);
       result.innerHTML=reachable?`<strong>${format(length)}</strong>${t(path.length+' edges · '+time+' min',path.length+'区間・'+time+'分')}`:
         `<strong class="cut">${t('No route','経路なし')}</strong>${t('Reopen a street to reconnect.','通行止めを解除してみよう。')}`;
       const delta=Math.round(length)-Math.round(baseline.length);
       const diff=reachable?(delta>0?'+':'')+delta+' m':'';
-      output.textContent=blocked.size?[t(blocked.size+' closed',blocked.size+'か所閉鎖'),diff].filter(Boolean).join('  ·  '):t('Walking model · 80 m/min','歩行モデル・分速80 m');
+      output.textContent=blocked.size?[t(blocked.size+' closed',blocked.size+'か所閉鎖'),diff].filter(Boolean).join('  ·  '):'';
       find('.baseline').setAttribute('d',blocked.size?trace(baseline):'');
       journey.setAttribute('d',trace(current));
       journey.classList.toggle('initial',!history.length);
@@ -248,8 +260,11 @@ export function bindStreets(root,id,j){
     previous.forEach((point,i)=>barriers.set(i,point));
     draw();
   };
-  if(slider){
-    slider.oninput=draw;
+  for(const slider of root.querySelectorAll('.walk-settings input')){
+    slider.oninput=()=>{
+      walkingSpeed=+speed.value;
+      draw(false);
+    };
     slider.onpointerup=()=>slider.blur();
     for(const type of ['touchstart','pointerdown'])slider.addEventListener(type,e=>e.stopPropagation());
   }

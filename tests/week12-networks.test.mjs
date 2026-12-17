@@ -143,7 +143,12 @@ test('The Minami-Kashiwa example agrees with OSMnx routes and the 15-minute catc
     const result=walk(options);
     assert.equal(result.path.length,n);
     assert.equal(Math.round(result.length),m);
-    if(!options.unit)assert.equal(within(result,15).size,options.blocked?671:687);
+    if(!options.unit){
+      assert.equal(within(result,15).size,options.blocked?671:687);
+      assert.deepEqual(within(result,15,60),within(result,9,100));
+      assert.ok(within(result,15,60).size<within(result,15).size);
+      assert.equal(within(result,15,110).has(1436490530),!options.blocked);
+    }
   }
 });
 

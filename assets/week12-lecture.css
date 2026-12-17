@@ -279,8 +279,6 @@
 .nw-street [data-result] {margin-top:4cqh}
 .nw-street [data-inspect] {display:block;min-height:1.5em;font-size:.78em;margin-top:3cqh}
 .nw-street button,.nw-street label,.nw-street a {display:inline-block;margin:3cqh 1.5em 0 0}
-.nw-street label {display:block}
-.nw-street input[type=range] {accent-color:#ffd05a}
 .nw-street .nw-attribution {position:absolute;bottom:2cqh;right:3cqw;color:#fff9e8a8;font:400 min(1.04cqw,2cqh) var(--deck-sans);text-decoration:none}
 .html-slide .nw-map svg {overflow:hidden}
 .nw-map path {fill:none;stroke:#627286;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
@@ -322,8 +320,19 @@
 .nw-street .road-tools button:disabled {opacity:.38;cursor:default}
 .nw-street .road-tools button:enabled:hover {color:white}
 .nw-street .cut {font-size:1.8em}
-.nw-access label {display:flex;align-items:center;gap:1em;white-space:nowrap}
-.nw-access input[type=range] {min-width:0;flex:1;cursor:ew-resize}
+.walk-settings {display:grid;gap:.4em;margin-top:2.6cqh;font-size:.77em}
+.nw-street .walk-settings label {
+  display:grid;grid-template-columns:7.3em 1fr 6em;align-items:center;gap:.7em;
+  margin:0;white-space:nowrap;font-variant-numeric:tabular-nums
+}
+.walk-settings label span:last-child {text-align:right;color:#ffd05a}
+.walk-settings input[type=range] {
+  width:100%;min-width:0;height:1.6em;margin:0;cursor:ew-resize;accent-color:#ffd05a;
+  touch-action:pan-y;color-scheme:dark
+}
+@container (aspect-ratio < 1) {
+ .walk-settings {margin-top:1cqh;font-size:min(3.8cqw,2.3cqh)}
+}
 @container (aspect-ratio >= 1){
  .nw-street strong {font-size:min(7.5cqw,11cqh);margin-top:3cqh}
  .nw-street [data-result] {margin-top:3cqh}
