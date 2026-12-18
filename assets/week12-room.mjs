@@ -1,5 +1,5 @@
 import {givenNames} from './week12-class.mjs?v=room12';
-import {network,mountNetwork} from './week12-force.mjs?v=length12';
+import {network,mountNetwork} from './week12-force.mjs?v=guests12';
 // Load the instructor's untracked file only on the local Week 12 preview.
 // Public group links use the existing seating chart. Keep those names and seats when illustrating simulated relationships.
 let localClass=null;
@@ -15,9 +15,9 @@ function simulated(seating,rule){
 const majors={
   systems:['Information Systems','情報システム工学',0],robot:['Robotics','ロボティクス',0],
   design:['Business Design','ビジネスデザイン',1],ai:['AI Business','AIビジネス',1],
-  econ:['Economics','経済',2],intl:['International Exchange','国際交流・国際協力',3]
+  econ:['Economics','経済',2],intl:['IEC','IEC専攻',3]
 };
-const departments=[['Engineering','工学'],['Business','経営'],['Economics','経済'],['International Studies','国際']];
+const departments=[['Engineering','工学'],['Business','経営'],['Economics','経済'],['International Studies','国際学部']];
 const rules={
   group:['Group','班','Same midterm group','中間発表で同じ班'],
   department:['Department','学科','Same department','同じ学科'],
@@ -48,7 +48,7 @@ function fallbackSeats(){
     [group,Array.from({length:group===5?3:4},()=>({en:'S'+String(++index).padStart(2,'0')}))]));
 }
 
-export function room(seating,j=false){
+export function room(seating,j=false,guests=localClass?.guests||[]){
   const {affiliations={},topics=[],dictionary={}}=localClass||{};
   const sample=sampleAttributes(j),people=[];
   Object.entries(seating||fallbackSeats()).forEach(([group,members],index)=>{
@@ -67,6 +67,11 @@ export function room(seating,j=false){
     const major=majors[localClass?.staffMajors?.[name]];
     people.push({name,staff:true,department:[departments[0][+j]],major:major?[major[+j]]:[]});
   }
+  for(const {name,major:key} of guests){
+    const major=majors[key];
+    if(!name||!major)continue;
+    people.push({name,guest:true,department:[departments[major[2]][+j]],major:[major[+j]]});
+  }
   return people;
 }
 
@@ -81,7 +86,7 @@ export function ties(people,rule){
   }
   if(directed){
     // Hypothetical peer review, not a record of classroom behavior.
-    const groups=[...new Set(people.filter(p=>!p.staff).map(p=>p.group[0]))];
+    const groups=[...new Set(people.filter(p=>p.group).map(p=>p.group[0]))];
     groups.forEach((group,i)=>{
       const first=people.findIndex(p=>p.group?.[0]===group);
       const next=people.findIndex(p=>p.group?.[0]===groups[(i+1)%groups.length]&&p.seat===1);
@@ -123,6 +128,20 @@ export function memberships(people,rule,reverse=false){
     }
   });
   return {categories,edges,metrics,directed:true,possible:people.length*categories.length};
+}
+
+// Count all displayed people, including isolated visitors, just as the density panel does.
+export function densityNotes(notes,people){
+  const group=memberships(people,'group'),pairs=ties(people,'group'),reviews=ties(people,'critique');
+  const n=people.length;
+  const values={people:n,others:n-1,blank:people.filter(p=>!p.group).length,groups:group.categories.length};
+  for(const [key,model] of Object.entries({group,pairs,reviews})){
+    values[key+'Count']=model.edges.length;
+    values[key+'Max']=model.possible.toLocaleString('en-US');
+    values[key+'Pct']=(100*model.edges.length/model.possible).toFixed(1)+'%';
+  }
+  const fill=text=>text.replace(/\{(\w+)\}/g,(_,key)=>values[key]);
+  return {en:fill(notes.en),ja:fill(notes.ja)};
 }
 
 export function roomSlide(id,title,j){
@@ -177,7 +196,7 @@ export function bindRoom(root,id,j,seating){
     const people=room(seating,j);
     const hubs=rule!=='critique'&&mode!=='pairs';
     const {edges,metrics,directed,possible,categories=[]}=hubs?memberships(people,rule,mode==='out'):ties(people,rule);
-    const missing=people.filter(p=>!p.staff&&rule!=='critique'&&!p[rule].length).length;
+    const missing=people.filter(p=>p.group&&rule!=='critique'&&!p[rule].length).length;
     const largest=Math.max(1,...metrics.map(m=>m[size]||0));
     const wide=categories.length>24;
     // Match the simulation bounds to the usable space, including the full-screen controls.
@@ -190,13 +209,13 @@ export function bindRoom(root,id,j,seating){
     bounds={w,h};
 
     const radius=k=>size==='equal'?12:Math.sqrt(68+(hubs?Math.min(1560,largest*98):310)*metrics[k][size]/largest);
-    const groups=[...new Set(people.filter(p=>!p.staff).map(p=>p.group[0]))];
+    const groups=[...new Set(people.filter(p=>p.group).map(p=>p.group[0]))];
     const nodes=people.map((p,k)=>{
-      const cluster=p.staff?0:groups.indexOf(p.group[0]),angle=2.4*cluster,d=78*Math.sqrt(cluster);
+      const cluster=p.group?groups.indexOf(p.group[0]):0,angle=2.4*cluster,d=78*Math.sqrt(cluster);
       const local=(p.seat||0)*Math.PI/2+angle;
       const x=positions?.[k]?.[1]??w/2+d*Math.cos(angle)+47*Math.cos(local);
       const y=positions?.[k]?.[2]??h/2+d*Math.sin(angle)+47*Math.sin(local);
-      return {id:k,name:p.name,x,y,r:radius(k),color:p.staff?'#201d19':palette[(+p.group[0]-1)%palette.length],
+      return {id:k,name:p.name,x,y,r:radius(k),color:p.group?palette[(+p.group[0]-1)%palette.length]:p.guest?'#a26c13':'#201d19',
         size:19,space:5};
     });
     categories.forEach((value,i)=>{
@@ -211,7 +230,7 @@ export function bindRoom(root,id,j,seating){
     });
     const links=edges.map(({a,b,shared})=>({a,b,arrow:directed,color:directed?'#254f96':nodes[a].color,
       width:directed?2.4:Math.min(6,1.8*shared.length)}));
-    const category=rules[rule][+j],student=people.some(p=>p.staff&&p[rule]?.length)?t('Person','人'):t('Student','学生');
+    const category=rules[rule][+j],student=people.some(p=>!p.group&&p[rule]?.length)?t('Person','人'):t('Student','学生');
     find('[data-mode="pairs"]').textContent=t('Pairs',rule==='department'?'同じ学科の人':rule==='major'?'同じ専攻の人':'学生同士');
     find('.room-modes').hidden=rule==='critique';
     find('[data-mode="in"]').textContent=student+' → '+category;
@@ -245,10 +264,10 @@ export function bindRoom(root,id,j,seating){
         info.textContent=nodes[n.id].name+'　'+t(m.degree+' members · In '+m.in+' · Out '+m.out,m.degree+'人・入次数 '+m.in+'・出次数 '+m.out);
         return;
       }
-      const role=p.staff?t('Teaching team','授業担当'):t('Group ','班 ')+p.group[0];
-      const tags=p.staff?[...p.department,...(p.major||[])].join(' · '):
-        rule==='critique'||rule==='group'?'':p[rule].join(' · ')||t('No record','記録なし');
-      info.textContent=[p.name,role,tags,directed?t('In '+m.in+' · Out '+m.out,'入次数 '+m.in+'・出次数 '+m.out):t('Degree '+m.degree,'次数 '+m.degree)].filter(Boolean).join('　');
+      const role=p.guest?t('Special guest student','特別ゲスト学生'):p.staff?t('Teaching team','授業担当'):t('Group ','班 ')+p.group[0];
+      const tags=!p.group?[...p.department,...p.major]:rule==='critique'||rule==='group'?[]:p[rule];
+      const details=tags.map(tag=>tag===majors.intl[+j]?t('International Cooperation and Exchange (IEC)','国際協力・国際交流専攻（IEC専攻）'):tag).join(' · ');
+      info.textContent=[p.name,role,details||(!tags.length&&p.group&&rule!=='group'&&rule!=='critique'?t('No record','記録なし'):''),directed?t('In '+m.in+' · Out '+m.out,'入次数 '+m.in+'・出次数 '+m.out):t('Degree '+m.degree,'次数 '+m.degree)].filter(Boolean).join('　');
     }
     field.innerHTML=network({nodes,edges:links,box:w+' '+h,layout:id==='springs'?'springs':'atlas',title:definition});
     const svg=field.firstElementChild;
@@ -257,6 +276,9 @@ export function bindRoom(root,id,j,seating){
       if(k>=people.length){
         el.dataset.category=categories[k-people.length];
         el.setAttribute('aria-label',nodes[k].name+' · '+metrics[k].degree+t(' members','人'));
+      }else if(people[k].guest){
+        el.dataset.guest='';
+        el.setAttribute('aria-label',nodes[k].name+' · '+t('Special guest student','特別ゲスト学生'));
       }else if(people[k].staff)el.dataset.staff='';
     }
     const lineEls=svg.querySelectorAll('[data-edge]');

@@ -98,7 +98,7 @@ export function mountNetwork(svg,d3,onSelect=()=>{},pathFor=null){
     }
   }
   // The room labels move with the dots. Separate their measured bounds along
-  // the shorter overlap axis, respecting the two staff anchors and any drag.
+  // the shorter overlap axis, respecting the fixed anchors and any drag.
   function spaceNames(){
     for(let pass=0;pass<10;pass++){
       let settled=true;
@@ -235,9 +235,13 @@ export function mountNetwork(svg,d3,onSelect=()=>{},pathFor=null){
       }
     }
     if(room){
-      for(const [i,n] of nodes.filter(n=>n.el.hasAttribute('data-staff')).entries()){
-        // Only isolated staff belong at the margins. Department links pull them into Engineering.
-        if(!degrees.get(n)){n.fx=i?w-85:85;n.fy=h-70;}
+      // Keep unlinked guests apart from the two teaching staff. Release each
+      // anchor as soon as the active rule supplies an actual connection.
+      const anchors=nodes.filter(n=>n.el.matches('[data-staff],[data-guest]'));
+      for(const [i,n] of anchors.entries()){
+        if(degrees.get(n))continue;
+        n.fx=i%2?w-85:85;
+        n.fy=h-70-110*Math.floor(i/2);
       }
     }
     simulation.alpha(.85);

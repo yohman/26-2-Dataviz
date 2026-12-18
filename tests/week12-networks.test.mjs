@@ -309,3 +309,29 @@ test('Our class exposes edge length independently of spring strength in both lan
     assert.match(html,/data-node-scale/);
   }
 });
+
+import {densityNotes} from '../assets/week12-room.mjs';
+test('Local guest students join academic categories without joining a project team or critique',()=>{
+  const notes=deck.slides.find(s=>s.id==='density').notes;
+  for(const ja of [true,false]){
+    const regular=room(null,ja);
+    const people=room(null,ja,[{name:'Guest',major:'econ'}]);
+    const guest=people.at(-1);
+    assert.deepEqual(people.slice(0,-1),regular);
+    assert.equal(guest.guest,true);
+    assert.equal(guest.staff,undefined);
+    assert.equal(guest.group,undefined);
+    for(const rule of ['major','department']){
+      assert.equal(memberships(people,rule).metrics[regular.length].out,1);
+      assert.ok(ties(people,rule).metrics.at(-1).degree>0);
+    }
+    for(const rule of ['group','critique','topic','interest']){
+      assert.deepEqual(ties(people,rule).edges,ties(regular,rule).edges);
+    }
+    for(const [list,expected] of [[regular,['6.1%','4.5%','2.3%']],[people,['6.0%','4.3%','2.2%']]]){
+      const result=densityNotes(notes,list)[ja?'ja':'en'];
+      assert.doesNotMatch(result,/undefined|[{}]/);
+      for(const pct of expected)assert.ok(result.includes(pct));
+    }
+  }
+});
