@@ -3,7 +3,7 @@ import {renderWeek8,bindWeek8} from './week08-visuals.mjs?v=marker-20261120';
 import {renderWeek9,bindWeek9} from './week09-visuals.mjs?v=w9-seating-en-20261127';
 import {renderWeek10} from './week10-visuals.mjs?v=midterm-ink-20261203';
 import {renderWeek11} from './week11-visuals.mjs?v=w11-earthquake-downloads';
-import {renderWeek12,bindWeek12} from './week12-visuals.mjs?v=length12';
+import {renderWeek12,bindWeek12} from './week12-visuals.mjs?v=systems12';
 const $=s=>document.querySelector(s),params=new URLSearchParams(location.search),stage=$('[data-stage]'),surface=$('[data-surface]'),slide=$('[data-slide]'),viewer=$('.html-deck');
 const requestedWeek=Number(params.get('week')),week=[8,9,10,11,12].includes(requestedWeek)?requestedWeek:7;
 if(week===11||week===12){
@@ -163,7 +163,7 @@ async function start(){
   const load=async url=>{const response=await fetch(url,{cache:'no-cache'});if(!response.ok)throw new Error('Unavailable');return response.json();};
   [deck,data,seating]=await Promise.all([load(revisions[week]?`${path}?v=${revisions[week]}`:path),week<9?load('data/week07-examples.json?v=20261112'):null,week===9||week===12?load('data/week09-seating.json?v=group17-20261127').catch(()=>null):null]);
   if(week===12&&seating&&['localhost','127.0.0.1','[::1]'].includes(location.hostname)){
-    const {prepareRoom}=await import('./week12-room.mjs?v=length12');
+    const {prepareRoom}=await import('./week12-room.mjs?v=systems12');
     await prepareRoom();
   }
   if(week===9)for(const item of deck.slides.filter((item,i)=>item.image&&((i>0&&i<7)||item.kind==='studio-opening'))){

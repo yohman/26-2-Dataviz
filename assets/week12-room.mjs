@@ -63,7 +63,10 @@ export function room(seating,j=false){
       people.push({name,seat,group:[group],...attributes});
     });
   });
-  for(const name of ['Yoh','Moriumi'])people.push({name,staff:true,department:[departments[0][+j]]});
+  for(const name of ['Yoh','Moriumi']){
+    const major=majors[localClass?.staffMajors?.[name]];
+    people.push({name,staff:true,department:[departments[0][+j]],major:major?[major[+j]]:[]});
+  }
   return people;
 }
 
@@ -208,8 +211,8 @@ export function bindRoom(root,id,j,seating){
     });
     const links=edges.map(({a,b,shared})=>({a,b,arrow:directed,color:directed?'#254f96':nodes[a].color,
       width:directed?2.4:Math.min(6,1.8*shared.length)}));
-    const category=rules[rule][+j],student=rule==='department'?t('Person','人'):t('Student','学生');
-    find('[data-mode="pairs"]').textContent=t('Pairs',rule==='department'?'同じ学科の人':'学生同士');
+    const category=rules[rule][+j],student=people.some(p=>p.staff&&p[rule]?.length)?t('Person','人'):t('Student','学生');
+    find('[data-mode="pairs"]').textContent=t('Pairs',rule==='department'?'同じ学科の人':rule==='major'?'同じ専攻の人':'学生同士');
     find('.room-modes').hidden=rule==='critique';
     find('[data-mode="in"]').textContent=student+' → '+category;
     find('[data-mode="out"]').textContent=category+' → '+student;
@@ -243,7 +246,8 @@ export function bindRoom(root,id,j,seating){
         return;
       }
       const role=p.staff?t('Teaching team','授業担当'):t('Group ','班 ')+p.group[0];
-      const tags=(p.staff&&rule!=='department')||rule==='critique'||rule==='group'?'':p[rule].join(' · ')||t('No record','記録なし');
+      const tags=p.staff?[...p.department,...(p.major||[])].join(' · '):
+        rule==='critique'||rule==='group'?'':p[rule].join(' · ')||t('No record','記録なし');
       info.textContent=[p.name,role,tags,directed?t('In '+m.in+' · Out '+m.out,'入次数 '+m.in+'・出次数 '+m.out):t('Degree '+m.degree,'次数 '+m.degree)].filter(Boolean).join('　');
     }
     field.innerHTML=network({nodes,edges:links,box:w+' '+h,layout:id==='springs'?'springs':'atlas',title:definition});
