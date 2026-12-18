@@ -130,9 +130,9 @@ export function roomSlide(id,title,j){
     ['spring',t('Springs','ばね'),0,.65,.01,.28],['repulsion',t('Repulsion','斥力'),0,700,10,120],['gravity',t('Gravity','重力'),0,.22,.005,.075]
   ]:[];
   const controls=`<div class="room-force">
-    <label>${t('Node size','点の大きさ')} <input type="range" data-node-scale min="30" max="160" step="5" value="${nodePercent}" aria-label="${t('Node size','点の大きさ')}" aria-valuetext="${nodePercent}%"><em>${nodePercent}%</em></label>
+    <label><span>${t('Node size','点の大きさ')}</span> <input type="range" data-node-scale min="30" max="160" step="5" value="${nodePercent}" aria-label="${t('Node size','点の大きさ')}" aria-valuetext="${nodePercent}%"><em>${nodePercent}%</em></label>
     ${ranges.map(([key,label,min,max,step,val])=>
-    `<label>${label} <input type="range" data-force="${key}" min="${min}" max="${max}" step="${step}" value="${val}"><em>${val}</em></label>`).join('')}
+    `<label><span>${label}</span> <input type="range" aria-label="${label}" data-force="${key}" min="${min}" max="${max}" step="${step}" value="${val}"><em>${val}</em></label>`).join('')}
     <button data-reset aria-label="${t('Reset node size and forces','点の大きさと力を初期値に戻す')}">↺</button></div>
     ${ranges.length?'':'<strong data-density></strong><button data-all aria-pressed="false"></button>'}`;
   return `<section class="nw nw-room nw-${id}">
@@ -141,19 +141,19 @@ export function roomSlide(id,title,j){
         <path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/>
         <path d="M4 9h5V4M20 9h-5V4M4 15h5v5M20 15h-5v5"/>
       </svg></button>
-    <div class="room-copy"><h1>${title}</h1>
+    <div class="room-copy"><div class="room-settings"><h1>${title}</h1>
     <nav aria-label="${t('Link people by','線の意味')}">${Object.entries(rules).map(([key,words])=>`<button data-rule="${key}">${words[+j]}</button>`).join('')}</nav>
     <div class="room-modes"><button data-mode="in"></button><button data-mode="out"></button><button data-mode="pairs">${t('Pairs','学生同士')}</button></div>
     <p data-definition></p>
     <div class="room-size"><span>${t('Size by','基準')}</span><button data-size="equal">${t('Equal','均一')}</button><button data-size="degree">${t('Degree','次数')}</button><button data-size="in">${t('In','入次数')}</button><button data-size="out">${t('Out','出次数')}</button></div>
-    ${controls}</div>
+    </div>${controls}</div>
     <div class="nw-field"></div>
     <div class="room-caption"><span data-rule-name></span><small data-sample hidden></small></div>
     <output data-credit aria-live="polite"></output>
   </section>`;
 }
 
-let nodePercent=100;
+let nodePercent=100,bounds;
 let rule='group',mode='in',size='in',selected=null,positions;
 export function bindRoom(root,id,j,seating){
   const t=(a,b)=>j?b:a;
@@ -162,7 +162,7 @@ export function bindRoom(root,id,j,seating){
   let graph,all=false,d3,closed=false;
   const tune=()=>graph?.tune(Object.fromEntries(inputs.map(el=>[el.dataset.force,+el.value])));
   function draw(){
-    if(!d3||closed)return;
+    if(!d3||closed||!field.clientWidth||!field.clientHeight)return;
     if(graph){positions=graph.positions();graph.destroy();}
     const demo=simulated(seating,rule);
     const badge=find('[data-sample]');
@@ -176,10 +176,14 @@ export function bindRoom(root,id,j,seating){
     const missing=people.filter(p=>!p.staff&&rule!=='critique'&&!p[rule].length).length;
     const largest=Math.max(1,...metrics.map(m=>m[size]||0));
     const wide=categories.length>24;
-    const full=root.classList.contains('graph-only');
-    const portrait=field.clientHeight>field.clientWidth;
-    const scale=wide?1.36:1;
-    const w=(full?(portrait?590:1090):900)*scale,h=(full?(portrait?1080:585):710)*scale;
+    // Match the simulation bounds to the usable space, including the full-screen controls.
+    const aspect=field.clientWidth/Math.max(1,field.clientHeight);
+    const side=(wide?1.36:1)*710;
+    const w=side*Math.sqrt(aspect),h=side/Math.sqrt(aspect);
+    if(positions&&bounds){
+      for(const p of positions){p[1]*=w/bounds.w;p[2]*=h/bounds.h;}
+    }
+    bounds={w,h};
 
     const radius=k=>size==='equal'?12:Math.sqrt(68+(hubs?Math.min(1560,largest*98):310)*metrics[k][size]/largest);
     const groups=[...new Set(people.filter(p=>!p.staff).map(p=>p.group[0]))];
@@ -312,14 +316,26 @@ export function bindRoom(root,id,j,seating){
     find('[data-all]').textContent=all?t('Hide guides','補助線を消す'):t('Show missing pairs','線のない組を見る');
   };
   import('../voices/vendor/d3.min.js').then(()=>{d3=globalThis.d3;draw();});
-  const dispose=()=>{closed=true;if(graph){positions=graph.positions();graph.destroy();}};
+  let resizeFrame;
+  const observer=new ResizeObserver(()=>{
+    cancelAnimationFrame(resizeFrame);
+    resizeFrame=requestAnimationFrame(()=>{
+      if(!bounds||Math.abs(field.clientWidth/field.clientHeight-bounds.w/bounds.h)>.015)draw();
+    });
+  });
+  observer.observe(field);
+  const dispose=()=>{
+    closed=true;
+    observer.disconnect();
+    cancelAnimationFrame(resizeFrame);
+    if(graph){positions=graph.positions();graph.destroy();}
+  };
   dispose.expand=active=>{
     root.classList.toggle('graph-only',active);
     const button=find('[data-expand-graph]');
     button.setAttribute('aria-pressed',String(active));
-    button.title=active?t('Restore controls','操作パネルを表示'):t('Full screen graph','グラフを全画面表示');
+    button.title=active?t('Restore side panel','サイドパネルを表示'):t('Full screen graph','グラフを全画面表示');
     button.setAttribute('aria-label',button.title);
-    draw();
   };
   return dispose;
 }
