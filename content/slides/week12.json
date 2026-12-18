@@ -49,7 +49,7 @@
     {
       "id": "triangle",
       "label": {
-        "en": "Two tweets, three edges",
+        "en": "Two tweets, three arrows",
         "ja": "投稿2件、矢印3本"
       }
     },
@@ -493,67 +493,40 @@
       "id": "one-edge",
       "kind": "net-one-edge",
       "title": {
-        "en": "One mention",
-        "ja": "メンションが一つ"
+        "en": "Aki mentions Ren",
+        "ja": "AkiがRenに呼びかける"
       },
       "notes": {
-        "en": "A tweet has an author, a time and a body. In this March 2016 example, @BarackObama names @PeaceCorps. The author is the source. The account after the @ sign is the target. The hashtag names a topic.",
-        "ja": "ツイートには投稿者、時刻、本文がある。2016年3月のこの例では @BarackObama が本文で @PeaceCorps に言及した。投稿者が始点、@で指定した相手が終点。#の後にあるのは話題の名前。"
+        "en": "The two real tweets were four seconds apart. What would give us a line between accounts? Switch to a fictional example. Aki writes “@Ren Are you OK?” Start at the author, Aki. Follow the arrow to the name after @. Tap @Ren to trace the link. We know who Aki addressed. We do not know whether Ren saw it.",
+        "ja": "先ほどの実際の投稿は4秒差だった。では、どんな投稿なら線を引けるだろう？ ここからは架空の例。Akiが「@Ren 大丈夫？」と書く。矢印の出発点は投稿者のAki。行き先は@の後にあるRen。本文の@Renを押して線をたどる。呼びかけたことは分かるが、Renが読んだかどうかまでは分からない。"
       },
-      "sources": [
-        {
-          "label": "The 311 Twitter Chronicles · 8",
-          "href": "https://docs.google.com/presentation/d/1_06RmaGwvSJVuIgKgoKgqNsZZMJBK1CkIFXCVMAJwYg/edit#slide=id.g11d516a1e5_0_15"
-        },
-        {
-          "label": "The 311 Twitter Chronicles · 9",
-          "href": "https://docs.google.com/presentation/d/1_06RmaGwvSJVuIgKgoKgqNsZZMJBK1CkIFXCVMAJwYg/edit#slide=id.g11d516a1e5_0_111"
-        }
-      ]
+      "sources": []
     },
     {
       "id": "two-edges",
       "kind": "net-two-edges",
       "title": {
-        "en": "Two mentions",
-        "ja": "メンションが二つ"
+        "en": "One tweet, two mentions",
+        "ja": "1件の投稿で2人に呼びかける"
       },
       "notes": {
-        "en": "The outer post by @BernieSanders4 names both @BarackObama and @PeaceCorps. Each mention produces an arrow. The quoted post is separate. The account name ends in 4, so its display name alone cannot establish who operated it.",
-        "ja": "外側の投稿を書いた @BernieSanders4 は、@BarackObama と @PeaceCorps の両方に言及した。矢印は2本。引用された投稿は別に扱う。投稿者のIDの末尾は4。表示名だけでは本人かどうか分からない。"
+        "en": "Imagine Aki adds @Yui before sending that same tweet. There is still only one tweet. Tap each handle in turn. Both arrows start at Aki. Ask the room whether we can draw an arrow between Ren and Yui. What would we need to see?",
+        "ja": "送信する前に、同じ投稿に@Yuiを加えたら？ 投稿はまだ1件。本文の@Renと@Yuiを順に押すと、どちらの矢印もAkiから出ている。ここで問いかける。RenとYuiの間にも線を引ける？ どんな投稿があれば引けるだろう？"
       },
-      "sources": [
-        {
-          "label": "The 311 Twitter Chronicles · 10",
-          "href": "https://docs.google.com/presentation/d/1_06RmaGwvSJVuIgKgoKgqNsZZMJBK1CkIFXCVMAJwYg/edit#slide=id.g11d516a1e5_0_119"
-        }
-      ]
+      "sources": []
     },
     {
       "id": "triangle",
       "kind": "net-triangle",
       "title": {
-        "en": "Two tweets, three edges",
+        "en": "Two tweets, three arrows",
         "ja": "投稿2件、矢印3本"
       },
       "notes": {
-        "en": "The three profile images and their positions come from the original demonstration. The same account keeps the same node every time it appears. Two authors mention Peace Corps, which gives it two incoming edges here. An @mention is public. A direct message (DM) is private and would require separate sender and recipient records. No DM edges are drawn here.",
-        "ja": "元の発表のプロフィール画像と配置を使っている。同じアカウントは何度現れても点を一つにまとめる。Peace Corpsには二つの投稿者から矢印が入る。ここで使ったのは公開のメンション。非公開のDMを分析するには送信者と受信者が分かる別の記録が必要で、この図には含めていない。"
+        "en": "Now Ren writes “@Yui Where are you?” Ren was the target of Aki’s tweet and is now the author. Trace the new arrow. We reuse the same three accounts. Being mentioned together gave us no direct link between Ren and Yui. Ren’s own tweet gives us that link. Now return to the scale of the 3.11 research network.",
+        "ja": "今度はRenが「@Yui 今どこ？」と投稿した。さっき呼びかけられたRenが、今度は呼びかける側になる。2件目の@Yuiを押す。3人の点はそのままで、RenからYuiに矢印が1本増える。2人の間に線を引けるのは、この投稿があるから。ここで実際の3.11の研究に戻る。"
       },
-      "sources": [
-        {
-          "label": "The 311 Twitter Chronicles · 9",
-          "href": "https://docs.google.com/presentation/d/1_06RmaGwvSJVuIgKgoKgqNsZZMJBK1CkIFXCVMAJwYg/edit#slide=id.g11d516a1e5_0_111"
-        },
-        {
-          "label": "The 311 Twitter Chronicles · 10",
-          "href": "https://docs.google.com/presentation/d/1_06RmaGwvSJVuIgKgoKgqNsZZMJBK1CkIFXCVMAJwYg/edit#slide=id.g11d516a1e5_0_119"
-        },
-        {
-          "label": "The 311 Twitter Chronicles · 11",
-          "href": "https://docs.google.com/presentation/d/1_06RmaGwvSJVuIgKgoKgqNsZZMJBK1CkIFXCVMAJwYg/edit#slide=id.g11d516a1e5_0_131"
-        }
-      ]
+      "sources": []
     },
     {
       "id": "scale",

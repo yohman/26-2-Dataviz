@@ -283,3 +283,17 @@ test('A single edge CSV creates the playlist network and a Gephi export',()=>{
   assert.equal(parsePairs('Source,Target\nA,',d3).row,2);
   assert.equal(parsePairs('Source,Target\nA,A',d3).error,'pair');
 });
+
+test('Each fictional @mention adds one directed edge, with no link from co-mention alone',()=>{
+  const scenes=deck.slides.slice(15,18);
+  const triples=[[0,1],[0,2],[1,2]];
+  for(const [step,s] of scenes.entries()){
+    for(const ja of [false,true]){
+      const markup=renderWeek12(s,{ja});
+      assert.equal((markup.match(/<blockquote>/g)||[]).length,step===2?2:1);
+      assert.deepEqual([...markup.matchAll(/data-from="(\d+)" data-to="(\d+)"/g)].map(m=>m.slice(1).map(Number)),triples.slice(0,step+1));
+      assert.deepEqual([...markup.matchAll(/data-handle="(\d+)"[^>]*>@(\w+)/g)].map(m=>m[2]),['Ren','Yui','Yui'].slice(0,step+1));
+      assert.doesNotMatch(markup,/Obama|Sanders|PeaceCorps/i);
+    }
+  }
+});

@@ -94,8 +94,29 @@
 .week11-viewport :is(.nw-counts,.nw-neighborhoods,.nw-nhk,.nw-original,.nw-tag-pair) img {object-fit:contain;min-height:0;min-width:0}
 .nw-neighborhoods figure+figure {animation-delay:1.05s}
 .nw-original {display:grid;background:#fff;grid-template-rows:minmax(0,1fr) auto}
-.nw-original svg {min-height:0}
-.nw-triangle .nw-tag {stroke:white;stroke-width:7}
+/* Follow the ink from the author's name to the account they mention. */
+.nw-tweets {display:grid;grid-template-columns:47% 53%;grid-template-rows:minmax(0,1fr) auto;align-items:center;padding:5cqh 6cqw 6cqh}
+.nw-tweets .nw-speech {font-size:min(5.15cqw,9.4cqh);line-height:1.14;letter-spacing:-.045em}
+.nw-tweets small {display:block;font-size:min(1.55cqw,2.9cqh);letter-spacing:0;opacity:.6;margin-bottom:3cqh}
+.nw-tweets blockquote {margin:0;font-weight:500}
+.nw-tweets strong {display:block;font-weight:800;font-size:1.28em;letter-spacing:-.06em;margin-bottom:.14em}
+.nw-tweets button {font:inherit;letter-spacing:inherit;text-decoration:none}
+.nw-tweets button:is(:hover,:focus-visible,[aria-pressed=true]) {text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.12em}
+.nw-tweets>p {grid-column:1/-1;font-size:min(2.85cqw,5cqh);text-align:center;opacity:.73;padding-top:3cqh}
+.nw-tweets [data-person][aria-pressed=true] .nw-tag {fill:currentColor}
+.nw-tweets [data-edge]:has(+ [data-edge]) path {animation:none!important}
+.nw-two-edges [data-person="2"],.nw-two-edges [data-handle="1"],.nw-triangle blockquote+blockquote {animation:nw-arrive .5s both}
+.nw-triangle .nw-speech {font-size:min(4.25cqw,7.25cqh)}
+.nw-triangle blockquote+blockquote {margin-top:5cqh}
+@container (aspect-ratio < 1){
+  .nw-tweets {grid-template-columns:100%;grid-template-rows:auto minmax(0,1fr) auto;padding:5cqh 6cqw;gap:1.5cqh}
+  .nw-tweets .nw-speech {font-size:min(9.2cqw,6cqh);text-align:center}
+  .nw-tweets small {font-size:3.5cqw;margin-bottom:1.6cqh}
+  .nw-tweets>p {font-size:min(4.9cqw,3.6cqh);padding:0;text-wrap:balance}
+  .nw-triangle .nw-speech {display:grid;grid-template-columns:1fr 1fr;font-size:min(5.35cqw,4.7cqh);text-align:left;gap:1cqh}
+  .nw-triangle small {grid-column:1/-1}
+  .nw-triangle blockquote+blockquote {margin:0}
+}
 .nw-scale {display:grid;align-content:center;gap:7cqh;padding:0 7cqw;font:500 min(14cqw,26cqh)/1 var(--deck-serif);letter-spacing:-.055em}
 .nw-scale p {display:flex;align-items:baseline;gap:4cqw;animation:nw-pause .55s both}
 .nw-scale p+p {color:var(--red);animation-delay:.85s}

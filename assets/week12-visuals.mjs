@@ -12,13 +12,33 @@ const palette=['#b62b44','#26519a','#34715b','#a36b20','#794469'];
 const artPath='assets/images/week12/';
 const gephi='https://lite.gephi.org/?file='+encodeURIComponent('https://yohman.github.io/26-2-Dataviz/data/tokyo-metro.gexf');
 const picture=(src,alt='')=>`<img src="${artPath+src}" alt="${xml(alt)}">`;
-const plate=(body,title,box='0 0 1400 700')=>`<svg viewBox="${box}" role="group" aria-label="${xml(title)}">${body}</svg>`;
-function originalTriangle(j){
-  const nodes=[['obama-avatar',160,309,'@BarackObama'],['sanders-avatar',753,451,'@BernieSanders4'],['peacecorps',512,106,'@PeaceCorps']]
-    .map(([file,x,y,name],id)=>({id,x,y,name,r:82,size:28,color:'#201d19',
-      art:`<image href="${artPath+file}.png" x="-82" y="-82" width="164" height="164"/>`}));
-  const edges=[[0,2],[1,0],[1,2]].map(([a,b],i)=>({a,b,arrow:true,color:'#e3961a',width:7,delay:.45+i*.8}));
-  return network({nodes,edges,box:'915 610',title:j?'2件の投稿から3本の矢印':'Two tweets, three directed mentions'});
+// Each @handle in the text and its arrow share the same edge index.
+function tweetScene(id,j){
+  const t=(en,ja)=>j?ja:en;
+  const first=id==='one-edge',last=id==='triangle';
+  const tweets=[[first?posts[0].slice(0,2):posts[0],t('Are you OK?','大丈夫？')]];
+  if(last) tweets.push([[1,2],t('Where are you?','今どこ？')]);
+  const nodes=accounts.slice(0,first?2:3).map(([name],i)=>({
+    id:i,name,color:palette[i],r:48,size:43,x:i?577:102,
+    y:first||!i?312:i===1?105:519,above:i===1&&!first
+  }));
+  const edges=[];
+  const lines=tweets.map(([[a,...targets],message])=>{
+    const handles=targets.map(b=>{
+      const index=edges.push({a,b,arrow:true,color:palette[a],width:8})-1;
+      return `<button data-handle="${index}" style="color:${palette[b]}" aria-pressed="false"
+        aria-label="${nodes[a].name} → ${nodes[b].name}">@${nodes[b].name}</button>`;
+    });
+    return `<blockquote><strong style="color:${palette[a]}">${nodes[a].name}</strong>
+      <div>${handles.join(' ')}</div>${message}</blockquote>`;
+  }).join('');
+  edges.at(-1).delay=last ? .85 : .42;
+  const graph=network({nodes,edges,box:'690 650',title:edges.map(({a,b})=>nodes[a].name+' → '+nodes[b].name).join(', ')});
+  const caption=first?t('The arrow goes from the author to the @mention.','投稿者から、@で呼びかけた相手へ。'):
+    last?t('Two tweets. Three arrows.','投稿は2件。矢印は3本。'):
+    t('Is there a link between Ren and Yui?','RenとYuiの間にも線を引ける？');
+  return `<div class="nw-speech"><small>${t('Fictional tweets','架空のツイート')}</small>${lines}</div>
+    ${graph}<p>${caption}</p>`;
 }
 
 function example(id){
@@ -75,18 +95,7 @@ export function renderWeek12(s,{ja:j=false,seating}={}){
     head('8,815,519',t('tweets · March 11, 2011','件の投稿　2011年3月11日')):
     head('999,398',t('tweets · March 11, 14:47–15:47 JST','件の投稿　3月11日 14:47–15:47')))+
     picture('tweet-volume.png',t('Tweet volume peaks after the earthquake.','地震直後に投稿数が急増した。')),'nw-counts');
-  if(id==='one-edge'||id==='two-edges'){
-    const one=id==='one-edge';
-    const marks=one?[[388,82,165,32]]:[[21,84,189,31],[216,84,164,31]];
-    const box=one?'0 0 596 272':'0 0 602 356';
-    const post=one?'obama.png':'sanders.png';
-    const overlay=marks.map(([x,y,w,h],i)=>
-      `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="none" stroke="#db8c16" stroke-width="2.5" pathLength="1" class="nw-trace" style="animation-delay:${.6+i*.75}s"/>`).join('');
-    const author=one?'@BarackObama':'@BernieSanders4';
-    return wrap(plate(`<image href="${artPath+post}" width="100%" height="100%"/>${overlay}`,author+' · '+title,box)+
-      `<p>${t('Creating edges','線をつくる')}　·　${title}　·　2016</p>`,'nw-original');
-  }
-  if(id==='triangle')return wrap(originalTriangle(j),'nw-original');
+  if(['one-edge','two-edges','triangle'].includes(id))return wrap(tweetScene(id,j),'nw-tweets');
   if(id==='scale')return wrap(`<p>217,726 <span>${t('nodes','ノード')}</span></p><p>456,561 <span>${t('edges','エッジ')}</span></p>`);
   if(id==='tag-pair')return wrap(picture('bot-post.png','@zishin3255 · #earthquake #eqjp')+
     pair(['#earthquake','#eqjp']));
@@ -160,11 +169,17 @@ export function bindWeek12(slide,s,j=false,{seating,forward,initial,sync}={}){
       return;
     }
     const rows=root.querySelectorAll('[data-pair]');
+    const handles=root.querySelectorAll('[data-handle]');
     const graphs=[];
     function selection(n,edge,near){
       root.querySelectorAll('.nw-unreachable,.nw-hop').forEach(el=>el.classList.remove('nw-unreachable','nw-hop'));
       for(const el of root.querySelectorAll('[data-account]'))el.classList.toggle('found',el.dataset.account===n?.name);
 
+      handles.forEach((handle,i)=>{
+        const line=root.querySelector(`[data-edge="${i}"]`);
+        handle.setAttribute('aria-pressed',String(edge?.el===line));
+        handle.classList.toggle('nw-dim',line.classList.contains('nw-dim'));
+      });
       if(rows.length){
         rows.forEach((row,i)=>{
           const [a,b]=mentions[i];
@@ -181,6 +196,9 @@ export function bindWeek12(slide,s,j=false,{seating,forward,initial,sync}={}){
       }));
       const graph=graphs.at(-1);
     }
+    handles.forEach((handle,i)=>{
+      handle.onclick=()=>handle.getAttribute('aria-pressed')==='true'?graphs[0].clear():graphs[0].edge(i);
+    });
     rows.forEach((row,i)=>{
       row.onpointerenter=row.onfocus=row.onclick=()=>graphs[0].edge(i);
       row.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.stopPropagation();e.preventDefault();graphs[0].edge(i);}};
