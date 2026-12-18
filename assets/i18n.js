@@ -1,6 +1,12 @@
 // English remains in each HTML page for searchability and no-JavaScript fallback.
 // Add or revise Japanese copy here; weekly dynamic content lives in site.js.
 window.COURSE_TRANSLATIONS = { ja: {
+  'WEEK 12': '第12週',
+  'Network Visualization': 'ネットワークの可視化',
+  'The 3.11 Twitter Chronicles': '3.11をめぐるツイートの記録',
+  'Open Week 12 →': '第12週を開く →',
+  'Your network graph': '自分のネットワーク図',
+  'Choose a topic and submit your own network graph.': '好きなテーマで、自分のネットワーク図を作って提出しよう。',
   'WEEK 11': '第11週',
   'Maps and Spatial Thinking': '地図と空間的思考',
   'Cholera in London': 'ロンドンのコレラ',

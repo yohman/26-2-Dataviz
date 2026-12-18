@@ -103,51 +103,55 @@
 
 .agenda-page #week-8 .lecture-summary{font:600 clamp(3.2rem,5.5vw,5.5rem)/1 var(--serif);letter-spacing:-.045em}
 
-/* Week 11 home feature. */
-.cholera-splash {
-  display: grid;
-  position: relative;
-  isolation: isolate;
-  align-items: end;
-  min-height: clamp(28rem, 58vw, 44rem);
+/* Week 12 · The 3.11 Twitter Chronicles */
+.network-splash {
+  display: block;
   overflow: hidden;
-  background: #1c1715;
-  color: white;
   text-decoration: none;
+  color: var(--ink);
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
 }
-.cholera-splash img {
-  position: absolute;
-  z-index: -2;
-  inset: 0;
+.network-cover {
+  display: grid;
+  grid-template-columns: 45% 55%;
+  align-items: center;
+  min-height: clamp(29rem, 52vw, 45rem);
+}
+.network-cover img {
+  display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 55%;
+  height: auto;
+  mix-blend-mode: multiply;
+  pointer-events: none;
 }
-.cholera-splash::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background: linear-gradient(0deg, #191410f5, #191410aa 27%, #19141030 49%, transparent 72%);
-}
-.cholera-splash-copy { padding-block: 3rem clamp(2rem, 5vw, 4rem); }
-.cholera-splash .eyebrow { margin: 0 0 .75rem; color: #ffd9a6; }
-.cholera-splash h1 {
+.network-copy { position: relative; z-index: 1; padding-block: 2.5rem; }
+.network-copy .eyebrow { color: var(--playfair-crimson); margin: 0 0 1.45rem; }
+.network-copy h1 {
   margin: 0;
-  font: 500 clamp(2.85rem, 7.2vw, 7rem)/.98 var(--serif);
-  letter-spacing: -.055em;
-  text-wrap: balance;
+  font: 500 clamp(3rem, 7vw, 6.25rem)/.98 var(--serif);
+  letter-spacing: -.06em;
 }
-.cholera-splash-context { margin: .65rem 0 1.2rem; color: rgb(255 255 255 / 70%); font-size: clamp(1rem, 2.1vw, 1.6rem); }
-.cholera-splash:hover, .cholera-splash:focus-visible { color: white; }
-.cholera-splash:focus-visible { outline: 3px solid #ffd9a6; outline-offset: -5px; }
-.cholera-splash:hover #splash-link, .cholera-splash:focus-visible #splash-link { text-decoration: underline; text-underline-offset: .3em; }
-.cholera-splash-credit { margin-block: .7rem 0; color: var(--muted); font-size: .75rem; }
-.cholera-splash-credit a { color: inherit; text-underline-offset: .2em; }
-@media (max-width: 640px) {
-  .cholera-splash img { object-position: 49% center; }
-  .cholera-splash::before { background: linear-gradient(0deg, #191410fa, #191410bf 31%, #19141030 55%, transparent 80%); }
+.network-copy h1:lang(ja) {
+  font: 600 min(4.45vw, 3.9rem)/1.25 "Yu Mincho", "Hiragino Mincho ProN", serif;
+  letter-spacing: -.045em;
+  white-space: nowrap;
+}
+.network-context { margin: 1.1rem 0 2rem; color: #514c47; font: 400 clamp(1rem,1.65vw,1.45rem)/1.5 var(--sans); }
+.network-splash #splash-link { color: var(--playfair-crimson); font: 600 .95rem var(--sans); border-bottom: 1px solid; padding-bottom: .24em; }
+.network-splash:focus-visible { outline: 3px solid var(--playfair-crimson); outline-offset: -4px; }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .network-cover img { transition: transform 1s ease; }
+  .network-splash:hover img { transform: scale(1.04); }
+}
+@media (max-width: 720px) {
+  .network-cover { grid-template-columns: 100%; padding-top: 1rem; }
+  .network-cover img { grid-row: 1; width: min(95vw, 46vh); justify-self: center; }
+  .network-copy { padding: .6rem 0 2.5rem; }
+  .network-copy .eyebrow { margin-bottom: .7rem; }
+  .network-copy h1 { font-size: min(13vw, 4.5rem); }
+  .network-copy h1:lang(ja) { font-size: 9.1vw; }
+  .network-context { margin: .65rem 0 1.3rem; }
 }
 
 /* Network examples for the open-topic studio. */
