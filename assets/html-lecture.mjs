@@ -18,7 +18,7 @@ if(week===11||week===12){
  };
 }
 const releaseFiles={9:'09-studio-test-improve.md',10:'10-midterm-presentations.md',11:'11-maps-spatial-thinking.md',12:'12-networks-multiview.md'};
-const revisions={12:'length12',9:'midterm-prep-20261203',10:'midterm-ink-20261203',11:'snow-overlay-20261211'};
+const revisions={12:'explain12',9:'midterm-prep-20261203',10:'midterm-ink-20261203',11:'snow-overlay-20261211'};
 const allowedReturn=safeDeckReturn(params.get('return'),week);
 const returnParams=new URL(allowedReturn,location.href).searchParams;
 const preview=['127.0.0.1','localhost','[::1]'].includes(location.hostname)||params.has('p')||returnParams.has('p');
