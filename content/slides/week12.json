@@ -1005,12 +1005,12 @@
       "kind": "net-bottleneck",
       "annotationPage": 49,
       "title": {
-        "en": "Which street plays Mio’s role?",
-        "ja": "Mioの役割を果たす道は？"
+        "en": "Where do routes converge?",
+        "ja": "どの道に最短経路が集中する？"
       },
       "notes": {
-        "en": "Every pair of distinct nodes gets equal demand. Split ties among equally short routes and sum both directions of each segment. The most central segment carries 17.7% of modeled shortest paths in this extract. Is that plausible? Check railway crossings, missing links and the boundary before drawing conclusions about actual foot traffic.",
-        "ja": "全地点間の移動を同じ重みで扱い、最短経路が複数あれば均等に分ける。各区間は両方向を合計。最も集中する区間はこの範囲で17.7%。実際の人通りを論じる前に線路を渡る場所、地図の欠落、範囲の切り方を確かめよう。"
+        "en": "On the last map we started at the station. Now imagine walking between every pair of points on the map. Each pair counts equally. If several routes tie for shortest, split the credit among them. Line thickness shows each segment’s share, called edge betweenness. The circled stretch is only about 25 m long, yet it lies on 17.7% of modeled shortest paths. Ask how far you would have to walk between its two ends if it closed. Select Close this street to trace the 251 m detour. The endpoints are the two junctions A and B, not the station and campus. High betweenness and a long detour are different measures. Neither tells us how many people actually walk here.",
+        "ja": "前の地図では南柏駅から出発した。今度は地図上のすべての点の組み合わせで最短経路を調べる。各組の重みは同じで、最短経路が複数あれば重みを等分する。線の太さは各区間を通る割合（エッジ媒介中心性）。丸で囲んだ区間は約25 mなのに、最短経路の17.7%がここを通る。この区間が通行止めになったら、両端の交差点AとBを行き来するには何メートル歩く？「この道を通行止めにする」を押して251 mの迂回路をたどる。駅から大学までの距離とは別。最短経路が集中する度合いと迂回距離は別の指標で、どちらも実際の通行人数を示すものではない。"
       },
       "sources": [
         {

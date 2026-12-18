@@ -123,7 +123,7 @@ test('Every reveal grows one connected graph and the last wave adds the whole cl
 });
 
 import {project,films,aggregate,routes} from '../assets/week12-graph.mjs';
-import {walk,within,closure} from '../assets/week12-streets.mjs';
+import {walk,within,closure,bottleneck} from '../assets/week12-streets.mjs';
 test('The same data support the reveals, shortest paths and the cast projection',()=>{
   assert.deepEqual(aggregate(posts.slice(0,2)),[[0,1,2],[0,2,1]]);
   assert.deepEqual(routes(mentions,0,4),[[0,1,3,4],[0,2,3,4]]);
@@ -159,6 +159,12 @@ test('Betweenness is aligned with the two-way physical segments',()=>{
   assert.equal(streets.nodes.length,926);
   assert.equal(streets.edges.length,1183);
   assert.equal((100*peak).toFixed(1),'17.7');
+  const {index,length,alternate,share}=bottleneck();
+  assert.equal(share,peak);
+  assert.equal(Math.round(length),25);
+  assert.equal(Math.round(alternate.length),251);
+  assert.ok(!alternate.path.includes(index));
+  assert.equal(alternate.dist.get(streets.edges[index][1]),alternate.length);
 });
 
 import {room,ties,memberships} from '../assets/week12-room.mjs';

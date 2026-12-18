@@ -97,7 +97,7 @@ export function streetSlide(id,title,j){
     hops:t('Count each segment as one step.','どの区間も1歩として数える。'),
     meters:t('Add the lengths of the segments.','区間ごとの長さを足す。'),
     access:t('Walking from the station.','南柏駅から歩いて行ける範囲。'),
-    bottleneck:t('Thicker streets carry a larger share of shortest paths.','最短経路が集中する区間ほど太く描く。'),
+    bottleneck:t('Thicker lines show where more shortest paths overlap.','最短経路が多く重なる道ほど、線が太くなる。'),
     osmnx:t('From OpenStreetMap to a Python graph','OpenStreetMapからPythonのグラフへ')
   };
   const demo=id==='osmnx';
@@ -117,6 +117,7 @@ export function streetSlide(id,title,j){
       <button data-undo>${t('Undo','戻す')}</button>
       <button data-clear>${t('Reset','リセット')}</button>
     </div>`:''}
+    ${id==='bottleneck'?'<button data-detour></button>':''}
     ${demo?links:''}
     <output data-inspect aria-live="polite"></output></div>
     ${demo?`<pre><code><b>import</b> osmnx <b>as</b> ox
@@ -131,6 +132,85 @@ path = ox.routing.shortest_path(
 )</code></pre>`:'<div class="nw-map"></div>'}
     <a class="nw-attribution" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors · ODbL / OSMnx</a></section>`;
 }
+// Compare the two ends of the most central segment, independently of the campus trip.
+export function bottleneck(){
+  const index=loadScores.indexOf(Math.max(...loadScores));
+  const [origin,target,length,line]=edges[index];
+  const alternate=walk({origin,target,blocked:new Set([index])});
+  return {index,line,length,alternate,share:loadScores[index]};
+}
+
+function bindBottleneck(root,svg,j,clear){
+  const t=(a,b)=>j?b:a,find=q=>root.querySelector(q);
+  const {index,line,length,alternate,share}=bottleneck();
+  const heading=find('h1'),subtitle=find('header p'),button=find('[data-detour]');
+  const title=heading.textContent,caption=subtitle.textContent;
+  const result=find('[data-result]'),info=find('[data-inspect]');
+  const [a,b]=[line[0],line.at(-1)],x=(a[0]+b[0])/2,y=(a[1]+b[1])/2;
+  const metres=Math.round(length),detour=Math.round(alternate.length);
+  const overview=svg.getAttribute('viewBox').split(' ').map(Number);
+  const points=alternate.path.flatMap(i=>edges[i][3]);
+  const bounds=[0,1].map(k=>points.map(pt=>pt[k]));
+  const detail=bounds.map(values=>Math.min(...values)-29)
+    .concat(bounds.map(values=>Math.max(...values)-Math.min(...values)+58));
+  const ends=[a,b].map(([cx,cy],i)=>`<circle cx="${cx}" cy="${cy}" r="2.5"/>
+    <text x="${cx+5}" y="${cy+2}">${i?'B':'A'}</text>`).join('');
+  svg.insertAdjacentHTML('beforeend',`
+    <g class="street-focus">
+
+      <g transform="translate(${x} ${y})">
+        <circle r="69"/><path d="M50 -48l110 -110h120"/>
+        <text x="165" y="-183">${metres} m</text>
+      </g>
+      <path class="focus-line" d="${pathD(line)}"/>
+    </g>
+    <g class="street-detail">
+      <path class="closed" d="${pathD(line)}"/>
+      <path class="reroute" d="${trace(alternate)}" pathLength="1"/>
+      <path class="cross" transform="translate(${x} ${y})" d="M-3 -3L3 3M-3 3L3 -3"/>
+      ${ends}
+    </g>`);
+  let closed=false,frame;
+  function zoom(target){
+    cancelAnimationFrame(frame);
+    const from=svg.getAttribute('viewBox').split(' ').map(Number);
+    const start=performance.now(),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function move(now){
+      const f=reduce?1:Math.min(1,Math.max(0,now-start)/650);
+      const k=f*f*(3-2*f);
+      svg.setAttribute('viewBox',from.map((v,i)=>v+(target[i]-v)*k).join(' '));
+      if(f<1)frame=requestAnimationFrame(move);
+    }
+    move(start);
+  }
+  function show(){
+    root.classList.toggle('is-detour',closed);
+    heading.textContent=closed?t('What if it closes?','この道が通れなくなったら？'):title;
+    subtitle.textContent=closed?t('The same two junctions, A and B.','同じ交差点AとBの間を歩く。'):caption;
+    result.innerHTML=closed?
+      `<span class="direct-distance">${t('Direct','通常')}　${metres} m</span><strong>${detour} m</strong>${t('Shortest detour','最短の迂回路')}`:
+      `<strong>${(share*100).toFixed(1)}%</strong>${t('of all shortest paths use this '+metres+' m stretch.','の最短経路が、この'+metres+' mの区間を通る。')}`;
+    button.textContent=closed?t('← Reopen street','← 通行止めを解除'):t('Close this street →','この道を通行止めにする →');
+    info.textContent=closed?'':t('Edge betweenness','エッジ媒介中心性');
+    svg.setAttribute('aria-label',closed?t('A to B, '+detour+' m detour','AからBまでの迂回路、'+detour+' m'):title);
+  }
+  function toggle(){
+    clear(svg);
+    closed=!closed;
+    show();
+    zoom(closed?detail:overview);
+  }
+  button.onclick=toggle;
+  svg.addEventListener('click',e=>{
+    if(closed||e.target.closest('.street-focus')||e.target.closest('[data-segment]')?.dataset.segment===String(index)){
+      e.stopImmediatePropagation();
+      toggle();
+    }
+  },true);
+  show();
+  return ()=>cancelAnimationFrame(frame);
+}
+
 export function bindStreets(root,id,j){
   const t=(a,b)=>j?b:a,find=q=>root.querySelector(q);
   const field=find('.nw-map'),result=find('[data-result]'),output=find('[data-inspect]');
@@ -138,10 +218,8 @@ export function bindStreets(root,id,j){
   field.innerHTML=map(id,j);
   const svg=find('svg.campus'),segments=[...svg.querySelectorAll('[data-segment]')],dots=[...svg.querySelectorAll('[data-junction]')];
   if(!find('.road-tools')){
-    if(central){
-      result.innerHTML=`<strong>${(Math.max(...loadScores)*100).toFixed(1)}%</strong>${t('of shortest paths','の最短経路が通過')}`;
-      output.textContent=t('Edge betweenness · both directions','エッジ媒介中心性・両方向の合計');
-    }else result.textContent=t('Select a junction.','交差点を選んでみよう。');
+    if(central)output.textContent=t('Edge betweenness','エッジ媒介中心性');
+    else result.textContent=t('Select a junction.','交差点を選んでみよう。');
     const initial=output.textContent;
     let chosen;
     function pick(target){
@@ -160,11 +238,12 @@ export function bindStreets(root,id,j){
       });
       output.textContent=chosen?t(`${links.length} incident ends · ${neighbors.size} neighbors`,`接続端 ${links.length}本・隣の点 ${neighbors.size}個`):line?.textContent||initial;
     }
+    const dispose=central?bindBottleneck(root,svg,j,pick):undefined;
     svg.onclick=e=>pick(e.target);
     svg.onkeydown=e=>{
       if(['Enter',' ','Escape'].includes(e.key)){e.preventDefault();e.stopPropagation();pick(e.key==='Escape'?svg:e.target);}
     };
-    return;
+    return dispose;
   }
 
   const barriers=new Map(),history=[],baseline=walk({unit});

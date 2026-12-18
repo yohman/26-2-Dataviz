@@ -377,9 +377,9 @@
 .nw-bottleneck .nw-map [data-junction] {fill:#111d2d;stroke:#e4eced;stroke-width:1.6}
 .nw-bottleneck .nw-map [data-junction]:is(:hover,:focus-visible,[aria-pressed=true]) {fill:#ffd05a}
 .nw-street [data-inspect] {font-size:.72em}
-.nw [data-force]{appearance:none;background:transparent}
-.nw [data-force]::-webkit-slider-runnable-track {height:3px;background:#201d1940}
-.nw [data-force]::-webkit-slider-thumb {appearance:none;border-radius:50%;background:var(--red);width:2.65cqh;height:2.65cqh;margin-top:calc(1.5px - 1.325cqh)}
+.nw :is([data-force],[data-node-scale]){appearance:none;background:transparent}
+.nw :is([data-force],[data-node-scale])::-webkit-slider-runnable-track {height:3px;background:#201d1940}
+.nw :is([data-force],[data-node-scale])::-webkit-slider-thumb {appearance:none;border-radius:50%;background:var(--red);width:2.65cqh;height:2.65cqh;margin-top:calc(1.5px - 1.325cqh)}
 .nw-ranges label:nth-child(2) [data-force]::-webkit-slider-thumb {background:var(--blue)}
 .nw-ranges label:nth-child(3) [data-force]::-webkit-slider-thumb {background:#34715b}
 .nw .nw-ranges em {font:400 .68em 'DM Mono',monospace;color:var(--blue);float:right}
@@ -506,12 +506,15 @@
 .nw-room button[aria-pressed=true],.nw-room button:hover {color:var(--red);text-decoration:underline;text-underline-offset:.24em}
 .nw-room button[hidden] {display:none}
 .nw-room [data-definition] {color:var(--blue);font-size:min(1.7cqw,3.2cqh);font-weight:650}
-.room-size {margin:3cqh 0}
+.room-size {margin:2cqh 0 1cqh}
 .room-size span {color:var(--ink);font-weight:700}
 .room-force {position:relative;padding-right:3cqw}
 .room-force label {display:grid;align-items:center;grid-template-columns:33% 1fr 20%;padding:.9cqh 0;font-size:min(1.6cqw,3cqh)}
-.room-force input {width:100%;accent-color:var(--red);cursor:ew-resize;touch-action:none}
+.room-force input {width:100%;min-width:0;accent-color:var(--red);cursor:ew-resize;touch-action:none}
 .room-force em {font:400 .81em "DM Mono",monospace;text-align:right}
+.room-force label:first-child {color:var(--blue)}
+.nw-room .room-force [data-node-scale]::-webkit-slider-thumb {background:var(--blue)}
+.nw-room .room-force [data-node-scale] {accent-color:var(--blue)}
 .room-force button {position:absolute;top:0;right:0;font-size:2cqw;color:var(--ink)}
 .nw-room output {grid-column:1/-1;font-size:min(1.5cqw,2.6cqh);min-height:2.8em;color:var(--blue);text-wrap:pretty}
 .nw-room strong {display:block;font:500 min(7cqw,11cqh)/1.15 var(--deck-serif);color:var(--red)}
@@ -580,4 +583,26 @@
 @container (aspect-ratio < 1) {
   .nw-room:not(.graph-only) .room-caption {top:auto;bottom:.5cqh;left:5cqw}
   .nw-room:not(.graph-only) {padding-bottom:4cqh}
+}
+
+/* Keep the highlighted link above the other street segments. */
+.nw-bottleneck .nw-map .places circle {fill:#adc2d1}
+.nw-bottleneck .nw-map .street-focus {cursor:pointer}
+.nw-bottleneck .street-focus :is(circle,path) {fill:none;stroke:#ffd05a;stroke-width:7}
+.nw-bottleneck .street-focus circle {fill:#111d2db0}
+.nw-bottleneck .street-focus .focus-line {stroke-width:27}
+.nw-bottleneck .street-focus text {font-size:61px;stroke-width:16;fill:#ffd05a}
+.nw-bottleneck .street-detail,.nw-bottleneck.is-detour :is(.street-focus,.places,.units,.scale,.tracks,[data-junction]) {display:none}
+.nw-bottleneck.is-detour .nw-map [data-segment] {stroke:#52647a!important;stroke-width:.75!important;pointer-events:none}
+.nw-bottleneck.is-detour .street-detail {display:block}
+.nw-bottleneck.is-detour svg {cursor:zoom-out}
+.nw-bottleneck .street-detail .closed {stroke:#ff8776;stroke-width:1.5;stroke-dasharray:2 2}
+.nw-bottleneck .street-detail .cross {stroke:#ff8776;stroke-width:1.3}
+.nw-bottleneck .street-detail .reroute {stroke:#ffd05a;stroke-width:2.2}
+.nw-bottleneck .street-detail circle {stroke:#111d2d;stroke-width:.85;fill:#fff9e8}
+.nw-bottleneck .street-detail text {font-size:7px;font-weight:500;stroke-width:2}
+.nw-bottleneck .direct-distance {color:#ff9789}
+.nw-bottleneck [data-inspect] {opacity:.68}
+@media (prefers-reduced-motion:no-preference){
+ .nw-bottleneck.is-detour .reroute {stroke-dasharray:1;animation:nw-trace 1.25s .55s ease-in-out both}
 }

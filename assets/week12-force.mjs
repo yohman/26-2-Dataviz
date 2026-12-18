@@ -61,6 +61,11 @@ export function mountNetwork(svg,d3,onSelect=()=>{},pathFor=null){
     const r=+el.dataset.radius;
     return {el,id:+el.dataset.person,name:el.dataset.name,x,y,x0:x,y0:y,r,label:el.querySelector(':scope > text:not(.nw-first)')};
   });
+  // Keep the degree-based radii independent of the presentation scale.
+  const roomMarks=room?nodes.map(n=>({
+    node:n,base:n.r,offset:+n.label.getAttribute('y')-n.r,
+    circle:n.el.querySelector('.nw-mark circle'),count:n.el.querySelector('.nw-mark text')
+  })):null;
   const ids=new Map(nodes.map(n=>[n.id,n]));
   const labLength=room&&room.querySelector('[data-rule="group"][aria-pressed="true"]')?83:120;
   const links=Array.from(svg.querySelectorAll('[data-edge]'),el=>{
@@ -188,6 +193,24 @@ export function mountNetwork(svg,d3,onSelect=()=>{},pathFor=null){
     measure();
     simulation.force('collision').radius(simulation.force('collision').radius());
     draw();
+  }
+  function scaleNodes(factor){
+    if(!roomMarks)return;
+    // Update the live simulation in place so dragging this slider never resets
+    // a selection, restarts the link reveal or changes the underlying degrees.
+    const labelScale=Math.max(.8,Math.min(factor,1));
+    for(const {node:n,base,offset,circle,count} of roomMarks){
+      n.r=base*factor;
+      n.el.dataset.radius=n.r;
+      circle.setAttribute('r',n.r);
+      count?.setAttribute('transform','scale('+factor+')');
+      n.label.setAttribute('y',n.r+offset*labelScale);
+      n.label.style.fontSize=labelScale===1?'':(n.el.hasAttribute('data-category')?20:14)*labelScale+'px';
+      n.label.removeAttribute('textLength');
+    }
+    refresh();
+    if(motion)simulation.alpha(Math.max(simulation.alpha(),.4)).restart();
+    else {simulation.tick(24);draw();}
   }
   function filter(excluded=null){
     const visible=nodes.filter(n=>n.id!==excluded);
@@ -387,7 +410,7 @@ export function mountNetwork(svg,d3,onSelect=()=>{},pathFor=null){
   observer.observe(svg);
   document.fonts.ready.then(refresh);
   return {
-    tune,grow,
+    tune,grow,scaleNodes,
     rollCall:()=>focus(ids.get(1),null,true),
     guides(show){
       for(const g of guides)g.line.remove();

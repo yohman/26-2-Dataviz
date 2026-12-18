@@ -1,5 +1,5 @@
 import {givenNames} from './week12-class.mjs?v=room12';
-import {network,mountNetwork} from './week12-force.mjs?v=class12';
+import {network,mountNetwork} from './week12-force.mjs?v=corners12';
 // Load the instructor's untracked file only on the local Week 12 preview.
 // Public group links use the existing seating chart. Keep those names and seats when illustrating simulated relationships.
 let localClass=null;
@@ -129,10 +129,12 @@ export function roomSlide(id,title,j){
   ]:id==='springs'?[
     ['spring',t('Springs','ばね'),0,.65,.01,.28],['repulsion',t('Repulsion','斥力'),0,700,10,120],['gravity',t('Gravity','重力'),0,.22,.005,.075]
   ]:[];
-  const controls=ranges.length?`<div class="room-force">${ranges.map(([key,label,min,max,step,val])=>
+  const controls=`<div class="room-force">
+    <label>${t('Node size','点の大きさ')} <input type="range" data-node-scale min="30" max="160" step="5" value="${nodePercent}" aria-label="${t('Node size','点の大きさ')}" aria-valuetext="${nodePercent}%"><em>${nodePercent}%</em></label>
+    ${ranges.map(([key,label,min,max,step,val])=>
     `<label>${label} <input type="range" data-force="${key}" min="${min}" max="${max}" step="${step}" value="${val}"><em>${val}</em></label>`).join('')}
-    <button data-reset aria-label="${t('Reset forces','力を初期値に戻す')}">↺</button></div>`:
-    `<strong data-density></strong><button data-all aria-pressed="false"></button>`;
+    <button data-reset aria-label="${t('Reset node size and forces','点の大きさと力を初期値に戻す')}">↺</button></div>
+    ${ranges.length?'':'<strong data-density></strong><button data-all aria-pressed="false"></button>'}`;
   return `<section class="nw nw-room nw-${id}">
     <button type="button" class="room-expand" data-expand-graph aria-pressed="false" aria-label="${t('Full screen graph','グラフを全画面表示')}" title="${t('Full screen graph','グラフを全画面表示')}">
       <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
@@ -143,7 +145,7 @@ export function roomSlide(id,title,j){
     <nav aria-label="${t('Link people by','線の意味')}">${Object.entries(rules).map(([key,words])=>`<button data-rule="${key}">${words[+j]}</button>`).join('')}</nav>
     <div class="room-modes"><button data-mode="in"></button><button data-mode="out"></button><button data-mode="pairs">${t('Pairs','学生同士')}</button></div>
     <p data-definition></p>
-    <div class="room-size"><span>${t('Size','大きさ')}</span><button data-size="equal">${t('Equal','均一')}</button><button data-size="degree">${t('Degree','次数')}</button><button data-size="in">${t('In','入次数')}</button><button data-size="out">${t('Out','出次数')}</button></div>
+    <div class="room-size"><span>${t('Size by','基準')}</span><button data-size="equal">${t('Equal','均一')}</button><button data-size="degree">${t('Degree','次数')}</button><button data-size="in">${t('In','入次数')}</button><button data-size="out">${t('Out','出次数')}</button></div>
     ${controls}</div>
     <div class="nw-field"></div>
     <div class="room-caption"><span data-rule-name></span><small data-sample hidden></small></div>
@@ -151,6 +153,7 @@ export function roomSlide(id,title,j){
   </section>`;
 }
 
+let nodePercent=100;
 let rule='group',mode='in',size='in',selected=null,positions;
 export function bindRoom(root,id,j,seating){
   const t=(a,b)=>j?b:a;
@@ -253,6 +256,7 @@ export function bindRoom(root,id,j,seating){
       if(directed)lineEls.forEach((el,i)=>el.style.color=n&&edges[i].a===n.id?'#b62b44':'#254f96');
     };
     graph=mountNetwork(svg,d3,inspect);
+    if(nodePercent!==100)graph.scaleNodes(nodePercent/100);
     if(inputs.length)tune();
     else graph.tune({gravity:.22,scalingRatio:.55});
     if(all&&!directed)graph.guides(true);
@@ -278,11 +282,30 @@ export function bindRoom(root,id,j,seating){
     size=b.dataset.size;
     all=false;draw();
   };
+  const scaleInput=find('[data-node-scale]');
+  const scaleNodes=()=>{
+    nodePercent=+scaleInput.value;
+    scaleInput.nextElementSibling.textContent=nodePercent+'%';
+    scaleInput.setAttribute('aria-valuetext',nodePercent+'%');
+    graph?.scaleNodes(nodePercent/100);
+  };
+  scaleInput.oninput=scaleNodes;
   for(const input of inputs){
     input.oninput=()=>{input.nextElementSibling.textContent=input.value;tune();};
-    input.addEventListener('touchstart',e=>e.stopPropagation(),{passive:true});
   }
-  if(inputs.length)find('[data-reset]').onclick=()=>inputs.forEach(el=>{el.value=el.defaultValue;el.oninput();});
+  for(const input of [scaleInput,...inputs]){
+    input.addEventListener('touchstart',e=>e.stopPropagation(),{passive:true});
+    input.onpointerup=()=>input.blur();
+  }
+  find('[data-reset]').onclick=()=>{
+    scaleInput.value=100;
+    scaleNodes();
+    for(const input of inputs){
+      input.value=input.defaultValue;
+      input.nextElementSibling.textContent=input.value;
+    }
+    if(inputs.length)tune();
+  };
   if(id==='density')find('[data-all]').onclick=()=>{
     all=!all;graph?.guides(all);
     find('[data-all]').setAttribute('aria-pressed',all);

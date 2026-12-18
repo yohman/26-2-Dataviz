@@ -3,7 +3,7 @@ import {renderWeek8,bindWeek8} from './week08-visuals.mjs?v=marker-20261120';
 import {renderWeek9,bindWeek9} from './week09-visuals.mjs?v=w9-seating-en-20261127';
 import {renderWeek10} from './week10-visuals.mjs?v=midterm-ink-20261203';
 import {renderWeek11} from './week11-visuals.mjs?v=w11-earthquake-downloads';
-import {renderWeek12,bindWeek12} from './week12-visuals.mjs?v=pace12';
+import {renderWeek12,bindWeek12} from './week12-visuals.mjs?v=corners12';
 const $=s=>document.querySelector(s),params=new URLSearchParams(location.search),stage=$('[data-stage]'),surface=$('[data-surface]'),slide=$('[data-slide]'),viewer=$('.html-deck');
 const requestedWeek=Number(params.get('week')),week=[8,9,10,11,12].includes(requestedWeek)?requestedWeek:7;
 if(week===11||week===12){
@@ -18,7 +18,7 @@ if(week===11||week===12){
  };
 }
 const releaseFiles={9:'09-studio-test-improve.md',10:'10-midterm-presentations.md',11:'11-maps-spatial-thinking.md',12:'12-networks-multiview.md'};
-const revisions={12:'class12',9:'midterm-prep-20261203',10:'midterm-ink-20261203',11:'snow-overlay-20261211'};
+const revisions={12:'corners12',9:'midterm-prep-20261203',10:'midterm-ink-20261203',11:'snow-overlay-20261211'};
 const allowedReturn=safeDeckReturn(params.get('return'),week);
 const returnParams=new URL(allowedReturn,location.href).searchParams;
 const preview=['127.0.0.1','localhost','[::1]'].includes(location.hostname)||params.has('p')||returnParams.has('p');
@@ -163,7 +163,7 @@ async function start(){
   const load=async url=>{const response=await fetch(url,{cache:'no-cache'});if(!response.ok)throw new Error('Unavailable');return response.json();};
   [deck,data,seating]=await Promise.all([load(revisions[week]?`${path}?v=${revisions[week]}`:path),week<9?load('data/week07-examples.json?v=20261112'):null,week===9||week===12?load('data/week09-seating.json?v=group17-20261127').catch(()=>null):null]);
   if(week===12&&seating&&['localhost','127.0.0.1','[::1]'].includes(location.hostname)){
-    const {prepareRoom}=await import('./week12-room.mjs?v=class12');
+    const {prepareRoom}=await import('./week12-room.mjs?v=corners12');
     await prepareRoom();
   }
   if(week===9)for(const item of deck.slides.filter((item,i)=>item.image&&((i>0&&i<7)||item.kind==='studio-opening'))){
