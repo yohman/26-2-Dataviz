@@ -54,6 +54,7 @@ results_label_ja: GEXFをダウンロード
 
 ## Activity 1 Materials
 
+- [NetGraph Studio（Moriumiコーナー）](https://novelsavage.github.io/network-graph-studio/) {reference}
 - [Playlists · Sample connections](data/week12-playlists.csv) {data}
 - [Minami-Kashiwa to Reitaku University · Colab](https://colab.research.google.com/github/yohman/26-2-Dataviz/blob/main/data/week12-streets.ipynb) {reference}
 - [Minami-Kashiwa to Reitaku University · Python notebook](data/week12-streets.ipynb) {data}
