@@ -13,8 +13,8 @@ learn: Create a network graph on any topic you choose.
 learn_ja: 好きなテーマでネットワーク図を作ります。
 schedule: |Connections|Kevin Bacon, 3.11 Twitter and graph theory;|Moriumi’s Corner|Network visualization tools;|Studio|Make a network graph on any topic
 schedule_ja: |つながり|ケヴィン・ベーコンから3.11のTwitter、グラフ理論へ;|モリウミのコーナー|ネットワークを描くツール;|制作|好きなテーマでネットワーク図を作る
-homework: Submit your own network graph on any topic. You can refine the one you started in class.
-homework_ja: 好きなテーマで、各自が作ったネットワーク図を提出してください。授業で作り始めた図を仕上げても構いません。
+homework: Submit your own network graph on any topic. Collect your own data or use an existing dataset. You can refine the graph you started in class.
+homework_ja: 好きなテーマで、各自が作ったネットワーク図を提出してください。データは自分で集めても、既存のものを使ってもOK。授業で作り始めた図を仕上げても構いません。
 requirements: Upload one image. Label what the nodes and edges represent.;Credit your data source or describe how you collected the data.;Write two sentences. What question did you ask? What connection or pattern did you find?
 requirements_ja: 点と線の意味を明記した画像を1枚提出する。;データの出典、または自分で集めた方法を記す。;どんな問いを立てたか、どんなつながりやパターンが見えたかを各1文で書く。
 challenge: Your network graph
@@ -33,8 +33,8 @@ image: assets/images/week12/bacon.png
 ### Activity 1
 title: Make a network graph on any topic.
 title_ja: 好きなテーマでつながりを描こう。
-text: Choose what your dots and lines mean. Try your own data or start with Tokyo Metro in Gephi Lite.
-text_ja: 点と線の意味を決めて、ネットワーク図を1枚作ろう。自分のデータでも、Gephi Liteで開ける東京メトロの例でもOK。
+text: Choose what your dots and lines mean. Collect your own data, use an existing dataset or try Tokyo Metro in Gephi Lite.
+text_ja: 点と線の意味を決めて、ネットワーク図を1枚作ろう。データを自分で集めても、東京メトロの例など既存のデータを使ってもOK。
 steps:
 - Open Tokyo Metro in Gephi Lite. Each dot is a station. A line connects adjacent stations.
 - Select Layout → ForceAtlas2 → Start. Press Stop when the stations spread out.
@@ -54,6 +54,7 @@ results_label_ja: GEXFをダウンロード
 
 ## Activity 1 Materials
 
+- [Playlists · Sample connections](data/week12-playlists.csv) {data}
 - [Minami-Kashiwa to Reitaku University · Colab](https://colab.research.google.com/github/yohman/26-2-Dataviz/blob/main/data/week12-streets.ipynb) {reference}
 - [Minami-Kashiwa to Reitaku University · Python notebook](data/week12-streets.ipynb) {data}
 

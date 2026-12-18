@@ -265,3 +265,21 @@ test('One open-topic studio, one downloadable Metro network and individual netwo
   assert.match(agenda,/Submit your own network graph/);
   assert.doesNotMatch(agenda,/Sora|midterm|alternative view|OSMnx/);
 });
+
+import {playlist,parsePairs} from '../assets/week12-csv.mjs';
+import d3 from '../voices/vendor/d3.min.js';
+test('A single edge CSV creates the playlist network and a Gephi export',()=>{
+  assert.equal(read('data/week12-playlists.csv'),playlist);
+  assert.ok(agenda.includes('(data/week12-playlists.csv) {data}'));
+  assert.equal(deck.slides.at(-2).id,'your-data');
+  const {names,links}=parsePairs(playlist,d3);
+  assert.equal(names.length,7);
+  assert.equal(links.length,6);
+  assert.equal(links.filter(p=>p.includes(names.indexOf('Vaundy'))).length,3);
+  const demo=parsePairs('\uFEFFSource,Target\r\n"Fox, A",藤井風\r\n藤井風,"Fox, A"\r\n',d3);
+  assert.deepEqual(demo.names,['Fox, A','藤井風']);
+  assert.deepEqual(demo.links,[[0,1]]);
+  assert.equal(parsePairs('A,B',d3).error,'header');
+  assert.equal(parsePairs('Source,Target\nA,',d3).row,2);
+  assert.equal(parsePairs('Source,Target\nA,A',d3).error,'pair');
+});

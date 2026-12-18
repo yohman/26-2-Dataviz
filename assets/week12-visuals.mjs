@@ -6,6 +6,7 @@ import {theory,bindTheory} from './week12-theory.mjs?v=focus12';
 import {accounts,posts,mentions,xml} from './week12-graph.mjs?v=force12';
 
 import {network,mountNetwork} from './week12-force.mjs?v=room12';
+import {csvMarkup,bindCSV} from './week12-csv.mjs?v=csv12';
 import {playground,playgroundMarkup} from './week12-playground.mjs?v=room12';
 const palette=['#b62b44','#26519a','#34715b','#a36b20','#794469'];
 const artPath='assets/images/week12/';
@@ -121,13 +122,14 @@ export function renderWeek12(s,{ja:j=false,seating}={}){
     <a target="_blank" rel="noopener" href="${gephi}">${t('Open in Gephi Lite','Gephi Liteで開く')} ↗</a>
     <a download href="data/tokyo-metro.gexf">GEXF ↓</a></div>
     ${picture('tokyo-metro.svg',t('Adjacent stations on nine Tokyo Metro lines','東京メトロ9路線の隣り合う駅を結ぶネットワーク図'))}`,'nw-lab');
-  if(id==='studio')return wrap(`<div class="nw-rule"></div>${head(title,t('Any topic. Any tool.','テーマもツールも自由。'))}`);
+  if(id==='your-data')return wrap(csvMarkup(title,j));
+  if(id==='studio')return wrap(`<div class="nw-rule"></div>${head(title,t('Any topic. Any tool.<br>Collect your own data or use an existing dataset.','テーマもツールも自由。<br>データは自分で集めても、既存のものを使ってもOK。'))}`);
   if(id==='brief'){
     const steps=j?['Layout → ForceAtlas2 → Start。駅が広がったら Stop。','大手町をクリック。隣の駅はいくつ？','Workspace → Export image で画像を保存する。']:['Layout → ForceAtlas2 → Start. Press Stop when the stations spread out.','Click 大手町. How many stations are one stop away?','Workspace → Export image.'];
     return wrap(head(title,t('One dot per station. One line between adjacent stops.','点は駅。線は隣り合う駅どうしのつながり。'))+`<ol>${steps.map((text,i)=>`<li><b>0${i+1}</b><span>${text}</span></li>`).join('')}</ol>`);
   }
   if(id==='sketch')return wrap(playgroundMarkup(title,j));
-  if(id==='homework')return wrap(`<div class="nw-folio"><b>1</b><i></i><b>2</b></div><div>${head(j?'ネットワーク図1枚、<br>説明2文。':'One network.<br>Two sentences.')}<p>${t('Submit your own graph on any topic. Label the nodes and edges. Credit your data source.','好きなテーマで各自1枚。点と線の意味と、データの出典や集め方を明記する。')}</p><p>${t('What did you ask? What pattern did you find?','どんな問いを立てた？　どんなつながりが見えた？')}</p><a href="homework-submit.html?week=12" target="_blank" rel="noopener">${t('Submit your network','ネットワーク図を提出する')} ↗</a></div>`);
+  if(id==='homework')return wrap(`<div class="nw-folio"><b>1</b><i></i><b>2</b></div><div>${head(j?'ネットワーク図1枚、<br>説明2文。':'One network.<br>Two sentences.')}<p>${t('Use your own data or an existing dataset. Label the nodes and edges. Say how you collected the data or cite your source.','自分で集めたデータでも、既存のデータでもOK。点と線の意味と、データの集め方や出典を明記する。')}</p><p>${t('What did you ask? What pattern did you find?','どんな問いを立てた？　どんなつながりが見えた？')}</p><a href="homework-submit.html?week=12" target="_blank" rel="noopener">${t('Submit your network','ネットワーク図を提出する')} ↗</a></div>`);
   throw new Error('Unknown Week 12 slide: '+id);
 }
 
@@ -149,6 +151,10 @@ export function bindWeek12(slide,s,j=false,{seating,forward,initial,sync}={}){
   import('../voices/vendor/d3.min.js').then(()=>{
     if(!root.isConnected)return;
     const d3=globalThis.d3;
+    if(s.id==='your-data'){
+      dispose=bindCSV(root,d3,j);
+      return;
+    }
     if(s.id==='sketch'){
       dispose=playground(root,d3,j);
       return;

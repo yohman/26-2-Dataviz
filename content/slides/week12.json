@@ -145,6 +145,13 @@
       }
     },
     {
+      "id": "your-data",
+      "label": {
+        "en": "CSV → Network",
+        "ja": "CSVからネットワーク図へ"
+      }
+    },
+    {
       "id": "homework",
       "label": {
         "en": "One network. Two sentences.",
@@ -1131,6 +1138,20 @@
       },
       "sources": [],
       "annotationPage": 32
+    },
+    {
+      "id": "your-data",
+      "kind": "net-your-data",
+      "title": {
+        "en": "Who’s on repeat?",
+        "ja": "みんな、何聴いてる？"
+      },
+      "notes": {
+        "en": "Here are three fictional listeners. Ask friends for two artists each and use nicknames. In Sheets or Excel, put Source and Target in the first row. Write one listener and one artist per row. Save as CSV (UTF-8) and choose Open CSV here. One file is enough. Each distinct name becomes a node. Each distinct pair becomes an undirected edge. Use consistent spelling. Click a row to trace it. Which artist connects all three? Change Yui’s Vaundy to Ado. What changes? Download GEXF and choose Open a local file in Gephi Lite to refine the graph. The example is optional. You can use any topic.",
+        "ja": "例の3人は架空です。友だちによく聴くアーティストを2組ずつ聞き、名前はニックネームにします。スプレッドシートやExcelの1行目に Source と Target と書き、1行に1人と1組を入力。CSV（UTF-8）で保存し、このスライドで「CSVを開く」を選びます。ファイルは1つで十分。同じ名前は一つの点、同じペアは向きのない1本の線にまとまるので、表記をそろえましょう。行をクリックして線を確認。3人をつなぐのは誰？ YuiのVaundyをAdoに変えるとどうなる？ GEXFを保存してGephi Liteの「Open a local file」で開けば、配置も調整できます。テーマは自由です。"
+      },
+      "sources": [],
+      "annotationPage": 50
     },
     {
       "id": "homework",

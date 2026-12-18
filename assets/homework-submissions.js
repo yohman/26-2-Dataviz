@@ -73,7 +73,7 @@
   if(week===12) {
     label(document.querySelector('main h1'),'ネットワーク図を提出する','Submit your network graph');
     const hint=document.querySelector('#homework-week-note');
-    label(hint,'テーマは自由。授業で作った図を仕上げても構いません。各自で1枚提出してください。','Choose any topic. You can finish your class graph. Submit one image individually.');
+    label(hint,'テーマは自由。自分で集めたデータでも既存のデータでもOK。授業で作った図を仕上げても構いません。各自で1枚提出してください。','Use data you collected or an existing dataset on any topic. You may finish your class graph. Submit one image individually.');
     hint.hidden=false;
     label(form.elements.description.labels[0],'どんな問いを立てたか、図からどんなつながりやパターンが見えたかを各1文で書いてください。','Write two sentences. What question did you ask? What connection or pattern did you find?');
     form.elements.description.rows=3;

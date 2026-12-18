@@ -229,6 +229,7 @@ function activityTabs(week, sharedMaterials = '', returnTo = `agenda.html#week-$
   const resultsHref = safeResourceHref(activity.results_link);
   if (week.activities.length === 1 && href.startsWith('https://lite.gephi.org/') && resultsHref === 'data/tokyo-metro.gexf') {
     const text = field => escapeHtml(copy(activity[field], activity[field + '_ja']));
+    const csv = safeResourceHref(activity.materials?.find(m => m.href.endsWith('.csv') && m.type === 'data')?.href);
     const colab = safeResourceHref(activity.materials?.find(m => m.href.startsWith('https://colab.research.google.com/'))?.href);
     const notebook = safeResourceHref(activity.materials?.find(m => m.href.endsWith('.ipynb') && m.type === 'data')?.href);
     return `<article class="assignment-card assignment-card--in-class activity-panel metro-sample" id="week-${week.week}-activity-${activity.number}">
@@ -239,6 +240,14 @@ function activityTabs(week, sharedMaterials = '', returnTo = `agenda.html#week-$
       <details class="network-tutorial"><summary>${copy('Gephi Lite · Quick start','Gephi Lite の使い方')}</summary>
       <ol class="activity-steps">${copy(activity.steps,activity.steps_ja).map(step=>`<li>${escapeHtml(step)}</li>`).join('')}</ol>
       <p>${copy('Opening the download manually? In Gephi Lite, choose Open a local file → Select a local file → tokyo-metro.gexf → Open.', '手動で読み込む場合は、Gephi Lite で Open a local file → Select a local file → tokyo-metro.gexf → Open。')}</p></details>
+      ${csv ? `<section class="street-sample">
+        <strong>${copy('Collect your own data','自分でデータを集める')}</strong>
+        <p>${copy('Try asking friends which artists they listen to. In Sheets or Excel, name two columns Source and Target. Enter one nickname and one artist per row. Save as CSV and open it on the slide.','友だちによく聴くアーティストを聞いてみよう。スプレッドシートやExcelで列名を Source と Target にし、1行にニックネームとアーティスト名を1組ずつ記入。CSVで保存し、スライドで開こう。')}</p>
+        <div class="activity-actions">
+          <a class="inline-resource" href="lecture.html?week=12&amp;slide=your-data">${copy('CSV → Network graph','CSVから図を作る')} ↗</a>
+          <a class="inline-resource" href="${escapeHtml(csv)}" download>${copy('Sample CSV','CSVの例')} ↓</a>
+        </div>
+      </section>` : ''}
       ${colab && notebook ? `<section class="street-sample">
         <strong>${copy('Minami-Kashiwa Station → Reitaku University','南柏駅 → 麗澤大学')}</strong>
         <p>${copy('If one footpath closes, how much farther do you walk?','歩道が1本通れなくなると、何メートル遠回りになる？')}</p>

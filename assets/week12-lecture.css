@@ -647,3 +647,33 @@
 @media (prefers-reduced-motion:no-preference){
  .nw-bottleneck.is-detour .reroute {stroke-dasharray:1;animation:nw-trace 1.25s .55s ease-in-out both}
 }
+
+/* An edge list and the network it draws. */
+.nw-your-data {display:grid;grid-template-columns:39% minmax(0,1fr);gap:3cqw;align-items:center;padding:4cqh 3cqw 4cqh 5cqw}
+.nw-your-data aside {min-width:0;max-height:92cqh;overflow:auto}
+.week11-viewport .nw-your-data h1 {font-size:min(3.65cqw,6.7cqh);line-height:1.14;text-wrap:balance}
+.nw-your-data p {font-size:min(1.68cqw,3cqh);opacity:.72;margin:1.6cqh 0 4cqh;text-wrap:pretty}
+.nw-your-data label,.nw-your-data output,.nw-your-data small {font-size:min(1.35cqw,2.4cqh)}
+.nw-your-data label span,.nw-your-data output {color:var(--blue)}
+.nw-your-data label span:last-child {color:var(--red)}
+.nw-your-data textarea {display:block;width:100%;resize:none;border:solid #201d1940;border-width:1px 0;background:none;color:inherit;font:400 min(1.8cqw,3.25cqh)/1.42 'DM Mono',monospace;padding:1.4cqh 0;margin:1cqh 0 2cqh;box-sizing:content-box;white-space:pre}
+.nw-your-data textarea:focus {outline:0;border-color:var(--blue)}
+.nw-your-data textarea::first-line {color:#725c37}
+.nw-your-data aside div,.nw-your-data footer {display:flex;gap:1.35em;align-items:center;font-size:min(1.43cqw,2.5cqh)}
+.nw-your-data :is(button,a) {font-size:inherit}
+.nw-your-data [data-reset-csv],.nw-your-data small {color:#625b53}
+.nw-your-data small {display:block;margin-top:2.4cqh}
+.nw-your-data section {display:grid;grid-template-rows:auto minmax(0,1fr) auto;justify-items:center;align-self:stretch;min-height:0;padding:3.5cqh 0}
+.nw-your-data output {font:400 min(1.6cqw,2.8cqh) 'DM Mono',monospace;text-align:center}
+.nw-your-data .nw-draft {width:100%}
+.nw-your-data .nw-tag {font-weight:400}
+@container (aspect-ratio < 1) {
+  .nw-your-data {grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);gap:2cqh;padding:3cqh 6cqw}
+  .nw-your-data aside {max-height:54cqh}
+  .week11-viewport .nw-your-data h1 {font-size:min(7.6cqw,5cqh)}
+  .nw-your-data p {font-size:min(4cqw,2.2cqh);margin:1cqh 0 1.5cqh}
+  .nw-your-data textarea {font-size:16px;height:19cqh;padding:.4cqh 0;margin:.5cqh 0 1cqh;line-height:1.25}
+  .nw-your-data :is(aside div,footer,output,small,label) {font-size:min(3.65cqw,2cqh)}
+  .nw-your-data small {margin-top:1cqh}
+  .nw-your-data section {padding:0}
+}
