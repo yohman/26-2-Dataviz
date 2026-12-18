@@ -67,6 +67,6 @@ text_ja: ブラウザでネットワーク図を作り、点を一つミュー�
 link: https://novelsavage.github.io/network-graph-studio/
 link_label: Open NetGraph Studio ↗
 link_label_ja: NetGraph Studioを開く ↗
-file: https://github.com/yohman/26-2-Dataviz/pull/1
-file_label: Moriumi’s contribution on GitHub ↗
-file_label_ja: モリウミのプルリクエスト（GitHub） ↗
+file:
+file_label:
+file_label_ja:
