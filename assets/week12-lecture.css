@@ -538,6 +538,7 @@
 .room-size {font-size:.92em;gap:.3em .8em}
 .room-size span {color:var(--ink);font-weight:700}
 .room-force {position:relative;display:grid;gap:.48em;margin-top:1.15em;padding-top:1em;border-top:1px solid #201d1930}
+.nw-springs:not(.graph-only) .room-force {row-gap:.28em;margin-top:.85em;padding-top:.7em}
 .room-force label {display:grid;grid-template-columns:1fr auto;align-items:center;cursor:pointer}
 .room-force span,.room-force em {grid-row:1}
 .room-force em {grid-column:2;font:400 .85em "DM Mono",monospace;text-align:right}

@@ -182,6 +182,8 @@ export function mountNetwork(svg,d3,onSelect=()=>{},pathFor=null){
         simulation.force('y').strength(values.gravity);
       }
       if('repulsion' in values)simulation.force('charge').strength(-values.repulsion);
+      // Scale the original rest length without changing spring stiffness or node radii.
+      if('length' in values)spring.distance(l=>l.distance*values.length/100);
       if('spring' in values)spring.strength(l=>values.spring/Math.max(1,Math.min(degrees.get(l.source),degrees.get(l.target))/3));
     }
     simulation.alpha(.94);

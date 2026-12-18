@@ -297,3 +297,15 @@ test('Each fictional @mention adds one directed edge, with no link from co-menti
     }
   }
 });
+
+test('Our class exposes edge length independently of spring strength in both languages',()=>{
+  const slide=deck.slides.find(s=>s.id==='springs');
+  for(const ja of [false,true]){
+    const html=renderWeek12(slide,{ja});
+    const length=html.match(/<input [^>]*data-force="length"[^>]*>/)[0];
+    assert.ok(length.includes(ja?'線の長さ':'Edge length'));
+    assert.match(length,/value="100" aria-valuetext="100%"/);
+    assert.match(html,/data-force="spring"/);
+    assert.match(html,/data-node-scale/);
+  }
+});

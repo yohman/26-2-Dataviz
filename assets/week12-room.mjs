@@ -1,5 +1,5 @@
 import {givenNames} from './week12-class.mjs?v=room12';
-import {network,mountNetwork} from './week12-force.mjs?v=corners12';
+import {network,mountNetwork} from './week12-force.mjs?v=length12';
 // Load the instructor's untracked file only on the local Week 12 preview.
 // Public group links use the existing seating chart. Keep those names and seats when illustrating simulated relationships.
 let localClass=null;
@@ -127,12 +127,13 @@ export function roomSlide(id,title,j){
   const ranges=id==='atlas'?[
     ['scalingRatio',t('Repulsion','斥力'),.15,1.6,.05,.55],['gravity',t('Gravity','重力'),0,1,.01,.22]
   ]:id==='springs'?[
-    ['spring',t('Springs','ばね'),0,.65,.01,.28],['repulsion',t('Repulsion','斥力'),0,700,10,120],['gravity',t('Gravity','重力'),0,.22,.005,.075]
+    ['length',t('Edge length','線の長さ'),15,260,5,100,'%'],
+    ['spring',t('Spring strength','ばねの強さ'),0,.65,.01,.28],['repulsion',t('Repulsion','斥力'),0,700,10,120],['gravity',t('Gravity','重力'),0,.22,.005,.075]
   ]:[];
   const controls=`<div class="room-force">
     <label><span>${t('Node size','点の大きさ')}</span> <input type="range" data-node-scale min="30" max="160" step="5" value="${nodePercent}" aria-label="${t('Node size','点の大きさ')}" aria-valuetext="${nodePercent}%"><em>${nodePercent}%</em></label>
-    ${ranges.map(([key,label,min,max,step,val])=>
-    `<label><span>${label}</span> <input type="range" aria-label="${label}" data-force="${key}" min="${min}" max="${max}" step="${step}" value="${val}"><em>${val}</em></label>`).join('')}
+    ${ranges.map(([key,label,min,max,step,val,unit=''])=>
+    `<label><span>${label}</span> <input type="range" aria-label="${label}" data-force="${key}" min="${min}" max="${max}" step="${step}" value="${val}"${unit?` aria-valuetext="${val}${unit}"`:''}><em>${val}${unit}</em></label>`).join('')}
     <button data-reset aria-label="${t('Reset node size and forces','点の大きさと力を初期値に戻す')}">↺</button></div>
     ${ranges.length?'':'<strong data-density></strong><button data-all aria-pressed="false"></button>'}`;
   return `<section class="nw nw-room nw-${id}">
@@ -294,8 +295,14 @@ export function bindRoom(root,id,j,seating){
     graph?.scaleNodes(nodePercent/100);
   };
   scaleInput.oninput=scaleNodes;
+  function showForce(input){
+    const percent=input.dataset.force==='length';
+    const text=input.value+(percent?'%':'');
+    input.nextElementSibling.textContent=text;
+    if(percent)input.setAttribute('aria-valuetext',text);
+  }
   for(const input of inputs){
-    input.oninput=()=>{input.nextElementSibling.textContent=input.value;tune();};
+    input.oninput=()=>{showForce(input);tune();};
   }
   for(const input of [scaleInput,...inputs]){
     input.addEventListener('touchstart',e=>e.stopPropagation(),{passive:true});
@@ -306,7 +313,7 @@ export function bindRoom(root,id,j,seating){
     scaleNodes();
     for(const input of inputs){
       input.value=input.defaultValue;
-      input.nextElementSibling.textContent=input.value;
+      showForce(input);
     }
     if(inputs.length)tune();
   };
