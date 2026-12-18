@@ -151,6 +151,7 @@
 }
 
 /* Network examples for the open-topic studio. */
+#week-12 .activity-tabs-card {scroll-margin-top:90px}
 .metro-sample h4 {text-wrap:balance}
 .metro-sample .activity-actions {display:grid;grid-template-columns:1fr auto;align-items:center;gap:.75rem;margin:1.2rem 0}
 .metro-sample .activity-actions a:first-child {display:flex;flex-direction:column;align-items:start;gap:.6rem}

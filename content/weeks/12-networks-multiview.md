@@ -19,8 +19,8 @@ requirements: Upload one image. Label what the nodes and edges represent.;Credit
 requirements_ja: 点と線の意味を明記した画像を1枚提出する。;データの出典、または自分で集めた方法を記す。;どんな問いを立てたか、どんなつながりやパターンが見えたかを各1文で書く。
 challenge: Your network graph
 challenge_ja: 自分のネットワーク図
-tools: Any tool · Gephi Lite example
-tools_ja: ツールは自由（作例はGephi Lite）
+tools: Any tool · NetGraph Studio or Gephi Lite
+tools_ja: ツールは自由（NetGraph Studio、Gephi Liteなど）
 image: assets/images/week12/bacon.png
 ---
 
@@ -60,13 +60,13 @@ results_label_ja: GEXFをダウンロード
 
 ## Mori's Corner
 
-title:
-title_ja:
-text:
-text_ja:
-link:
-link_label:
-link_label_ja:
-file:
-file_label:
-file_label_ja:
+title: NetGraph Studio
+title_ja: NetGraph Studio
+text: Build a network in your browser. Mute one node. Which connections disappear? Open the thumbnail at the top right to revisit the workshop slides.
+text_ja: ブラウザでネットワーク図を作り、点を一つミュートしてみよう。どのつながりが消える？ 右上のサムネイルから授業のスライドも見られます。
+link: https://novelsavage.github.io/network-graph-studio/
+link_label: Open NetGraph Studio ↗
+link_label_ja: NetGraph Studioを開く ↗
+file: https://github.com/yohman/26-2-Dataviz/pull/1
+file_label: Moriumi’s contribution on GitHub ↗
+file_label_ja: モリウミのプルリクエスト（GitHub） ↗

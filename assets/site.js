@@ -223,16 +223,20 @@ function createMoriCorner(week) {
 
 function activityTabs(week, sharedMaterials = '', returnTo = `agenda.html#week-${week.week}`) {
   if (!week.activities?.length) return '';
-  // Keep both network examples in the same open-topic activity.
+  // Keep the network tools and examples in the same open-topic activity.
   const [activity] = week.activities;
   const href = safeResourceHref(activity.link);
   const resultsHref = safeResourceHref(activity.results_link);
   if (week.activities.length === 1 && href.startsWith('https://lite.gephi.org/') && resultsHref === 'data/tokyo-metro.gexf') {
     const text = field => escapeHtml(copy(activity[field], activity[field + '_ja']));
+    const studio = safeResourceHref(week.mori?.link);
+    const contribution = safeResourceHref(week.mori?.file);
     const csv = safeResourceHref(activity.materials?.find(m => m.href.endsWith('.csv') && m.type === 'data')?.href);
     const colab = safeResourceHref(activity.materials?.find(m => m.href.startsWith('https://colab.research.google.com/'))?.href);
     const notebook = safeResourceHref(activity.materials?.find(m => m.href.endsWith('.ipynb') && m.type === 'data')?.href);
-    return `<article class="assignment-card assignment-card--in-class activity-panel metro-sample" id="week-${week.week}-activity-${activity.number}">
+    const sampleId = `week-${week.week}-activity-${activity.number}`;
+    const workshopId = `week-${week.week}-moriumi`;
+    const sample = `<section class="activity-panel metro-sample" id="${sampleId}"${studio ? ` role="tabpanel" aria-labelledby="${sampleId}-tab"` : ''}>
       <p class="assignment-label">${copy('IN CLASS','授業内課題')}</p>
       <h4>${text('title')}</h4><p>${text('text')}</p>
       <div class="activity-actions"><a class="inline-resource" href="${escapeHtml(href)}" target="_blank" rel="noopener"><img src="assets/images/week12/tokyo-metro.svg" loading="lazy" alt=""><span>${text('link_label')} ↗</span></a>
@@ -256,6 +260,23 @@ function activityTabs(week, sharedMaterials = '', returnTo = `agenda.html#week-$
           <a class="inline-resource" href="${escapeHtml(notebook)}" download>${copy('Download .ipynb','.ipynbをダウンロード')} ↓</a>
         </div>
       </section>` : ''}
+    </section>`;
+    if (!studio) return `<article class="assignment-card assignment-card--in-class activity-tabs-card">${sample}</article>`;
+    return `<article class="assignment-card assignment-card--in-class activity-tabs-card" data-activity-tabs>
+      <div class="activity-tab-list" role="tablist" aria-label="${copy('In-class activities','授業内アクティビティ')}">
+        <button type="button" role="tab" id="${sampleId}-tab" aria-controls="${sampleId}" aria-selected="true">${copy('Network activity','授業内課題')}</button>
+        <button type="button" role="tab" id="${workshopId}-tab" aria-controls="${workshopId}" aria-selected="false" tabindex="-1" data-moriumi-tab>${copy('Moriumi’s Corner','モリウミのコーナー')}</button>
+      </div>
+      ${sample}
+      <section class="activity-panel" role="tabpanel" id="${workshopId}" aria-labelledby="${workshopId}-tab" hidden>
+        <p class="assignment-label">${copy('Moriumi’s workshop','モリウミのワークショップ')}</p>
+        <h4>${escapeHtml(copy(week.mori.title,week.mori.title_ja))}</h4>
+        <p>${escapeHtml(copy(week.mori.text,week.mori.text_ja))}</p>
+        <div class="activity-actions">
+          <a class="inline-resource" href="${escapeHtml(studio)}" target="_blank" rel="noopener">${escapeHtml(copy(week.mori.link_label,week.mori.link_label_ja))}</a>
+          ${contribution ? `<small><a href="${escapeHtml(contribution)}" target="_blank" rel="noopener">${escapeHtml(copy(week.mori.file_label,week.mori.file_label_ja))}</a></small>` : ''}
+        </div>
+      </section>
     </article>`;
   }
   const tabs = week.activities.map((activity, index) => `<button type="button" role="tab" id="week-${week.week}-activity-${activity.number}-tab" aria-controls="week-${week.week}-activity-${activity.number}" aria-selected="${index === 0}" tabindex="${index === 0 ? '0' : '-1'}">${escapeHtml(activity.tab || copy(`Activity ${activity.number}`, `アクティビティ ${activity.number}`))}</button>`).join('');
@@ -392,7 +413,7 @@ function setupShell() {
   languageButton.addEventListener('click', () => applyLanguage(language = language === 'en' ? 'ja' : 'en'));
 }
 
-function scrollToAgendaWeek(root) {
+function scrollToAgendaWeek(root, activity) {
   const hash = location.hash;
   const match = hash.match(/^#week-(\d+)(-homework-guide)?$/);
   if (!match) return;
@@ -401,7 +422,10 @@ function scrollToAgendaWeek(root) {
   if (panel.matches('details')) panel.open = true;
   const guide = match[2] ? panel.querySelector('.homework-dashboard-guide') : null;
   if (guide) guide.open = true;
-  const target = guide || panel;
+  const workshop = !guide && activity === 'moriumi' && panel.matches('details')
+    ? panel.querySelector('[data-moriumi-tab]') : null;
+  if (workshop) workshop.click();
+  const target = workshop?.closest('[data-activity-tabs]') || guide || panel;
   // Weekly panels arrive asynchronously, after the browser's initial anchor jump.
   requestAnimationFrame(() => {
     if (location.hash === hash && target.isConnected) target.scrollIntoView({ block: 'start', behavior: 'instant' });
@@ -500,12 +524,13 @@ function renderAgenda() {
     if (panel) panel.open = true;
   }));
   root.querySelectorAll('details.week').forEach(node => {
+    if (node.querySelector('[data-moriumi-tab]')) return;
     node.querySelector('.week-lecture-aside')?.append(createMoriCorner(weekFor(node.id.replace('week-', ''))));
   });
   setupActivityTabs(root);
   startSubmissionDeadlineClock(root);
   syncHomeworkGalleryLinks(root);
-  scrollToAgendaWeek(root);
+  scrollToAgendaWeek(root, previewParams.get('activity'));
 }
 
 function galleryWeekCounts(items) {
